@@ -39,6 +39,7 @@ depend.mk
 
 # CMake directories
 build/
+.build/
 CMakeFiles/*
 */CMakeFiles/*
 */*/CMakeFiles/*

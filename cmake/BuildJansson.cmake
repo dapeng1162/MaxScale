@@ -1,24 +1,18 @@
 # If the Jansson library is not found, download it and build it from source.
 
-set(JANSSON_REPO "https://github.com/akheron/jansson.git" CACHE STRING "Jansson Git repository")
-
-# Release 2.9 of Jansson
-set(JANSSON_TAG "v2.13" CACHE STRING "Jansson Git tag")
-
-ExternalProject_Add(jansson
-  GIT_REPOSITORY ${JANSSON_REPO}
-  GIT_TAG ${JANSSON_TAG}
-  GIT_SHALLOW TRUE
-  CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/jansson/install -DCMAKE_C_FLAGS=-fPIC -DJANSSON_BUILD_DOCS=OFF
-  BINARY_DIR ${CMAKE_BINARY_DIR}/jansson
-  INSTALL_DIR ${CMAKE_BINARY_DIR}/jansson/install
-  UPDATE_COMMAND ""
-  LOG_OUTPUT_ON_FAILURE 1
-  LOG_DOWNLOAD 1
-  LOG_UPDATE 1
-  LOG_CONFIGURE 1
-  LOG_BUILD 1
-  LOG_INSTALL 1)
+  ExternalProject_Add(jansson
+    URL https://gitee.com/mirrors/jansson/repository/archive/v2.13.tar.gz
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/jansson/install -DCMAKE_C_FLAGS=-fPIC -DJANSSON_BUILD_DOCS=OFF 
+    BINARY_DIR ${CMAKE_BINARY_DIR}/jansson
+    INSTALL_DIR ${CMAKE_BINARY_DIR}/jansson/install
+    UPDATE_COMMAND ""
+    LOG_OUTPUT_ON_FAILURE 1
+    LOG_DOWNLOAD 1
+    LOG_UPDATE 1
+    LOG_CONFIGURE 1
+    LOG_BUILD 1
+    LOG_INSTALL 1)
 
 set(JANSSON_FOUND TRUE CACHE INTERNAL "")
 set(JANSSON_STATIC_FOUND TRUE CACHE INTERNAL "")

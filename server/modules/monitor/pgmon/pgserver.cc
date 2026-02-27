@@ -104,3 +104,18 @@ bool PgServer::fetch_variables()
 void PgServer::check_permissions(bool new_connection)
 {
 }
+
+std::optional<Role> PgServer::get_server_role() const
+{
+    std::optional<Role> rval;
+    if (m_conn.is_open())
+    {
+        auto result = m_conn.query("SELECT pg_is_in_recovery()");
+        if (result && result->next_row())
+        {
+            bool in_recovery = result->get_bool(0);
+            rval = in_recovery ? SERVER_SLAVE : SERVER_MASTER;
+        }
+    }
+    return rval;
+}

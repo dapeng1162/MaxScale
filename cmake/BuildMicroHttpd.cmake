@@ -4,6 +4,7 @@ message(STATUS "Using libmicrohttpd version ${LIBMICROHTTPD_VERSION}")
 
 set(LIBMICROHTTPD_FILE "libmicrohttpd/libmicrohttpd-${LIBMICROHTTPD_VERSION}.tar.gz")
 set(LIBMICROHTTPD_URLS
+  "https://mirrors.aliyun.com/gnu/${LIBMICROHTTPD_FILE}"
   "http://ftpmirror.gnu.org/${LIBMICROHTTPD_FILE}"
   "http://ftp.funet.fi/pub/gnu/prep/${LIBMICROHTTPD_FILE}"
   "http://mirrors.kernel.org/gnu/${LIBMICROHTTPD_FILE}"

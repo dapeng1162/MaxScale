@@ -21,7 +21,7 @@ add_subdirectory(schemarouter)
 add_subdirectory(smartrouter)
 
 if (BUILD_BINLOG)
-  add_subdirectory(pinloki)
+  #add_subdirectory(pinloki)
 endif()
 
 if (BUILD_MIRROR)

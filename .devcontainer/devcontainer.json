@@ -1,0 +1,62 @@
+{
+  "name": "C++ Debian 12 Dev",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "DEBIAN_MIRROR": "mirrors.tuna.tsinghua.edu.cn"
+    }
+  },
+  
+  // 使用 Host 网络（完全共享）
+  "runArgs": ["--network=host"],
+  
+  // 挂载 Host 目录（完全共享资源）
+  "mounts": [
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind",
+    "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,consistency=cached"
+  ],
+  
+  // 共享 Host 的 Git 凭证
+  "initializeCommand": "git config --global credential.helper osxkeychain || true",
+  
+  // VS Code 设置
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.profiles.linux": {
+          "bash": {
+            "path": "/bin/bash",
+            "args": ["-l"]
+          }
+        },
+        // C++ 配置
+        "C_Cpp.default.cppStandard": "c++20",
+        "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
+        "C_Cpp.clang_format_style": "file",
+        // 文件监听（性能优化）
+        "files.watcherExclude": {
+          "**/build/**": true,
+          "**/.git/objects/**": true,
+          "**/node_modules/**": true
+        }
+      },
+      "extensions": [
+        "ms-vscode.cpptools",           // C/C++ 官方扩展
+        "ms-vscode.cpptools-extension-pack",
+        "ms-vscode.cmake-tools",        // CMake 官方扩展
+        "vadimcn.vscode-lldb",          // 调试器（mac 兼容）
+        "jeff-hykin.better-cpp-syntax",
+        "usernamehw.errorlens",
+        "llvm-vs-code-extensions.vscode-clangd"
+      ]
+    }
+  },
+  
+  // 容器内用户配置
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+  "postCreateCommand": "bash /workspace/run/pg/start.sh || true",
+  "postStartCommand": "bash /workspace/run/pg/start.sh || true"
+}
