@@ -13,6 +13,9 @@ target_link_libraries(crash_pp_sqlite maxscale-common)
 add_executable(test_pp_sqlite test_pp_sqlite.cc)
 target_link_libraries(test_pp_sqlite maxscale-common)
 
+add_executable(test_pg_query test_pg_query.cc)
+target_link_libraries(test_pg_query maxscale-common postgresprotocol)
+
 add_test(test_crash_pp_sqlite crash_pp_sqlite)
 add_test(test_pp_sqlite test_pp_sqlite)
 
@@ -103,5 +106,10 @@ if (BUILD_POSTGRES)
 
   add_test(pg_drop_table compare -v 3 -0 pp_pg_query -E postgres -x "^DROP TABLE " -p operation -c "DROP_TABLE" ${POSTGRES_TEST_FILES})
   add_test(pg_drop compare -v 3 -0 pp_pg_query -E postgres -x "^DROP" -p operation -c "DROP" ${POSTGRES_TEST_FILES})
+
+  # Test pp_pg_query table and function extraction
+  add_test(test_pg_query_extract test_pg_query
+    -c -e ${CMAKE_CURRENT_SOURCE_DIR}/postgres/expected/test_pg_query.expected
+    ${CMAKE_CURRENT_SOURCE_DIR}/postgres/test_pg_query.sql)
 
 endif()

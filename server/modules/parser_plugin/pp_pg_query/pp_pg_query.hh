@@ -20,6 +20,8 @@ extern "C"
 #include <catalog/pg_class.h>
 #include <parser/parser.h>
 #include <nodes/nodeFuncs.h>
+#include <nodes/parsenodes.h>
+#include <nodes/primnodes.h>
 }
 #include <maxbase/assert.hh>
 

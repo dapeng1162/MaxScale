@@ -1,0 +1,48 @@
+SQL: SELECT * FROM users WHERE id = 1
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: users
+Functions: (none)
+---
+SQL: SELECT * FROM schema1.table1 t1 JOIN schema2.table2 t2 ON t1.id = t2.id
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: schema1.table1 schema2.table2
+Functions: (none)
+---
+SQL: SELECT func1(x), func2(y) FROM mytable
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mytable
+Functions: func1 func2
+---
+SQL: INSERT INTO test_table VALUES (1, 'hello')
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: test_table
+Functions: (none)
+---
+SQL: UPDATE schema1.users SET name = 'John' WHERE id = 1
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: schema1.users
+Functions: (none)
+---
+SQL: DELETE FROM accounts WHERE status = 'inactive'
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: accounts
+Functions: (none)
+---
+SQL: SELECT * FROM t1 WHERE complex_func(attr1) > 0 AND another_func(attr2) = 1
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t1
+Functions: complex_func another_func
+---
+SQL: CREATE TABLE new_table AS SELECT * FROM existing_table
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: new_table existing_table
+Functions: (none)
+---
