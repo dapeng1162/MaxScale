@@ -86,7 +86,7 @@ public:
 
         MemoryContext context = pg_query_enter_memory_context();
 
-        PgQueryInternalParsetreeAndError result = pg_query_raw_parse(string{sql}.c_str());
+        PgQueryInternalParsetreeAndError result = pg_query_raw_parse(string{sql}.c_str(), PG_QUERY_PARSE_DEFAULT);
 
         if (result.tree)
         {

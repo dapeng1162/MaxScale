@@ -1,0 +1,789 @@
+diff --git a/src/postgres/src_backend_nodes_nodeFuncs.c b/src/postgres/src_backend_nodes_nodeFuncs.c
+index 5477177..642641c 100644
+--- a/src/postgres/src_backend_nodes_nodeFuncs.c
++++ b/src/postgres/src_backend_nodes_nodeFuncs.c
+@@ -771,9 +771,593 @@ leftmostLoc(int loc1, int loc2)
+  * uses, but may need to be revisited in future.
+  */
+ 
++bool
++expression_tree_walker_impl(Node *node,
++							tree_walker_callback walker,
++							void *context)
++{
++	ListCell   *temp;
++
++	/*
++	 * The walker has already visited the current node, and so we need only
++	 * recurse into any sub-nodes it has.
++	 *
++	 * We assume that the walker is not interested in List nodes per se, so
++	 * when we expect a List we just recurse directly to self without
++	 * bothering to call the walker.
++	 */
+ #define WALK(n) walker((Node *) (n), context)
++
+ #define LIST_WALK(l) expression_tree_walker_impl((Node *) (l), walker, context)
++
++	if (node == NULL)
++		return false;
++
++	/* Guard against stack overflow due to overly complex expressions */
++	check_stack_depth();
++
++	switch (nodeTag(node))
++	{
++		case T_Var:
++		case T_Const:
++		case T_Param:
++		case T_CaseTestExpr:
++		case T_SQLValueFunction:
++		case T_CoerceToDomainValue:
++		case T_SetToDefault:
++		case T_CurrentOfExpr:
++		case T_NextValueExpr:
++		case T_RangeTblRef:
++		case T_SortGroupClause:
++		case T_CTESearchClause:
++		case T_MergeSupportFunc:
++			/* primitive node types with no expression subnodes */
++			break;
++		case T_WithCheckOption:
++			return WALK(((WithCheckOption *) node)->qual);
++		case T_Aggref:
++			{
++				Aggref	   *expr = (Aggref *) node;
++
++				/* recurse directly on Lists */
++				if (LIST_WALK(expr->aggdirectargs))
++					return true;
++				if (LIST_WALK(expr->args))
++					return true;
++				if (LIST_WALK(expr->aggorder))
++					return true;
++				if (LIST_WALK(expr->aggdistinct))
++					return true;
++				if (WALK(expr->aggfilter))
++					return true;
++			}
++			break;
++		case T_GroupingFunc:
++			{
++				GroupingFunc *grouping = (GroupingFunc *) node;
++
++				if (LIST_WALK(grouping->args))
++					return true;
++			}
++			break;
++		case T_WindowFunc:
++			{
++				WindowFunc *expr = (WindowFunc *) node;
++
++				/* recurse directly on List */
++				if (LIST_WALK(expr->args))
++					return true;
++				if (WALK(expr->aggfilter))
++					return true;
++				if (WALK(expr->runCondition))
++					return true;
++			}
++			break;
++		case T_WindowFuncRunCondition:
++			{
++				WindowFuncRunCondition *expr = (WindowFuncRunCondition *) node;
++
++				if (WALK(expr->arg))
++					return true;
++			}
++			break;
++		case T_SubscriptingRef:
++			{
++				SubscriptingRef *sbsref = (SubscriptingRef *) node;
++
++				/* recurse directly for upper/lower container index lists */
++				if (LIST_WALK(sbsref->refupperindexpr))
++					return true;
++				if (LIST_WALK(sbsref->reflowerindexpr))
++					return true;
++				/* walker must see the refexpr and refassgnexpr, however */
++				if (WALK(sbsref->refexpr))
++					return true;
++
++				if (WALK(sbsref->refassgnexpr))
++					return true;
++			}
++			break;
++		case T_FuncExpr:
++			{
++				FuncExpr   *expr = (FuncExpr *) node;
++
++				if (LIST_WALK(expr->args))
++					return true;
++			}
++			break;
++		case T_NamedArgExpr:
++			return WALK(((NamedArgExpr *) node)->arg);
++		case T_OpExpr:
++		case T_DistinctExpr:	/* struct-equivalent to OpExpr */
++		case T_NullIfExpr:		/* struct-equivalent to OpExpr */
++			{
++				OpExpr	   *expr = (OpExpr *) node;
++
++				if (LIST_WALK(expr->args))
++					return true;
++			}
++			break;
++		case T_ScalarArrayOpExpr:
++			{
++				ScalarArrayOpExpr *expr = (ScalarArrayOpExpr *) node;
++
++				if (LIST_WALK(expr->args))
++					return true;
++			}
++			break;
++		case T_BoolExpr:
++			{
++				BoolExpr   *expr = (BoolExpr *) node;
++
++				if (LIST_WALK(expr->args))
++					return true;
++			}
++			break;
++		case T_SubLink:
++			{
++				SubLink    *sublink = (SubLink *) node;
++
++				if (WALK(sublink->testexpr))
++					return true;
++
++				/*
++				 * Also invoke the walker on the sublink's Query node, so it
++				 * can recurse into the sub-query if it wants to.
++				 */
++				return WALK(sublink->subselect);
++			}
++			break;
++		case T_SubPlan:
++			{
++				SubPlan    *subplan = (SubPlan *) node;
++
++				/* recurse into the testexpr, but not into the Plan */
++				if (WALK(subplan->testexpr))
++					return true;
++				/* also examine args list */
++				if (LIST_WALK(subplan->args))
++					return true;
++			}
++			break;
++		case T_AlternativeSubPlan:
++			return LIST_WALK(((AlternativeSubPlan *) node)->subplans);
++		case T_FieldSelect:
++			return WALK(((FieldSelect *) node)->arg);
++		case T_FieldStore:
++			{
++				FieldStore *fstore = (FieldStore *) node;
++
++				if (WALK(fstore->arg))
++					return true;
++				if (WALK(fstore->newvals))
++					return true;
++			}
++			break;
++		case T_RelabelType:
++			return WALK(((RelabelType *) node)->arg);
++		case T_CoerceViaIO:
++			return WALK(((CoerceViaIO *) node)->arg);
++		case T_ArrayCoerceExpr:
++			{
++				ArrayCoerceExpr *acoerce = (ArrayCoerceExpr *) node;
++
++				if (WALK(acoerce->arg))
++					return true;
++				if (WALK(acoerce->elemexpr))
++					return true;
++			}
++			break;
++		case T_ConvertRowtypeExpr:
++			return WALK(((ConvertRowtypeExpr *) node)->arg);
++		case T_CollateExpr:
++			return WALK(((CollateExpr *) node)->arg);
++		case T_CaseExpr:
++			{
++				CaseExpr   *caseexpr = (CaseExpr *) node;
++
++				if (WALK(caseexpr->arg))
++					return true;
++				/* we assume walker doesn't care about CaseWhens, either */
++				foreach(temp, caseexpr->args)
++				{
++					CaseWhen   *when = lfirst_node(CaseWhen, temp);
++
++					if (WALK(when->expr))
++						return true;
++					if (WALK(when->result))
++						return true;
++				}
++				if (WALK(caseexpr->defresult))
++					return true;
++			}
++			break;
++		case T_ArrayExpr:
++			return WALK(((ArrayExpr *) node)->elements);
++		case T_RowExpr:
++			/* Assume colnames isn't interesting */
++			return WALK(((RowExpr *) node)->args);
++		case T_RowCompareExpr:
++			{
++				RowCompareExpr *rcexpr = (RowCompareExpr *) node;
++
++				if (WALK(rcexpr->largs))
++					return true;
++				if (WALK(rcexpr->rargs))
++					return true;
++			}
++			break;
++		case T_CoalesceExpr:
++			return WALK(((CoalesceExpr *) node)->args);
++		case T_MinMaxExpr:
++			return WALK(((MinMaxExpr *) node)->args);
++		case T_XmlExpr:
++			{
++				XmlExpr    *xexpr = (XmlExpr *) node;
++
++				if (WALK(xexpr->named_args))
++					return true;
++				/* we assume walker doesn't care about arg_names */
++				if (WALK(xexpr->args))
++					return true;
++			}
++			break;
++		case T_JsonValueExpr:
++			{
++				JsonValueExpr *jve = (JsonValueExpr *) node;
++
++				if (WALK(jve->raw_expr))
++					return true;
++				if (WALK(jve->formatted_expr))
++					return true;
++			}
++			break;
++		case T_JsonConstructorExpr:
++			{
++				JsonConstructorExpr *ctor = (JsonConstructorExpr *) node;
++
++				if (WALK(ctor->args))
++					return true;
++				if (WALK(ctor->func))
++					return true;
++				if (WALK(ctor->coercion))
++					return true;
++			}
++			break;
++		case T_JsonIsPredicate:
++			return WALK(((JsonIsPredicate *) node)->expr);
++		case T_JsonExpr:
++			{
++				JsonExpr   *jexpr = (JsonExpr *) node;
++
++				if (WALK(jexpr->formatted_expr))
++					return true;
++				if (WALK(jexpr->path_spec))
++					return true;
++				if (WALK(jexpr->passing_values))
++					return true;
++				/* we assume walker doesn't care about passing_names */
++				if (WALK(jexpr->on_empty))
++					return true;
++				if (WALK(jexpr->on_error))
++					return true;
++			}
++			break;
++		case T_JsonBehavior:
++			{
++				JsonBehavior *behavior = (JsonBehavior *) node;
++
++				if (WALK(behavior->expr))
++					return true;
++			}
++			break;
++		case T_NullTest:
++			return WALK(((NullTest *) node)->arg);
++		case T_BooleanTest:
++			return WALK(((BooleanTest *) node)->arg);
++		case T_CoerceToDomain:
++			return WALK(((CoerceToDomain *) node)->arg);
++		case T_TargetEntry:
++			return WALK(((TargetEntry *) node)->expr);
++		case T_Query:
++			/* Do nothing with a sub-Query, per discussion above */
++			break;
++		case T_WindowClause:
++			{
++				WindowClause *wc = (WindowClause *) node;
++
++				if (WALK(wc->partitionClause))
++					return true;
++				if (WALK(wc->orderClause))
++					return true;
++				if (WALK(wc->startOffset))
++					return true;
++				if (WALK(wc->endOffset))
++					return true;
++			}
++			break;
++		case T_CTECycleClause:
++			{
++				CTECycleClause *cc = (CTECycleClause *) node;
++
++				if (WALK(cc->cycle_mark_value))
++					return true;
++				if (WALK(cc->cycle_mark_default))
++					return true;
++			}
++			break;
++		case T_CommonTableExpr:
++			{
++				CommonTableExpr *cte = (CommonTableExpr *) node;
++
++				/*
++				 * Invoke the walker on the CTE's Query node, so it can
++				 * recurse into the sub-query if it wants to.
++				 */
++				if (WALK(cte->ctequery))
++					return true;
++
++				if (WALK(cte->search_clause))
++					return true;
++				if (WALK(cte->cycle_clause))
++					return true;
++			}
++			break;
++		case T_JsonKeyValue:
++			{
++				JsonKeyValue *kv = (JsonKeyValue *) node;
++
++				if (WALK(kv->key))
++					return true;
++				if (WALK(kv->value))
++					return true;
++			}
++			break;
++		case T_JsonObjectConstructor:
++			{
++				JsonObjectConstructor *ctor = (JsonObjectConstructor *) node;
++
++				if (LIST_WALK(ctor->exprs))
++					return true;
++			}
++			break;
++		case T_JsonArrayConstructor:
++			{
++				JsonArrayConstructor *ctor = (JsonArrayConstructor *) node;
++
++				if (LIST_WALK(ctor->exprs))
++					return true;
++			}
++			break;
++		case T_JsonArrayQueryConstructor:
++			{
++				JsonArrayQueryConstructor *ctor = (JsonArrayQueryConstructor *) node;
++
++				if (WALK(ctor->query))
++					return true;
++			}
++			break;
++		case T_JsonAggConstructor:
++			{
++				JsonAggConstructor *ctor = (JsonAggConstructor *) node;
++
++				if (WALK(ctor->agg_filter))
++					return true;
++				if (WALK(ctor->agg_order))
++					return true;
++				if (WALK(ctor->over))
++					return true;
++			}
++			break;
++		case T_JsonObjectAgg:
++			{
++				JsonObjectAgg *ctor = (JsonObjectAgg *) node;
++
++				if (WALK(ctor->constructor))
++					return true;
++				if (WALK(ctor->arg))
++					return true;
++			}
++			break;
++		case T_JsonArrayAgg:
++			{
++				JsonArrayAgg *ctor = (JsonArrayAgg *) node;
++
++				if (WALK(ctor->constructor))
++					return true;
++				if (WALK(ctor->arg))
++					return true;
++			}
++			break;
++
++		case T_PartitionBoundSpec:
++			{
++				PartitionBoundSpec *pbs = (PartitionBoundSpec *) node;
++
++				if (WALK(pbs->listdatums))
++					return true;
++				if (WALK(pbs->lowerdatums))
++					return true;
++				if (WALK(pbs->upperdatums))
++					return true;
++			}
++			break;
++		case T_PartitionRangeDatum:
++			{
++				PartitionRangeDatum *prd = (PartitionRangeDatum *) node;
++
++				if (WALK(prd->value))
++					return true;
++			}
++			break;
++		case T_List:
++			foreach(temp, (List *) node)
++			{
++				if (WALK(lfirst(temp)))
++					return true;
++			}
++			break;
++		case T_FromExpr:
++			{
++				FromExpr   *from = (FromExpr *) node;
++
++				if (LIST_WALK(from->fromlist))
++					return true;
++				if (WALK(from->quals))
++					return true;
++			}
++			break;
++		case T_OnConflictExpr:
++			{
++				OnConflictExpr *onconflict = (OnConflictExpr *) node;
++
++				if (WALK(onconflict->arbiterElems))
++					return true;
++				if (WALK(onconflict->arbiterWhere))
++					return true;
++				if (WALK(onconflict->onConflictSet))
++					return true;
++				if (WALK(onconflict->onConflictWhere))
++					return true;
++				if (WALK(onconflict->exclRelTlist))
++					return true;
++			}
++			break;
++		case T_MergeAction:
++			{
++				MergeAction *action = (MergeAction *) node;
++
++				if (WALK(action->qual))
++					return true;
++				if (WALK(action->targetList))
++					return true;
++			}
++			break;
++		case T_PartitionPruneStepOp:
++			{
++				PartitionPruneStepOp *opstep = (PartitionPruneStepOp *) node;
++
++				if (WALK(opstep->exprs))
++					return true;
++			}
++			break;
++		case T_PartitionPruneStepCombine:
++			/* no expression subnodes */
++			break;
++		case T_JoinExpr:
++			{
++				JoinExpr   *join = (JoinExpr *) node;
++
++				if (WALK(join->larg))
++					return true;
++				if (WALK(join->rarg))
++					return true;
++				if (WALK(join->quals))
++					return true;
++
++				/*
++				 * alias clause, using list are deemed uninteresting.
++				 */
++			}
++			break;
++		case T_SetOperationStmt:
++			{
++				SetOperationStmt *setop = (SetOperationStmt *) node;
++
++				if (WALK(setop->larg))
++					return true;
++				if (WALK(setop->rarg))
++					return true;
++
++				/* groupClauses are deemed uninteresting */
++			}
++			break;
++		case T_IndexClause:
++			{
++				IndexClause *iclause = (IndexClause *) node;
++
++				if (WALK(iclause->rinfo))
++					return true;
++				if (LIST_WALK(iclause->indexquals))
++					return true;
++			}
++			break;
++		case T_PlaceHolderVar:
++			return WALK(((PlaceHolderVar *) node)->phexpr);
++		case T_InferenceElem:
++			return WALK(((InferenceElem *) node)->expr);
++		case T_AppendRelInfo:
++			{
++				AppendRelInfo *appinfo = (AppendRelInfo *) node;
++
++				if (LIST_WALK(appinfo->translated_vars))
++					return true;
++			}
++			break;
++		case T_PlaceHolderInfo:
++			return WALK(((PlaceHolderInfo *) node)->ph_var);
++		case T_RangeTblFunction:
++			return WALK(((RangeTblFunction *) node)->funcexpr);
++		case T_TableSampleClause:
++			{
++				TableSampleClause *tsc = (TableSampleClause *) node;
++
++				if (LIST_WALK(tsc->args))
++					return true;
++				if (WALK(tsc->repeatable))
++					return true;
++			}
++			break;
++		case T_TableFunc:
++			{
++				TableFunc  *tf = (TableFunc *) node;
++
++				if (WALK(tf->ns_uris))
++					return true;
++				if (WALK(tf->docexpr))
++					return true;
++				if (WALK(tf->rowexpr))
++					return true;
++				if (WALK(tf->colexprs))
++					return true;
++				if (WALK(tf->coldefexprs))
++					return true;
++				if (WALK(tf->colvalexprs))
++					return true;
++				if (WALK(tf->passingvalexprs))
++					return true;
++			}
++			break;
++		default:
++			elog(ERROR, "unrecognized node type: %d",
++				 (int) nodeTag(node));
++			break;
++	}
++	return false;
++
++	/* The WALK() macro can be re-used below, but LIST_WALK() not so much */
+ #undef LIST_WALK
++}
+ 
+ /*
+  * query_tree_walker --- initiate a walk of a Query's expressions
+@@ -791,6 +1375,103 @@ leftmostLoc(int loc1, int loc2)
+  * indicated items.  (More flag bits may be added as needed.)
+  */
+ 
++bool
++query_tree_walker_impl(Query *query,
++					   tree_walker_callback walker,
++					   void *context,
++					   int flags)
++{
++	Assert(query != NULL && IsA(query, Query));
++
++	/*
++	 * We don't walk any utilityStmt here. However, we can't easily assert
++	 * that it is absent, since there are at least two code paths by which
++	 * action statements from CREATE RULE end up here, and NOTIFY is allowed
++	 * in a rule action.
++	 */
++
++	if (WALK(query->targetList))
++		return true;
++	if (WALK(query->withCheckOptions))
++		return true;
++	if (WALK(query->onConflict))
++		return true;
++	if (WALK(query->mergeActionList))
++		return true;
++	if (WALK(query->mergeJoinCondition))
++		return true;
++	if (WALK(query->returningList))
++		return true;
++	if (WALK(query->jointree))
++		return true;
++	if (WALK(query->setOperations))
++		return true;
++	if (WALK(query->havingQual))
++		return true;
++	if (WALK(query->limitOffset))
++		return true;
++	if (WALK(query->limitCount))
++		return true;
++
++	/*
++	 * Most callers aren't interested in SortGroupClause nodes since those
++	 * don't contain actual expressions. However they do contain OIDs which
++	 * may be needed by dependency walkers etc.
++	 */
++	if ((flags & QTW_EXAMINE_SORTGROUP))
++	{
++		if (WALK(query->groupClause))
++			return true;
++		if (WALK(query->windowClause))
++			return true;
++		if (WALK(query->sortClause))
++			return true;
++		if (WALK(query->distinctClause))
++			return true;
++	}
++	else
++	{
++		/*
++		 * But we need to walk the expressions under WindowClause nodes even
++		 * if we're not interested in SortGroupClause nodes.
++		 */
++		ListCell   *lc;
++
++		foreach(lc, query->windowClause)
++		{
++			WindowClause *wc = lfirst_node(WindowClause, lc);
++
++			if (WALK(wc->startOffset))
++				return true;
++			if (WALK(wc->endOffset))
++				return true;
++		}
++	}
++
++	/*
++	 * groupingSets and rowMarks are not walked:
++	 *
++	 * groupingSets contain only ressortgrouprefs (integers) which are
++	 * meaningless without the corresponding groupClause or tlist.
++	 * Accordingly, any walker that needs to care about them needs to handle
++	 * them itself in its Query processing.
++	 *
++	 * rowMarks is not walked because it contains only rangetable indexes (and
++	 * flags etc.) and therefore should be handled at Query level similarly.
++	 */
++
++	if (!(flags & QTW_IGNORE_CTE_SUBQUERIES))
++	{
++		if (WALK(query->cteList))
++			return true;
++	}
++	if (!(flags & QTW_IGNORE_RANGE_TABLE))
++	{
++		if (range_table_walker(query->rtable, walker, context, flags))
++			return true;
++	}
++	return false;
++}
+ 
+ /*
+  * range_table_walker is just the part of query_tree_walker that scans
+@@ -798,12 +1479,86 @@ leftmostLoc(int loc1, int loc2)
+  * its own.
+  */
+ 
++bool
++range_table_walker_impl(List *rtable,
++						tree_walker_callback walker,
++						void *context,
++						int flags)
++{
++	ListCell   *rt;
++
++	foreach(rt, rtable)
++	{
++		RangeTblEntry *rte = lfirst_node(RangeTblEntry, rt);
++
++		if (range_table_entry_walker(rte, walker, context, flags))
++			return true;
++	}
++	return false;
++}
+ 
+ /*
+  * Some callers even want to scan the expressions in individual RTEs.
+  */
++bool
++range_table_entry_walker_impl(RangeTblEntry *rte,
++							  tree_walker_callback walker,
++							  void *context,
++							  int flags)
++{
++	/*
++	 * Walkers might need to examine the RTE node itself either before or
++	 * after visiting its contents (or, conceivably, both).  Note that if you
++	 * specify neither flag, the walker won't be called on the RTE at all.
++	 */
++	if (flags & QTW_EXAMINE_RTES_BEFORE)
++		if (WALK(rte))
++			return true;
++
++	switch (rte->rtekind)
++	{
++		case RTE_RELATION:
++			if (WALK(rte->tablesample))
++				return true;
++			break;
++		case RTE_SUBQUERY:
++			if (!(flags & QTW_IGNORE_RT_SUBQUERIES))
++				if (WALK(rte->subquery))
++					return true;
++			break;
++		case RTE_JOIN:
++			if (!(flags & QTW_IGNORE_JOINALIASES))
++				if (WALK(rte->joinaliasvars))
++					return true;
++			break;
++		case RTE_FUNCTION:
++			if (WALK(rte->functions))
++				return true;
++			break;
++		case RTE_TABLEFUNC:
++			if (WALK(rte->tablefunc))
++				return true;
++			break;
++		case RTE_VALUES:
++			if (WALK(rte->values_lists))
++				return true;
++			break;
++		case RTE_CTE:
++		case RTE_NAMEDTUPLESTORE:
++		case RTE_RESULT:
++			/* nothing to do */
++			break;
++	}
+ 
++	if (WALK(rte->securityQuals))
++		return true;
+ 
++	if (flags & QTW_EXAMINE_RTES_AFTER)
++		if (WALK(rte))
++			return true;
++
++	return false;
++}
+ 
+ /*
+  * expression_tree_mutator() is designed to support routines that make a

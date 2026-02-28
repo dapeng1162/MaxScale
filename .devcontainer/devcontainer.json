@@ -8,13 +8,16 @@
   },
   
   // 使用 Host 网络（完全共享）
-  "runArgs": ["--network=host"],
+  "runArgs": ["--network=host", "--platform=linux/arm64"],
   
   // 挂载 Host 目录（完全共享资源）
   "mounts": [
     "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind",
     "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,consistency=cached",
-    "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,consistency=cached"
+    "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/Downloads,target=/home/vscode/downloads,type=bind,consistency=cached",
+    "source=devcontainer-workspace,target=/workspace,type=volume",
+    "source=devcontainer-home,target=/home/vscode,type=volume"
   ],
   
   // 共享 Host 的 Git 凭证
@@ -57,6 +60,6 @@
   // 容器内用户配置
   "remoteUser": "vscode",
   "updateRemoteUserUID": true,
-  "postCreateCommand": "bash /workspace/run/pg/start.sh || true",
-  "postStartCommand": "bash /workspace/run/pg/start.sh || true"
+  "postCreateCommand": "sudo chown -R $(whoami):$(whoami) /workspaces",
+  "postStartCommand": "bash /workspaces/run/pg/bin/pg_start.sh || true"
 }

@@ -19,6 +19,7 @@ extern "C"
 #include <src/pg_query_internal.h>
 #include <catalog/pg_class.h>
 #include <parser/parser.h>
+#include <nodes/nodeFuncs.h>
 }
 #include <maxbase/assert.hh>
 

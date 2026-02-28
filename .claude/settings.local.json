@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(HOME=/root git status)"
+    ]
+  },
+  
+  "provider": "kimi",
+  "apiKey": "sk-H6SDaKGmEj6D4WbvDF7fWSfLgdgCNWzo1SIUGP6w2n5xhzSH",
+  "baseUrl": "https://api.moonshot.cn/v1",
+  "model": "kimi-k2.5"
+}

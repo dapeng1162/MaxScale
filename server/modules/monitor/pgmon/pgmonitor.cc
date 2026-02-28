@@ -53,8 +53,8 @@ void PgMonitor::update_server_status(mxs::MonitorServer* monitored_server)
     if (role)
     {
         // Clear previous master/slave status and set new role
-        mon_server->server->clear_status(SERVER_MASTER | SERVER_SLAVE);
-        mon_server->server->set_status(*role);
+        mon_server->clear_pending_status(SERVER_MASTER | SERVER_SLAVE);
+        mon_server->set_pending_status(*role);
     }
 }
 

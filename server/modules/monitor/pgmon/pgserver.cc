@@ -116,6 +116,11 @@ std::optional<Role> PgServer::get_server_role() const
             bool in_recovery = result->get_bool(0);
             rval = in_recovery ? SERVER_SLAVE : SERVER_MASTER;
         }
+        else 
+        {
+            auto errmsg = m_conn.error();
+            MXB_NOTICE("Failing get server role for:%s", errmsg);
+        }
     }
     return rval;
 }

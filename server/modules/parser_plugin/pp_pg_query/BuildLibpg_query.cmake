@@ -7,9 +7,8 @@
 # LIBPG_QUERY_STATIC_LIBRARIES  - The libraries to link to.
 #
 
-set(LIBPG_QUERY_TAG "15-4.2.0")
-set(LIBPG_QUERY_FILE "${LIBPG_QUERY_TAG}.zip")
-set(LIBPG_QUERY_URL "https://github.com/pganalyze/libpg_query/archive/refs/tags/${LIBPG_QUERY_FILE}")
+set(LIBPG_QUERY_TAG "17-6.2.2")
+
 
 #
 # Some Postgres makefiles-rules depend upon the make nesting level.
@@ -19,11 +18,11 @@ set(LIBPG_QUERY_URL "https://github.com/pganalyze/libpg_query/archive/refs/tags/
 #
 
 ExternalProject_Add(libpg_query
-  URL ${LIBPG_QUERY_URL}
+  URL ${CMAKE_SOURCE_DIR}/3rd/libpg_query-17-6.2.1.zip
   SOURCE_DIR ${CMAKE_CURRENT_BINARY_DIR}/libpg_query
   CONFIGURE_COMMAND ""
   BUILD_IN_SOURCE 1
-  PATCH_COMMAND ""
+  PATCH_COMMAND patch -p1 -i ${CMAKE_SOURCE_DIR}/3rd/libpg_query.patch
   BUILD_COMMAND make
   INSTALL_COMMAND ""
   LOG_OUTPUT_ON_FAILURE 1

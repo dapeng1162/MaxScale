@@ -49,5 +49,5 @@ ENV CC=gcc
 ENV CXX=g++
 ENV DEBIAN_FRONTEND=noninteractive
 
-# 工作目录权限
-RUN mkdir -p /workspaces && chown -R vscode:vscode /workspaces
+USER vscode
+WORKDIR /workspaces
