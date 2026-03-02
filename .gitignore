@@ -80,3 +80,4 @@ TAGS
 .clangd
 compile_commands.json
 .claude/
+jira/

@@ -1,12 +1,49 @@
 {
   "permissions": {
     "allow": [
-      "Bash(HOME=/root git status)"
+      "Bash(HOME=/root git status)",
+      "Bash(ps aux | grep -E 'clangd|lsp' | grep -v grep; echo \"---\"; which clangd 2>/dev/null || echo \"clangd not in PATH\"; echo \"---\"; pgrep -c clangd || echo \"0 clangd processes running\")",
+      "WebSearch",
+      "Bash(cmake .build -DBUILD_POSTGRES=1 -DBUILD_TESTS=Y 2>&1 | tail -50)",
+      "Bash(cmake .build -DBUILD_POSTGRES=1 -DBUILD_TESTS=Y 2>&1 | tail -30)",
+      "Bash(make -j4 -C .build pgreadwritesplit 2>&1 | tail -100)",
+      "Bash(make -j4 -C .build pgreadwritesplit 2>&1 | tail -80)",
+      "Bash(make -j4 -C .build pgreadwritesplit 2>&1 | head -100)",
+      "Bash(make -j4 -C .build pgreadwritesplit 2>&1 | tail -60)",
+      "Bash(make -j4 -C .build pgreadwritesplit 2>&1 | tail -50)",
+      "Bash(make -j4 -C .build pgreadwritesplit 2>&1 | tail -30)",
+      "Bash(git checkout -- server/modules/routing/CMakeLists.txt)",
+      "Bash(chmod +x /workspaces/maxscale/jira/fetch_issues.py)",
+      "Bash(cd /workspaces/maxscale/jira && python3 -m py_compile fetch_issues.py && echo \"Syntax OK\")",
+      "Bash(pip install -r requirements.txt -q)",
+      "Bash(pip3 install -r requirements.txt -q)",
+      "Bash(python3 -m pip install jira -q)",
+      "Bash(python3 -c \"import jira; print\\('jira module available'\\)\" 2>&1 || echo \"jira module not installed\")",
+      "Bash(sudo apt-get update && sudo apt-get install -y python3-pip)",
+      "Bash(pip3 install jira -q)",
+      "Bash(pip3 install jira -q --break-system-packages)",
+      "Bash(python3 fetch_issues.py)",
+      "Bash(python3 test_api.py)",
+      "Bash(grep -l \"Comment 1\" /workspaces/maxscale/jira/Core/*.md 2>/dev/null | head -3)",
+      "Bash(grep -l \"Detected commit\" /workspaces/maxscale/jira/Core/*.md 2>/dev/null | head -3)",
+      "Bash(find /workspaces/maxscale/jira -type d -name \"__pycache__\" -exec rm -rf {} + 2>/dev/null; ls -la /workspaces/maxscale/jira/)"
     ]
   },
-  
+  "model": "kimi-k2.5",
+  "mcpServers": {
+    "atlassian": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@anthropics/mcp-atlassian"
+      ],
+      "env": {
+        "ATLASSIAN_BASE_URL": "https://jira.mariadb.org",
+        "ATLASSIAN_API_TOKEN": "REMOVED_SECRET_2"
+      }
+    }
+  },
   "provider": "kimi",
   "apiKey": "sk-H6SDaKGmEj6D4WbvDF7fWSfLgdgCNWzo1SIUGP6w2n5xhzSH",
-  "baseUrl": "https://api.moonshot.cn/v1",
-  "model": "kimi-k2.5"
+  "baseUrl": "https://api.moonshot.cn/v1"
 }

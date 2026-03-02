@@ -9,3 +9,13 @@
 - **状态**: ✅ 已完成 (Phase 1 + Phase 2)
 - **主要内容**: 为 PostgreSQL 解析器插件添加了表名和函数名提取能力
 - **实现日期**: 2026-02-28
+
+### pgreadwritesplit 测试计划
+- **记录文件**: [pg_rwsplit_test_plans.md](./pg_rwsplit_test_plans.md)
+- **状态**: 📝 计划中
+- **主要内容**: PostgreSQL 读写分离路由器的测试计划
+  - Integration Tests (env_config.json 方式)
+  - Protocol Tests (Extended Query Protocol P/B/E/S)
+  - Load Tests (并发、故障转移、连接池)
+  - Failover Tests (主从切换、拓扑变更)
+- **创建日期**: 2026-03-02
