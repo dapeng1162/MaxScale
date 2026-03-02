@@ -20,6 +20,10 @@ add_subdirectory(readwritesplit)
 add_subdirectory(schemarouter)
 add_subdirectory(smartrouter)
 
+if (BUILD_POSTGRES)
+    add_subdirectory(pgreadwritesplit)
+endif()
+
 if (BUILD_BINLOG)
   #add_subdirectory(pinloki)
 endif()

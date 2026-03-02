@@ -1,0 +1,245 @@
+/*
+ * Copyright (c) 2024 MariaDB plc
+ *
+ * Use of this software is governed by the Business Source License included
+ * in the LICENSE.TXT file and at www.mariadb.com/bsl11.
+ *
+ * Change Date: 2027-04-10
+ *
+ * On the date above, in accordance with the Business Source License, use
+ * of this software will be governed by version 2 or later of the General
+ * Public License.
+ */
+#pragma once
+
+#include "pgreadwritesplit.hh"
+#include "pgqueryclassifier.hh"
+#include "pgtrxtracker.hh"
+#include "pgrwsplit_rules.hh"
+
+#include <maxscale/backend.hh>
+#undef MXB_MODULE_NAME
+#include "postgresprotocol.hh"
+#undef MXB_MODULE_NAME
+#define MXB_MODULE_NAME "pgreadwritesplit"
+#include <maxbase/stopwatch.hh>
+#include <deque>
+#include <map>
+#include <memory>
+
+namespace pgrwsplit
+{
+
+// Forward declaration
+class PgBackend;
+
+// Extended query state tracking
+struct ExtendedQueryState
+{
+    enum State
+    {
+        IDLE,       // No extended query in progress
+        PARSED,     // Parse received
+        BOUND,      // Bind received
+        EXECUTING   // Execute received
+    };
+
+    State state = IDLE;
+    std::string prepared_stmt_name;
+    std::string portal_name;
+    bool is_extended_query = false;
+
+    // Track which backends have received Parse for this statement
+    std::set<PgBackend*> parse_sent_to;
+    // Track which backends have received Bind for this portal
+    std::set<PgBackend*> bind_sent_to;
+    // Track which backends have received Execute
+    std::set<PgBackend*> execute_sent_to;
+
+    // Stored Parse message for lazy forwarding
+    GWBUF stored_parse;
+    // Stored Bind message for lazy forwarding
+    GWBUF stored_bind;
+
+    void reset()
+    {
+        state = IDLE;
+        prepared_stmt_name.clear();
+        portal_name.clear();
+        is_extended_query = false;
+        parse_sent_to.clear();
+        bind_sent_to.clear();
+        execute_sent_to.clear();
+        stored_parse = GWBUF();
+        stored_bind = GWBUF();
+    }
+};
+
+// Backend connection wrapper
+class PgBackend : public mxs::Backend
+{
+public:
+    PgBackend(mxs::Endpoint* endpoint)
+        : mxs::Backend(endpoint)
+    {
+    }
+
+    // Track prepared statements on this backend
+    bool has_prepared_statement(const std::string& name) const
+    {
+        return m_prepared_stmts.count(name) > 0;
+    }
+
+    void add_prepared_statement(const std::string& name)
+    {
+        m_prepared_stmts.insert(name);
+    }
+
+    void remove_prepared_statement(const std::string& name)
+    {
+        m_prepared_stmts.erase(name);
+    }
+
+    void clear_prepared_statements()
+    {
+        m_prepared_stmts.clear();
+    }
+
+private:
+    std::set<std::string> m_prepared_stmts;
+};
+
+using PgBackends = std::vector<std::unique_ptr<PgBackend>>;
+using PPgBackends = std::vector<PgBackend*>;
+
+/**
+ * Session class for pgreadwritesplit router
+ */
+class PgRWSplitSession : public mxs::RouterSession
+{
+    PgRWSplitSession(const PgRWSplitSession&) = delete;
+    PgRWSplitSession& operator=(const PgRWSplitSession&) = delete;
+
+public:
+    PgRWSplitSession(PgRWSplit* instance,
+                     MXS_SESSION* session,
+                     const mxs::Endpoints& endpoints);
+    ~PgRWSplitSession();
+
+    // Initialize the session - create connections, etc.
+    bool init();
+
+    // RouterSession interface
+    bool routeQuery(GWBUF&& packet) override;
+    bool clientReply(GWBUF&& packet, const mxs::ReplyRoute& down, const mxs::Reply& reply) override;
+    bool handleError(mxs::ErrorType type,
+                     const std::string& message,
+                     mxs::Endpoint* pProblem,
+                     const mxs::Reply& reply) override;
+    void endpointConnReleased(mxs::Endpoint* down) override;
+
+    // Get the current transaction tracker
+    PgTrxTracker& trx_tracker()
+    {
+        return m_trx_tracker;
+    }
+
+    const PgTrxTracker& trx_tracker() const
+    {
+        return m_trx_tracker;
+    }
+
+    // Get query classifier
+    PgQueryClassifier& query_classifier()
+    {
+        return m_query_classifier;
+    }
+
+    const PgQueryClassifier& query_classifier() const
+    {
+        return m_query_classifier;
+    }
+
+    // Get the current master backend
+    PgBackend* current_master() const
+    {
+        return m_current_master;
+    }
+
+    // Check if session is locked to master
+    bool is_locked_to_master() const
+    {
+        return m_locked_to_master || m_has_tmp_tables;
+    }
+
+    // Lock session to master
+    void lock_to_master(std::string_view reason);
+
+    // Get explain output for last route
+    json_t* explain_last_route() const;
+
+private:
+    // Routing methods
+    uint8_t determine_route_target(const GWBUF& buffer);
+    PgBackend* select_backend(uint8_t target);
+    PgBackend* select_master();
+    PgBackend* select_slave();
+    bool route_to_backend(GWBUF&& buffer, PgBackend* backend);
+
+    // Extended query handling
+    bool handle_extended_query(GWBUF&& buffer);
+    bool forward_extended_query(GWBUF&& buffer);
+    void track_extended_query_state(uint8_t cmd);
+    bool should_forward_immediately(uint8_t cmd) const;
+
+    // Response handling
+    void handle_ready_for_query(const GWBUF& buffer);
+    void update_trx_state_from_response(const mxs::Reply& reply);
+
+    // Backend management
+    PgBackend* get_backend_by_endpoint(mxs::Endpoint* ep);
+    void close_backend(PgBackend* backend);
+    bool prepare_backend(PgBackend* backend);
+
+    // Error handling
+    void handle_backend_error(PgBackend* backend, const std::string& message);
+
+    // Statistics
+    void update_statistics(uint8_t target);
+
+    // Decision logging for explain
+    void log_decision(std::string_view decision);
+    void clear_decision_log();
+
+    // Connection state
+    PgRWSplit*       m_router;
+    PgBackends       m_backends;
+    PPgBackends      m_raw_backends;
+    PgBackend*       m_current_master = nullptr;
+    PgBackend*       m_current_slave = nullptr;
+
+    // State tracking
+    PgTrxTracker     m_trx_tracker;
+    PgQueryClassifier m_query_classifier;
+    ExtendedQueryState m_ext_query_state;
+
+    // Routing state
+    bool             m_locked_to_master = false;
+    bool             m_has_tmp_tables = false;
+    std::string      m_lock_reason;
+    uint8_t          m_last_target = TARGET_UNDEFINED;
+    PgBackend*       m_last_backend = nullptr;
+
+    // Decision log for explain
+    mutable std::vector<std::string> m_decision_log;
+    mutable std::string m_last_query;
+
+    // Statistics
+    mxb::StopWatch   m_session_timer;
+    int64_t          m_session_queries = 0;
+
+    // Configuration reference
+    std::shared_ptr<const PgRWSConfig::Values> m_config;
+};
+
+} // namespace pgrwsplit
