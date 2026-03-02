@@ -112,7 +112,7 @@ void PgRWSConfig::populate(MXS_MODULE& module)
     module.specification = &s_specification;
 }
 
-extern "C" MXS_MODULE* MXS_CREATE_MODULE()
+extern "C" MXB_API MXS_MODULE* MXS_CREATE_MODULE()
 {
     static MXS_MODULE info = {
         mxs::MODULE_INFO_VERSION,
