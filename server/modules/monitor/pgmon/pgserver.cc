@@ -110,10 +110,11 @@ std::optional<Role> PgServer::get_server_role() const
     std::optional<Role> rval;
     if (m_conn.is_open())
     {
-        auto result = m_conn.query("SELECT pg_is_in_recovery()");
+        auto result = m_conn.query("SELECT pg_is_in_recovery()::int");
         if (result && result->next_row())
         {
-            bool in_recovery = result->get_bool(0);
+            int val = result->get_int(0);
+            bool in_recovery = (val == 1);
             rval = in_recovery ? SERVER_SLAVE : SERVER_MASTER;
         }
         else 

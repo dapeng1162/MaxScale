@@ -35,6 +35,7 @@ add_library(maxscale-common SHARED
   monitor.cc
   monitormanager.cc
   parser.cc
+  instrumentation.cc
   profiler.cc
   queryclassifier.cc
   resource.cc

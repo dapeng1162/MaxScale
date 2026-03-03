@@ -73,7 +73,8 @@ bool PgRWSplitSession::init()
     if (!m_config->lazy_connect)
     {
         m_current_slave = select_slave();
-        if (m_current_slave && !prepare_backend(m_current_slave))
+        // Don't connect if it's already in use (e.g., when master_accept_reads returns the master)
+        if (m_current_slave && !m_current_slave->in_use() && !prepare_backend(m_current_slave))
         {
             MXB_WARNING("Failed to connect to slave server '%s'", m_current_slave->name());
             m_current_slave = nullptr;
