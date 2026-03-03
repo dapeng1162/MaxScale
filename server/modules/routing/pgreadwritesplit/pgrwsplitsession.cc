@@ -323,40 +323,8 @@ PgBackend* PgRWSplitSession::select_slave()
         return nullptr;
     }
 
-    // Select based on criteria
-    switch (m_config->slave_selection_criteria)
-    {
-    case SelectCriteria::LEAST_GLOBAL_CONNECTIONS:
-    {
-        auto min_it = std::min_element(candidates.begin(), candidates.end(),
-                                       [](PgBackend* a, PgBackend* b) {
-                                           return a->target()->stats().n_current_conns()
-                                                  < b->target()->stats().n_current_conns();
-                                       });
-        m_current_slave = *min_it;
-        break;
-    }
-
-    case SelectCriteria::LEAST_BEHIND_MASTER:
-    {
-        auto min_it = std::min_element(candidates.begin(), candidates.end(),
-                                       [](PgBackend* a, PgBackend* b) {
-                                           return a->target()->replication_lag()
-                                                  < b->target()->replication_lag();
-                                       });
-        m_current_slave = *min_it;
-        break;
-    }
-
-    case SelectCriteria::LEAST_CURRENT_OPERATIONS:
-    case SelectCriteria::ADAPTIVE_ROUTING:
-    default:
-        // Round-robin for now
-        static size_t next_idx = 0;
-        m_current_slave = candidates[next_idx % candidates.size()];
-        ++next_idx;
-        break;
-    }
+    // Select based on criteria using function pointer
+    m_current_slave = m_config->backend_select_fct(candidates);
 
     if (m_current_slave && !m_current_slave->in_use())
     {

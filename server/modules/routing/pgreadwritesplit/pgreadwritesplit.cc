@@ -28,11 +28,8 @@ mxs::config::ParamEnum<SelectCriteria> PgRWSConfig::s_slave_selection_criteria(
     "slave_selection_criteria",
     "How to select a slave server",
     {
-        {SelectCriteria::LEAST_GLOBAL_CONNECTIONS, "least_global_connections"},
         {SelectCriteria::LEAST_ROUTER_CONNECTIONS, "least_router_connections"},
-        {SelectCriteria::LEAST_BEHIND_MASTER, "least_behind_master"},
         {SelectCriteria::LEAST_CURRENT_OPERATIONS, "least_current_operations"},
-        {SelectCriteria::ADAPTIVE_ROUTING, "adaptive_routing"},
     },
     SelectCriteria::LEAST_CURRENT_OPERATIONS,
     mxs::config::Param::AT_RUNTIME
@@ -103,8 +100,24 @@ PgRWSConfig::PgRWSConfig(SERVICE* service)
 
 bool PgRWSConfig::post_configure(const std::map<std::string, mxs::ConfigParameters>& nested_params)
 {
-    // WorkerGlobal automatically propagates values, nothing to do here
+    m_v.backend_select_fct = get_backend_select_function(m_v.slave_selection_criteria);
+    m_values.assign(m_v);
     return true;
+}
+
+PgBackendSelectFunction PgRWSConfig::get_backend_select_function(SelectCriteria sc)
+{
+    switch (sc)
+    {
+    case SelectCriteria::LEAST_ROUTER_CONNECTIONS:
+        return backend_cmp_router_conn;
+
+    case SelectCriteria::LEAST_CURRENT_OPERATIONS:
+        return backend_cmp_current_load;
+    }
+
+    mxb_assert_message(false, "incorrect use of SelectCriteria");
+    return backend_cmp_current_load;
 }
 
 void PgRWSConfig::populate(MXS_MODULE& module)

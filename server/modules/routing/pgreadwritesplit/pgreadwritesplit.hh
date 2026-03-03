@@ -61,12 +61,19 @@ inline bool target_is_all(uint8_t target)
 // Slave selection criteria
 enum class SelectCriteria
 {
-    LEAST_GLOBAL_CONNECTIONS,   /**< All connections established by MaxScale */
     LEAST_ROUTER_CONNECTIONS,   /**< Connections established by this router */
-    LEAST_BEHIND_MASTER,        /**< Least replication lag */
     LEAST_CURRENT_OPERATIONS,   /**< Least current operations */
-    ADAPTIVE_ROUTING            /**< Adaptive based on response times */
 };
+
+// Forward declaration for function pointer typedef
+class PgBackend;
+
+/** Function pointer type for backend selection */
+using PgBackendSelectFunction = PgBackend* (*)(const std::vector<PgBackend*>& candidates);
+
+/** Backend selection function implementations */
+PgBackend* backend_cmp_router_conn(const std::vector<PgBackend*>& candidates);
+PgBackend* backend_cmp_current_load(const std::vector<PgBackend*>& candidates);
 
 // Forward declarations
 class PgRWSplitSession;
@@ -83,13 +90,14 @@ struct PgRWSConfig : public mxs::config::Configuration
     {
         using seconds = std::chrono::seconds;
 
-        SelectCriteria slave_selection_criteria;    /**< How to select slave */
-        bool           master_accept_reads;         /**< Use master for reads */
-        bool           master_reconnection;         /**< Allow master reconnection */
-        bool           lazy_connect;                /**< Create connections on demand */
-        bool           strict_tmp_tables;           /**< Lock to master with temp tables */
-        int64_t        max_slave_connections;       /**< Max slaves per session */
-        seconds        max_replication_lag;         /**< Max acceptable lag */
+        SelectCriteria          slave_selection_criteria;    /**< How to select slave */
+        bool                    master_accept_reads;         /**< Use master for reads */
+        bool                    master_reconnection;         /**< Allow master reconnection */
+        bool                    lazy_connect;                /**< Create connections on demand */
+        bool                    strict_tmp_tables;           /**< Lock to master with temp tables */
+        int64_t                 max_slave_connections;       /**< Max slaves per session */
+        seconds                 max_replication_lag;         /**< Max acceptable lag */
+        PgBackendSelectFunction backend_select_fct;          /**< Function for slave selection */
     };
 
     const mxs::WorkerGlobal<Values>& values() const
@@ -108,6 +116,9 @@ struct PgRWSConfig : public mxs::config::Configuration
     static mxs::config::ParamSeconds             s_max_replication_lag;
 
     static void populate(MXS_MODULE& module);
+
+    /** Get the backend selection function for the given criteria */
+    static PgBackendSelectFunction get_backend_select_function(SelectCriteria sc);
 
 private:
     Values                    m_v;
