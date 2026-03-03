@@ -21,6 +21,10 @@ add_definitions(-Wno-maybe-uninitialized)
 # utilities.cmake contains all helper functions and extra tools
 include(utilities.cmake)
 
+# Set BUILD_RPATH for tests to find libmaxtest.so in build directory
+set(CMAKE_BUILD_RPATH "${CMAKE_CURRENT_BINARY_DIR}/maxtest/src")
+set(CMAKE_BUILD_WITH_INSTALL_RPATH FALSE)
+
 include_directories(maxtest/include)
 # Include the CDC connector headers
 include_directories(${CMAKE_SOURCE_DIR}/connectors/cdc-connector)

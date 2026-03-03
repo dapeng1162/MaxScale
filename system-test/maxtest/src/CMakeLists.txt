@@ -40,7 +40,11 @@ target_link_libraries(maxtest
   z
   rt
   m)
-set_target_properties(maxtest PROPERTIES VERSION "1.0.0" LINK_FLAGS -Wl,-z,defs)
+set_target_properties(maxtest PROPERTIES
+    VERSION "1.0.0"
+    LINK_FLAGS -Wl,-z,defs
+    BUILD_RPATH "${CMAKE_CURRENT_BINARY_DIR}"
+)
 install(TARGETS maxtest DESTINATION system-test)
 
 if (FORCE_BUNDLE)
