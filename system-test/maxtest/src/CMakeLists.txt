@@ -16,16 +16,23 @@ add_library(maxtest SHARED
         maxrest.cc
         maxscales.cc
         nodes.cc
+        pg_testconnections.cc
         replication_cluster.cc
         sql_t1.cc
         tcp_connection.cc
         testconnections.cc
         ${CMAKE_CURRENT_BINARY_DIR}/test_info.cc)
 
+target_include_directories(maxtest PUBLIC
+  ${CMAKE_SOURCE_DIR}/system-test/maxtest/include
+  ${CMAKE_SOURCE_DIR}/maxutils/maxpgsql/include
+  ${PostgreSQL_INCLUDE_DIRS})
+
 target_link_libraries(maxtest
   ${RDKAFKA_LIBRARIES}
   cdc_connector
   maxsql
+  maxpgsql
   maxbase
   pthread
   crypt

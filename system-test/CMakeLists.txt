@@ -1088,6 +1088,17 @@ add_test_executable(admin_audit.cc admin_audit admin_audit LABELS LIGHT CONFIG)
 ############################################
 
 
+############################################
+# BEGIN: PostgreSQL tests                  #
+############################################
+
+# PostgreSQL Read/Write Split basic test
+add_test_executable(pg_rwsplit_basic.cc pg_rwsplit_basic pg_rwsplit_basic LABELS POSTGRESQL)
+
+############################################
+# END: PostgreSQL tests                    #
+############################################
+
 ##############################################
 # BEGIN: DUMMY test to create GUI demo setup #
 ##############################################
