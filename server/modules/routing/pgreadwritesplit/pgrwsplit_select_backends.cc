@@ -158,16 +158,11 @@ PgBackend* PgRWSplitSession::select_slave()
     m_current_slave = nullptr;
 
     std::vector<PgBackend*> candidates;
-    int64_t max_lag = m_config->max_replication_lag.count();
 
     for (auto* backend : m_raw_backends)
     {
         if (backend->is_slave() && backend->can_connect())
         {
-            if (max_lag > 0 && backend->target()->replication_lag() >= max_lag)
-            {
-                continue; // Skip lagging slaves
-            }
             candidates.push_back(backend);
         }
     }

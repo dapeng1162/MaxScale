@@ -131,9 +131,6 @@ void test_config_values_types()
 
     values.max_slave_connections = 10;
     TEST(values.max_slave_connections == 10);
-
-    values.max_replication_lag = std::chrono::seconds(5);
-    TEST(values.max_replication_lag == std::chrono::seconds(5));
 }
 
 // ===== RouteTarget enum tests =====
