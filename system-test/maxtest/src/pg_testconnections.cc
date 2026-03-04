@@ -307,6 +307,15 @@ bool PgCluster::sync_slaves(int timeout_seconds)
     if (!m)
         return false;
 
+    // Ensure master is connected
+    if (!m->is_connected())
+    {
+        if (!m->connect())
+        {
+            return false;
+        }
+    }
+
     auto master_result = m->query("SELECT pg_current_wal_lsn()");
     if (!master_result || !master_result->next_row())
         return false;
@@ -319,13 +328,29 @@ bool PgCluster::sync_slaves(int timeout_seconds)
         if (slave_node.get() == m)
             continue;
 
+        // Ensure slave is connected
+        if (!slave_node->is_connected())
+        {
+            if (!slave_node->connect())
+            {
+                return false;
+            }
+        }
+
         while (true)
         {
-            auto slave_result = slave_node->query("SELECT pg_last_wal_receive_lsn()");
+            // Check if slave's received LSN has caught up with master's current LSN
+            // Using pg_last_wal_receive_lsn is more appropriate here because:
+            // 1. It reflects what WAL the slave has received from master
+            // 2. It changes immediately when replication happens
+            // 3. For DML sync check, we care about data being received, not necessarily replayed
+            string query = "SELECT pg_wal_lsn_diff(pg_last_wal_receive_lsn(), '" + master_lsn + "')";
+            auto slave_result = slave_node->query(query);
             if (slave_result && slave_result->next_row())
             {
-                string slave_lsn = slave_result->get_string(0);
-                if (slave_lsn == master_lsn || slave_lsn >= master_lsn)
+                int64_t lsn_diff = slave_result->get_int(0);
+                // lsn_diff >= 0 means slave has received all WAL up to master's position
+                if (lsn_diff >= 0)
                 {
                     break;
                 }
