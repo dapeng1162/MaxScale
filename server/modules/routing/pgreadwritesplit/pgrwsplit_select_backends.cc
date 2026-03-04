@@ -195,3 +195,31 @@ PgBackend* PgRWSplitSession::select_slave()
 
     return m_current_slave;
 }
+
+std::string PgRWSplitSession::get_master_routing_failure(bool found,
+                                                         PgBackend* old_master,
+                                                         PgBackend* curr_master) const
+{
+    std::string errmsg;
+
+    if (!found)
+    {
+        errmsg = mxb::string_printf("Could not find a valid master connection from %zu candidates",
+                                    m_raw_backends.size());
+    }
+    else if (old_master && curr_master && old_master != curr_master)
+    {
+        // Master server changed
+        errmsg = mxb::string_printf("Master server changed from '%s' to '%s'",
+                                    old_master->name(),
+                                    curr_master->name());
+    }
+    else if (old_master && !curr_master)
+    {
+        // Master was lost
+        errmsg = mxb::string_printf("Master server '%s' is no longer available",
+                                    old_master->name());
+    }
+
+    return errmsg;
+}

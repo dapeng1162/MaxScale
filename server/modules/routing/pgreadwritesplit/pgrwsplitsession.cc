@@ -91,9 +91,17 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
     }
 
     // For all other commands, route to master for safety
+    // Includes: CLOSE('C'), DESCRIBE('D'), FLUSH('H'), TERMINATE('X'),
+    //           COPY_FAIL('f'), COPY_DATA('d'), COPY_DONE('c')
+    // TODO: These commands have different protocol semantics:
+    // - CLOSE/DESCRIBE should route to the backend where the statement/portal was created
+    // - COPY_* commands must route to the backend with active COPY operation
+    // - FLUSH can go to any backend, but typically the current one
+    // - TERMINATE should be broadcast to all connected backends
     if (!m_current_master)
     {
-        MXB_ERROR("No master available for command routing");
+        std::string errmsg = get_master_routing_failure(false, nullptr, nullptr);
+        MXB_ERROR("%s", errmsg.c_str());
         return false;
     }
 
@@ -142,14 +150,17 @@ bool PgRWSplitSession::handleError(mxs::ErrorType type,
     if (backend == m_current_master)
     {
         // Master failure is critical
+        PgBackend* old_master = m_current_master;
+        m_current_master = nullptr;
+
         if (!m_config->master_reconnection)
         {
-            MXB_ERROR("Master connection lost and master_reconnection is disabled");
+            std::string errmsg = get_master_routing_failure(false, old_master, nullptr);
+            MXB_ERROR("%s", errmsg.c_str());
             return false; // Close session
         }
 
         // Try to find a new master
-        m_current_master = nullptr;
         for (auto* b : m_raw_backends)
         {
             if (b->is_master() && b != backend)
@@ -161,7 +172,8 @@ bool PgRWSplitSession::handleError(mxs::ErrorType type,
 
         if (!m_current_master)
         {
-            MXB_ERROR("No master available after master failure");
+            std::string errmsg = get_master_routing_failure(false, old_master, nullptr);
+            MXB_ERROR("%s", errmsg.c_str());
             return false;
         }
 

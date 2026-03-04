@@ -206,6 +206,9 @@ private:
     // Error handling
     void handle_backend_error(PgBackend* backend, const std::string& message);
 
+    // Generate detailed error message for master routing failure
+    std::string get_master_routing_failure(bool found, PgBackend* old_master, PgBackend* curr_master) const;
+
     // Statistics
     void update_statistics(uint8_t target);
 

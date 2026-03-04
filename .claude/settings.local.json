@@ -30,7 +30,10 @@
       "Bash(pg_isready -h 127.0.0.1 -p 5432)",
       "Bash(pg_isready -h 127.0.0.1 -p 5433)",
       "Bash(PGPASSWORD=test psql -h 127.0.0.1 -p 5432 -U test -d test -c \"SELECT pg_is_in_recovery\\(\\);\")",
-      "Bash(kill 31123)"
+      "Bash(kill 31123)",
+      "Bash(HOME=/tmp /usr/bin/git -C /workspaces/maxscale status)",
+      "Bash(HOME=/tmp /usr/bin/git -C /workspaces/maxscale add -A)",
+      "Bash(HOME=/tmp /usr/bin/git -C /workspaces/maxscale commit -m \"改进 pgreadwritesplit master 故障处理并添加集成测试\")"
     ],
     "deny": [
       "Bash(sudo:*)"
