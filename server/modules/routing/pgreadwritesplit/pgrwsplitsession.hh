@@ -30,8 +30,9 @@
 namespace pgrwsplit
 {
 
-// Forward declaration
+// Forward declarations
 class PgBackend;
+class ExplainCtx;
 
 // Extended query state tracking
 struct ExtendedQueryState
@@ -112,6 +113,41 @@ private:
 using PgBackends = std::vector<std::unique_ptr<PgBackend>>;
 using PPgBackends = std::vector<PgBackend*>;
 
+// Forward declaration for ExplainCtx
+class PgRWSplitSession;
+
+/**
+ * RAII class for managing explain decision log lifecycle
+ *
+ * This class collects decision logs during query routing and automatically
+ * transfers them to the session's decision log when the routing completes.
+ */
+class ExplainCtx
+{
+public:
+    ExplainCtx(PgRWSplitSession* session);
+    ~ExplainCtx();
+
+    // Log a routing decision (takes ownership of the string)
+    void log(std::string decision);
+
+    // Set the query being executed
+    void set_query(std::string query);
+
+    // Set the routing target
+    void set_target(uint8_t target);
+
+    // Set the selected backend
+    void set_backend(PgBackend* backend);
+
+private:
+    PgRWSplitSession* m_session;
+    std::vector<std::string> m_local_log;
+    std::string m_local_query;
+    uint8_t m_local_target = 0x00;  // TARGET_UNDEFINED
+    PgBackend* m_local_backend = nullptr;
+};
+
 /**
  * Session class for pgreadwritesplit router
  */
@@ -179,9 +215,12 @@ public:
     json_t* explain_last_route() const;
 
 private:
+    // Friend declaration for ExplainCtx to access private members
+    friend class ExplainCtx;
+
     // Routing methods
-    uint8_t determine_route_target(const GWBUF& buffer);
-    PgBackend* select_backend(uint8_t target);
+    uint8_t determine_route_target(const GWBUF& buffer, ExplainCtx& ctx);
+    PgBackend* select_backend(uint8_t target, ExplainCtx& ctx);
     PgBackend* select_master();
     PgBackend* select_slave();
     bool route_to_backend(GWBUF&& buffer, PgBackend* backend);
@@ -207,9 +246,12 @@ private:
     // Statistics
     void update_statistics(uint8_t target);
 
-    // Decision logging for explain
-    void log_decision(std::string_view decision);
-    void clear_decision_log();
+    // Explain last_route handling
+    static bool is_explain_last_route(std::string_view sql);
+    GWBUF create_explain_last_route_response(const std::string& json_data) const;
+
+    // Send explain_last_route response asynchronously
+    void send_explain_last_route_response(std::string json_data);
 
     // Connection state
     PgRWSplit*       m_router;

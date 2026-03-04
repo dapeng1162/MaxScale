@@ -17,8 +17,187 @@
 #include <maxscale/log.hh>
 #include <maxscale/service.hh>
 #include <maxscale/session.hh>
+#include <maxscale/routingworker.hh>
 
 using namespace pgrwsplit;
+
+// ExplainCtx RAII class implementation
+ExplainCtx::ExplainCtx(PgRWSplitSession* session)
+    : m_session(session)
+{
+    // Clear previous decision log when starting a new query
+    if (m_session)
+    {
+        m_session->m_decision_log.clear();
+    }
+}
+
+ExplainCtx::~ExplainCtx()
+{
+    if (m_session)
+    {
+        // Transfer local log to session's decision log using move
+        m_session->m_decision_log = std::move(m_local_log);
+
+        // Update session's tracking fields
+        if (!m_local_query.empty())
+        {
+            m_session->m_last_query = std::move(m_local_query);
+        }
+        if (m_local_target != TARGET_UNDEFINED)
+        {
+            m_session->m_last_target = m_local_target;
+        }
+        if (m_local_backend)
+        {
+            m_session->m_last_backend = m_local_backend;
+        }
+    }
+}
+
+void ExplainCtx::log(std::string decision)
+{
+    m_local_log.emplace_back(std::move(decision));
+}
+
+// Token-based parser for "select explain_last_route" following SetParser pattern
+class TokenParser
+{
+public:
+    enum token_t
+    {
+        TK_UNKNOWN = -2,
+        TK_EOF = -1,
+        TK_SELECT,
+        TK_EXPLAIN_LAST_ROUTE
+    };
+
+    explicit TokenParser(std::string_view sql)
+        : m_pSql(sql.data())
+        , m_pI(m_pSql)
+        , m_pEnd(m_pSql + sql.length())
+    {
+    }
+
+    token_t next_token()
+    {
+        bypass_whitespace();
+
+        if (m_pI >= m_pEnd)
+        {
+            return TK_EOF;
+        }
+
+        token_t token = TK_UNKNOWN;
+
+        switch (*m_pI)
+        {
+            case 's':
+            case 'S':
+                token = expect_token("SELECT", 6, TK_SELECT);
+                break;
+
+            case 'e':
+            case 'E':
+                token = expect_token("EXPLAIN_LAST_ROUTE", 18, TK_EXPLAIN_LAST_ROUTE);
+                break;
+
+            default:
+                break;
+        }
+
+        return token;
+    }
+
+    bool match_select_explain_last_route()
+    {
+        // First token must be TK_SELECT
+        if (next_token() != TK_SELECT)
+        {
+            return false;
+        }
+
+        // Second token must be TK_EXPLAIN_LAST_ROUTE
+        if (next_token() != TK_EXPLAIN_LAST_ROUTE)
+        {
+            return false;
+        }
+
+        // After second token, only whitespace or semicolon allowed
+        bypass_whitespace();
+        if (m_pI < m_pEnd && *m_pI == ';')
+        {
+            ++m_pI;
+            bypass_whitespace();
+        }
+
+        return m_pI >= m_pEnd;
+    }
+
+private:
+    static char toupper(char c)
+    {
+        return (c >= 'a' && c <= 'z') ? c - ('a' - 'A') : c;
+    }
+
+    void bypass_whitespace()
+    {
+        while (m_pI < m_pEnd && isspace(static_cast<unsigned char>(*m_pI)))
+        {
+            ++m_pI;
+        }
+    }
+
+    token_t expect_token(const char* zWord, int len, token_t token)
+    {
+        const char* pI = m_pI;
+        const char* pEnd = zWord + len;
+
+        while ((pI < m_pEnd) && (zWord < pEnd) && (toupper(*pI) == *zWord))
+        {
+            ++pI;
+            ++zWord;
+        }
+
+        if (zWord == pEnd)
+        {
+            // Full match found, check that it's not a prefix of a longer word
+            if ((pI == m_pEnd) || (!isalpha(static_cast<unsigned char>(*pI))))
+            {
+                m_pI = pI;
+            }
+            else
+            {
+                token = TK_UNKNOWN;
+            }
+        }
+        else
+        {
+            token = TK_UNKNOWN;
+        }
+
+        return token;
+    }
+
+    const char* m_pSql;
+    const char* m_pI;
+    const char* m_pEnd;
+};
+
+void ExplainCtx::set_query(std::string query)
+{
+    m_local_query = std::move(query);
+}
+
+void ExplainCtx::set_target(uint8_t target)
+{
+    m_local_target = target;
+}
+
+void ExplainCtx::set_backend(PgBackend* backend)
+{
+    m_local_backend = backend;
+}
 
 PgRWSplitSession::PgRWSplitSession(PgRWSplit* instance,
                                    MXS_SESSION* session,
@@ -95,17 +274,33 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
         return true;
     }
 
-    clear_decision_log();
-
     // Get command type
-    uint8_t cmd = 0;
-    if (packet.length() > 0)
+    uint8_t cmd = packet.length() > 0 ? packet[0] : 0;
+
+    // Only check for explain last_route on SimpleQuery
+    if (cmd == pg::QUERY)
     {
-        cmd = packet[0];
+        std::string_view sql = get_sql(packet);
+        if (!sql.empty() && is_explain_last_route(sql))
+        {
+            // Get JSON immediately - do NOT clear decision log, we want to show previous query's decisions
+            json_t* json_obj = explain_last_route();
+            char* json_str = json_dumps(json_obj, JSON_COMPACT);
+            std::string response_data = json_str ? json_str : "{}";
+            json_decref(json_obj);
+            free(json_str);
+
+            // Send response asynchronously after routeQuery returns
+            send_explain_last_route_response(std::move(response_data));
+            return true;
+        }
     }
 
-    m_last_query = get_sql(packet);
-    log_decision(mxb::cat("Command: ", pg::client_command_to_str(cmd)));
+    // Normal processing with ExplainCtx for automatic log management
+    // ExplainCtx constructor will clear decision log
+    ExplainCtx ctx(this);
+    ctx.set_query(std::string(get_sql(packet)));
+    ctx.log(std::move(mxb::cat("Command: ", pg::client_command_to_str(cmd))));
 
     // Handle extended query protocol (Parse/Bind/Execute/Sync)
     if (cmd == pg::PARSE || cmd == pg::BIND || cmd == pg::EXECUTE || cmd == pg::SYNC)
@@ -116,35 +311,31 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
     // Handle simple query
     if (cmd == pg::QUERY)
     {
-        // Classify the query
-        auto query_type = m_query_classifier.classify(packet);
-        log_decision(mxb::cat("Query type: ", query_type_to_string(query_type)));
+        // Determine routing target (logs decisions internally)
+        uint8_t target = determine_route_target(packet, ctx);
+        ctx.set_target(target);
 
-        // Determine routing target
-        uint8_t target = determine_route_target(packet);
-        log_decision(mxb::cat("Target: ", target_to_string(target)));
-
-        // Select backend
-        PgBackend* backend = select_backend(target);
+        // Select backend (logs decisions internally)
+        PgBackend* backend = select_backend(target, ctx);
         if (!backend)
         {
             MXB_ERROR("No backend available for target type %s", target_to_string(target));
             return false;
         }
 
-        log_decision(mxb::cat("Backend: ", backend->name()));
-
+        ctx.set_backend(backend);
         return route_to_backend(std::move(packet), backend);
     }
 
     // For all other commands, route to master for safety
-    log_decision("Routing non-query command to master");
     if (!m_current_master)
     {
         MXB_ERROR("No master available for command routing");
         return false;
     }
 
+    ctx.set_target(TARGET_MASTER);
+    ctx.set_backend(m_current_master);
     return route_to_backend(std::move(packet), m_current_master);
 }
 
@@ -233,36 +424,72 @@ void PgRWSplitSession::endpointConnReleased(mxs::Endpoint* down)
     }
 }
 
-uint8_t PgRWSplitSession::determine_route_target(const GWBUF& buffer)
+uint8_t PgRWSplitSession::determine_route_target(const GWBUF& buffer, ExplainCtx& ctx)
 {
     // Build routing context
-    RoutingContext ctx(buffer);
-    ctx.query_type = m_query_classifier.classify(buffer);
-    ctx.trx_open = m_trx_tracker.is_trx_open();
-    ctx.trx_read_only = m_trx_tracker.is_trx_read_only();
-    ctx.locked_to_master = is_locked_to_master();
-    ctx.has_tmp_tables = m_has_tmp_tables;
-    ctx.autocommit = m_trx_tracker.is_autocommit();
+    RoutingContext routing_ctx(buffer);
+    routing_ctx.query_type = m_query_classifier.classify(buffer);
+    routing_ctx.trx_open = m_trx_tracker.is_trx_open();
+    routing_ctx.trx_read_only = m_trx_tracker.is_trx_read_only();
+    routing_ctx.locked_to_master = is_locked_to_master();
+    routing_ctx.has_tmp_tables = m_has_tmp_tables;
+    routing_ctx.autocommit = m_trx_tracker.is_autocommit();
+
+    // Log query classification
+    ctx.log(std::move(mxb::cat("Query type: ", query_type_to_string(routing_ctx.query_type))));
+
+    // Log routing context
+    ctx.log(std::move(mxb::cat("Transaction open: ", routing_ctx.trx_open ? "yes" : "no")));
+    ctx.log(std::move(mxb::cat("Transaction read-only: ", routing_ctx.trx_read_only ? "yes" : "no")));
+    ctx.log(std::move(mxb::cat("Locked to master: ", routing_ctx.locked_to_master ? "yes" : "no")));
+    ctx.log(std::move(mxb::cat("Has temp tables: ", routing_ctx.has_tmp_tables ? "yes" : "no")));
+    ctx.log(std::move(mxb::cat("Autocommit: ", routing_ctx.autocommit ? "yes" : "no")));
 
     // Execute rule chain
     RuleChain chain;
-    chain.apply(ctx);
+    chain.apply(routing_ctx);
 
-    return ctx.target;
+    ctx.log(std::move(mxb::cat("Target: ", target_to_string(routing_ctx.target))));
+
+    return routing_ctx.target;
 }
 
-PgBackend* PgRWSplitSession::select_backend(uint8_t target)
+PgBackend* PgRWSplitSession::select_backend(uint8_t target, ExplainCtx& ctx)
 {
+    PgBackend* backend = nullptr;
+
     if (target_is_master(target) || (target_is_all(target)))
     {
-        return select_master();
+        backend = select_master();
+        if (backend)
+        {
+            ctx.log(std::string("Target type: master"));
+            ctx.log(std::move(mxb::cat("Selected backend: ", backend->name())));
+        }
     }
     else if (target_is_slave(target))
     {
-        return select_slave();
+        backend = select_slave();
+        if (backend)
+        {
+            ctx.log(std::string("Target type: slave"));
+            if (backend == m_current_master)
+            {
+                ctx.log(std::string("Using master for reads (master_accept_reads enabled or no slave available)"));
+            }
+            else
+            {
+                ctx.log(std::move(mxb::cat("Selected slave: ", backend->name())));
+            }
+        }
     }
 
-    return nullptr;
+    if (!backend)
+    {
+        ctx.log(std::string("No backend available for target"));
+    }
+
+    return backend;
 }
 
 PgBackend* PgRWSplitSession::select_master()
@@ -517,16 +744,6 @@ void PgRWSplitSession::update_statistics(uint8_t target)
     mxb::atomic::add(&m_router->stats().n_queries, 1, mxb::atomic::RELAXED);
 }
 
-void PgRWSplitSession::log_decision(std::string_view decision)
-{
-    m_decision_log.emplace_back(decision);
-}
-
-void PgRWSplitSession::clear_decision_log()
-{
-    m_decision_log.clear();
-}
-
 json_t* PgRWSplitSession::explain_last_route() const
 {
     json_t* obj = json_object();
@@ -548,4 +765,141 @@ json_t* PgRWSplitSession::explain_last_route() const
     json_object_set_new(obj, "has_tmp_tables", json_boolean(m_has_tmp_tables));
 
     return obj;
+}
+
+bool PgRWSplitSession::is_explain_last_route(std::string_view sql)
+{
+    // Token-based parser for "select explain_last_route"
+    // Uses first-character quick rejection following SetParser pattern
+
+    // Quick rejection: minimum length is "select explain_last_route" = 6 + 1 + 18 = 25
+    if (sql.length() < 25)
+    {
+        return false;
+    }
+
+    // First character quick rejection: must be 's' or 'S'
+    char first = sql[0];
+    if (first != 's' && first != 'S')
+    {
+        return false;
+    }
+
+    // Use TokenParser to match the two tokens
+    TokenParser parser(sql);
+    return parser.match_select_explain_last_route();
+}
+
+GWBUF PgRWSplitSession::create_explain_last_route_response(const std::string& json_data) const
+{
+    const std::string& response_data = json_data;
+
+    // Build PostgreSQL response packet sequence:
+    // 1. RowDescription 'T'
+    // 2. DataRow 'D'
+    // 3. CommandComplete 'C'
+    // 4. ReadyForQuery 'Z'
+
+    // Column name for the result
+    const std::string col_name = "explain_last_route";
+    const uint32_t TEXT_OID = 25;  // PostgreSQL TEXT type OID
+
+    // Calculate message body sizes (not including 1-byte type, but including 4-byte length)
+    // Format: int32 length + message_body
+
+    // RowDescription body: int16 field_count + per-field data
+    // Per-field: string name + int32 table_oid + int16 col_num + int32 type_oid + int16 type_size + int32 type_mod + int16 format
+    size_t row_desc_body_size =
+        2                               // field count (int16)
+        + (col_name.length() + 1)       // field name (null-terminated)
+        + 4                             // table OID (int32)
+        + 2                             // column number (int16)
+        + 4                             // type OID (int32)
+        + 2                             // type size (int16) - use -1 for variable
+        + 4                             // type modifier (int32) - use -1
+        + 2;                            // format code (int16)
+    // Length field value includes itself: 4 + body_size
+    size_t row_desc_len_value = 4 + row_desc_body_size;
+
+    // DataRow body: int16 col_count + int32 data_len + data
+    size_t data_row_body_size =
+        2                               // column count (int16)
+        + 4                             // column data length (int32)
+        + response_data.length();       // actual data
+    size_t data_row_len_value = 4 + data_row_body_size;
+
+    // CommandComplete body: string tag + null
+    const std::string cmd_tag = "SELECT 1";
+    size_t cmd_complete_body_size = cmd_tag.length() + 1;  // string tag + null
+    size_t cmd_complete_len_value = 4 + cmd_complete_body_size;
+
+    // ReadyForQuery body: 1 byte status
+    size_t rfq_body_size = 1;  // status byte
+    size_t rfq_len_value = 4 + rfq_body_size;
+
+    // Total size: 1 byte type + 4 bytes length + body for each message
+    size_t total_size =
+        (1 + row_desc_len_value) +
+        (1 + data_row_len_value) +
+        (1 + cmd_complete_len_value) +
+        (1 + rfq_len_value);
+
+    // Create buffer
+    GWBUF buf(total_size);
+    uint8_t* ptr = buf.data();
+    uint8_t* start = ptr;
+
+    // 1. RowDescription 'T'
+    *ptr++ = pg::ROW_DESCRIPTION;
+    ptr += pg::set_uint32(ptr, row_desc_len_value);
+    ptr += pg::set_uint16(ptr, 1);                           // 1 field
+    ptr += pg::set_string(ptr, col_name);                    // Field name
+    ptr += pg::set_uint32(ptr, 0);                           // Table OID (0 = no table)
+    ptr += pg::set_uint16(ptr, 0);                           // Column number (0 = not a real column)
+    ptr += pg::set_uint32(ptr, TEXT_OID);                    // Type OID (TEXT)
+    ptr += pg::set_uint16(ptr, static_cast<uint16_t>(-1));   // Type size (-1 = variable)
+    ptr += pg::set_uint32(ptr, static_cast<uint32_t>(-1));   // Type modifier
+    ptr += pg::set_uint16(ptr, 0);                           // Format (0 = text)
+
+    // 2. DataRow 'D'
+    *ptr++ = pg::DATA_ROW;
+    ptr += pg::set_uint32(ptr, data_row_len_value);
+    ptr += pg::set_uint16(ptr, 1);                           // 1 column
+    ptr += pg::set_uint32(ptr, response_data.length());      // Column data length
+    memcpy(ptr, response_data.data(), response_data.length());
+    ptr += response_data.length();
+
+    // 3. CommandComplete 'C'
+    *ptr++ = pg::COMMAND_COMPLETE;
+    ptr += pg::set_uint32(ptr, cmd_complete_len_value);
+    ptr += pg::set_string(ptr, cmd_tag);
+
+    // 4. ReadyForQuery 'Z' - status 'I' (Idle)
+    *ptr++ = pg::READY_FOR_QUERY;
+    ptr += pg::set_uint32(ptr, rfq_len_value);
+    *ptr++ = 'I';
+
+    // Verify we wrote the expected number of bytes
+    mxb_assert(static_cast<size_t>(ptr - start) == total_size);
+
+    return buf;
+}
+
+void PgRWSplitSession::send_explain_last_route_response(std::string json_data)
+{
+    // Schedule a callback to send the response via the event loop
+    // This ensures the response is sent after routeQuery returns
+    auto* worker = mxs::RoutingWorker::get_current();
+    worker->execute(
+        [this, json_data = std::move(json_data)]() {
+            MXB_INFO("Sending explain_last_route response asynchronously");
+            GWBUF response = create_explain_last_route_response(json_data);
+            mxs::ReplyRoute route;
+            mxs::Reply reply;
+            reply.set_reply_state(mxs::ReplyState::DONE);
+            // Call through the upstream component (filter chain -> client connection)
+            // This is the proper way to send a response back to the client
+            RouterSession::clientReply(std::move(response), route, reply);
+        },
+        mxb::Worker::EXECUTE_QUEUED);
 }

@@ -1099,6 +1099,9 @@ add_test_executable(admin_audit.cc admin_audit admin_audit LABELS LIGHT CONFIG)
 # PostgreSQL Read/Write Split basic test
 add_test_executable(pg_rwsplit_basic.cc pg_rwsplit_basic pg_rwsplit_basic LABELS POSTGRESQL)
 
+# PostgreSQL Read/Write Split explain_last_route test
+add_test_executable(pg_rwsplit_explain_last_route.cc pg_rwsplit_explain_last_route pg_rwsplit_explain_last_route LABELS POSTGRESQL)
+
 ############################################
 # END: PostgreSQL tests                    #
 ############################################
