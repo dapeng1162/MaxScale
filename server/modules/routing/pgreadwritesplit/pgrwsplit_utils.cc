@@ -228,20 +228,6 @@ ExplainCtx::~ExplainCtx()
 
     // Transfer local log to session's decision log using move
     m_session->m_decision_log = std::move(m_local_log);
-
-    // Update session's tracking fields
-    if (!m_local_query.empty())
-    {
-        m_session->m_last_query = std::move(m_local_query);
-    }
-    if (m_local_target != TARGET_UNDEFINED)
-    {
-        m_session->m_last_target = m_local_target;
-    }
-    if (m_local_backend)
-    {
-        m_session->m_last_backend = m_local_backend;
-    }
 }
 
 void ExplainCtx::log(std::string decision)
@@ -259,12 +245,16 @@ void ExplainCtx::set_query(std::string query)
     m_local_query = std::move(query);
 }
 
-void ExplainCtx::set_target(uint8_t target)
-{
-    m_local_target = target;
-}
 
-void ExplainCtx::set_backend(PgBackend* backend)
+void ExplainCtx::log_backend(PgBackend* backend)
 {
-    m_local_backend = backend;
+    // Early return if explain route is not enabled - avoids any string construction
+    if (!m_enabled || !backend)
+    {
+        return;
+    }
+
+    // Only generate the log string when enabled
+    const char* role = backend->is_slave() ? "slave" : "master";
+    m_local_log.emplace_back(mxb::cat("Routed to ", role, ": ", backend->name()));
 }

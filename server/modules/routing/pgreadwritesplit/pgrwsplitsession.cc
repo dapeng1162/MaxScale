@@ -76,9 +76,8 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
     {
         // Determine routing target (logs decisions internally)
         uint8_t target = determine_route_target(packet, ctx);
-        ctx.set_target(target);
 
-        // Select backend (logs decisions internally)
+        // Select backend
         PgBackend* backend = select_backend(target, ctx);
         if (!backend)
         {
@@ -86,7 +85,6 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
             return false;
         }
 
-        ctx.set_backend(backend);
         return route_to_backend(std::move(packet), backend);
     }
 
@@ -105,8 +103,6 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
         return false;
     }
 
-    ctx.set_target(TARGET_MASTER);
-    ctx.set_backend(m_current_master);
     return route_to_backend(std::move(packet), m_current_master);
 }
 
@@ -208,9 +204,6 @@ uint8_t PgRWSplitSession::determine_route_target(const GWBUF& buffer, ExplainCtx
     RuleChain chain;
     chain.apply(routing_ctx);
 
-    // Log final target
-    ctx.log(std::move(mxb::cat("Target: ", target_to_string(routing_ctx.target))));
-
     return routing_ctx.target;
 }
 
@@ -218,37 +211,16 @@ PgBackend* PgRWSplitSession::select_backend(uint8_t target, ExplainCtx& ctx)
 {
     PgBackend* backend = nullptr;
 
-    if (target_is_master(target) || (target_is_all(target)))
+    if (target_is_master(target) || target_is_all(target))
     {
         backend = select_master();
-        if (backend)
-        {
-            ctx.log(std::string("Target type: master"));
-            ctx.log(std::move(mxb::cat("Selected backend: ", backend->name())));
-        }
     }
     else if (target_is_slave(target))
     {
         backend = select_slave();
-        if (backend)
-        {
-            ctx.log(std::string("Target type: slave"));
-            if (backend == m_current_master)
-            {
-                ctx.log(std::string("Using master for reads (master_accept_reads enabled or no slave available)"));
-            }
-            else
-            {
-                ctx.log(std::move(mxb::cat("Selected slave: ", backend->name())));
-            }
-        }
     }
 
-    if (!backend)
-    {
-        ctx.log(std::string("No backend available for target"));
-    }
-
+    ctx.log_backend(backend);
     return backend;
 }
 

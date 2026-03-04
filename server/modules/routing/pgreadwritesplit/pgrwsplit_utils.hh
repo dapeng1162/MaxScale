@@ -96,6 +96,13 @@ public:
     // Set the selected backend
     void set_backend(PgBackend* backend);
 
+    // Log backend selection with lazy string construction
+    // Only generates string if explain route is enabled
+    void log_backend(PgBackend* backend);
+
+    // Check if explain route is enabled
+    bool enabled() const { return m_enabled; }
+
 private:
     PgRWSplitSession* m_session;
     bool m_enabled = false;  // Whether explain route is enabled for this session
