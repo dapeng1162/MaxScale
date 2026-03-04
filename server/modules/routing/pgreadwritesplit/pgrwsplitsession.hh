@@ -267,15 +267,6 @@ private:
     // Statistics
     void update_statistics(uint8_t target);
 
-    // Explain last_route handling
-    static bool is_explain_last_route(std::string_view sql);
-    static bool is_set_enable_explain_route(std::string_view sql, bool& enabled);
-    bool handle_explain_last_route(const GWBUF& packet);
-    GWBUF create_explain_last_route_response(const std::string& json_data) const;
-
-    // Send explain_last_route response asynchronously
-    void send_explain_last_route_response(std::string json_data);
-
     // Connection state
     PgRWSplit*       m_router;
     PgBackends       m_backends;
@@ -308,6 +299,9 @@ private:
 
     // Configuration reference
     std::shared_ptr<const PgRWSConfig::Values> m_config;
+
+    // Grant access to explain functions
+    friend json_t* explain_last_route(PgRWSplitSession* session);
 };
 
 } // namespace pgrwsplit
