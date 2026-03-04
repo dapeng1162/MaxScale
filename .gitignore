@@ -81,3 +81,5 @@ TAGS
 compile_commands.json
 .claude/
 jira/
+.claude/settings.local.json
+.devcontainer/devcontainer.json
