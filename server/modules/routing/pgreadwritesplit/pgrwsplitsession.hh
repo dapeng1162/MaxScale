@@ -248,6 +248,7 @@ private:
 
     // Explain last_route handling
     static bool is_explain_last_route(std::string_view sql);
+    bool handle_explain_last_route(const GWBUF& packet);
     GWBUF create_explain_last_route_response(const std::string& json_data) const;
 
     // Send explain_last_route response asynchronously

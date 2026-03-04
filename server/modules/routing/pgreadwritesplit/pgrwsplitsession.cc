@@ -274,27 +274,14 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
         return true;
     }
 
+    // Handle explain_last_route query (includes pg::QUERY check internally)
+    if (handle_explain_last_route(packet))
+    {
+        return true;
+    }
+
     // Get command type
     uint8_t cmd = packet.length() > 0 ? packet[0] : 0;
-
-    // Only check for explain last_route on SimpleQuery
-    if (cmd == pg::QUERY)
-    {
-        std::string_view sql = get_sql(packet);
-        if (!sql.empty() && is_explain_last_route(sql))
-        {
-            // Get JSON immediately - do NOT clear decision log, we want to show previous query's decisions
-            json_t* json_obj = explain_last_route();
-            char* json_str = json_dumps(json_obj, JSON_COMPACT);
-            std::string response_data = json_str ? json_str : "{}";
-            json_decref(json_obj);
-            free(json_str);
-
-            // Send response asynchronously after routeQuery returns
-            send_explain_last_route_response(std::move(response_data));
-            return true;
-        }
-    }
 
     // Normal processing with ExplainCtx for automatic log management
     // ExplainCtx constructor will clear decision log
@@ -788,6 +775,32 @@ bool PgRWSplitSession::is_explain_last_route(std::string_view sql)
     // Use TokenParser to match the two tokens
     TokenParser parser(sql);
     return parser.match_select_explain_last_route();
+}
+
+bool PgRWSplitSession::handle_explain_last_route(const GWBUF& packet)
+{
+    // Check command type
+    if (packet.empty() || packet[0] != pg::QUERY)
+    {
+        return false;
+    }
+
+    std::string_view sql = get_sql(packet);
+    if (sql.empty() || !is_explain_last_route(sql))
+    {
+        return false;
+    }
+
+    // Get JSON immediately - do NOT clear decision log, we want to show previous query's decisions
+    json_t* json_obj = explain_last_route();
+    char* json_str = json_dumps(json_obj, JSON_COMPACT);
+    std::string response_data = json_str ? json_str : "{}";
+    json_decref(json_obj);
+    free(json_str);
+
+    // Send response asynchronously after routeQuery returns
+    send_explain_last_route_response(std::move(response_data));
+    return true;
 }
 
 GWBUF PgRWSplitSession::create_explain_last_route_response(const std::string& json_data) const
