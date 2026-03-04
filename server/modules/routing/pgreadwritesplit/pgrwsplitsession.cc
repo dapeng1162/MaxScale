@@ -312,6 +312,13 @@ bool PgRWSplitSession::handle_extended_query(GWBUF&& buffer)
         return false;
     }
 
+    // Ensure backend is connected before writing
+    if (!target->in_use() && !prepare_backend(target))
+    {
+        MXB_ERROR("Failed to connect to backend '%s'", target->name());
+        return false;
+    }
+
     return target->write(std::move(buffer));
 }
 

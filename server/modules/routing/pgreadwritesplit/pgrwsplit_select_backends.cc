@@ -125,18 +125,6 @@ void PgRWSplitSession::open_connections()
 
 PgBackend* PgRWSplitSession::select_master()
 {
-    if (!m_current_master)
-    {
-        return nullptr;
-    }
-
-    // Ensure master is connected
-    if (!m_current_master->in_use() && !prepare_backend(m_current_master))
-    {
-        MXB_ERROR("Failed to connect to master '%s'", m_current_master->name());
-        return nullptr;
-    }
-
     return m_current_master;
 }
 
@@ -178,15 +166,6 @@ PgBackend* PgRWSplitSession::select_slave()
 
     // Select based on criteria using function pointer
     m_current_slave = m_config->backend_select_fct(candidates);
-
-    if (m_current_slave && !m_current_slave->in_use())
-    {
-        if (!prepare_backend(m_current_slave))
-        {
-            MXB_WARNING("Failed to connect to slave '%s'", m_current_slave->name());
-            m_current_slave = nullptr;
-        }
-    }
 
     return m_current_slave;
 }
