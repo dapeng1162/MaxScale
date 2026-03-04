@@ -27,6 +27,7 @@
 #include <deque>
 #include <map>
 #include <memory>
+#include <unordered_map>
 
 namespace pgrwsplit
 {
@@ -73,6 +74,25 @@ struct ExtendedQueryState
         execute_sent_to.clear();
         stored_parse = GWBUF();
         stored_bind = GWBUF();
+    }
+};
+
+// Prepared statement context tracking
+struct PreparedStatementContext
+{
+    std::string name;                           // Statement name (empty for unnamed)
+    std::string query;                          // SQL query string
+    uint8_t route_target = TARGET_UNDEFINED;    // Logical routing target (MASTER/SLAVE)
+    bool is_read_only = false;                  // Whether query is read-only
+    PgBackend* parse_backend = nullptr;         // Backend where Parse was sent
+
+    void reset()
+    {
+        name.clear();
+        query.clear();
+        route_target = TARGET_UNDEFINED;
+        is_read_only = false;
+        parse_backend = nullptr;
     }
 };
 
@@ -199,7 +219,7 @@ private:
     friend class ExplainCtx;
 
     // Routing methods
-    uint8_t determine_route_target(const GWBUF& buffer, ExplainCtx& ctx);
+    uint8_t resolve_route(const GWBUF& buffer, ExplainCtx& ctx);
     PgBackend* select_backend(uint8_t target, ExplainCtx& ctx);
     PgBackend* select_master();
     PgBackend* select_slave();
@@ -210,6 +230,20 @@ private:
     bool forward_extended_query(GWBUF&& buffer);
     void track_extended_query_state(uint8_t cmd);
     bool should_forward_immediately(uint8_t cmd) const;
+
+    // Prepared statement management
+    PreparedStatementContext* get_prepared_stmt(const std::string& name);
+    PreparedStatementContext* create_prepared_stmt(const std::string& name,
+                                                   const std::string& query);
+    void remove_prepared_stmt(const std::string& name);
+    void clear_unnamed_prepared_stmt();
+
+    // Extended query routing helpers
+    uint8_t resolve_eq_route(uint8_t cmd, const GWBUF& buffer, ExplainCtx& ctx);
+    uint8_t handle_parse_command(const GWBUF& buffer);
+    uint8_t handle_bind_command(const GWBUF& buffer);
+    uint8_t handle_execute_command();
+    uint8_t analyze_query_target(const std::string& query);
 
     // Response handling
     void handle_ready_for_query(const GWBUF& buffer);
@@ -251,6 +285,9 @@ private:
     PgTrxTracker     m_trx_tracker;
     PgQueryClassifier m_query_classifier;
     ExtendedQueryState m_ext_query_state;
+
+    // Prepared statement contexts (key: statement name, empty string for unnamed)
+    std::unordered_map<std::string, PreparedStatementContext> m_prepared_stmts;
 
     // Routing state
     bool             m_locked_to_master = false;

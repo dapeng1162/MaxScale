@@ -75,7 +75,7 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
     if (cmd == pg::QUERY)
     {
         // Determine routing target (logs decisions internally)
-        uint8_t target = determine_route_target(packet, ctx);
+        uint8_t target = resolve_route(packet, ctx);
 
         // Select backend
         PgBackend* backend = select_backend(target, ctx);
@@ -195,16 +195,200 @@ void PgRWSplitSession::endpointConnReleased(mxs::Endpoint* down)
     }
 }
 
-uint8_t PgRWSplitSession::determine_route_target(const GWBUF& buffer, ExplainCtx& ctx)
+uint8_t PgRWSplitSession::resolve_route(const GWBUF& buffer, ExplainCtx& ctx)
 {
-    // Build routing context (initializes all fields from session state and logs initial context via ctx)
-    RoutingContext routing_ctx(buffer, this, &ctx);
+    uint8_t target = TARGET_UNDEFINED;
+    uint8_t cmd = buffer.empty() ? 0 : buffer[0];
 
-    // Execute rule chain (rules will log decisions via ctx)
-    RuleChain chain;
-    chain.apply(routing_ctx);
+    // Handle extended query commands (Parse, Bind, Execute)
+    switch (cmd)
+    {
+    case pg::PARSE:
+    case pg::BIND:
+    case pg::EXECUTE:
+        target = resolve_eq_route(cmd, buffer, ctx);
+        break;
 
-    return routing_ctx.target;
+    case pg::QUERY:
+        // Build routing context for simple queries
+        {
+            RoutingContext routing_ctx(buffer, this, &ctx);
+            RuleChain chain;
+            chain.apply(routing_ctx);
+            target = routing_ctx.target;
+        }
+        break;
+
+    default:
+        mxb_assert(!true);
+        break;
+    }
+
+    // Update statistics based on logical routing target
+    update_statistics(target);
+
+    return target;
+}
+
+uint8_t PgRWSplitSession::resolve_eq_route(uint8_t cmd,
+                                          const GWBUF& buffer,
+                                          ExplainCtx& ctx)
+{
+    uint8_t target = TARGET_MASTER;  // Default to master for safety
+
+    switch (cmd)
+    {
+    case pg::PARSE:
+        target = handle_parse_command(buffer);
+        break;
+
+    case pg::BIND:
+        target = handle_bind_command(buffer);
+        break;
+
+    case pg::EXECUTE:
+        target = handle_execute_command();
+        break;
+    }
+
+    return target;
+}
+
+uint8_t PgRWSplitSession::handle_parse_command(const GWBUF& buffer)
+{
+    uint8_t target = TARGET_MASTER;
+
+    if (buffer.length() <= pg::HEADER_LEN)
+    {
+        return target;
+    }
+
+    // Parse message format: 'P' + length(4) + stmt_name + '\0' + query + '\0' + param_types...
+    const uint8_t* ptr = buffer.data() + pg::HEADER_LEN;
+    size_t remaining = buffer.length() - pg::HEADER_LEN;
+
+    // Read statement name (null-terminated)
+    std::string stmt_name;
+    while (remaining > 0 && *ptr != '\0')
+    {
+        stmt_name += static_cast<char>(*ptr++);
+        remaining--;
+    }
+    if (remaining > 0)
+    {
+        ptr++;  // Skip null terminator
+        remaining--;
+    }
+
+    // Read query string (null-terminated)
+    std::string query;
+    while (remaining > 0 && *ptr != '\0')
+    {
+        query += static_cast<char>(*ptr++);
+        remaining--;
+    }
+
+    if (!query.empty())
+    {
+        target = analyze_query_target(query);
+
+        // Store or update prepared statement context
+        auto* stmt_ctx = create_prepared_stmt(stmt_name, query);
+        if (stmt_ctx)
+        {
+            stmt_ctx->route_target = target;
+            stmt_ctx->is_read_only = (target == TARGET_SLAVE);
+        }
+    }
+
+    return target;
+}
+
+uint8_t PgRWSplitSession::handle_bind_command(const GWBUF& buffer)
+{
+    uint8_t target = TARGET_MASTER;
+
+    if (buffer.length() <= pg::HEADER_LEN)
+    {
+        return target;
+    }
+
+    // Bind message format: 'B' + length(4) + portal_name + '\0' + stmt_name + '\0' + ...
+    const uint8_t* ptr = buffer.data() + pg::HEADER_LEN;
+    size_t remaining = buffer.length() - pg::HEADER_LEN;
+
+    // Skip portal name (null-terminated)
+    while (remaining > 0 && *ptr != '\0')
+    {
+        ptr++;
+        remaining--;
+    }
+    if (remaining > 0)
+    {
+        ptr++;  // Skip null terminator
+        remaining--;
+    }
+
+    // Read statement name (null-terminated)
+    std::string stmt_name;
+    while (remaining > 0 && *ptr != '\0')
+    {
+        stmt_name += static_cast<char>(*ptr++);
+        remaining--;
+    }
+
+    auto* stmt_ctx = get_prepared_stmt(stmt_name);
+    if (stmt_ctx)
+    {
+        target = stmt_ctx->route_target;
+    }
+    // Statement not found, default to master
+
+    return target;
+}
+
+uint8_t PgRWSplitSession::handle_execute_command()
+{
+    uint8_t target;
+
+    // Execute message format: 'E' + length(4) + portal_name + '\0' + max_rows(4)
+    // For now, use transaction state to determine target
+    if (m_trx_tracker.is_trx_open() || is_locked_to_master())
+    {
+        target = TARGET_MASTER;
+    }
+    else
+    {
+        // Default to slave for Execute (assuming read-heavy workload)
+        target = TARGET_SLAVE;
+    }
+
+    return target;
+}
+
+uint8_t PgRWSplitSession::analyze_query_target(const std::string& query)
+{
+    uint8_t target;
+
+    if (m_trx_tracker.is_trx_open() || is_locked_to_master())
+    {
+        target = TARGET_MASTER;
+    }
+    else
+    {
+        // Use query classifier to determine if read-only
+        uint32_t query_type = classify_sql(query);
+        if (PgQueryClassifier::is_read_query(query_type))
+        {
+            target = TARGET_SLAVE;
+        }
+        else
+        {
+            target = TARGET_MASTER;
+        }
+    }
+
+    return target;
 }
 
 PgBackend* PgRWSplitSession::select_backend(uint8_t target, ExplainCtx& ctx)
@@ -238,16 +422,6 @@ bool PgRWSplitSession::route_to_backend(GWBUF&& buffer, PgBackend* backend)
         return false;
     }
 
-    // Update statistics
-    if (backend == m_current_master)
-    {
-        update_statistics(TARGET_MASTER);
-    }
-    else
-    {
-        update_statistics(TARGET_SLAVE);
-    }
-
     m_last_backend = backend;
     m_last_target = (backend == m_current_master) ? TARGET_MASTER : TARGET_SLAVE;
 
@@ -261,10 +435,7 @@ bool PgRWSplitSession::handle_extended_query(GWBUF&& buffer)
     uint8_t cmd = buffer[0];
     track_extended_query_state(cmd);
 
-    // For Parse and Bind, we store and wait for Execute
-    // For Execute, we determine routing and forward accumulated messages
-    // For Sync, we need to broadcast to all backends that received prior messages
-
+    // Handle Sync command: broadcast to all backends and clear state
     if (cmd == pg::SYNC)
     {
         // Broadcast Sync to all backends that have been used in this extended query batch
@@ -280,46 +451,26 @@ bool PgRWSplitSession::handle_extended_query(GWBUF&& buffer)
             }
         }
         m_ext_query_state = ExtendedQueryState{};
+        // Per PostgreSQL protocol: clear unnamed prepared statement on Sync
+        clear_unnamed_prepared_stmt();
         return ok;
     }
 
-    // For other extended query commands, route based on current state
-    PgBackend* target = nullptr;
+    // Use resolve_route for unified routing decision (handles Parse/Bind/Execute)
+    // Note: ctx is not used here but could be added if needed
+    ExplainCtx ctx(this, buffer);
+    uint8_t target = resolve_route(buffer, ctx);
 
-    if (cmd == pg::EXECUTE)
-    {
-        // Determine target based on the query type of the prepared statement
-        // For simplicity, route to master if in transaction or locked, otherwise slave
-        if (m_trx_tracker.is_trx_open() || is_locked_to_master())
-        {
-            target = select_master();
-        }
-        else
-        {
-            target = select_slave();
-        }
-    }
-    else
-    {
-        // Parse/Bind: route to the same backend as Execute will use
-        // For now, route to master to ensure consistency
-        target = select_master();
-    }
-
-    if (!target)
+    // Select backend based on routing target
+    PgBackend* backend = select_backend(target, ctx);
+    if (!backend)
     {
         MXB_ERROR("No backend available for extended query");
         return false;
     }
 
-    // Ensure backend is connected before writing
-    if (!target->in_use() && !prepare_backend(target))
-    {
-        MXB_ERROR("Failed to connect to backend '%s'", target->name());
-        return false;
-    }
-
-    return target->write(std::move(buffer));
+    // Route to backend (handles connection and writing)
+    return route_to_backend(std::move(buffer), backend);
 }
 
 void PgRWSplitSession::track_extended_query_state(uint8_t cmd)
@@ -394,17 +545,17 @@ void PgRWSplitSession::update_statistics(uint8_t target)
 {
     ++m_session_queries;
 
-    if (target_is_master(target))
+    // Note: Statistics record the logical routing target determined by routing rules,
+    // not the actual backend used. For example, if the target is SLAVE but no slave
+    // is available and the query falls back to master, the statistic will still
+    // count as SLAVE (the logical decision).
+    if (target_is_master(target) || target_is_all(target))
     {
         mxb::atomic::add(&m_router->stats().n_master, 1, mxb::atomic::RELAXED);
     }
     else if (target_is_slave(target))
     {
         mxb::atomic::add(&m_router->stats().n_slave, 1, mxb::atomic::RELAXED);
-    }
-    else if (target_is_all(target))
-    {
-        mxb::atomic::add(&m_router->stats().n_all, 1, mxb::atomic::RELAXED);
     }
 
     mxb::atomic::add(&m_router->stats().n_queries, 1, mxb::atomic::RELAXED);
@@ -675,4 +826,38 @@ void PgRWSplitSession::send_set_command_response(const char* command_tag)
             RouterSession::clientReply(std::move(buf), route, reply);
         },
         mxb::Worker::EXECUTE_QUEUED);
+}
+
+// Prepared statement management methods
+PreparedStatementContext* PgRWSplitSession::get_prepared_stmt(const std::string& name)
+{
+    auto it = m_prepared_stmts.find(name);
+    if (it != m_prepared_stmts.end())
+    {
+        return &it->second;
+    }
+    return nullptr;
+}
+
+PreparedStatementContext* PgRWSplitSession::create_prepared_stmt(const std::string& name,
+                                                                 const std::string& query)
+{
+    auto& ctx = m_prepared_stmts[name];
+    ctx.name = name;
+    ctx.query = query;
+    ctx.route_target = TARGET_UNDEFINED;
+    ctx.is_read_only = false;
+    ctx.parse_backend = nullptr;
+    return &ctx;
+}
+
+void PgRWSplitSession::remove_prepared_stmt(const std::string& name)
+{
+    m_prepared_stmts.erase(name);
+}
+
+void PgRWSplitSession::clear_unnamed_prepared_stmt()
+{
+    // Per PostgreSQL protocol: unnamed prepared statements are cleared on Sync
+    m_prepared_stmts.erase("");
 }
