@@ -16,6 +16,7 @@
 #include "pgqueryclassifier.hh"
 #include "pgtrxtracker.hh"
 #include "pgrwsplit_rules.hh"
+#include "pgrwsplit_utils.hh"
 
 #include <maxscale/backend.hh>
 #undef MXB_MODULE_NAME
@@ -32,7 +33,6 @@ namespace pgrwsplit
 
 // Forward declarations
 class PgBackend;
-class ExplainCtx;
 
 // Extended query state tracking
 struct ExtendedQueryState
@@ -112,41 +112,6 @@ private:
 
 using PgBackends = std::vector<std::unique_ptr<PgBackend>>;
 using PPgBackends = std::vector<PgBackend*>;
-
-// Forward declaration for ExplainCtx
-class PgRWSplitSession;
-
-/**
- * RAII class for managing explain decision log lifecycle
- *
- * This class collects decision logs during query routing and automatically
- * transfers them to the session's decision log when the routing completes.
- */
-class ExplainCtx
-{
-public:
-    ExplainCtx(PgRWSplitSession* session);
-    ~ExplainCtx();
-
-    // Log a routing decision (takes ownership of the string)
-    void log(std::string decision);
-
-    // Set the query being executed
-    void set_query(std::string query);
-
-    // Set the routing target
-    void set_target(uint8_t target);
-
-    // Set the selected backend
-    void set_backend(PgBackend* backend);
-
-private:
-    PgRWSplitSession* m_session;
-    std::vector<std::string> m_local_log;
-    std::string m_local_query;
-    uint8_t m_local_target = 0x00;  // TARGET_UNDEFINED
-    PgBackend* m_local_backend = nullptr;
-};
 
 /**
  * Session class for pgreadwritesplit router

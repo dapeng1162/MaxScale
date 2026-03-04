@@ -1,6 +1,7 @@
 add_library(pgreadwritesplit SHARED
     pgreadwritesplit.cc
     pgrwsplitsession.cc
+    pgrwsplit_utils.cc
     pgrwsplit_route_stmt.cc
     pgrwsplit_select_backends.cc
     pgrwsplit_rules.cc
