@@ -11,8 +11,8 @@
  * Public License.
  */
 
-#include "pgreadwritesplit.hh"
 #include "pgrwsplitsession.hh"
+#include "pgreadwritesplit.hh"
 
 #include <maxscale/log.hh>
 
@@ -75,4 +75,123 @@ PgBackend* pgrwsplit::backend_cmp_current_load(const std::vector<PgBackend*>& ca
     };
 
     return best_score(candidates, server_score);
+}
+
+void PgRWSplitSession::open_connections()
+{
+    if (m_backends.empty())
+    {
+        throw PgRWSException("Service has no servers");
+    }
+
+    if (m_config->lazy_connect)
+    {
+        return;     // No need to create connections
+    }
+
+    // Find master
+    for (auto* backend : m_raw_backends)
+    {
+        if (backend->is_master())
+        {
+            m_current_master = backend;
+            break;
+        }
+    }
+
+    if (!m_current_master)
+    {
+        throw PgRWSException("No master server found for pgreadwritesplit session");
+    }
+
+    // Connect to master (required)
+    if (!prepare_backend(m_current_master))
+    {
+        throw PgRWSException("Failed to connect to master server '", m_current_master->name(), "'");
+    }
+
+    // Select and connect to initial slave
+    m_current_slave = select_slave();
+    if (m_current_slave && !m_current_slave->in_use() && !prepare_backend(m_current_slave))
+    {
+        MXB_WARNING("Failed to connect to slave server '%s'", m_current_slave->name());
+        m_current_slave = nullptr;
+    }
+
+    MXB_INFO("pgreadwritesplit session initialized: master='%s', slave='%s'",
+             m_current_master ? m_current_master->name() : "none",
+             m_current_slave ? m_current_slave->name() : "none");
+}
+
+PgBackend* PgRWSplitSession::select_master()
+{
+    if (!m_current_master)
+    {
+        return nullptr;
+    }
+
+    // Ensure master is connected
+    if (!m_current_master->in_use() && !prepare_backend(m_current_master))
+    {
+        MXB_ERROR("Failed to connect to master '%s'", m_current_master->name());
+        return nullptr;
+    }
+
+    return m_current_master;
+}
+
+PgBackend* PgRWSplitSession::select_slave()
+{
+    // If master_accept_reads is enabled and there's no slave, use master
+    if (m_config->master_accept_reads && !m_current_slave)
+    {
+        return select_master();
+    }
+
+    // Return current slave if available
+    if (m_current_slave && m_current_slave->in_use())
+    {
+        return m_current_slave;
+    }
+
+    // Find a new slave
+    m_current_slave = nullptr;
+
+    std::vector<PgBackend*> candidates;
+    int64_t max_lag = m_config->max_replication_lag.count();
+
+    for (auto* backend : m_raw_backends)
+    {
+        if (backend->is_slave() && backend->can_connect())
+        {
+            if (max_lag > 0 && backend->target()->replication_lag() >= max_lag)
+            {
+                continue; // Skip lagging slaves
+            }
+            candidates.push_back(backend);
+        }
+    }
+
+    if (candidates.empty())
+    {
+        if (m_config->master_accept_reads)
+        {
+            return select_master();
+        }
+        return nullptr;
+    }
+
+    // Select based on criteria using function pointer
+    m_current_slave = m_config->backend_select_fct(candidates);
+
+    if (m_current_slave && !m_current_slave->in_use())
+    {
+        if (!prepare_backend(m_current_slave))
+        {
+            MXB_WARNING("Failed to connect to slave '%s'", m_current_slave->name());
+            m_current_slave = nullptr;
+        }
+    }
+
+    return m_current_slave;
 }

@@ -35,58 +35,14 @@ PgRWSplitSession::PgRWSplitSession(PgRWSplit* instance,
         m_raw_backends.push_back(backend.get());
         m_backends.push_back(std::move(backend));
     }
+
+    open_connections();
+    mxb::atomic::add(&m_router->stats().n_sessions, 1, mxb::atomic::RELAXED);
 }
 
 PgRWSplitSession::~PgRWSplitSession()
 {
     MXB_INFO("pgreadwritesplit session ending, queries executed: %ld", m_session_queries);
-}
-
-bool PgRWSplitSession::init()
-{
-    // Find master
-    for (auto* backend : m_raw_backends)
-    {
-        if (backend->is_master())
-        {
-            m_current_master = backend;
-            break;
-        }
-    }
-
-    if (!m_current_master)
-    {
-        MXB_ERROR("No master server found for pgreadwritesplit session");
-        return false;
-    }
-
-    // Connect to master (required)
-    if (!m_config->lazy_connect)
-    {
-        if (!prepare_backend(m_current_master))
-        {
-            MXB_ERROR("Failed to connect to master server '%s'", m_current_master->name());
-            return false;
-        }
-    }
-
-    // Select initial slave if not lazy connecting
-    if (!m_config->lazy_connect)
-    {
-        m_current_slave = select_slave();
-        // Don't connect if it's already in use (e.g., when master_accept_reads returns the master)
-        if (m_current_slave && !m_current_slave->in_use() && !prepare_backend(m_current_slave))
-        {
-            MXB_WARNING("Failed to connect to slave server '%s'", m_current_slave->name());
-            m_current_slave = nullptr;
-        }
-    }
-
-    MXB_INFO("pgreadwritesplit session initialized: master='%s', slave='%s'",
-             m_current_master ? m_current_master->name() : "none",
-             m_current_slave ? m_current_slave->name() : "none");
-
-    return true;
 }
 
 bool PgRWSplitSession::routeQuery(GWBUF&& packet)
@@ -106,10 +62,8 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
     uint8_t cmd = packet.length() > 0 ? packet[0] : 0;
 
     // Normal processing with ExplainCtx for automatic log management
-    // ExplainCtx constructor will clear decision log
-    ExplainCtx ctx(this);
-    ctx.set_query(std::string(get_sql(packet)));
-    ctx.log(std::move(mxb::cat("Command: ", pg::client_command_to_str(cmd))));
+    // ExplainCtx constructor will derive query/cmd from packet, clear decision log
+    ExplainCtx ctx(this, packet);
 
     // Handle extended query protocol (Parse/Bind/Execute/Sync)
     if (cmd == pg::PARSE || cmd == pg::BIND || cmd == pg::EXECUTE || cmd == pg::SYNC)
@@ -299,79 +253,6 @@ PgBackend* PgRWSplitSession::select_backend(uint8_t target, ExplainCtx& ctx)
     }
 
     return backend;
-}
-
-PgBackend* PgRWSplitSession::select_master()
-{
-    if (!m_current_master)
-    {
-        return nullptr;
-    }
-
-    // Ensure master is connected
-    if (!m_current_master->in_use() && !prepare_backend(m_current_master))
-    {
-        MXB_ERROR("Failed to connect to master '%s'", m_current_master->name());
-        return nullptr;
-    }
-
-    return m_current_master;
-}
-
-PgBackend* PgRWSplitSession::select_slave()
-{
-    // If master_accept_reads is enabled and there's no slave, use master
-    if (m_config->master_accept_reads && !m_current_slave)
-    {
-        return select_master();
-    }
-
-    // Return current slave if available
-    if (m_current_slave && m_current_slave->in_use())
-    {
-        return m_current_slave;
-    }
-
-    // Find a new slave
-    m_current_slave = nullptr;
-
-    std::vector<PgBackend*> candidates;
-    int64_t max_lag = m_config->max_replication_lag.count();
-
-    for (auto* backend : m_raw_backends)
-    {
-        if (backend->is_slave() && backend->can_connect())
-        {
-            if (max_lag > 0 && backend->target()->replication_lag() >= max_lag)
-            {
-                continue; // Skip lagging slaves
-            }
-            candidates.push_back(backend);
-        }
-    }
-
-    if (candidates.empty())
-    {
-        if (m_config->master_accept_reads)
-        {
-            return select_master();
-        }
-        return nullptr;
-    }
-
-    // Select based on criteria using function pointer
-    m_current_slave = m_config->backend_select_fct(candidates);
-
-    if (m_current_slave && !m_current_slave->in_use())
-    {
-        if (!prepare_backend(m_current_slave))
-        {
-            MXB_WARNING("Failed to connect to slave '%s'", m_current_slave->name());
-            m_current_slave = nullptr;
-        }
-    }
-
-    return m_current_slave;
 }
 
 bool PgRWSplitSession::route_to_backend(GWBUF&& buffer, PgBackend* backend)

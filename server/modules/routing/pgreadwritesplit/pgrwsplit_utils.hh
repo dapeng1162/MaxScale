@@ -17,6 +17,9 @@
 #include <vector>
 #include <cstdint>
 
+// Forward declaration for GWBUF (defined in global namespace)
+class GWBUF;
+
 namespace pgrwsplit
 {
 
@@ -62,7 +65,7 @@ private:
 class ExplainCtx
 {
 public:
-    ExplainCtx(PgRWSplitSession* session);
+    ExplainCtx(PgRWSplitSession* session, const GWBUF& packet);
     ~ExplainCtx();
 
     // Log a routing decision (takes ownership of the string)

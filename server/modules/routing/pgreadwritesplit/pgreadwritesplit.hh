@@ -29,6 +29,8 @@
 #include <maxscale/config.hh>
 #include <maxscale/protocol/postgresql/module_names.hh>
 
+#include <maxbase/format.hh>
+
 class SERVICE;
 
 namespace pgrwsplit
@@ -57,6 +59,19 @@ inline bool target_is_all(uint8_t target)
 {
     return target & TARGET_ALL;
 }
+
+/**
+ * Exception class for pgreadwritesplit session errors
+ */
+class PgRWSException : public std::runtime_error
+{
+public:
+    template<class ... Args>
+    PgRWSException(std::string_view str, Args ... args)
+        : std::runtime_error(mxb::cat(str, args ...))
+    {
+    }
+};
 
 // Slave selection criteria
 enum class SelectCriteria

@@ -127,9 +127,6 @@ public:
                      const mxs::Endpoints& endpoints);
     ~PgRWSplitSession();
 
-    // Initialize the session - create connections, etc.
-    bool init();
-
     // RouterSession interface
     bool routeQuery(GWBUF&& packet) override;
     bool clientReply(GWBUF&& packet, const mxs::ReplyRoute& down, const mxs::Reply& reply) override;
@@ -204,6 +201,7 @@ private:
     PgBackend* get_backend_by_endpoint(mxs::Endpoint* ep);
     void close_backend(PgBackend* backend);
     bool prepare_backend(PgBackend* backend);
+    void open_connections();
 
     // Error handling
     void handle_backend_error(PgBackend* backend, const std::string& message);

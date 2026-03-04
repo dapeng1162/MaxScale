@@ -125,14 +125,18 @@ TokenParser::token_t TokenParser::expect_token(const char* zWord, int len, token
 }
 
 // ExplainCtx implementation
-ExplainCtx::ExplainCtx(PgRWSplitSession* session)
+ExplainCtx::ExplainCtx(PgRWSplitSession* session, const GWBUF& packet)
     : m_session(session)
+    , m_local_query(std::string(pg::get_sql(packet)))
 {
     // Clear previous decision log when starting a new query
     if (m_session)
     {
         m_session->m_decision_log.clear();
     }
+    // Log the command being executed
+    uint8_t cmd = packet.length() > 0 ? packet[0] : 0;
+    log(mxb::cat("Command: ", pg::client_command_to_str(cmd)));
 }
 
 ExplainCtx::~ExplainCtx()

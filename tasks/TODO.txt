@@ -1,3 +1,15 @@
 1. 跑通读写分离
 2. 编写集成测试
 3. 逐个优化功能
+
+
+需求：
+实现maxscale for postgresql 读写分离的集成测试框架
+
+详细要求：
+1. system-test/maxtest 中的TestConnections，实现一个PGTestConnections， 这个类实现对maxscale for postgresql的基础测试，提供基础的测试脚手架方法
+2. 这个集成测试框架同estConnections从环境变量或者配置文件中读取测试环境信息（maxscle ipport 密码， 后端pg 主从的ipport密码等）
+3. 要求方便做pg读写分离路由相关的测试，比如事务中读写请求路由到哪里， 一些特殊的请求有没有广播到所有节点，复制位点对读写分离的影响， 节点故障后maxscale的路由
+4. 这个脚手架可以调用maxscale 的api
+5. 参考当system-test中使用TestConnections，思考哪些case 在postgresql读写分离也需要测试，列出来，在反思PGTestConnections是否支持
+6. 实现PGTestConnections后在实现一个简单的范例，比如做一些简单的读写分离测试验证在master_accpet_read=false的情况下读请求最终到了只读，写到了主库

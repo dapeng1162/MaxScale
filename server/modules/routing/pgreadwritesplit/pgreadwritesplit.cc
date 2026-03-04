@@ -203,15 +203,16 @@ PgRWSplit::newSession(MXS_SESSION* session, const mxs::Endpoints& endpoints)
 
     MXB_INFO("Creating new pgreadwritesplit session: %zu masters, %zu slaves", n_masters, n_slaves);
 
-    auto sses = std::make_shared<PgRWSplitSession>(this, session, endpoints);
-
-    if (sses->init())
+    try
     {
-        rses = sses;
-        mxb::atomic::add(&m_stats.n_sessions, 1, mxb::atomic::RELAXED);
+        return std::make_shared<PgRWSplitSession>(this, session, endpoints);
+    }
+    catch (const PgRWSException& e)
+    {
+        MXB_ERROR("%s", e.what());
     }
 
-    return rses;
+    return nullptr;
 }
 
 json_t* PgRWSplit::diagnostics() const

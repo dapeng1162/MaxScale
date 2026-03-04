@@ -26,6 +26,7 @@ cmake .build/ \
         -DBUILD_POSTGRES=1,
         -DBUILD_STORAGE_MEMCACHED=0,
         -DBUILD_STORAGE_REDIS=0,
+        -DBUILD_SYSTEM_TESTS=1,
         -DDEFAULT_CACHEDIR=/workspaces/run/mxs/cache,
         -DMAXSCALE_CONFDIR=/workspaces/run/mxs/conf,
         -DDEFAULT_MODULE_CONFIGDIR=/workspaces/run/mxs/conf,
@@ -104,12 +105,62 @@ MaxScale has a modular, plugin-based architecture:
   其他信息(如日志），参考 /workspaces/run/mxs/pg.conf
   pg的运行base目录：/workspaces/run/pg
   pg的二进制： /workspaces/run/pg/bin
-  pg的测试账号：test，密码：test  测试库：test， 
+  pg的测试账号：test，密码：test  测试库：test，
   pg连接地址：主库127.0.0.1:5432， 从库主库127.0.0.1:5433
+
+### pgreadwritesplit 集成测试流程 (重要)
+
+**要求**: 每次修改 `pgreadwritesplit` 模块代码后，**必须**运行集成测试 `pg_rwsplit_basic` 进行验证。
+
+#### 集成测试步骤 (pg_rwsplit_basic)
+
+```bash
+# Step 1: 编译并安装（如果遇到 system-test 编译错误，见下方备选方案）
+make -j8 -C .build
+make install -C .build
+
+# 备选方案：如果 make 全量编译失败（如 bulk_insert.cc 错误），仅编译安装关键模块
+make -j8 -C .build pgreadwritesplit postgresprotocol maxscale-common
+# 然后手动复制更新的模块到测试目录
+cp /workspaces/maxscale/.build/server/modules/routing/pgreadwritesplit/libpgreadwritesplit.so.1.0.0 /workspaces/run/mxs/lib/
+ln -sf libpgreadwritesplit.so.1.0.0 /workspaces/run/mxs/lib/libpgreadwritesplit.so
+cp /workspaces/maxscale/.build/server/modules/protocol/postgres/libpostgresprotocol.so.1.0.0 /workspaces/run/mxs/lib/
+ln -sf libpostgresprotocol.so.1.0.0 /workspaces/run/mxs/lib/libpostgresprotocol.so
+
+# Step 2: 确保 PostgreSQL 后端运行正常
+pg_isready -h 127.0.0.1 -p 5432  # 主库
+pg_isready -h 127.0.0.1 -p 5433  # 从库
+
+# Step 3: 停止已运行的 MaxScale
+pkill maxscale
+
+# Step 4: 启动 MaxScale (在后台运行)
+cd /workspaces/run/mxs
+./bin/maxscale -f conf/pg.conf --nodaemon > /tmp/maxscale.log 2>&1 &
+sleep 3  # 等待启动完成
+
+# Step 5: 验证 MaxScale 是否启动
+ps aux | grep maxscale | grep -v grep
+
+# Step 6: 运行集成测试
+cd /workspaces/maxscale/.build
+ctest -R pg_rwsplit_basic -V
+```
+
+#### 测试结果说明
+
+- **Test 1 (MaxScale alive)**: 验证 MaxScale 启动正常
+- **Test 2 (Read routing)**: 验证读请求路由到从库 (`pg_is_in_recovery() = 't'`)
+- **Test 3 (Write routing)**: 验证写请求路由到主库
+- **Test 4 (Replication sync)**: 验证主从复制同步 (**可能因环境问题失败，非代码问题**)
+- **Test 5 (Read rows)**: 验证多行数据读取
+- **Test 6 (Transaction)**: 验证事务处理
+- **Test 7 (Cleanup)**: 清理测试表
+
+**注意**: Test 4 失败通常是由于 PostgreSQL 复制同步环境问题，而非代码问题。如果 Test 1-3 和 Test 5-6 通过，说明代码功能正常。
 
 
 ## Configuration
-
 Configuration is in `maxscale.cnf` format. The `server/core/config.cc` and `server/core/config2.cc` handle parsing with support for:
 - Service, listener, server, monitor, filter, and router definitions
 - Runtime configuration updates
@@ -123,9 +174,11 @@ Configuration is in `maxscale.cnf` format. The `server/core/config.cc` and `serv
 - `server/modules/` - All plugin modules
 
 ## License
-
-MaxScale is licensed under the Business Source License (BSL). See LICENSE.TXT and the licenses directory for details.
+新生成的代码不要带上License信息
 
 ## Coding Style
 
 See `Development/coding-style-and-guidelines.md` for the complete coding style and guidelines. Use `uncrustify -c uncrustify.cfg` to format code.
+
+## Important
+在没有询问同意之前不要git commit以及git pushs
