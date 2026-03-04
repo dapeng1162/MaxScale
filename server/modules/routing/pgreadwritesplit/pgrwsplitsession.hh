@@ -208,6 +208,9 @@ public:
         m_enable_explain_route = enabled;
     }
 
+    // Send response to client (public wrapper for clientReply)
+    void send_response(GWBUF&& buffer, const mxs::ReplyRoute& route, const mxs::Reply& reply);
+
     // Lock session to master
     void lock_to_master(std::string_view reason);
 
@@ -269,7 +272,6 @@ private:
     static bool is_set_enable_explain_route(std::string_view sql, bool& enabled);
     bool handle_explain_last_route(const GWBUF& packet);
     GWBUF create_explain_last_route_response(const std::string& json_data) const;
-    void send_set_command_response(const char* command_tag);
 
     // Send explain_last_route response asynchronously
     void send_explain_last_route_response(std::string json_data);
@@ -279,7 +281,6 @@ private:
     PgBackends       m_backends;
     PPgBackends      m_raw_backends;
     PgBackend*       m_current_master = nullptr;
-    PgBackend*       m_current_slave = nullptr;
 
     // State tracking
     PgTrxTracker     m_trx_tracker;

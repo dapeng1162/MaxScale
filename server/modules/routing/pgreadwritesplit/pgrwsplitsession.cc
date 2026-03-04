@@ -175,12 +175,6 @@ bool PgRWSplitSession::handleError(mxs::ErrorType type,
 
         MXB_INFO("Switched to new master: %s", m_current_master->name());
     }
-    else if (backend == m_current_slave)
-    {
-        // Slave failure - try to find another slave
-        m_current_slave = nullptr;
-        m_current_slave = select_slave();
-    }
 
     return true;
 }
@@ -642,7 +636,7 @@ bool PgRWSplitSession::handle_explain_last_route(const GWBUF& packet)
     if (is_set_enable_explain_route(sql, enabled))
     {
         set_explain_route_enabled(enabled);
-        send_set_command_response("SET");
+        ExplainCtx::send_set_command_response(this, "SET");
         return true;
     }
 
@@ -785,47 +779,9 @@ void PgRWSplitSession::send_explain_last_route_response(std::string json_data)
         mxb::Worker::EXECUTE_QUEUED);
 }
 
-void PgRWSplitSession::send_set_command_response(const char* command_tag)
+void PgRWSplitSession::send_response(GWBUF&& buffer, const mxs::ReplyRoute& route, const mxs::Reply& reply)
 {
-    // Schedule a callback to send the response via the event loop
-    auto* worker = mxs::RoutingWorker::get_current();
-    worker->execute(
-        [this, command_tag = std::string(command_tag)]() {
-            MXB_INFO("Sending SET command response asynchronously");
-
-            // Build PostgreSQL response packet sequence for SET command:
-            // 1. CommandComplete 'C'
-            // 2. ReadyForQuery 'Z'
-
-            // CommandComplete body: string tag + null
-            size_t cmd_complete_body_size = command_tag.length() + 1;
-            size_t cmd_complete_len_value = 4 + cmd_complete_body_size;
-
-            // ReadyForQuery body: 1 byte status
-            size_t rfq_len_value = 4 + 1;
-
-            // Total size
-            size_t total_size = (1 + cmd_complete_len_value) + (1 + rfq_len_value);
-
-            GWBUF buf(total_size);
-            uint8_t* ptr = buf.data();
-
-            // 1. CommandComplete 'C'
-            *ptr++ = pg::COMMAND_COMPLETE;
-            ptr += pg::set_uint32(ptr, cmd_complete_len_value);
-            ptr += pg::set_string(ptr, command_tag);
-
-            // 2. ReadyForQuery 'Z' - status 'I' (Idle)
-            *ptr++ = pg::READY_FOR_QUERY;
-            ptr += pg::set_uint32(ptr, rfq_len_value);
-            *ptr++ = 'I';
-
-            mxs::ReplyRoute route;
-            mxs::Reply reply;
-            reply.set_reply_state(mxs::ReplyState::DONE);
-            RouterSession::clientReply(std::move(buf), route, reply);
-        },
-        mxb::Worker::EXECUTE_QUEUED);
+    RouterSession::clientReply(std::move(buffer), route, reply);
 }
 
 // Prepared statement management methods

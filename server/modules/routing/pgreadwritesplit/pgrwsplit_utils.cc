@@ -258,3 +258,53 @@ void ExplainCtx::log_backend(PgBackend* backend)
     const char* role = backend->is_slave() ? "slave" : "master";
     m_local_log.emplace_back(mxb::cat("Routed to ", role, ": ", backend->name()));
 }
+
+template<typename Session>
+void ExplainCtx::send_set_command_response(Session* session, const char* command_tag)
+{
+    // Schedule a callback to send the response via the event loop
+    auto* worker = mxs::RoutingWorker::get_current();
+    worker->execute(
+        [session, command_tag = std::string(command_tag)]() {
+            MXB_INFO("Sending SET command response asynchronously");
+
+            // Build PostgreSQL response packet sequence for SET command:
+            // 1. CommandComplete 'C'
+            // 2. ReadyForQuery 'Z'
+
+            // CommandComplete body: string tag + null
+            size_t cmd_complete_body_size = command_tag.length() + 1;
+            size_t cmd_complete_len_value = 4 + cmd_complete_body_size;
+
+            // ReadyForQuery body: 1 byte status
+            size_t rfq_len_value = 4 + 1;
+
+            // Total size
+            size_t total_size = (1 + cmd_complete_len_value) + (1 + rfq_len_value);
+
+            GWBUF buf(total_size);
+            uint8_t* ptr = buf.data();
+
+            // 1. CommandComplete 'C'
+            *ptr++ = pg::COMMAND_COMPLETE;
+            ptr += pg::set_uint32(ptr, cmd_complete_len_value);
+            ptr += pg::set_string(ptr, command_tag);
+
+            // 2. ReadyForQuery 'Z' - status 'I' (Idle)
+            *ptr++ = pg::READY_FOR_QUERY;
+            ptr += pg::set_uint32(ptr, rfq_len_value);
+            *ptr++ = 'I';
+
+            mxs::ReplyRoute route;
+            mxs::Reply reply;
+            reply.set_reply_state(mxs::ReplyState::DONE);
+            // Use session's public wrapper to send response
+            session->send_response(std::move(buf), route, reply);
+        },
+        mxb::Worker::EXECUTE_QUEUED);
+}
+
+// Explicit template instantiation
+namespace pgrwsplit {
+template void ExplainCtx::send_set_command_response<PgRWSplitSession>(PgRWSplitSession*, const char*);
+}

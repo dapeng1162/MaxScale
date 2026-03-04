@@ -103,6 +103,11 @@ public:
     // Check if explain route is enabled
     bool enabled() const { return m_enabled; }
 
+    // Send SET command response asynchronously
+    // Template to avoid dependency on PgRWSplitSession implementation in tests
+    template<typename Session>
+    static void send_set_command_response(Session* session, const char* command_tag);
+
 private:
     PgRWSplitSession* m_session;
     bool m_enabled = false;  // Whether explain route is enabled for this session
