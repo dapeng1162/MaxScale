@@ -12,10 +12,66 @@
  */
 
 #include "pgrwsplit_rules.hh"
+#include "pgrwsplitsession.hh"
 
 #include <maxscale/log.hh>
 
 using namespace pgrwsplit;
+
+namespace
+{
+const char* local_query_type_to_string(uint32_t query_type)
+{
+    switch (query_type)
+    {
+    case PgQueryClassifier::TYPE_READ:
+        return "READ";
+    case PgQueryClassifier::TYPE_WRITE:
+        return "WRITE";
+    case PgQueryClassifier::TYPE_SESSION_WRITE:
+        return "SESSION_WRITE";
+    case PgQueryClassifier::TYPE_BEGIN_TRX:
+        return "BEGIN_TRX";
+    case PgQueryClassifier::TYPE_COMMIT:
+        return "COMMIT";
+    case PgQueryClassifier::TYPE_ROLLBACK:
+        return "ROLLBACK";
+    case PgQueryClassifier::TYPE_CREATE_TMP_TABLE:
+        return "CREATE_TMP_TABLE";
+    case PgQueryClassifier::TYPE_UNKNOWN:
+    default:
+        return "UNKNOWN";
+    }
+}
+}
+
+RoutingContext::RoutingContext(const GWBUF& b, PgRWSplitSession* session, LogHandler* handler)
+    : buffer(b)
+    , log_handler(handler)
+{
+    if (!b.empty())
+    {
+        pg_command = b[0];
+    }
+
+    if (session)
+    {
+        query_type = session->query_classifier().classify(b);
+        trx_open = session->trx_tracker().is_trx_open();
+        trx_read_only = session->trx_tracker().is_trx_read_only();
+        locked_to_master = session->is_locked_to_master();
+        has_tmp_tables = session->has_tmp_tables();
+        autocommit = session->trx_tracker().is_autocommit();
+    }
+
+    // Log initial routing context
+    log("Query type: " + std::string(local_query_type_to_string(query_type)));
+    log("Transaction open: " + std::string(trx_open ? "yes" : "no"));
+    log("Transaction read-only: " + std::string(trx_read_only ? "yes" : "no"));
+    log("Locked to master: " + std::string(locked_to_master ? "yes" : "no"));
+    log("Has temp tables: " + std::string(has_tmp_tables ? "yes" : "no"));
+    log("Autocommit: " + std::string(autocommit ? "yes" : "no"));
+}
 
 // LockToMasterRule implementation
 // PRIORITY: HIGHEST - Must be evaluated first
@@ -26,7 +82,7 @@ void LockToMasterRule::apply(RoutingContext& ctx)
     {
         ctx.target = TARGET_MASTER;
         ctx.final_decision = true;
-        ctx.decision_log.push_back("LockToMasterRule: Session locked to master -> MASTER [FINAL]");
+        ctx.log("LockToMasterRule: Session locked to master -> MASTER [FINAL]");
     }
 }
 
@@ -39,7 +95,7 @@ void TemporaryTableRule::apply(RoutingContext& ctx)
     {
         ctx.target = TARGET_MASTER;
         ctx.final_decision = true;
-        ctx.decision_log.push_back("TemporaryTableRule: Session has temp tables -> MASTER [FINAL]");
+        ctx.log("TemporaryTableRule: Session has temp tables -> MASTER [FINAL]");
     }
 }
 
@@ -54,11 +110,11 @@ void TransactionStateRule::apply(RoutingContext& ctx)
         ctx.target = TARGET_MASTER;
         // Note: Not setting final_decision = true because we want
         // to continue evaluating rules for logging/debugging purposes
-        ctx.decision_log.push_back("TransactionStateRule: In RW transaction -> MASTER");
+        ctx.log("TransactionStateRule: In RW transaction -> MASTER");
     }
     else if (ctx.trx_open && ctx.trx_read_only)
     {
-        ctx.decision_log.push_back("TransactionStateRule: In RO transaction");
+        ctx.log("TransactionStateRule: In RO transaction");
     }
 }
 
@@ -75,12 +131,12 @@ void QueryTypeRule::apply(RoutingContext& ctx)
     {
         // Transaction commands go to master
         ctx.target = TARGET_MASTER;
-        ctx.decision_log.push_back("QueryTypeRule: Transaction command -> MASTER");
+        ctx.log("QueryTypeRule: Transaction command -> MASTER");
     }
     else if (PgQueryClassifier::is_write_query(ctx.query_type))
     {
         ctx.target = TARGET_MASTER;
-        ctx.decision_log.push_back("QueryTypeRule: Write query -> MASTER");
+        ctx.log("QueryTypeRule: Write query -> MASTER");
     }
     else if (PgQueryClassifier::is_read_query(ctx.query_type))
     {
@@ -88,11 +144,11 @@ void QueryTypeRule::apply(RoutingContext& ctx)
         if (!(ctx.trx_open && !ctx.trx_read_only))
         {
             ctx.target = TARGET_SLAVE;
-            ctx.decision_log.push_back("QueryTypeRule: Read query -> SLAVE");
+            ctx.log("QueryTypeRule: Read query -> SLAVE");
         }
         else
         {
-            ctx.decision_log.push_back("QueryTypeRule: Read query in RW transaction -> MASTER");
+            ctx.log("QueryTypeRule: Read query in RW transaction -> MASTER");
         }
     }
     // For unknown types, leave as UNDEFINED for default handling
@@ -124,7 +180,7 @@ void RuleChain::apply(RoutingContext& ctx)
         // If a rule made a final decision, stop the chain
         if (ctx.final_decision)
         {
-            ctx.decision_log.push_back(std::string("Chain stopped by ") + rule->name());
+            ctx.log(std::string("Chain stopped by ") + rule->name());
             break;
         }
 
@@ -132,7 +188,7 @@ void RuleChain::apply(RoutingContext& ctx)
         // (for rules that don't explicitly set final_decision)
         if (ctx.target != TARGET_UNDEFINED && rule->is_final())
         {
-            ctx.decision_log.push_back(std::string("Chain stopped by final rule: ") + rule->name());
+            ctx.log(std::string("Chain stopped by final rule: ") + rule->name());
             break;
         }
     }
@@ -141,6 +197,6 @@ void RuleChain::apply(RoutingContext& ctx)
     if (ctx.target == TARGET_UNDEFINED)
     {
         ctx.target = TARGET_MASTER;
-        ctx.decision_log.push_back("Default: No rule matched -> MASTER");
+        ctx.log("Default: No rule matched -> MASTER");
     }
 }

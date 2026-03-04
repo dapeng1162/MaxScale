@@ -17,10 +17,11 @@
  * Integration test for explain_last_route functionality in pgreadwritesplit.
  *
  * This test verifies:
- * 1. explain last_route returns routing decision from previous query
- * 2. Read queries are routed to slave
- * 3. Write queries are routed to master
- * 4. Case insensitivity and whitespace handling
+ * 1. explain last_route returns empty JSON when disabled (default)
+ * 2. set enable_explain_route = true/false works correctly
+ * 3. Read queries are routed to slave when enabled
+ * 4. Write queries are routed to master when enabled
+ * 5. Case insensitivity and whitespace handling for both commands
  */
 
 #include <maxtest/pg_testconnections.hh>
@@ -53,11 +54,43 @@ int main(int argc, char* argv[])
     }
 
     // ====================================================================================
-    // Test 1: Read query - should route to slave
+    // Test 1: Default state - explain last_route should return empty JSON
     // ====================================================================================
-    test.tprintf("\n=== Test 1: Read query should route to slave ===");
+    test.tprintf("\n=== Test 1: Default state - explain last_route should return empty ===");
     {
         test.connect_maxscale();
+
+        // Execute a read query
+        auto result = test.query_maxscale("SELECT 1 AS test_col");
+        test.expect(result != nullptr, "SELECT should succeed");
+
+        // Query explain last_route (default disabled)
+        result = test.query_maxscale("explain last_route");
+        test.expect(result != nullptr, "explain last_route should succeed");
+
+        if (result && result->next_row())
+        {
+            std::string explain_output = result->get_string(0);
+            test.tprintf("explain_last_route output (default): %s", explain_output.c_str());
+
+            // Default should return empty JSON
+            test.expect(explain_output == "{}",
+                        "Default state should return empty JSON {}");
+        }
+
+        test.disconnect_maxscale();
+    }
+
+    // ====================================================================================
+    // Test 2: Enable explain_route and test read query routing
+    // ====================================================================================
+    test.tprintf("\n=== Test 2: Enable explain_route and test read query ===");
+    {
+        test.connect_maxscale();
+
+        // Enable explain_route
+        bool ok = test.cmd_maxscale("set enable_explain_route = true");
+        test.expect(ok, "SET enable_explain_route = true should succeed");
 
         // Execute a read query
         auto result = test.query_maxscale("SELECT 1 AS test_col");
@@ -85,9 +118,9 @@ int main(int argc, char* argv[])
     }
 
     // ====================================================================================
-    // Test 2: Write query - should route to master
+    // Test 3: Write query - should route to master
     // ====================================================================================
-    test.tprintf("\n=== Test 2: Write query should route to master ===");
+    test.tprintf("\n=== Test 3: Write query should route to master ===");
     {
         test.connect_maxscale();
 
@@ -119,9 +152,9 @@ int main(int argc, char* argv[])
     }
 
     // ====================================================================================
-    // Test 3: UPDATE query - should route to master
+    // Test 4: UPDATE query - should route to master
     // ====================================================================================
-    test.tprintf("\n=== Test 3: UPDATE query should route to master ===");
+    test.tprintf("\n=== Test 4: UPDATE query should route to master ===");
     {
         test.connect_maxscale();
 
@@ -149,9 +182,9 @@ int main(int argc, char* argv[])
     }
 
     // ====================================================================================
-    // Test 4: DELETE query - should route to master
+    // Test 5: DELETE query - should route to master
     // ====================================================================================
-    test.tprintf("\n=== Test 4: DELETE query should route to master ===");
+    test.tprintf("\n=== Test 5: DELETE query should route to master ===");
     {
         test.connect_maxscale();
 
@@ -178,11 +211,102 @@ int main(int argc, char* argv[])
     }
 
     // ====================================================================================
-    // Test 5: Case insensitivity - EXPLAIN LAST_ROUTE
+    // Test 6: Disable explain_route and verify empty response
     // ====================================================================================
-    test.tprintf("\n=== Test 5: Case insensitivity ===");
+    test.tprintf("\n=== Test 6: Disable explain_route and verify empty response ===");
     {
         test.connect_maxscale();
+
+        // Disable explain_route
+        bool ok = test.cmd_maxscale("set enable_explain_route = false");
+        test.expect(ok, "SET enable_explain_route = false should succeed");
+
+        // Execute a read query
+        auto result = test.query_maxscale("SELECT 1");
+        test.expect(result != nullptr, "SELECT should succeed");
+
+        // Query explain last_route
+        result = test.query_maxscale("explain last_route");
+        test.expect(result != nullptr, "explain last_route should succeed");
+
+        if (result && result->next_row())
+        {
+            std::string explain_output = result->get_string(0);
+            test.tprintf("explain_last_route output (disabled): %s", explain_output.c_str());
+
+            // Should return empty JSON after disabling
+            test.expect(explain_output == "{}",
+                        "Disabled state should return empty JSON {}");
+        }
+
+        test.disconnect_maxscale();
+    }
+
+    // ====================================================================================
+    // Test 7: Case insensitivity for SET command
+    // ====================================================================================
+    test.tprintf("\n=== Test 7: SET command case insensitivity ===");
+    {
+        test.connect_maxscale();
+
+        // Test uppercase SET
+        bool ok = test.cmd_maxscale("SET ENABLE_EXPLAIN_ROUTE = TRUE");
+        test.expect(ok, "Uppercase SET ENABLE_EXPLAIN_ROUTE = TRUE should work");
+
+        // Execute and verify it works
+        test.query_maxscale("SELECT 1");
+        auto result = test.query_maxscale("explain last_route");
+        if (result && result->next_row())
+        {
+            std::string explain_output = result->get_string(0);
+            test.expect(contains(explain_output, "SLAVE"),
+                        "Uppercase SET should enable explain route");
+        }
+
+        // Test mixed case
+        ok = test.cmd_maxscale("Set Enable_Explain_Route = False");
+        test.expect(ok, "Mixed case Set Enable_Explain_Route = False should work");
+
+        test.disconnect_maxscale();
+    }
+
+    // ====================================================================================
+    // Test 8: Whitespace handling for SET command
+    // ====================================================================================
+    test.tprintf("\n=== Test 8: SET command whitespace handling ===");
+    {
+        test.connect_maxscale();
+
+        // Test with extra spaces
+        bool ok = test.cmd_maxscale("set   enable_explain_route   =   true");
+        test.expect(ok, "SET with extra spaces should work");
+
+        // Execute and verify it works
+        test.query_maxscale("SELECT 1");
+        auto result = test.query_maxscale("explain last_route");
+        if (result && result->next_row())
+        {
+            std::string explain_output = result->get_string(0);
+            test.expect(contains(explain_output, "SLAVE"),
+                        "SET with extra spaces should enable explain route");
+        }
+
+        // Test with semicolon
+        ok = test.cmd_maxscale("set enable_explain_route = false;");
+        test.expect(ok, "SET with semicolon should work");
+
+        test.disconnect_maxscale();
+    }
+
+    // ====================================================================================
+    // Test 9: Case insensitivity - EXPLAIN LAST_ROUTE
+    // ====================================================================================
+    test.tprintf("\n=== Test 9: EXPLAIN case insensitivity ===");
+    {
+        test.connect_maxscale();
+
+        // Enable first
+        test.cmd_maxscale("set enable_explain_route = true");
 
         // First execute a read query
         test.query_maxscale("SELECT 1");
@@ -203,9 +327,9 @@ int main(int argc, char* argv[])
     }
 
     // ====================================================================================
-    // Test 6: Case insensitivity - Explain Last_Route
+    // Test 10: Mixed case - Explain Last_Route
     // ====================================================================================
-    test.tprintf("\n=== Test 6: Mixed case ===");
+    test.tprintf("\n=== Test 10: Mixed case ===");
     {
         test.connect_maxscale();
 
@@ -228,9 +352,9 @@ int main(int argc, char* argv[])
     }
 
     // ====================================================================================
-    // Test 7: Whitespace handling
+    // Test 11: Whitespace handling for EXPLAIN
     // ====================================================================================
-    test.tprintf("\n=== Test 7: Whitespace handling ===");
+    test.tprintf("\n=== Test 11: EXPLAIN whitespace handling ===");
     {
         test.connect_maxscale();
 
@@ -253,9 +377,9 @@ int main(int argc, char* argv[])
     }
 
     // ====================================================================================
-    // Test 8: Semicolon handling
+    // Test 12: Semicolon handling for EXPLAIN
     // ====================================================================================
-    test.tprintf("\n=== Test 8: Semicolon handling ===");
+    test.tprintf("\n=== Test 12: EXPLAIN semicolon handling ===");
     {
         test.connect_maxscale();
 
@@ -278,11 +402,14 @@ int main(int argc, char* argv[])
     }
 
     // ====================================================================================
-    // Test 9: Verify decision log contains details
+    // Test 13: Verify decision log contains details
     // ====================================================================================
-    test.tprintf("\n=== Test 9: Verify decision log details ===");
+    test.tprintf("\n=== Test 13: Verify decision log details ===");
     {
         test.connect_maxscale();
+
+        // Ensure enabled
+        test.cmd_maxscale("set enable_explain_route = true");
 
         // Execute a read query
         test.query_maxscale("SELECT 1");

@@ -170,6 +170,24 @@ public:
         return m_locked_to_master || m_has_tmp_tables;
     }
 
+    // Check if session has temporary tables
+    bool has_tmp_tables() const
+    {
+        return m_has_tmp_tables;
+    }
+
+    // Check if explain route is enabled
+    bool is_explain_route_enabled() const
+    {
+        return m_enable_explain_route;
+    }
+
+    // Set explain route enabled state
+    void set_explain_route_enabled(bool enabled)
+    {
+        m_enable_explain_route = enabled;
+    }
+
     // Lock session to master
     void lock_to_master(std::string_view reason);
 
@@ -214,8 +232,10 @@ private:
 
     // Explain last_route handling
     static bool is_explain_last_route(std::string_view sql);
+    static bool is_set_enable_explain_route(std::string_view sql, bool& enabled);
     bool handle_explain_last_route(const GWBUF& packet);
     GWBUF create_explain_last_route_response(const std::string& json_data) const;
+    void send_set_command_response(const char* command_tag);
 
     // Send explain_last_route response asynchronously
     void send_explain_last_route_response(std::string json_data);
@@ -235,6 +255,7 @@ private:
     // Routing state
     bool             m_locked_to_master = false;
     bool             m_has_tmp_tables = false;
+    bool             m_enable_explain_route = false;  // Default: explain route disabled
     std::string      m_lock_reason;
     uint8_t          m_last_target = TARGET_UNDEFINED;
     PgBackend*       m_last_backend = nullptr;

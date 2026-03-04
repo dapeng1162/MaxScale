@@ -41,11 +41,34 @@ TokenParser::token_t TokenParser::next_token()
         case 's':
         case 'S':
             token = expect_token("SELECT", 6, TK_SELECT);
+            if (token == TK_UNKNOWN)
+            {
+                token = expect_token("SET", 3, TK_SET);
+            }
             break;
 
         case 'e':
         case 'E':
             token = expect_token("EXPLAIN_LAST_ROUTE", 18, TK_EXPLAIN_LAST_ROUTE);
+            if (token == TK_UNKNOWN)
+            {
+                token = expect_token("ENABLE_EXPLAIN_ROUTE", 20, TK_ENABLE_EXPLAIN_ROUTE);
+            }
+            break;
+
+        case 't':
+        case 'T':
+            token = expect_token("TRUE", 4, TK_TRUE);
+            break;
+
+        case 'f':
+        case 'F':
+            token = expect_token("FALSE", 5, TK_FALSE);
+            break;
+
+        case '=':
+            ++m_pI;
+            token = TK_EQUAL;
             break;
 
         default:
@@ -70,6 +93,52 @@ bool TokenParser::match_select_explain_last_route()
     }
 
     // After second token, only whitespace or semicolon allowed
+    bypass_whitespace();
+    if (m_pI < m_pEnd && *m_pI == ';')
+    {
+        ++m_pI;
+        bypass_whitespace();
+    }
+
+    return m_pI >= m_pEnd;
+}
+
+bool TokenParser::match_set_enable_explain_route(bool& enabled)
+{
+    // First token must be TK_SET
+    if (next_token() != TK_SET)
+    {
+        return false;
+    }
+
+    // Second token must be TK_ENABLE_EXPLAIN_ROUTE
+    if (next_token() != TK_ENABLE_EXPLAIN_ROUTE)
+    {
+        return false;
+    }
+
+    // Third token must be TK_EQUAL
+    if (next_token() != TK_EQUAL)
+    {
+        return false;
+    }
+
+    // Fourth token must be TK_TRUE or TK_FALSE
+    token_t value_token = next_token();
+    if (value_token == TK_TRUE)
+    {
+        enabled = true;
+    }
+    else if (value_token == TK_FALSE)
+    {
+        enabled = false;
+    }
+    else
+    {
+        return false;
+    }
+
+    // After value token, only whitespace or semicolon allowed
     bypass_whitespace();
     if (m_pI < m_pEnd && *m_pI == ';')
     {
@@ -127,13 +196,23 @@ TokenParser::token_t TokenParser::expect_token(const char* zWord, int len, token
 // ExplainCtx implementation
 ExplainCtx::ExplainCtx(PgRWSplitSession* session, const GWBUF& packet)
     : m_session(session)
-    , m_local_query(std::string(pg::get_sql(packet)))
+    , m_enabled(session && session->is_explain_route_enabled())
 {
+    // If explain route is not enabled, skip all logging
+    if (!m_enabled)
+    {
+        return;
+    }
+
     // Clear previous decision log when starting a new query
     if (m_session)
     {
         m_session->m_decision_log.clear();
     }
+
+    // Store the query
+    m_local_query = std::string(pg::get_sql(packet));
+
     // Log the command being executed
     uint8_t cmd = packet.length() > 0 ? packet[0] : 0;
     log(mxb::cat("Command: ", pg::client_command_to_str(cmd)));
@@ -141,29 +220,37 @@ ExplainCtx::ExplainCtx(PgRWSplitSession* session, const GWBUF& packet)
 
 ExplainCtx::~ExplainCtx()
 {
-    if (m_session)
+    // If explain route is not enabled, skip all updates
+    if (!m_enabled || !m_session)
     {
-        // Transfer local log to session's decision log using move
-        m_session->m_decision_log = std::move(m_local_log);
+        return;
+    }
 
-        // Update session's tracking fields
-        if (!m_local_query.empty())
-        {
-            m_session->m_last_query = std::move(m_local_query);
-        }
-        if (m_local_target != TARGET_UNDEFINED)
-        {
-            m_session->m_last_target = m_local_target;
-        }
-        if (m_local_backend)
-        {
-            m_session->m_last_backend = m_local_backend;
-        }
+    // Transfer local log to session's decision log using move
+    m_session->m_decision_log = std::move(m_local_log);
+
+    // Update session's tracking fields
+    if (!m_local_query.empty())
+    {
+        m_session->m_last_query = std::move(m_local_query);
+    }
+    if (m_local_target != TARGET_UNDEFINED)
+    {
+        m_session->m_last_target = m_local_target;
+    }
+    if (m_local_backend)
+    {
+        m_session->m_last_backend = m_local_backend;
     }
 }
 
 void ExplainCtx::log(std::string decision)
 {
+    // If explain route is not enabled, skip logging
+    if (!m_enabled)
+    {
+        return;
+    }
     m_local_log.emplace_back(std::move(decision));
 }
 

@@ -41,6 +41,7 @@ cmake .build/ \
         -DCMAKE_INSTALL_RPATH=/workspaces/run/mxs/lib,
         -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON,
         -DCMAKE_EXPORT_COMPILE_COMMANDS=ON,
+        -DBUILD_TESTS=Y,
         -DWITH_SYSTEM_NODEJS=1
 
 # Build 

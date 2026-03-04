@@ -24,6 +24,20 @@
 namespace pgrwsplit
 {
 
+// Forward declarations
+class PgRWSplitSession;
+class ExplainCtx;
+
+/**
+ * Log handler interface for routing decisions
+ */
+class LogHandler
+{
+public:
+    virtual ~LogHandler() = default;
+    virtual void log(std::string message) = 0;
+};
+
 /**
  * Routing context passed through the rule chain
  */
@@ -39,14 +53,16 @@ struct RoutingContext
     bool autocommit = true;                 //< Is autocommit enabled?
     uint8_t target = TARGET_UNDEFINED;      //< Determined routing target
     bool final_decision = false;            //< If true, no further rules should be evaluated
-    std::vector<std::string> decision_log;  //< Log of routing decisions
+    LogHandler* log_handler = nullptr;      //< Log handler for routing decisions
 
-    RoutingContext(const GWBUF& b)
-        : buffer(b)
+    RoutingContext(const GWBUF& b, PgRWSplitSession* session, LogHandler* handler);
+
+    // Helper method to log a message
+    void log(std::string message)
     {
-        if (!b.empty())
+        if (log_handler)
         {
-            pg_command = b[0];
+            log_handler->log(std::move(message));
         }
     }
 };

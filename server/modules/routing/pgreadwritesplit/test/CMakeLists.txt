@@ -42,8 +42,19 @@ target_include_directories(test_backend_selection PRIVATE
     ${CMAKE_SOURCE_DIR}/server/modules/routing/pgreadwritesplit
 )
 
+# Token Parser tests
+add_executable(test_tokenparser test_tokenparser.cc
+    ../pgrwsplit_utils.cc
+)
+target_link_libraries(test_tokenparser maxscale-common postgresprotocol)
+target_include_directories(test_tokenparser PRIVATE
+    ${CMAKE_SOURCE_DIR}/server/modules/protocol/Postgres
+    ${CMAKE_SOURCE_DIR}/server/modules/routing/pgreadwritesplit
+)
+
 # Add tests to CTest
 add_test(NAME pgreadwritesplit_rules COMMAND test_pgrwsplit_rules)
 add_test(NAME pgqueryclassifier COMMAND test_pgqueryclassifier)
 add_test(NAME pgtrxtracker COMMAND test_pgtrxtracker)
 add_test(NAME backend_selection COMMAND test_backend_selection)
+add_test(NAME tokenparser COMMAND test_tokenparser)

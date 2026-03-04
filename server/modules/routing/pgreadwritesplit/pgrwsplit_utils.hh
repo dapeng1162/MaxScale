@@ -12,6 +12,8 @@
  */
 #pragma once
 
+#include "pgrwsplit_rules.hh"
+
 #include <string>
 #include <string_view>
 #include <vector>
@@ -38,13 +40,26 @@ public:
         TK_UNKNOWN = -2,
         TK_EOF = -1,
         TK_SELECT,
-        TK_EXPLAIN_LAST_ROUTE
+        TK_EXPLAIN_LAST_ROUTE,
+        TK_SET,
+        TK_ENABLE_EXPLAIN_ROUTE,
+        TK_TRUE,
+        TK_FALSE,
+        TK_EQUAL
     };
 
     explicit TokenParser(std::string_view sql);
 
     token_t next_token();
     bool match_select_explain_last_route();
+
+    /**
+     * Match "set enable_explain_route = true/false" pattern
+     *
+     * @param enabled Output parameter, set to true if "= true", false if "= false"
+     * @return true if the pattern matches, false otherwise
+     */
+    bool match_set_enable_explain_route(bool& enabled);
 
 private:
     static char toupper(char c);
@@ -61,15 +76,16 @@ private:
  *
  * This class collects decision logs during query routing and automatically
  * transfers them to the session's decision log when the routing completes.
+ * Implements LogHandler interface for integration with RuleChain.
  */
-class ExplainCtx
+class ExplainCtx : public LogHandler
 {
 public:
     ExplainCtx(PgRWSplitSession* session, const GWBUF& packet);
     ~ExplainCtx();
 
-    // Log a routing decision (takes ownership of the string)
-    void log(std::string decision);
+    // Log a routing decision (implements LogHandler interface)
+    void log(std::string decision) override;
 
     // Set the query being executed
     void set_query(std::string query);
@@ -82,6 +98,7 @@ public:
 
 private:
     PgRWSplitSession* m_session;
+    bool m_enabled = false;  // Whether explain route is enabled for this session
     std::vector<std::string> m_local_log;
     std::string m_local_query;
     uint8_t m_local_target = 0x00;  // TARGET_UNDEFINED

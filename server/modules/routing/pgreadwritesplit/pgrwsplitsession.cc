@@ -201,29 +201,14 @@ void PgRWSplitSession::endpointConnReleased(mxs::Endpoint* down)
 
 uint8_t PgRWSplitSession::determine_route_target(const GWBUF& buffer, ExplainCtx& ctx)
 {
-    // Build routing context
-    RoutingContext routing_ctx(buffer);
-    routing_ctx.query_type = m_query_classifier.classify(buffer);
-    routing_ctx.trx_open = m_trx_tracker.is_trx_open();
-    routing_ctx.trx_read_only = m_trx_tracker.is_trx_read_only();
-    routing_ctx.locked_to_master = is_locked_to_master();
-    routing_ctx.has_tmp_tables = m_has_tmp_tables;
-    routing_ctx.autocommit = m_trx_tracker.is_autocommit();
+    // Build routing context (initializes all fields from session state and logs initial context via ctx)
+    RoutingContext routing_ctx(buffer, this, &ctx);
 
-    // Log query classification
-    ctx.log(std::move(mxb::cat("Query type: ", query_type_to_string(routing_ctx.query_type))));
-
-    // Log routing context
-    ctx.log(std::move(mxb::cat("Transaction open: ", routing_ctx.trx_open ? "yes" : "no")));
-    ctx.log(std::move(mxb::cat("Transaction read-only: ", routing_ctx.trx_read_only ? "yes" : "no")));
-    ctx.log(std::move(mxb::cat("Locked to master: ", routing_ctx.locked_to_master ? "yes" : "no")));
-    ctx.log(std::move(mxb::cat("Has temp tables: ", routing_ctx.has_tmp_tables ? "yes" : "no")));
-    ctx.log(std::move(mxb::cat("Autocommit: ", routing_ctx.autocommit ? "yes" : "no")));
-
-    // Execute rule chain
+    // Execute rule chain (rules will log decisions via ctx)
     RuleChain chain;
     chain.apply(routing_ctx);
 
+    // Log final target
     ctx.log(std::move(mxb::cat("Target: ", target_to_string(routing_ctx.target))));
 
     return routing_ctx.target;
@@ -492,6 +477,22 @@ bool PgRWSplitSession::is_explain_last_route(std::string_view sql)
     return parser.match_select_explain_last_route();
 }
 
+bool PgRWSplitSession::is_set_enable_explain_route(std::string_view sql, bool& enabled)
+{
+    // Token-based parser for "set enable_explain_route = true/false"
+    // Uses first-character quick rejection following SetParser pattern
+
+    // Quick rejection: minimum length is "set enable_explain_route = true" = 3 + 1 + 20 + 1 + 1 + 4 = 30
+    if (sql.length() < 30)
+    {
+        return false;
+    }
+
+    // Use TokenParser to match the pattern
+    TokenParser parser(sql);
+    return parser.match_set_enable_explain_route(enabled);
+}
+
 bool PgRWSplitSession::handle_explain_last_route(const GWBUF& packet)
 {
     // Check command type
@@ -501,9 +502,31 @@ bool PgRWSplitSession::handle_explain_last_route(const GWBUF& packet)
     }
 
     std::string_view sql = get_sql(packet);
-    if (sql.empty() || !is_explain_last_route(sql))
+    if (sql.empty())
     {
         return false;
+    }
+
+    // First check if this is a set enable_explain_route command
+    bool enabled = false;
+    if (is_set_enable_explain_route(sql, enabled))
+    {
+        set_explain_route_enabled(enabled);
+        send_set_command_response("SET");
+        return true;
+    }
+
+    // Check if this is a select explain_last_route query
+    if (!is_explain_last_route(sql))
+    {
+        return false;
+    }
+
+    // If explain route is not enabled, return empty JSON
+    if (!is_explain_route_enabled())
+    {
+        send_explain_last_route_response("{}");
+        return true;
     }
 
     // Get JSON immediately - do NOT clear decision log, we want to show previous query's decisions
@@ -628,6 +651,49 @@ void PgRWSplitSession::send_explain_last_route_response(std::string json_data)
             // Call through the upstream component (filter chain -> client connection)
             // This is the proper way to send a response back to the client
             RouterSession::clientReply(std::move(response), route, reply);
+        },
+        mxb::Worker::EXECUTE_QUEUED);
+}
+
+void PgRWSplitSession::send_set_command_response(const char* command_tag)
+{
+    // Schedule a callback to send the response via the event loop
+    auto* worker = mxs::RoutingWorker::get_current();
+    worker->execute(
+        [this, command_tag = std::string(command_tag)]() {
+            MXB_INFO("Sending SET command response asynchronously");
+
+            // Build PostgreSQL response packet sequence for SET command:
+            // 1. CommandComplete 'C'
+            // 2. ReadyForQuery 'Z'
+
+            // CommandComplete body: string tag + null
+            size_t cmd_complete_body_size = command_tag.length() + 1;
+            size_t cmd_complete_len_value = 4 + cmd_complete_body_size;
+
+            // ReadyForQuery body: 1 byte status
+            size_t rfq_len_value = 4 + 1;
+
+            // Total size
+            size_t total_size = (1 + cmd_complete_len_value) + (1 + rfq_len_value);
+
+            GWBUF buf(total_size);
+            uint8_t* ptr = buf.data();
+
+            // 1. CommandComplete 'C'
+            *ptr++ = pg::COMMAND_COMPLETE;
+            ptr += pg::set_uint32(ptr, cmd_complete_len_value);
+            ptr += pg::set_string(ptr, command_tag);
+
+            // 2. ReadyForQuery 'Z' - status 'I' (Idle)
+            *ptr++ = pg::READY_FOR_QUERY;
+            ptr += pg::set_uint32(ptr, rfq_len_value);
+            *ptr++ = 'I';
+
+            mxs::ReplyRoute route;
+            mxs::Reply reply;
+            reply.set_reply_state(mxs::ReplyState::DONE);
+            RouterSession::clientReply(std::move(buf), route, reply);
         },
         mxb::Worker::EXECUTE_QUEUED);
 }
