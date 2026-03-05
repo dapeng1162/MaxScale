@@ -359,11 +359,12 @@ make -j8 pgreadwritesplit
 
 # Step 2: 部署模块到测试目录（快速复制方式）
 cp server/modules/routing/pgreadwritesplit/libpgreadwritesplit.so* /workspaces/run/mxs/lib/
+# 如果当前修改涉及多个模块，或者core模块，那么用make install的方式部署
 
 # Step 3: 重启 MaxScale
 pkill maxscale 2>/dev/null; sleep 2
 cd /workspaces/run/mxs
-nohup ./bin/maxscale -f conf/pg.conf --nodaemon > /tmp/maxscale.log 2>&1 &
+./bin/maxscale -f conf/pg.conf > /tmp/maxscale.log 2>&1 &
 sleep 3
 
 # Step 4: 验证 MaxScale 启动
