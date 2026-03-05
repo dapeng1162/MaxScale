@@ -348,17 +348,6 @@ cd /workspaces/maxscale/.build/system-test
 ```
 
 #### 测试结果说明
-
-| 测试项 | 说明 |
-|--------|------|
-| Test 1 | 验证 MaxScale 启动正常 |
-| Test 2 | 验证读请求路由到从库 (`pg_is_in_recovery() = 't'`) |
-| Test 3 | 验证写请求路由到主库 |
-| Test 4 | 验证主从复制同步 |
-| Test 5 | 验证多行数据读取 |
-| Test 6 | 验证事务处理 |
-| Test 7 | 清理测试表 |
-
 > **注意**: 每次修改 `pgreadwritesplit` 模块代码后，**必须**运行 `pg_rwsplit_basic` 集成测试进行验证。
 
 #### 其他 PostgreSQL 集成测试
