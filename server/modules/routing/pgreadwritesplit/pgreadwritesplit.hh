@@ -60,6 +60,37 @@ inline bool target_is_all(uint8_t target)
     return target & TARGET_ALL;
 }
 
+// Convert target to string representation, handling combined flags
+inline std::string target_to_str(uint8_t target)
+{
+    if (target == TARGET_UNDEFINED)
+    {
+        return "UNDEFINED";
+    }
+
+    std::string result;
+    bool first = true;
+
+    if (target & TARGET_MASTER)
+    {
+        result += "MASTER";
+        first = false;
+    }
+    if (target & TARGET_SLAVE)
+    {
+        if (!first) result += "|";
+        result += "SLAVE";
+        first = false;
+    }
+    if (target & TARGET_ALL)
+    {
+        if (!first) result += "|";
+        result += "ALL";
+    }
+
+    return result.empty() ? "UNKNOWN" : result;
+}
+
 /**
  * Exception class for pgreadwritesplit session errors
  */

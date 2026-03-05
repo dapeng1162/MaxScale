@@ -66,36 +66,58 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
     // ExplainCtx constructor will derive query/cmd from packet, clear decision log
     ExplainCtx ctx(this, packet);
 
+    // Determine routing target (logs decisions internally)
+    // Returns RoutingContext containing all routing decision info
+    auto routing_ctx = resolve_route(packet, ctx);
+    uint8_t target = routing_ctx->target;
+    PgBackend* backend = nullptr;
+
     // Handle simple query
     if (cmd == pg::QUERY)
     {
-        // Determine routing target (logs decisions internally)
-        uint8_t target = resolve_route(packet, ctx);
-
-        // Select backend
-        PgBackend* backend = select_backend(target, ctx);
+        // Select backend based on routing target
+        backend = select_backend(target, ctx);
         if (!backend)
         {
             MXB_ERROR("No backend available for target type %s", target_to_string(target));
             return false;
         }
-
-        return route_to_backend(std::move(packet), backend);
     }
-
-    // For all other commands (including Extended Query Protocol commands),
-    // route to master for safety.
-    // Extended Query Protocol (Parse/Bind/Execute/Sync/Close/Describe) is not
-    // fully supported yet and will be routed to master.
-    // TODO: Add full Extended Query Protocol support with proper routing logic.
-    if (!m_current_master)
+    else
     {
-        std::string errmsg = get_master_routing_failure(false, nullptr, nullptr);
-        MXB_ERROR("%s", errmsg.c_str());
-        return false;
+        // For all other commands (including Extended Query Protocol commands),
+        // route to master for safety.
+        // Extended Query Protocol (Parse/Bind/Execute/Sync/Close/Describe) is not
+        // fully supported yet and will be routed to master.
+        // TODO: Add full Extended Query Protocol support with proper routing logic.
+        if (!m_current_master)
+        {
+            std::string errmsg = get_master_routing_failure(false, nullptr, nullptr);
+            MXB_ERROR("%s", errmsg.c_str());
+            return false;
+        }
+        backend = m_current_master;
+    }
+    
+    // Log query info - only compute when info logging is enabled
+    if (mxb_log_should_log(LOG_INFO))
+    {
+        std::string_view sql_view = pg::get_sql(packet);
+        size_t sql_len = sql_view.length();
+        std::string sql_str = sql_len == 0 ? "<empty>"
+            : std::string(sql_view.substr(0, std::min(sql_len, size_t(1024))));
+        MXB_INFO("Routing cmd:%s, len:%zu, trx:%s, target:%s to node:%s, sql[%s]",
+                    pg::client_command_to_str(cmd),
+                    sql_len,
+                    routing_ctx ? (routing_ctx->trx_open
+                        ? (routing_ctx->trx_read_only ? "readonly" : "active")
+                        : "not_active") : "unknown",
+                    target_to_str(target).c_str(),
+                    backend->name(),
+                    sql_str.c_str());
     }
 
-    return route_to_backend(std::move(packet), m_current_master);
+    return route_to_backend(std::move(packet), backend);
 }
 
 bool PgRWSplitSession::clientReply(GWBUF&& packet,
@@ -181,25 +203,24 @@ void PgRWSplitSession::endpointConnReleased(mxs::Endpoint* down)
     }
 }
 
-uint8_t PgRWSplitSession::resolve_route(const GWBUF& buffer, ExplainCtx& ctx)
+std::unique_ptr<RoutingContext> PgRWSplitSession::resolve_route(const GWBUF& buffer, ExplainCtx& ctx)
 {
-    uint8_t target = TARGET_UNDEFINED;
+    std::unique_ptr<RoutingContext> routing_ctx;
     uint8_t cmd = buffer.empty() ? 0 : buffer[0];
-
+    routing_ctx = std::make_unique<RoutingContext>(buffer, this, &ctx, parser());
     // Only handle simple query commands
     if (cmd == pg::QUERY)
     {
         // Build routing context for simple queries
-        RoutingContext routing_ctx(buffer, this, &ctx, parser());
+       
         RuleChain chain;
-        chain.apply(routing_ctx);
-        target = routing_ctx.target;
+        chain.apply(*routing_ctx);
     }
 
     // Update statistics based on logical routing target
-    update_statistics(target);
+    update_statistics(routing_ctx ? routing_ctx->target : static_cast<uint8_t>(TARGET_UNDEFINED));
 
-    return target;
+    return routing_ctx;
 }
 
 

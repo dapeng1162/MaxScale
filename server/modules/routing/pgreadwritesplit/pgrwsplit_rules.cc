@@ -64,13 +64,6 @@ RoutingContext::RoutingContext(const GWBUF& b, PgRWSplitSession* session, LogHan
         autocommit = session->trx_tracker().is_autocommit();
     }
 
-    // Log initial routing context
-    log("Query type: " + std::string(local_query_type_to_string(query_type)));
-    log("Transaction open: " + std::string(trx_open ? "yes" : "no"));
-    log("Transaction read-only: " + std::string(trx_read_only ? "yes" : "no"));
-    log("Locked to master: " + std::string(locked_to_master ? "yes" : "no"));
-    log("Has temp tables: " + std::string(has_tmp_tables ? "yes" : "no"));
-    log("Autocommit: " + std::string(autocommit ? "yes" : "no"));
 }
 
 // LockToMasterRule implementation

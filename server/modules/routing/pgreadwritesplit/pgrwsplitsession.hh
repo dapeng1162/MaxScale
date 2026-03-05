@@ -140,7 +140,7 @@ private:
     friend class ExplainCtx;
 
     // Routing methods
-    uint8_t resolve_route(const GWBUF& buffer, ExplainCtx& ctx);
+    std::unique_ptr<RoutingContext> resolve_route(const GWBUF& buffer, ExplainCtx& ctx);
     PgBackend* select_backend(uint8_t target, ExplainCtx& ctx);
     PgBackend* select_master();
     PgBackend* select_slave();
