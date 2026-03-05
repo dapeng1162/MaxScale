@@ -46,7 +46,7 @@ target_include_directories(test_backend_selection PRIVATE
 add_executable(test_tokenparser test_tokenparser.cc
     ../pgrwsplit_utils.cc
 )
-target_link_libraries(test_tokenparser maxscale-common postgresprotocol)
+target_link_libraries(test_tokenparser maxscale-common postgresprotocol pgreadwritesplit)
 target_include_directories(test_tokenparser PRIVATE
     ${CMAKE_SOURCE_DIR}/server/modules/protocol/Postgres
     ${CMAKE_SOURCE_DIR}/server/modules/routing/pgreadwritesplit

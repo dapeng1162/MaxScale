@@ -13,3 +13,10 @@
 4. 这个脚手架可以调用maxscale 的api
 5. 参考当system-test中使用TestConnections，思考哪些case 在postgresql读写分离也需要测试，列出来，在反思PGTestConnections是否支持
 6. 实现PGTestConnections后在实现一个简单的范例，比如做一些简单的读写分离测试验证在master_accpet_read=false的情况下读请求最终到了只读，写到了主库
+
+
+
+针对server/modules/routing/pgreadwritesplit，准备暂时先不支持extended query protocol ，去掉相关的实现， 不限于PreparedStatementContext， ExtendedQueryState等；开发完成后要进行相应的单元测试server/modules/routing/pgreadwritesplit/test；和集成测试system-test/ 下pg_开头的；
+
+
+总结前面这个任务的单测和集成测试经验， 优化后续单测集成测试流程，要求：1. 需要更简洁和标准；2. 提升性能，比如make -j8（提高并行度） 3. 集成测试相关lib的安装考虑使用make install的方式（更加标准，不确定这种方式是否ok或者高效，如果不是责仍用老方法） 4. 优化后，先验证一遍然后更新AGENT.md

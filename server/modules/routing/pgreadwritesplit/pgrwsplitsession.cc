@@ -310,10 +310,3 @@ void PgRWSplitSession::update_statistics(uint8_t target)
     mxb::atomic::add(&m_router->stats().n_queries, 1, mxb::atomic::RELAXED);
 }
 
-
-void PgRWSplitSession::send_response(GWBUF&& buffer, const mxs::ReplyRoute& route, const mxs::Reply& reply)
-{
-    RouterSession::clientReply(std::move(buffer), route, reply);
-}
-
-

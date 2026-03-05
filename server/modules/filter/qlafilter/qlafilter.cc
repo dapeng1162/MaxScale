@@ -747,7 +747,7 @@ string QlaFilterSession::generate_log_entry(uint64_t data_flags, const Query& q,
     if (data_flags & QlaInstance::LOG_DATA_REPLY_TIME)
     {
         auto secs = mxb::to_secs(q.first_response_time - q.begin_time);
-        output << curr_sep << int(m_log->settings().duration_multiplier * secs + 0.5);
+        output << curr_sep << int(static_cast<int>(m_log->settings().duration_multiplier) * secs + 0.5);
         curr_sep = real_sep;
     }
     if (data_flags & QlaInstance::LOG_DATA_QUERY)
@@ -777,7 +777,7 @@ string QlaFilterSession::generate_log_entry(uint64_t data_flags, const Query& q,
     if (data_flags & QlaInstance::LOG_DATA_TOTAL_REPLY_TIME)
     {
         auto secs = mxb::to_secs(q.last_response_time - q.begin_time);
-        output << curr_sep << int(m_log->settings().duration_multiplier * secs + 0.5);
+        output << curr_sep << int(static_cast<int>(m_log->settings().duration_multiplier) * secs + 0.5);
         curr_sep = real_sep;
     }
     if (data_flags & QlaInstance::LOG_DATA_NUM_ROWS)
@@ -813,7 +813,7 @@ string QlaFilterSession::generate_log_entry(uint64_t data_flags, const Query& q,
         if (q.qc_type_mask & mxs::sql::TYPE_COMMIT)
         {
             auto secs = mxb::to_secs(q.last_response_time - q.trx_begin_time);
-            output << int(m_log->settings().duration_multiplier * secs + 0.5);
+            output << int(static_cast<int>(m_log->settings().duration_multiplier) * secs + 0.5);
         }
         curr_sep = real_sep;
     }

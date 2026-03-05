@@ -48,8 +48,8 @@ int bind_by_column(MYSQL* mysql)
     const char* surnames[] = {"Widenius", "Axmark", "N.N."};
     unsigned long surnames_length[] = {8, 6, 4};
     const char* forenames[] = {"Monty", "David", "will be replaced by default value"};
-    char forename_ind[] = {STMT_INDICATOR_NTS, STMT_INDICATOR_NTS, STMT_INDICATOR_DEFAULT};
-    char id_ind[] = {STMT_INDICATOR_NULL, STMT_INDICATOR_NULL, STMT_INDICATOR_NULL};
+    char forename_ind[] = {static_cast<char>(STMT_INDICATOR_NTS), static_cast<char>(STMT_INDICATOR_NTS), static_cast<char>(STMT_INDICATOR_DEFAULT)};
+    char id_ind[] = {static_cast<char>(STMT_INDICATOR_NULL), static_cast<char>(STMT_INDICATOR_NULL), static_cast<char>(STMT_INDICATOR_NULL)};
     unsigned int array_size = 3;
 
     if (mysql_query(mysql, "DROP TABLE IF EXISTS test.bulk_example1"))
@@ -148,9 +148,9 @@ int bind_by_row(MYSQL* mysql)
 
     struct st_data data[] =
     {
-        {0, STMT_INDICATOR_NULL, "Monty",   STMT_INDICATOR_NTS,     "Widenius", STMT_INDICATOR_NTS},
-        {0, STMT_INDICATOR_NULL, "David",   STMT_INDICATOR_NTS,     "Axmark",   STMT_INDICATOR_NTS},
-        {0, STMT_INDICATOR_NULL, "default", STMT_INDICATOR_DEFAULT, "N.N.",     STMT_INDICATOR_NTS},
+        {0, static_cast<char>(STMT_INDICATOR_NULL), "Monty",   static_cast<char>(STMT_INDICATOR_NTS),     "Widenius", static_cast<char>(STMT_INDICATOR_NTS)},
+        {0, static_cast<char>(STMT_INDICATOR_NULL), "David",   static_cast<char>(STMT_INDICATOR_NTS),     "Axmark",   static_cast<char>(STMT_INDICATOR_NTS)},
+        {0, static_cast<char>(STMT_INDICATOR_NULL), "default", static_cast<char>(STMT_INDICATOR_DEFAULT), "N.N.",     static_cast<char>(STMT_INDICATOR_NTS)},
     };
 
     unsigned int array_size = 3;

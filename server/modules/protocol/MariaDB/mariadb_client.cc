@@ -3191,7 +3191,7 @@ void MariaDBClientConnection::kill_complete(const std::function<void()>& cb, Loc
 {
     // This needs to be executed once we return from the clientReply or the handleError callback of the
     // LocalClient.
-    auto fn = [=]() {
+    auto fn = [=, this]() {
         MXS_SESSION::Scope scope(m_session);
 
         auto it = std::remove_if(m_local_clients.begin(), m_local_clients.end(), [&](const auto& c) {

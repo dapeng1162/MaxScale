@@ -124,7 +124,10 @@ public:
     }
 
     // Send response to client (public wrapper for clientReply)
-    void send_response(GWBUF&& buffer, const mxs::ReplyRoute& route, const mxs::Reply& reply);
+    inline void send_response(GWBUF&& buffer, const mxs::ReplyRoute& route, const mxs::Reply& reply)
+    {
+        RouterSession::clientReply(std::move(buffer), route, reply);
+    }
 
     // Lock session to master
     void lock_to_master(std::string_view reason);
