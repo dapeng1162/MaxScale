@@ -131,13 +131,7 @@ bool PgRWSplitSession::clientReply(GWBUF&& packet,
         return RouterSession::clientReply(std::move(packet), down, reply);
     }
 
-    // Check for ReadyForQuery to update transaction state
-    if (!packet.empty() && packet[0] == pg::READY_FOR_QUERY)
-    {
-        handle_ready_for_query(packet);
-    }
-
-    // Update transaction tracker from reply
+    // Update transaction tracker from reply variable set by postgres protocol module
     update_trx_state_from_response(reply);
 
     return RouterSession::clientReply(std::move(packet), down, reply);
@@ -266,25 +260,17 @@ bool PgRWSplitSession::route_to_backend(GWBUF&& buffer, PgBackend* backend)
 
 
 
-void PgRWSplitSession::handle_ready_for_query(const GWBUF& buffer)
-{
-    // Parse ReadyForQuery message to get transaction state
-    // Format: 'Z' (1 byte) + length (4 bytes) + status (1 byte)
-    if (buffer.length() >= 6)
-    {
-        char status = buffer[5];
-        m_trx_tracker.update_from_ready_for_query(status);
-    }
-}
-
 void PgRWSplitSession::update_trx_state_from_response(const mxs::Reply& reply)
 {
-    // Read transaction state from reply variable set by postgres protocol module
-    // The variable is set when ReadyForQuery message is received
-    if (auto trx_state = reply.get_variable("trx_state"); !trx_state.empty())
+    // Read transaction state from reply using efficient char field.
+    // This is PostgreSQL specific - MySQL uses server_status() with SERVER_STATUS_IN_TRANS flag instead.
+    // PostgreSQL ReadyForQuery status:
+    //   - 'I' = Idle (not in a transaction)
+    //   - 'T' = In a transaction block
+    //   - 'E' = In a failed transaction block
+    if (char state = reply.trx_state(); state != 0)
     {
-        // 'I' = Idle (not in a transaction), 'T' = In a transaction block, 'E' = In a failed transaction
-        m_trx_tracker.update_from_ready_for_query(trx_state[0]);
+        m_trx_tracker.update_from_ready_for_query(state);
     }
 }
 

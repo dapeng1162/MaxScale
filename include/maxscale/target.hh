@@ -730,6 +730,24 @@ public:
     std::string_view get_variable(std::string_view name) const;
 
     /**
+     * Get the transaction state character.
+     *
+     * @note This is primarily used by PostgreSQL protocol.
+     *       MySQL/MariaDB uses server_status() with SERVER_STATUS_IN_TRANS flag instead.
+     *
+     * PostgreSQL ReadyForQuery status:
+     *   - 'I' = Idle (not in a transaction)
+     *   - 'T' = In a transaction block
+     *   - 'E' = In a failed transaction block
+     *
+     * MySQL/MariaDB: This returns 0 (unset) as MySQL uses server_status() bits.
+     * Protocol modules should use server_status() for MySQL compatibility.
+     *
+     * @return The transaction state character, or 0 if not set/unknown
+     */
+    char trx_state() const;
+
+    /**
      * Get rows returned in the result
      *
      * The rows can contain binary data and are not null-terminated. The values are valid for the duration of
@@ -773,6 +791,21 @@ public:
 
     void set_server_status(uint16_t status);
 
+    /**
+     * Set the transaction state character.
+     *
+     * @note This is primarily used by PostgreSQL protocol.
+     *       MySQL/MariaDB uses set_server_status() with SERVER_STATUS_IN_TRANS flag instead.
+     *
+     * PostgreSQL: Set to 'I' (Idle), 'T' (In transaction), or 'E' (Failed transaction)
+     *             from ReadyForQuery message.
+     *
+     * MySQL/MariaDB: Do not use this method. Use set_server_status() instead.
+     *
+     * @param state The transaction state character ('I', 'T', 'E', or 0 for unset)
+     */
+    void set_trx_state(char state);
+
     void add_row_data(std::vector<std::string_view> row);
 
     void clear_row_data();
@@ -800,6 +833,8 @@ private:
     uint16_t              m_param_count {0};
     uint16_t              m_num_warnings {0};
     uint32_t              m_server_status {NO_SERVER_STATUS};
+    char                  m_trx_state {0};      /**< Transaction state: 'I'=Idle, 'T'=In trans, 'E'=Failed. 
+                                                      NOTE: PostgreSQL specific. MySQL uses server_status. */
     bool                  m_is_ok {false};
     bool                  m_multiresult {false};
     std::vector<uint64_t> m_field_counts;
@@ -942,6 +977,11 @@ inline uint32_t Reply::server_status() const
     return m_server_status;
 }
 
+inline char Reply::trx_state() const
+{
+    return m_trx_state;
+}
+
 inline uint64_t Reply::size() const
 {
     return m_size;
@@ -1040,6 +1080,11 @@ inline void Reply::set_num_warnings(uint16_t warnings)
 inline void Reply::set_server_status(uint16_t status)
 {
     m_server_status = status;
+}
+
+inline void Reply::set_trx_state(char state)
+{
+    m_trx_state = state;
 }
 
 inline void Reply::add_row_data(std::vector<std::string_view> row)

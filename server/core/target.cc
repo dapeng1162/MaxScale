@@ -371,6 +371,7 @@ void Reply::clear()
     m_generated_id = 0;
     m_param_count = 0;
     m_server_status = NO_SERVER_STATUS;
+    m_trx_state = 0;    // Reset transaction state
     m_is_ok = false;
     m_multiresult = false;
     m_field_counts.clear();

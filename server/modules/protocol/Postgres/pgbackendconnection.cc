@@ -779,8 +779,9 @@ GWBUF PgBackendConnection::process_packets(GWBUF& buffer)
 
         case pg::READY_FOR_QUERY:
             mxb_assert(len == 5);
-            m_reply.set_variable(pg::TRX_STATE_VARIABLE,
-                                 std::string_view {reinterpret_cast<const char*>(it + pg::HEADER_LEN), 1});
+            // Set transaction state directly using efficient char field
+            // 'I' = Idle, 'T' = In transaction, 'E' = Failed transaction
+            m_reply.set_trx_state(static_cast<char>(it[pg::HEADER_LEN]));
 
             // Result complete, the next result will be delivered in a separate clientReply call.
             m_reply.set_reply_state(mxs::ReplyState::DONE);

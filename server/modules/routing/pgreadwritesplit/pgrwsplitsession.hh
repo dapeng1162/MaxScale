@@ -149,7 +149,6 @@ private:
 
 
     // Response handling
-    void handle_ready_for_query(const GWBUF& buffer);
     void update_trx_state_from_response(const mxs::Reply& reply);
 
     // Backend management
