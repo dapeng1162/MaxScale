@@ -83,24 +83,7 @@ public:
      */
     mxs::Parser::TableNames get_table_names(const GWBUF& buffer) const;
 
-    /**
-     * Track prepared statement
-     */
-    void track_prepared_statement(const std::string& name, const GWBUF& stmt);
-
-    /**
-     * Get the SQL from a prepared statement
-     */
-    const GWBUF* get_prepared_statement(const std::string& name) const;
-
-    /**
-     * Remove a prepared statement from tracking
-     */
-    void remove_prepared_statement(const std::string& name);
-
 private:
-    // Prepared statement tracking - mutable because classify() is const
-    mutable std::map<std::string, GWBUF> m_prepared_stmts;
 };
 
 /**

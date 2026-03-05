@@ -379,47 +379,7 @@ void test_classifier_classify_empty_buffer()
     TEST(type == PgQueryClassifier::TYPE_UNKNOWN);
 }
 
-void test_classifier_classify_bind_command()
-{
-    printf("Testing PgQueryClassifier::classify() with BIND command...\n");
 
-    PgQueryClassifier classifier;
-
-    // Create a buffer with BIND command ('B')
-    uint8_t data = 'B';
-    GWBUF buf(&data, 1);
-
-    uint32_t type = classifier.classify(buf);
-    TEST(type == PgQueryClassifier::TYPE_UNKNOWN);
-}
-
-void test_classifier_classify_execute_command()
-{
-    printf("Testing PgQueryClassifier::classify() with EXECUTE command...\n");
-
-    PgQueryClassifier classifier;
-
-    // Create a buffer with EXECUTE command ('E')
-    uint8_t data = 'E';
-    GWBUF buf(&data, 1);
-
-    uint32_t type = classifier.classify(buf);
-    TEST(type == PgQueryClassifier::TYPE_READ);
-}
-
-void test_classifier_classify_sync_command()
-{
-    printf("Testing PgQueryClassifier::classify() with SYNC command...\n");
-
-    PgQueryClassifier classifier;
-
-    // Create a buffer with SYNC command ('S')
-    uint8_t data = 'S';
-    GWBUF buf(&data, 1);
-
-    uint32_t type = classifier.classify(buf);
-    TEST(type == PgQueryClassifier::TYPE_UNKNOWN);
-}
 
 } // namespace
 
@@ -469,9 +429,6 @@ int main(int argc, char** argv)
     // Classifier method tests
     test_classifier_is_read_query();
     test_classifier_classify_empty_buffer();
-    test_classifier_classify_bind_command();
-    test_classifier_classify_execute_command();
-    test_classifier_classify_sync_command();
 
     printf("\n=== Test Summary ===\n");
     if (fails == 0)

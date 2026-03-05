@@ -31,7 +31,7 @@ cmake .build/ \
         -DMAXSCALE_CONFDIR=/workspaces/run/mxs/conf,
         -DDEFAULT_MODULE_CONFIGDIR=/workspaces/run/mxs/conf,
         -DDEFAULT_LOGDIR=/workspaces/run/mxs/log,
-        -DMAXSCALE_LIBDIR:q=/workspaces/run/mxs/lib,
+        -DMAXSCALE_LIBDIR=/workspaces/run/mxs/lib,
         -DDEFAULT_DATADIR=/workspaces/run/mxs/lib,
         -DDEFAULT_LANGDIR=/workspaces/run/mxs/lib,
         -DMAXSCALE_VARDIR=/workspaces/run/mxs/var,

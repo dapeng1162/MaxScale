@@ -38,8 +38,9 @@ uint32_t PgQueryClassifier::classify(const GWBUF& buffer) const
 
     uint8_t cmd = buffer[0];
 
-    // For simple queries, use the parser
-    if (cmd == pg::QUERY || cmd == pg::PARSE)
+    // Only classify simple queries (Q command)
+    // Extended query protocol commands (Parse/Bind/Execute/Sync) are not classified here
+    if (cmd == pg::QUERY)
     {
         // Get SQL from buffer
         std::string_view sql = pg::get_sql(buffer);
@@ -48,26 +49,11 @@ uint32_t PgQueryClassifier::classify(const GWBUF& buffer) const
             return type_mask;
         }
 
-        // Get the parser from the session and classify
-        // For now, we'll check common patterns if parser is not available
+        // Classify based on SQL content
         type_mask = classify_sql(sql);
     }
-    else if (cmd == pg::BIND)
-    {
-        // Bind doesn't change state, just binds parameters
-        type_mask = TYPE_UNKNOWN;
-    }
-    else if (cmd == pg::EXECUTE)
-    {
-        // Execute - depends on what was parsed/bound
-        // For now, mark as read to be safe
-        type_mask = TYPE_READ;
-    }
-    else if (cmd == pg::SYNC)
-    {
-        // Sync is a transaction boundary marker
-        type_mask = TYPE_UNKNOWN;
-    }
+    // For all other commands (including extended query protocol), return TYPE_UNKNOWN
+    // The router will handle routing for these commands
 
     return type_mask;
 }
@@ -98,26 +84,7 @@ mxs::Parser::TableNames PgQueryClassifier::get_table_names(const GWBUF& buffer) 
     return mxs::Parser::TableNames{};
 }
 
-void PgQueryClassifier::track_prepared_statement(const std::string& name, const GWBUF& stmt)
-{
-    // GWBUF is not copyable - for now, just track the name
-    // In a full implementation, we'd store the SQL string
-}
 
-const GWBUF* PgQueryClassifier::get_prepared_statement(const std::string& name) const
-{
-    auto it = m_prepared_stmts.find(name);
-    if (it != m_prepared_stmts.end())
-    {
-        return &it->second;
-    }
-    return nullptr;
-}
-
-void PgQueryClassifier::remove_prepared_statement(const std::string& name)
-{
-    m_prepared_stmts.erase(name);
-}
 
 // Simple SQL classification based on keywords
 uint32_t pgrwsplit::classify_sql(std::string_view sql)

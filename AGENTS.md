@@ -121,22 +121,52 @@ Client ──▶ Protocol ──▶ Filter1 ──▶ Filter2 ──▶ ... ─�
 ## 4. 构建指南
 
 ### 4.1 构建步骤
+cmake .build/ \
+    -DCMAKE_INSTALL_PREFIX=/workspaces/run/mxs/,
+        -DCMAKE_INSTALL_SYSCONFDIR=/workspaces/run/mxs/,
+        -DBUILD_BINLOG=0,
+        -DBUILD_CDC=0,
+        -DBUILDGSSAPI=0,
+        -DBUILD_KAFKACDC=0,
+        -DBUILD_KAFKAIMPORTER=0,
+        -DBUILD_MAXCTRL=1,
+        -DBUILD_KMIP_KEY_MANAGER=0,
+        -DBUILD_LDI=0,
+        -DBUILD_MIRROR=0,
+        -DBUILD_NOSQL=0,
+        -DBUILD_POSTGRES=1,
+        -DBUILD_STORAGE_MEMCACHED=0,
+        -DBUILD_STORAGE_REDIS=0,
+        -DBUILD_SYSTEM_TESTS=1,
+        -DDEFAULT_CACHEDIR=/workspaces/run/mxs/cache,
+        -DMAXSCALE_CONFDIR=/workspaces/run/mxs/conf,
+        -DDEFAULT_MODULE_CONFIGDIR=/workspaces/run/mxs/conf,
+        -DDEFAULT_LOGDIR=/workspaces/run/mxs/log,
+        -DMAXSCALE_LIBDIR=/workspaces/run/mxs/lib,
+        -DDEFAULT_DATADIR=/workspaces/run/mxs/lib,
+        -DDEFAULT_LANGDIR=/workspaces/run/mxs/lib,
+        -DMAXSCALE_VARDIR=/workspaces/run/mxs/var,
+        -DDEFAULT_CONFIGDIR=/workspaces/run/mxs/conf,
+        -DDEFAULT_SYSTEMD_CONFIGDIR=/workspaces/run/mxs/etc/systemd/system/maxscale.service.d,
+        -DBUILD_VAULT_KEY_MANAGER=0,
+        -DCMAKE_INSTALL_RPATH=/workspaces/run/mxs/lib,
+        -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON,
+        -DCMAKE_EXPORT_COMPILE_COMMANDS=ON,
+        -DBUILD_TESTS=Y,
+        -DWITH_SYSTEM_NODEJS=1
 
-```bash
-# 1. 创建构建目录
-mkdir -p .build && cd .build
+# Build 
+# 注意 build的日志比较长，要看完整确定是否编译通过
+make -j8 -C .build
 
-# 2. 配置
-cmake .. -GNinja \
-    -DCMAKE_BUILD_TYPE=Debug \
-    -DBUILD_TESTS=ON
+# 每次编译之后，在集成测试环境启动一下
+bin/maxscale -f conf/pg.conf  --nodaemon
 
-# 3. 编译
-ninja
+# 注意这个启动是在前台的，要新启动一个Bash进程来执行，或者去掉--nodaemon，如果选择去掉--nodaemon，需要先kill之前已经存在的maxscale 进程
 
-# 4. 运行测试
-ctest --output-on-failure
-```
+# Install  .build // install到集成测试目录/w
+make install 
+
 
 ### 4.2 常用 CMake 选项
 
