@@ -102,10 +102,4 @@ const char* query_type_to_string(uint32_t type);
  */
 const char* target_to_string(uint8_t target);
 
-/**
- * Simple SQL classification based on keywords (fallback implementation)
- * @deprecated Use PgQueryClassifier::classify() with parser instead
- */
-uint32_t classify_sql(std::string_view sql);
-
 } // namespace pgrwsplit

@@ -59,13 +59,13 @@ public:
 
         if (!m_pPlugin)
         {
-            fprintf(stderr, "Warning: Could not load pp_pg_query plugin, using classify_sql fallback\n");
+            fprintf(stderr, "Error: Could not load pp_pg_query plugin\n");
             return;
         }
 
         if (!m_pPlugin->setup(mxs::Parser::SqlMode::DEFAULT) || !m_pPlugin->thread_init())
         {
-            fprintf(stderr, "Warning: Could not setup pp_pg_query plugin, using classify_sql fallback\n");
+            fprintf(stderr, "Error: Could not setup pp_pg_query plugin\n");
             mxs::ParserPlugin::unload(m_pPlugin);
             m_pPlugin = nullptr;
             return;
@@ -234,101 +234,6 @@ void test_classify_empty_buffer(TestParserHelper& helper)
     TEST(type == PgQueryClassifier::TYPE_UNKNOWN);
 }
 
-// ===== classify_sql tests - SQL statement classification (fallback) =====
-
-void test_classify_sql_select()
-{
-    printf("Testing classify_sql(SELECT)...\n");
-
-    uint32_t type = classify_sql("SELECT * FROM users");
-    TEST(PgQueryClassifier::is_read_query(type));
-    TEST(!PgQueryClassifier::is_write_query(type));
-    TEST((type & PgQueryClassifier::TYPE_READ) != 0);
-}
-
-void test_classify_sql_insert()
-{
-    printf("Testing classify_sql(INSERT)...\n");
-
-    uint32_t type = classify_sql("INSERT INTO users (name, email) VALUES ('John', 'john@example.com')");
-    TEST(!PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-    TEST((type & PgQueryClassifier::TYPE_WRITE) != 0);
-}
-
-void test_classify_sql_update()
-{
-    printf("Testing classify_sql(UPDATE)...\n");
-
-    uint32_t type = classify_sql("UPDATE users SET name = 'Jane' WHERE id = 1");
-    TEST(!PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-}
-
-void test_classify_sql_delete()
-{
-    printf("Testing classify_sql(DELETE)...\n");
-
-    uint32_t type = classify_sql("DELETE FROM users WHERE id = 1");
-    TEST(!PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-}
-
-void test_classify_sql_begin()
-{
-    printf("Testing classify_sql(BEGIN)...\n");
-
-    uint32_t type = classify_sql("BEGIN");
-    TEST(PgQueryClassifier::is_transaction_command(type));
-    TEST((type & PgQueryClassifier::TYPE_BEGIN_TRX) != 0);
-}
-
-void test_classify_sql_commit()
-{
-    printf("Testing classify_sql(COMMIT)...\n");
-
-    uint32_t type = classify_sql("COMMIT");
-    TEST(PgQueryClassifier::is_transaction_command(type));
-    TEST((type & PgQueryClassifier::TYPE_COMMIT) != 0);
-}
-
-void test_classify_sql_rollback()
-{
-    printf("Testing classify_sql(ROLLBACK)...\n");
-
-    uint32_t type = classify_sql("ROLLBACK");
-    TEST(PgQueryClassifier::is_transaction_command(type));
-    TEST((type & PgQueryClassifier::TYPE_ROLLBACK) != 0);
-}
-
-void test_classify_sql_create_table()
-{
-    printf("Testing classify_sql(CREATE TABLE)...\n");
-
-    uint32_t type = classify_sql("CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(100))");
-    TEST(!PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-}
-
-void test_classify_sql_create_temp_table()
-{
-    printf("Testing classify_sql(CREATE TEMP TABLE)...\n");
-
-    uint32_t type = classify_sql("CREATE TEMP TABLE temp_data (id INT)");
-    TEST(!PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-    TEST(PgQueryClassifier::creates_temporary_table(type));
-    TEST((type & PgQueryClassifier::TYPE_CREATE_TMP_TABLE) != 0);
-}
-
-void test_classify_sql_empty()
-{
-    printf("Testing classify_sql(empty)...\n");
-
-    uint32_t type = classify_sql("");
-    TEST(type == PgQueryClassifier::TYPE_UNKNOWN);
-}
-
 // ===== Query type check tests =====
 
 void test_is_read_query()
@@ -432,40 +337,26 @@ int main(int argc, char** argv)
     TestParserHelper helper;
 
     // Run parser-based classify tests if parser is available
-    if (helper.has_parser())
+    if (!helper.has_parser())
     {
-        printf("=== Parser-based PgQueryClassifier::classify tests ===\n");
-        test_classify_select(helper);
-        test_classify_insert(helper);
-        test_classify_update(helper);
-        test_classify_delete(helper);
-        test_classify_begin(helper);
-        test_classify_commit(helper);
-        test_classify_rollback(helper);
-        test_classify_create_table(helper);
-        test_classify_create_temp_table(helper);
-        test_classify_empty_buffer(helper);
-        printf("\n");
-    }
-    else
-    {
-        printf("=== Parser not available, skipping parser-based tests ===\n\n");
+        printf("Error: Parser not available, tests cannot run\n");
+        return 1;
     }
 
-    printf("=== Fallback classify_sql tests ===\n");
-    // SQL classification tests using fallback
-    test_classify_sql_select();
-    test_classify_sql_insert();
-    test_classify_sql_update();
-    test_classify_sql_delete();
-    test_classify_sql_begin();
-    test_classify_sql_commit();
-    test_classify_sql_rollback();
-    test_classify_sql_create_table();
-    test_classify_sql_create_temp_table();
-    test_classify_sql_empty();
+    printf("=== Parser-based PgQueryClassifier::classify tests ===\n");
+    test_classify_select(helper);
+    test_classify_insert(helper);
+    test_classify_update(helper);
+    test_classify_delete(helper);
+    test_classify_begin(helper);
+    test_classify_commit(helper);
+    test_classify_rollback(helper);
+    test_classify_create_table(helper);
+    test_classify_create_temp_table(helper);
+    test_classify_empty_buffer(helper);
+    printf("\n");
 
-    printf("\n=== Query type check tests ===\n");
+    printf("=== Query type check tests ===\n");
     // Query type check tests
     test_is_read_query();
     test_is_write_query();
