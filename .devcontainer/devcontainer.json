@@ -20,9 +20,6 @@
     "source=devcontainer-home,target=/home/vscode,type=volume"
   ],
   
-  // 共享 Host 的 Git 凭证
-  "initializeCommand": "git config --global credential.helper osxkeychain || true",
-  
   // VS Code 设置
   "customizations": {
     "vscode": {

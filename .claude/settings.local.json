@@ -33,7 +33,22 @@
       "Bash(kill 31123)",
       "Bash(HOME=/tmp /usr/bin/git -C /workspaces/maxscale status)",
       "Bash(HOME=/tmp /usr/bin/git -C /workspaces/maxscale add -A)",
-      "Bash(HOME=/tmp /usr/bin/git -C /workspaces/maxscale commit -m \"改进 pgreadwritesplit master 故障处理并添加集成测试\")"
+      "Bash(HOME=/tmp /usr/bin/git -C /workspaces/maxscale commit -m \"改进 pgreadwritesplit master 故障处理并添加集成测试\")",
+      "Bash(HOME=/tmp /usr/bin/git -C /workspaces/maxscale push origin master)",
+      "Bash(g++ -std=c++17 -I../server/modules/routing/pgreadwritesplit -I../server/modules/protocol/Postgres -I../include -c ../server/modules/routing/pgreadwritesplit/test/test_tokenparser.cc -o /tmp/test_tokenparser.o)",
+      "Bash(git add server/modules/routing/pgreadwritesplit/test/test_tokenparser.cc server/modules/routing/pgreadwritesplit/test/CMakeLists.txt server/modules/routing/pgreadwritesplit/pgrwsplit_rules.cc server/modules/routing/pgreadwritesplit/pgrwsplit_rules.hh server/modules/routing/pgreadwritesplit/pgrwsplit_utils.cc server/modules/routing/pgreadwritesplit/pgrwsplit_utils.hh server/modules/routing/pgreadwritesplit/pgrwsplitsession.cc server/modules/routing/pgreadwritesplit/pgrwsplitsession.hh system-test/pg_rwsplit_explain_last_route.cc CLAUDE.md)",
+      "Bash(./.build/server/modules/routing/pgreadwritesplit/test/test_backend_selection)",
+      "Bash(./.build/server/modules/routing/pgreadwritesplit/test/test_pgrwsplit_rules)",
+      "Bash(/workspaces/maxscale/.build/server/modules/routing/pgreadwritesplit/test/test_pgrwsplit_rules)",
+      "Bash(/workspaces/maxscale/.build/system-test/pg_rwsplit_basic)",
+      "Bash(git add server/modules/routing/pgreadwritesplit/)",
+      "Bash(git add server/modules/routing/pgreadwritesplit/pgrwsplit_explain.cc)",
+      "Bash(git add server/modules/routing/pgreadwritesplit/pgrwsplit_explain.hh)",
+      "Bash(git add server/modules/routing/pgreadwritesplit/CMakeLists.txt)",
+      "Bash(git add server/modules/routing/pgreadwritesplit/pgrwsplitsession.cc)",
+      "Bash(git add server/modules/routing/pgreadwritesplit/pgrwsplitsession.hh)",
+      "Bash(__NEW_LINE_ffe20a48d7eae395__ git:*)",
+      "Bash(git push origin master)"
     ],
     "deny": [
       "Bash(sudo:*)"
