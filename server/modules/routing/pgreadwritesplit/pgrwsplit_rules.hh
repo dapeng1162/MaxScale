@@ -17,6 +17,7 @@
 #include "pgtrxtracker.hh"
 
 #include <maxscale/buffer.hh>
+#include <maxscale/parser.hh>
 #include <vector>
 #include <string>
 #include <memory>
@@ -55,7 +56,7 @@ struct RoutingContext
     bool final_decision = false;            //< If true, no further rules should be evaluated
     LogHandler* log_handler = nullptr;      //< Log handler for routing decisions
 
-    RoutingContext(const GWBUF& b, PgRWSplitSession* session, LogHandler* handler);
+    RoutingContext(const GWBUF& b, PgRWSplitSession* session, LogHandler* handler, mxs::Parser& parser);
 
     // Helper method to log a message
     void log(std::string message)

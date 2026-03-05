@@ -285,6 +285,25 @@ public:
             analyze(pgu::cast<const GrantRoleStmt&>(x));
             break;
 
+        case T_InsertStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_INSERT;
+            break;
+
+        case T_UpdateStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_UPDATE;
+            break;
+
+        case T_DeleteStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_DELETE;
+            break;
+
+        case T_TransactionStmt:
+            analyze(pgu::cast<const TransactionStmt&>(x));
+            break;
+
         default:
             nhy_assert();
         }

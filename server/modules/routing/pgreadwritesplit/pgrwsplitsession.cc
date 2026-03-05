@@ -190,7 +190,7 @@ uint8_t PgRWSplitSession::resolve_route(const GWBUF& buffer, ExplainCtx& ctx)
     if (cmd == pg::QUERY)
     {
         // Build routing context for simple queries
-        RoutingContext routing_ctx(buffer, this, &ctx);
+        RoutingContext routing_ctx(buffer, this, &ctx, parser());
         RuleChain chain;
         chain.apply(routing_ctx);
         target = routing_ctx.target;

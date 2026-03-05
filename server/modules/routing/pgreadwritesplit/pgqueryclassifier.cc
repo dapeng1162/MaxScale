@@ -26,7 +26,7 @@
 
 using namespace pgrwsplit;
 
-uint32_t PgQueryClassifier::classify(const GWBUF& buffer) const
+uint32_t PgQueryClassifier::classify(const GWBUF& buffer, mxs::Parser& parser) const
 {
     uint32_t type_mask = TYPE_UNKNOWN;
 
@@ -42,15 +42,12 @@ uint32_t PgQueryClassifier::classify(const GWBUF& buffer) const
     // Extended query protocol commands (Parse/Bind/Execute/Sync) are not classified here
     if (cmd == pg::QUERY)
     {
-        // Get SQL from buffer
-        std::string_view sql = pg::get_sql(buffer);
-        if (sql.empty())
-        {
-            return type_mask;
-        }
-
-        // Classify based on SQL content
-        type_mask = classify_sql(sql);
+        // Use the parser to get the type mask
+        // The parser (pp_pg_query) already handles all SQL classification including:
+        // - READ/WRITE query types
+        // - Transaction commands (BEGIN/COMMIT/ROLLBACK)
+        // - Temporary table creation (TYPE_CREATE_TMP_TABLE)
+        type_mask = parser.get_type_mask(buffer);
     }
     // For all other commands (including extended query protocol), return TYPE_UNKNOWN
     // The router will handle routing for these commands
@@ -78,15 +75,18 @@ bool PgQueryClassifier::creates_temporary_table(uint32_t type)
     return type & TYPE_CREATE_TMP_TABLE;
 }
 
-mxs::Parser::TableNames PgQueryClassifier::get_table_names(const GWBUF& buffer) const
+mxs::Parser::TableNames PgQueryClassifier::get_table_names(const GWBUF& buffer, mxs::Parser& parser) const
 {
-    // This would require parsing, for now return empty
-    return mxs::Parser::TableNames{};
+    return parser.get_table_names(buffer);
 }
 
+mxs::sql::OpCode PgQueryClassifier::get_operation(const GWBUF& buffer, mxs::Parser& parser)
+{
+    return parser.get_operation(buffer);
+}
 
-
-// Simple SQL classification based on keywords
+// Simple SQL classification based on keywords (fallback implementation)
+// This is kept for backward compatibility but should not be used for new code
 uint32_t pgrwsplit::classify_sql(std::string_view sql)
 {
     uint32_t type_mask = PgQueryClassifier::TYPE_UNKNOWN;

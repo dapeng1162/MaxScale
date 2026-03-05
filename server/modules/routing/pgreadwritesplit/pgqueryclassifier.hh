@@ -51,12 +51,13 @@ public:
     ~PgQueryClassifier() = default;
 
     /**
-     * Classify a query buffer
+     * Classify a query buffer using the parser
      *
      * @param buffer The query buffer to classify
+     * @param parser The parser to use for classification
      * @return Query type bitmask
      */
-    uint32_t classify(const GWBUF& buffer) const;
+    uint32_t classify(const GWBUF& buffer, mxs::Parser& parser) const;
 
     /**
      * Check if a query type is a read query
@@ -81,7 +82,12 @@ public:
     /**
      * Get table names from query (if available)
      */
-    mxs::Parser::TableNames get_table_names(const GWBUF& buffer) const;
+    mxs::Parser::TableNames get_table_names(const GWBUF& buffer, mxs::Parser& parser) const;
+
+    /**
+     * Get the operation code for a query
+     */
+    static mxs::sql::OpCode get_operation(const GWBUF& buffer, mxs::Parser& parser);
 
 private:
 };
@@ -97,7 +103,8 @@ const char* query_type_to_string(uint32_t type);
 const char* target_to_string(uint8_t target);
 
 /**
- * Simple SQL classification based on keywords (implementation internal)
+ * Simple SQL classification based on keywords (fallback implementation)
+ * @deprecated Use PgQueryClassifier::classify() with parser instead
  */
 uint32_t classify_sql(std::string_view sql);
 

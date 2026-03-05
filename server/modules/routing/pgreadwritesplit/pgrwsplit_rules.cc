@@ -45,7 +45,7 @@ const char* local_query_type_to_string(uint32_t query_type)
 }
 }
 
-RoutingContext::RoutingContext(const GWBUF& b, PgRWSplitSession* session, LogHandler* handler)
+RoutingContext::RoutingContext(const GWBUF& b, PgRWSplitSession* session, LogHandler* handler, mxs::Parser& parser)
     : buffer(b)
     , log_handler(handler)
 {
@@ -56,7 +56,7 @@ RoutingContext::RoutingContext(const GWBUF& b, PgRWSplitSession* session, LogHan
 
     if (session)
     {
-        query_type = session->query_classifier().classify(b);
+        query_type = session->query_classifier().classify(b, parser);
         trx_open = session->trx_tracker().is_trx_open();
         trx_read_only = session->trx_tracker().is_trx_read_only();
         locked_to_master = session->is_locked_to_master();
