@@ -304,15 +304,26 @@ port=3306
 
 ## 8. 测试
 
-### 8.1 单元测试
+### 8.1 单元测试（快速流程）
+
+单元测试位于 `server/modules/routing/pgreadwritesplit/test/` 目录。
 
 ```bash
-cd .build
-ninja unittest
-c test/unit_tests
+# 1. 构建单元测试（高并行度）
+cd /workspaces/maxscale/.build
+make -j8 test_pgqueryclassifier
+
+# 2. 直接运行测试
+./server/modules/routing/pgreadwritesplit/test/test_pgqueryclassifier
 ```
 
-### 8.2 集成测试
+**常用单元测试目标**：
+- `test_pgqueryclassifier` - SQL 分类器测试
+- `test_pgrwsplit_rules` - 路由规则测试
+- `test_pgtrxtracker` - 事务追踪测试
+- `test_backend_selection` - 后端选择测试
+
+### 8.2 集成测试（标准流程）
 
 集成测试位于 `system-test/` 目录，需要已配置好的 PostgreSQL 测试环境。
 
@@ -334,47 +345,48 @@ c test/unit_tests
 | 组件 | 配置 |
 |------|------|
 | 基础目录 | `/workspaces/run/pg` |
-| 二进制/脚本目录 | `/workspaces/run/pg/bin` (含启停脚本) |
-| 主库数据目录 | `/workspaces/run/pg/data` (端口 5432) |
-| 从库数据目录 | `/workspaces/run/pg/data_slave` (端口 5433) |
 | 主库连接 | `127.0.0.1:5432` |
 | 从库连接 | `127.0.0.1:5433` |
 | 测试账号/密码 | `test/test` |
 | 测试数据库 | `test` |
 
-#### pg_rwsplit_basic 集成测试步骤
+#### 标准集成测试流程
 
 ```bash
-# Step 1: 编译关键模块
-make -j8 -C .build pgreadwritesplit postgresprotocol maxscale-common
+# Step 1: 编译修改的模块（高并行度）
+cd /workspaces/maxscale/.build
+make -j8 pgreadwritesplit
 
-# Step 2: 安装/复制模块到测试目录
-make install -C .build
-# 或手动复制（如果 make install 失败）:
-# cp .build/server/modules/routing/pgreadwritesplit/libpgreadwritesplit.so.1.0.0 /workspaces/run/mxs/lib/
-# ln -sf libpgreadwritesplit.so.1.0.0 /workspaces/run/mxs/lib/libpgreadwritesplit.so
-# cp .build/server/modules/protocol/postgres/libpostgresprotocol.so.1.0.0 /workspaces/run/mxs/lib/
-# ln -sf libpostgresprotocol.so.1.0.0 /workspaces/run/mxs/lib/libpostgresprotocol.so
+# Step 2: 部署模块到测试目录（快速复制方式）
+cp server/modules/routing/pgreadwritesplit/libpgreadwritesplit.so* /workspaces/run/mxs/lib/
 
-# Step 3: 检查 PostgreSQL 后端状态
-pg_isready -h 127.0.0.1 -p 5432  # 主库
-pg_isready -h 127.0.0.1 -p 5433  # 从库
-
-# Step 4: 停止已运行的 MaxScale
-pkill maxscale
-
-# Step 5: 启动 MaxScale (后台运行)
+# Step 3: 重启 MaxScale
+pkill maxscale 2>/dev/null; sleep 2
 cd /workspaces/run/mxs
 nohup ./bin/maxscale -f conf/pg.conf --nodaemon > /tmp/maxscale.log 2>&1 &
 sleep 3
 
-# Step 6: 验证 MaxScale 启动
-ps aux | grep maxscale | grep -v grep
-ss -tlnp | grep maxscale  # 应看到 4008 端口监听
+# Step 4: 验证 MaxScale 启动
+pg_isready -h 127.0.0.1 -p 4008
 
-# Step 7: 运行集成测试
+# Step 5: 运行集成测试
 cd /workspaces/maxscale/.build/system-test
 ./pg_rwsplit_basic
+```
+
+#### PostgreSQL 集成测试列表
+
+```bash
+cd /workspaces/maxscale/.build/system-test
+
+# 基础读写分离测试
+./pg_rwsplit_basic
+
+# 路由解释功能测试
+./pg_rwsplit_explain_last_route
+
+# 主库故障测试
+./pg_rwsplit_master_failure
 ```
 
 #### 测试结果说明
