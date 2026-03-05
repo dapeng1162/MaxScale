@@ -83,3 +83,4 @@ compile_commands.json
 jira/
 .claude/settings.local.json
 .devcontainer/devcontainer.json
+TODO.txt
