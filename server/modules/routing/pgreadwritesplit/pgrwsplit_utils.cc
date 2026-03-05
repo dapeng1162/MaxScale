@@ -228,6 +228,9 @@ ExplainCtx::~ExplainCtx()
 
     // Transfer local log to session's decision log using move
     m_session->m_decision_log = std::move(m_local_log);
+
+    // Transfer query to session
+    m_session->m_last_query = std::move(m_local_query);
 }
 
 void ExplainCtx::log(std::string decision)
