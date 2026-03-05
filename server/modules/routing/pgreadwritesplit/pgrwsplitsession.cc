@@ -279,7 +279,13 @@ void PgRWSplitSession::handle_ready_for_query(const GWBUF& buffer)
 
 void PgRWSplitSession::update_trx_state_from_response(const mxs::Reply& reply)
 {
-    // Additional transaction state tracking if needed
+    // Read transaction state from reply variable set by postgres protocol module
+    // The variable is set when ReadyForQuery message is received
+    if (auto trx_state = reply.get_variable("trx_state"); !trx_state.empty())
+    {
+        // 'I' = Idle (not in a transaction), 'T' = In a transaction block, 'E' = In a failed transaction
+        m_trx_tracker.update_from_ready_for_query(trx_state[0]);
+    }
 }
 
 PgBackend* PgRWSplitSession::get_backend_by_endpoint(mxs::Endpoint* ep)

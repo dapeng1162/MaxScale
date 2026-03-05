@@ -466,10 +466,7 @@ int main(int argc, char* argv[])
 
     // ====================================================================================
     // Test 14: Test in transaction - should route to master
-    // TODO: This test is disabled because PgTrxTracker transaction state tracking
-    // is not fully implemented yet. Re-enable after transaction state tracking is fixed.
     // ====================================================================================
-    /*
     test.tprintf("\n=== Test 14: Test in read-write transaction ===");
     {
         test.connect_maxscale();
@@ -501,7 +498,6 @@ int main(int argc, char* argv[])
 
         test.disconnect_maxscale();
     }
-    */
 
     // ====================================================================================
     // Cleanup
