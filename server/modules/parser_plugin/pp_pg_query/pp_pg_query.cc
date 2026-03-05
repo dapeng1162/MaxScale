@@ -20,6 +20,7 @@
 #include <maxscale/parser.hh>
 #include "../../protocol/Postgres/pgparser.hh"
 #include "pgutils.hh"
+#include "pg_sys_catalog.hh"
 
 using namespace std;
 using mxs::Parser;
@@ -1009,6 +1010,13 @@ private:
             tn.table = table;
             m_table_names.push_back(tn);
         }
+
+        // Check if this is a system table
+        // All queries involving system tables should be routed to master
+        if (pg_sys_catalog::is_system_table(relname))
+        {
+            m_type_mask |= sql::TYPE_WRITE;
+        }
     }
 
     void update_func_name_from_func_call(FuncCall* func)
@@ -1058,6 +1066,13 @@ private:
             fi.fields = nullptr;
             fi.n_fields = 0;
             m_function_infos.push_back(fi);
+        }
+
+        // Check if this is a write operation function
+        // Blacklist approach: only known write functions cause routing to master
+        if (pg_sys_catalog::is_write_function(funcname))
+        {
+            m_type_mask |= sql::TYPE_WRITE;
         }
     }
 
@@ -1251,7 +1266,9 @@ public:
 
     uint32_t get_type_mask(const GWBUF& query) const override
     {
-        return get_info(query)->get_type_mask();
+        // Request table and function collection to enable system table and
+        // write function detection for routing decisions
+        return get_info(query, Parser::COLLECT_TABLES | Parser::COLLECT_FUNCTIONS)->get_type_mask();
     }
 
     bool relates_to_previous(const GWBUF& query) const override
@@ -1384,6 +1401,8 @@ int32_t module_process_init(void)
 {
     mxb_assert(!this_unit.initialized);
 
+    pg_sys_catalog::init();
+
     this_unit.initialized = true;
 
     return 0;
@@ -1392,6 +1411,8 @@ int32_t module_process_init(void)
 void module_process_finish(void)
 {
     mxb_assert(this_unit.initialized);
+
+    pg_sys_catalog::finish();
 
     this_unit.initialized = false;
 }
