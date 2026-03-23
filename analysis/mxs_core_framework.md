@@ -1,852 +1,323 @@
 # MaxScale 核心框架分析
 
-## 1. 架构概览
-
-MaxScale 采用模块化、插件化的架构设计，基于 **Chain of Responsibility（责任链）** 模式处理客户端请求。核心框架由事件驱动引擎、多线程工作池、以及一系列可插拔的模块组成。
-
-```
-┌─────────────────────────────────────────────────────────────────────────────────────┐
-│                            MaxScale 核心架构                                         │
-├─────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                     │
-│  ┌─────────────┐    ┌─────────────┐    ┌─────────────────────────────────────────┐ │
-│  │   Listener  │    │   Listener  │    │              ...                        │ │
-│  │   (Port)    │    │   (Socket)  │    │                                         │ │
-│  └──────┬──────┘    └──────┬──────┘    └─────────────────────────────────────────┘ │
-│         │                  │                                                        │
-│         └──────────────────┬──────────────────────────────────────────────────────┘ │
-│                            ▼                                                        │
-│                   ┌─────────────────┐                                               │
-│                   │  MainWorker     │                                               │
-│                   │  (主线程/事件分发)│                                               │
-│                   └────────┬────────┘                                               │
-│                            │                                                        │
-│         ┌──────────────────┼──────────────────┐                                    │
-│         ▼                  ▼                  ▼                                    │
-│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐                            │
-│  │RoutingWorker│    │RoutingWorker│    │RoutingWorker│      ...                   │
-│  │   (线程1)   │    │   (线程2)   │    │   (线程N)   │                            │
-│  └──────┬──────┘    └──────┬──────┘    └──────┬──────┘                            │
-│         │                  │                  │                                    │
-│         └──────────────────┼──────────────────┘                                    │
-│                            ▼                                                        │
-│  ┌─────────────────────────────────────────────────────────────────────────────┐   │
-│  │                         请求处理链 (Chain of Responsibility)                 │   │
-│  │                                                                              │   │
-│  │   Client ──▶ Protocol ──▶ Filter1 ──▶ Filter2 ──▶ ... ──▶ Router ──▶ Backend │   │
-│  │      ▲         │            │         │              │         │             │   │
-│  │      │         │            │         │              │         │             │   │
-│  │      └─────────┴────────────┴─────────┴──────────────┴─────────┘             │   │
-│  │                                (响应返回路径)                                 │   │
-│  └─────────────────────────────────────────────────────────────────────────────┘   │
-│                                                                                     │
-│  ┌─────────────────────────────────────────────────────────────────────────────┐   │
-│  │                         支撑模块                                              │   │
-│  │                                                                              │   │
-│  │   ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐      │   │
-│  │   │ Monitor  │  │  Config  │  │  Server  │  │ Session  │  │   DCB    │      │   │
-│  │   │ (监控器)  │  │ (配置管理)│  │ (服务器)  │  │ (会话)   │  │(连接描述符)│      │   │
-│  │   └──────────┘  └──────────┘  └──────────┘  └──────────┘  └──────────┘      │   │
-│  └─────────────────────────────────────────────────────────────────────────────┘   │
-│                                                                                     │
-└─────────────────────────────────────────────────────────────────────────────────────┘
-```
-
-## 2. 代码组织结构
-
-### 2.1 目录结构
-
-```
-maxscale/
-├── server/core/                    # 核心框架实现
-│   ├── gateway.cc                  # 程序入口，初始化流程
-│   ├── routingworker.cc            # 路由工作线程
-│   ├── mainworker.cc               # 主工作线程
-│   ├── dcb.cc                      # 连接描述符管理
-│   ├── session.cc                  # 会话管理
-│   ├── service.cc                  # 服务管理
-│   ├── target.cc                   # 路由目标抽象
-│   ├── backend.cc                  # 后端连接封装
-│   ├── server.cc                   # 服务器定义
-│   ├── listener.cc                 # 监听器管理
-│   ├── filter.cc                   # 过滤器框架
-│   ├── router.cc                   # 路由器框架
-│   ├── monitor.cc                  # 监控器框架
-│   ├── config*.cc                  # 配置管理
-│   └── ...
-│
-├── server/modules/                 # 插件模块
-│   ├── protocol/                   # 协议模块
-│   │   └── MariaDB/                # MySQL/MariaDB协议
-│   ├── routing/                    # 路由模块
-│   │   ├── readwritesplit/         # 读写分离
-│   │   ├── readconnroute/          # 连接路由
-│   │   └── ...
-│   ├── filter/                     # 过滤器模块
-│   │   ├── cache/                  # 查询缓存
-│   │   ├── masking/                # 数据脱敏
-│   │   └── ...
-│   ├── monitor/                    # 监控器模块
-│   │   ├── mariadbmon/             # MariaDB监控
-│   │   └── ...
-│   └── parser_plugin/              # SQL解析器
-│       └── pp_sqlite/              # SQLite解析器
-│
-├── include/maxscale/               # 公共头文件
-│   ├── routing.hh                  # 路由接口
-│   ├── filter.hh                   # 过滤器接口
-│   ├── router.hh                   # 路由器接口
-│   ├── protocol2.hh                # 协议接口
-│   ├── session.hh                  # 会话接口
-│   ├── target.hh                   # 目标接口
-│   ├── backend.hh                  # 后端接口
-│   ├── server.hh                   # 服务器接口
-│   ├── dcb.hh                      # DCB接口
-│   └── ...
-│
-└── Documentation/                  # 文档
-    └── Getting-Started/
-        └── Configuration-Guide.md  # 配置指南
-```
-
-## 3. 核心抽象与设计模式
-
-### 3.1 Chain of Responsibility（责任链模式）
-
-MaxScale 的请求处理采用 **责任链模式**，请求沿着一条处理链传递，每个环节（过滤器/路由器）决定是否处理或继续传递。
-
-```
-┌───────────────────────────────────────────────────────────────────────────────┐
-│                        请求处理责任链                                          │
-├───────────────────────────────────────────────────────────────────────────────┤
-│                                                                               │
-│   下行路径 (Downstream: Client → Backend)                                     │
-│                                                                               │
-│   ┌────────────┐    ┌────────────┐    ┌────────────┐    ┌────────────┐       │
-│   │  Protocol  │───▶│  Filter 1  │───▶│  Filter 2  │───▶│   Router   │       │
-│   │Connection  │    │  Session   │    │  Session   │    │  Session   │       │
-│   └────────────┘    └────────────┘    └────────────┘    └─────┬──────┘       │
-│                                                               │               │
-│                                                               ▼               │
-│   ┌─────────────────────────────────────────────────────────────────────┐    │
-│   │                     Backend Connection Pool                          │    │
-│   │   ┌──────────┐  ┌──────────┐  ┌──────────┐                        │    │
-│   │   │Backend 1 │  │Backend 2 │  │Backend N │  ...                   │    │
-│   │   └──────────┘  └──────────┘  └──────────┘                        │    │
-│   └─────────────────────────────────────────────────────────────────────┘    │
-│                                                                               │
-│   上行路径 (Upstream: Backend → Client)                                       │
-│                                                                               │
-│   ┌────────────┐    ┌────────────┐    ┌────────────┐    ┌────────────┐       │
-│   │  Protocol  │◀───│  Filter 1  │◀───│  Filter 2  │◀───│   Router   │       │
-│   │Connection  │    │  Session   │    │  Session   │    │  Session   │       │
-│   └────────────┘    └────────────┘    └────────────┘    └────────────┘       │
-│                                                                               │
-└───────────────────────────────────────────────────────────────────────────────┘
-```
-
-**核心接口：`mxs::Routable`**
-
-```cpp
-namespace maxscale {
-class Routable : public std::enable_shared_from_this<Routable> {
-public:
-    // 下行：转发请求到后端
-    virtual bool routeQuery(GWBUF&& packet) = 0;
-
-    // 上行：返回响应给客户端
-    virtual bool clientReply(GWBUF&& packet, const mxs::ReplyRoute& down,
-                             const mxs::Reply& reply) = 0;
-protected:
-    mxs::Endpoint* m_endpoint = nullptr;  // 所属端点
-};
-}
-```
-
-所有处理节点（FilterSession、RouterSession）都继承自 `Routable`，通过 `routeQuery` 和 `clientReply` 形成双向链式调用。
-
-### 3.2 Component 模式
-
-MaxScale 使用 Component 模式将模块组织成层次结构：
-
-```
-Component (接口)
-    │
-    ├── ProtocolConnection
-    │       ├── ClientConnection (客户端连接)
-    │       └── BackendConnection (后端连接)
-    │
-    ├── Endpoint (路由端点)
-    │       ├── ServiceEndpoint (服务端点)
-    │       └── FilterEndpoint (过滤器端点)
-    │
-    └── Routable (可路由对象)
-            ├── FilterSession (过滤器会话)
-            └── RouterSession (路由器会话)
-```
-
-### 3.3 对象关系图
-
-```
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│                           MaxScale 核心对象关系                                  │
-├─────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                 │
-│   全局唯一对象                                                                   │
-│   ┌─────────────┐    ┌─────────────┐    ┌─────────────┐                        │
-│   │  MainWorker │    │RoutingWorker│    │  Config     │                        │
-│   │   (单例)    │    │  (线程池)   │    │ (配置中心)   │                        │
-│   └─────────────┘    └─────────────┘    └─────────────┘                        │
-│                                                                                 │
-│   每个 Service 一个                                                              │
-│   ┌─────────────────────────────────────────────────────────────────┐          │
-│   │                          Service                                │          │
-│   │  ┌─────────────┐    ┌─────────────┐    ┌─────────────────────┐ │          │
-│   │  │   Router    │    │  Filters    │    │     Listeners       │ │          │
-│   │  │  Instance   │    │   (链式)    │    │ (Port/Socket监听)   │ │          │
-│   │  └─────────────┘    └─────────────┘    └─────────────────────┘ │          │
-│   └─────────────────────────────────────────────────────────────────┘          │
-│                                                                                 │
-│   每个 Client Connection 一个                                                    │
-│   ┌─────────────────────────────────────────────────────────────────┐          │
-│   │                        MXS_SESSION                              │          │
-│   │  ┌─────────────┐    ┌─────────────┐    ┌─────────────────────┐ │          │
-│   │  │  ClientDCB  │    │RouterSession│    │ FilterSessions      │ │          │
-│   │  │(客户端连接) │    │(路由状态)   │    │ (过滤器会话链)       │ │          │
-│   │  └─────────────┘    └─────────────┘    └─────────────────────┘ │          │
-│   └─────────────────────────────────────────────────────────────────┘          │
-│                                                                                 │
-│   每个 Backend Connection 一个                                                   │
-│   ┌─────────────────────────────────────────────────────────────────┐          │
-│   │                         Backend                                 │          │
-│   │  ┌─────────────┐    ┌─────────────┐    ┌─────────────────────┐ │          │
-│   │  │  BackendDCB │    │   Target    │    │  Response Tracking  │ │          │
-│   │  │(后端连接)   │    │(SERVER引用) │    │  (响应追踪队列)      │ │          │
-│   │  └─────────────┘    └─────────────┘    └─────────────────────┘ │          │
-│   └─────────────────────────────────────────────────────────────────┘          │
-│                                                                                 │
-│   每个 Server 一个                                                               │
-│   ┌─────────────────────────────────────────────────────────────────┐          │
-│   │                         SERVER                                  │          │
-│   │  ┌─────────────┐    ┌─────────────┐    ┌─────────────────────┐ │          │
-│   │  │  Connection │    │   Status    │    │   Connection Pool   │ │          │
-│   │  │   Config    │    │(Master/Slave)│    │  (持久连接池)        │ │          │
-│   │  └─────────────┘    └─────────────┘    └─────────────────────┘ │          │
-│   └─────────────────────────────────────────────────────────────────┘          │
-│                                                                                 │
-└─────────────────────────────────────────────────────────────────────────────────┘
-```
-
-## 4. 核心模块详细分析
-
-### 4.1 DCB (Descriptor Control Block)
-
-DCB 是 MaxScale 网络层的核心抽象，封装了 socket 文件描述符和连接状态。
-
-```cpp
-class DCB : public mxb::Pollable {
-public:
-    enum class Role { CLIENT, BACKEND };           // 角色：客户端或后端
-    enum class State { CREATED, POLLING, DISCONNECTED, NOPOLLING };
-    enum class SSLState { HANDSHAKE_UNKNOWN, HANDSHAKE_REQUIRED, ESTABLISHED, HANDSHAKE_FAILED };
-
-protected:
-    mxb::Worker*    m_owner;        // 所属工作线程
-    uint64_t        m_uid;          // 唯一标识
-    int             m_fd;           // 文件描述符
-    sockaddr_storage m_ip;          // 对端地址
-    Role            m_role;         // 角色
-    State           m_state;        // 状态
-    SSLState        m_ssl_state;    // SSL状态
-
-    MXS_SESSION*    m_session;      // 所属会话
-    Handler*        m_handler;      // 事件处理器
-
-    GWBUF           m_readq;        // 读取队列
-    GWBUF           m_writeq;       // 写入队列
-};
-```
-
-**职责**：
-- 管理 socket 连接的生命周期
-- 处理非阻塞 I/O（epoll 事件驱动）
-- 支持 SSL/TLS 加密
-- 提供读写缓冲区管理
-- 处理流量控制（高水位/低水位标记）
-
-### 4.2 Session (会话管理)
-
-会话代表一个客户端连接的生命周期。
-
-```cpp
-class MXS_SESSION : public mxb::Worker::Callable {
-public:
-    enum class State { CREATED, STARTED, STOPPING, FAILED, FREE };
-
-protected:
-    State           m_state;                    // 会话状态
-    uint64_t        m_id;                       // 会话ID
-    std::string     m_user;                     // 连接用户
-    std::string     m_host;                     // 客户端主机
-
-    ClientDCB*      client_dcb;                 // 客户端DCB
-    SERVICE*        service;                    // 所属服务
-
-    std::vector<BackendConnection*> m_backends; // 后端连接列表
-
-    std::unique_ptr<ProtocolData> m_protocol_data;  // 协议特定数据
-};
-```
-
-**职责**：
-- 维护客户端连接的完整生命周期
-- 管理所有相关的后端连接
-- 存储协议特定的会话数据（如事务状态、当前数据库）
-- 支持延迟路由和会话变量管理
-- 引用计数管理，确保资源安全释放
-
-### 4.3 Service (服务)
-
-Service 是 MaxScale 的核心配置单元，将多个后端服务器抽象为一个虚拟数据库。
-
-```cpp
-class Service : public mxs::Target {
-public:
-    // 配置参数
-    std::string     m_router_name;          // 路由器名称
-    mxs::Router*    m_router_instance;      // 路由器实例
-
-    std::vector<SERVER*> m_servers;         // 服务器列表
-    std::vector<mxs::FilterDef*> m_filters; // 过滤器链
-
-    // 连接管理
-    int             m_max_connections;      // 最大连接数
-    std::chrono::seconds m_wait_timeout;    // 空闲超时
-    std::chrono::seconds m_connection_keepalive;  // 连接保活
-};
-```
-
-**职责**：
-- 定义服务的路由策略（使用哪个 Router）
-- 管理后端服务器列表
-- 维护过滤器链
-- 处理用户认证和权限
-- 管理连接池和会话复用
-
-### 4.4 Target (路由目标)
-
-Target 是所有可路由目标的抽象基类（被 SERVER 和 Service 继承）。
-
-```cpp
-class Target {
-public:
-    // 服务器状态位
-    static constexpr uint64_t SERVER_RUNNING  = 1 << 0;
-    static constexpr uint64_t SERVER_MAINT    = 1 << 1;
-    static constexpr uint64_t SERVER_MASTER   = 1 << 3;
-    static constexpr uint64_t SERVER_SLAVE    = 1 << 4;
-    static constexpr uint64_t SERVER_DRAINING = 1 << 5;
-    static constexpr uint64_t SERVER_DRAINED  = 1 << 6;
-
-    // 端点接口
-    class Endpoint : public Component {
-    public:
-        virtual bool routeQuery(GWBUF&& buffer) = 0;
-        virtual bool clientReply(GWBUF&& buffer, const ReplyRoute& down,
-                                  const Reply& reply) = 0;
-        virtual bool connect() = 0;
-        virtual void close() = 0;
-    };
-
-protected:
-    Stats       m_stats;            // 连接统计
-    EMAverage   m_response_time;    // 响应时间跟踪
-    RLagState   m_rlag_state;       // 复制延迟状态
-};
-```
-
-**职责**：
-- 定义服务器状态位（Master/Slave/Running/Maintenance 等）
-- 提供统一的路由端点接口（Endpoint）
-- 跟踪响应时间和复制延迟
-- 维护连接统计信息
-
-### 4.5 Backend (后端连接封装)
-
-Backend 封装了到后端服务器的连接，管理连接状态和响应跟踪。
-
-```cpp
-class Backend {
-public:
-    enum class State { CLOSED, IN_USE, FATAL_FAILURE };
-    enum class response_type { EXPECT_RESPONSE, IGNORE_RESPONSE, NO_RESPONSE };
-
-protected:
-    Endpoint*       m_backend;      // 下游端点
-    Target*         m_target;       // 目标服务器
-    State           m_state;        // 连接状态
-
-    // 响应跟踪队列（支持多查询管道）
-    small_vector<response_type> m_responses;
-
-public:
-    bool connect();                          // 建立连接
-    bool write(GWBUF&& buffer, response_type type);  // 发送查询
-    void close(close_type type);             // 关闭连接
-    void ack_write();                        // 确认收到响应
-};
-```
-
-**职责**：
-- 管理后端连接的生命周期
-- 跟踪预期的响应（支持多查询管道）
-- 提供主/从/中继服务器的快捷判断
-- 统计 SELECT 查询性能
-
-### 4.6 RoutingWorker (路由工作线程)
-
-RoutingWorker 是 MaxScale 的核心工作线程，基于 epoll 事件驱动处理网络 I/O。
-
-```cpp
-class RoutingWorker : public mxb::WatchedWorker {
-public:
-    // 线程管理
-    static bool init(mxb::WatchdogNotifier* pNotifier);
-    static void finish();
-    static bool adjust_threads(int nCount);
-    static RoutingWorker* get_current();  // 获取当前线程的实例
-
-    // 任务调度
-    void execute(std::function<void()>&& func, mxb::Worker::execute_mode_t mode);
-    bool call(std::function<void()>&& func, mxs::RoutingWorker::schedule_t schedule);
-
-    // DCB 管理
-    void add_dcb(DCB* dcb);
-    void remove_dcb(DCB* dcb);
-    void close_all_backend_conns();
-
-    // 连接池
-    void evict_dcb(BackendDCB* dcb);
-    void pool_dcb(BackendDCB* dcb);
-    BackendDCB* get_pooled_dcb(SERVER* server);
-
-protected:
-    int                     m_index;        // 线程索引
-    std::string             m_name;         // 线程名称
-    State                   m_state;        // 线程状态
-
-    std::vector<DCB*>       m_dcbs;         // 管理的DCB列表
-    std::map<SERVER*, std::vector<BackendDCB*>> m_conn_pool;  // 连接池
-
-    AverageN                m_average_load; // 平均负载
-};
-```
-
-**职责**：
-- 基于 epoll 处理网络 I/O 事件
-- 管理属于该线程的所有 DCB
-- 维护后端连接池（persistent connections）
-- 执行延迟任务和定时器
-- 支持动态线程调整
-
-### 4.7 MainWorker (主工作线程)
-
-MainWorker 是特殊的 RoutingWorker，负责监听端口和管理全局任务。
-
-```cpp
-class MainWorker : public RoutingWorker {
-public:
-    static bool init();
-    static void finish();
-    static MainWorker* get();           // 获取主线程实例
-    static bool is_current();           // 检查是否在主线程
-
-    // 定时任务
-    void start_rebalancing();           // 启动负载均衡
-    void start_session_shutdown();      // 启动会话关闭
-    void start_listen_to_new_workers(); // 监听新工作线程
-
-private:
-    std::unique_ptr<WorkerLoad> m_load; // 负载信息
-};
-```
-
-**职责**：
-- 管理所有 Listener（监听端口）
-- 处理管理命令和配置变更
-- 协调线程间的负载均衡
-- 执行全局定时任务（连接池清理、统计等）
-
-## 5. 请求处理流程
-
-### 5.1 连接建立流程
-
-```
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│                          连接建立流程                                            │
-└─────────────────────────────────────────────────────────────────────────────────┘
-
-1. 监听阶段 (MainWorker)
-   ┌─────────────────┐
-   │   Listener      │
-   │  (epoll_wait)   │
-   └────────┬────────┘
-            │ 客户端连接请求
-            ▼
-   ┌─────────────────┐
-   │  accept()       │
-   └────────┬────────┘
-            │
-            ▼
-   ┌─────────────────┐
-   │  选择RoutingWorker │  (轮询选择负载最低的线程)
-   └────────┬────────┘
-            │
-            ▼
-2. 连接初始化 (被选中的 RoutingWorker)
-   ┌─────────────────┐
-   │ 创建 ClientDCB  │
-   └────────┬────────┘
-            │
-            ▼
-   ┌─────────────────┐
-   │ MySQL Handshake │
-   │  (协议层处理)    │
-   └────────┬────────┘
-            │
-            ▼
-   ┌─────────────────┐
-   │   Authentication │
-   └────────┬────────┘
-            │
-            ▼
-   ┌─────────────────┐
-   │ 创建 MXS_SESSION │
-   └────────┬────────┘
-            │
-            ▼
-   ┌─────────────────┐
-   │ 创建 RouterSession│
-   └────────┬────────┘
-            │
-            ▼
-   ┌─────────────────┐
-   │ 创建 Filter链   │
-   └────────┬────────┘
-            │
-            ▼
-   ┌─────────────────┐
-   │ 连接就绪，等待查询│
-   └─────────────────┘
-```
-
-### 5.2 查询处理流程
-
-```
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│                          查询处理流程                                            │
-└─────────────────────────────────────────────────────────────────────────────────┘
-
-1. 接收阶段
-   Client
-     │ 发送 COM_QUERY (SQL)
-     ▼
-   ┌─────────────────┐
-   │  ClientDCB      │
-   │ (epoll事件触发) │
-   └────────┬────────┘
-            │ read()
-            ▼
-   ┌─────────────────┐
-   │ ProtocolModule  │
-   │ (解析MySQL协议) │
-   └────────┬────────┘
-            │ 提取 SQL
-            ▼
-2. 路由链处理
-   ┌─────────────────┐
-   │  routeQuery()   │
-   └────────┬────────┘
-            │
-            ▼
-   ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-   │  Filter 1       │────▶│  Filter 2       │────▶│  ...            │
-   │ (预处理/日志/   │     │ (缓存/脱敏等)   │     │                 │
-   │  重写等)        │     │                 │     │                 │
-   └────────┬────────┘     └────────┬────────┘     └────────┬────────┘
-            │                       │                       │
-            ▼                       ▼                       ▼
-   ┌─────────────────┐
-   │  Router Session │
-   │                 │
-   │  ┌───────────┐  │
-   │  │Query      │  │
-   │  │Classifier │  │  (SQL解析和分类)
-   │  └─────┬─────┘  │
-   │        │        │
-   │  ┌─────▼─────┐  │
-   │  │ 路由决策   │  │  (选择TARGET_MASTER/SLAVE/ALL)
-   │  └─────┬─────┘  │
-   │        │        │
-   │  ┌─────▼─────┐  │
-   │  │ 选择后端   │  │  (get_target/get_slave_backend/get_master_backend)
-   │  └─────┬─────┘  │
-   └────────┼────────┘
-            │
-            ▼
-3. 后端发送
-   ┌─────────────────┐
-   │  BackendDCB     │
-   │  (连接到具体    │
-   │   MySQL服务器)  │
-   └────────┬────────┘
-            │ write()
-            ▼
-   ┌─────────────────┐
-   │   MySQL Server  │
-   └─────────────────┘
-
-4. 响应处理 (逆向流程)
-   MySQL Server
-     │ 返回结果
-     ▼
-   ┌─────────────────┐
-   │  BackendDCB     │
-   │ (epoll事件触发) │
-   └────────┬────────┘
-            │ read()
-            ▼
-   ┌─────────────────┐
-   │ clientReply()   │  (沿责任链返回)
-   └────────┬────────┘
-            │
-            ▼
-   ┌─────────────────┐
-   │  Router Session │
-   │  (处理事务状态等)│
-   └────────┬────────┘
-            │
-            ▼
-   ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-   │  ...            │────▶│  Filter 2       │────▶│  Filter 1       │
-   └────────┬────────┘     └────────┬────────┘     └────────┬────────┘
-            │                       │                       │
-            ▼                       ▼                       ▼
-   ┌─────────────────┐
-   │  ProtocolModule │
-   │  (打包MySQL协议)│
-   └────────┬────────┘
-            │
-            ▼
-   ┌─────────────────┐
-   │  ClientDCB      │
-   └────────┬────────┘
-            │ write()
-            ▼
-   ┌─────────────────┐
-   │     Client      │
-   └─────────────────┘
-```
-
-## 6. 关键接口定义
-
-### 6.1 路由能力 (Routing Capability)
-
-```cpp
-enum mxs_routing_capability_t {
-    RCAP_TYPE_STMT_INPUT           = 1 << 0,   // 语句级输入
-    RCAP_TYPE_TRANSACTION_TRACKING = 1 << 1,   // 事务状态跟踪
-    RCAP_TYPE_PACKET_OUTPUT        = 1 << 2,   // 数据包输出
-    RCAP_TYPE_REQUEST_TRACKING     = 1 << 3,   // 请求跟踪
-    RCAP_TYPE_STMT_OUTPUT          = 1 << 4,   // 语句级输出
-    RCAP_TYPE_RESULTSET_OUTPUT     = 1 << 5,   // 结果集输出
-    RCAP_TYPE_SESSION_STATE_TRACKING = 1 << 6, // 会话状态跟踪
-    RCAP_TYPE_QUERY_CLASSIFICATION = 1 << 7,   // 查询分类
-    RCAP_TYPE_SESCMD_HISTORY       = 1 << 8,   // 会话命令历史
-    RCAP_TYPE_OLD_PROTOCOL         = 1 << 9,   // 旧协议兼容
-    RCAP_TYPE_MULTI_STMT_SQL       = 1 << 10,  // 多语句SQL
-};
-```
-
-### 6.2 过滤器接口
-
-```cpp
-struct Filter {
-    virtual std::shared_ptr<mxs::FilterSession> newSession(MXS_SESSION* session,
-                                                           SERVICE* service) = 0;
-    virtual json_t* diagnostics() const = 0;
-    virtual uint64_t getCapabilities() const = 0;
-    virtual mxs::config::Configuration& getConfiguration() = 0;
-};
-
-class FilterSession : public mxs::Routable {
-public:
-    void setDownstream(mxs::Routable* down);
-    void setUpstream(mxs::Routable* up);
-    bool routeQuery(GWBUF&& packet) override;
-    bool clientReply(GWBUF&& packet, const mxs::ReplyRoute& down,
-                     const mxs::Reply& reply) override;
-protected:
-    MXS_SESSION*    m_pSession;
-    SERVICE*        m_pService;
-    Parser*         m_pParser;
-    mxs::Routable*  m_down;     // 下游组件
-    mxs::Routable*  m_up;       // 上游组件
-};
-```
-
-### 6.3 路由器接口
-
-```cpp
-struct Router {
-    virtual std::shared_ptr<RouterSession> newSession(MXS_SESSION* session,
-                                                       SERVICE* service) = 0;
-    virtual json_t* diagnostics() const = 0;
-    virtual uint64_t getCapabilities() const = 0;
-    virtual mxs::config::Configuration& getConfiguration() = 0;
-};
-
-class RouterSession : public mxs::Routable {
-public:
-    bool routeQuery(GWBUF&& packet) override = 0;
-    bool clientReply(GWBUF&& packet, const mxs::ReplyRoute& down,
-                     const mxs::Reply& reply) override = 0;
-    virtual bool handleError(mxs::ErrorType type, GWBUF&& error,
-                             mxs::Endpoint* down, const mxs::Reply& reply);
-};
-```
-
-## 7. 配置体系
-
-### 7.1 配置对象关系
-
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                          MaxScale 配置体系                                   │
-├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                             │
-│  [maxscale] 全局配置                                                         │
-│  ├── threads                      # 工作线程数                               │
-│  ├── logdir                       # 日志目录                                 │
-│  ├── datadir                      # 数据目录                                 │
-│  └── ...                                                                     │
-│                                                                             │
-│  [Server] 服务器定义                                                         │
-│  ├── address                      # 服务器地址                               │
-│  ├── port                         # 端口                                     │
-│  └── ...                                                                     │
-│                                                                             │
-│  [Monitor] 监控器                                                            │
-│  ├── module                       # 监控模块(mariadbmon等)                   │
-│  ├── servers                      # 监控的服务器列表                          │
-│  └── ...                                                                     │
-│                                                                             │
-│  [Service] 服务定义                                                          │
-│  ├── router                       # 路由器(readwritesplit等)                 │
-│  ├── servers                      # 后端服务器                               │
-│  ├── filters                      # 过滤器链                                 │
-│  └── ...                                                                     │
-│                                                                             │
-│  [Listener] 监听器                                                           │
-│  ├── service                      # 关联的服务                               │
-│  ├── protocol                     # 协议(mariadb)                            │
-│  ├── port                         # 监听端口                                 │
-│  └── ...                                                                     │
-│                                                                             │
-│  [Filter] 过滤器                                                             │
-│  ├── module                       # 过滤器模块(cache等)                      │
-│  └── ... (模块特定配置)                                                      │
-│                                                                             │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
-
-### 7.2 配置类层次
-
-```cpp
-namespace mxs::config {
-    class Specification;     // 配置规格定义
-    class Configuration;     // 配置实例
-    class Param;             // 参数基类
-
-    // 参数类型
-    class ParamBool;
-    class ParamInt;
-    class ParamString;
-    class ParamStringList;
-    class ParamEnum;
-    class ParamModule;
-    class ParamPath;
-    class ParamSeconds;
-    class ParamCount;
-    // ...
-}
-```
-
-## 8. 文件索引
-
-### 8.1 核心框架文件
-
-| 文件路径 | 说明 |
-|---------|------|
-| `server/core/gateway.cc` | 程序入口和初始化流程 |
-| `server/core/routingworker.cc` | 路由工作线程实现 |
-| `server/core/mainworker.cc` | 主工作线程实现 |
-| `server/core/dcb.cc` | DCB (Descriptor Control Block) 实现 |
-| `server/core/session.cc` | 会话管理实现 |
-| `server/core/service.cc` | 服务管理实现 |
-| `server/core/target.cc` | 路由目标抽象实现 |
-| `server/core/backend.cc` | 后端连接封装实现 |
-| `server/core/server.cc` | 服务器定义实现 |
-| `server/core/listener.cc` | 监听器管理实现 |
-| `server/core/filter.cc` | 过滤器框架实现 |
-| `server/core/router.cc` | 路由器框架实现 |
-| `server/core/monitor.cc` | 监控器框架实现 |
-| `server/core/config*.cc` | 配置管理实现 |
-| `server/core/queryclassifier.cc` | 查询分类实现 |
-
-### 8.2 核心头文件
-
-| 文件路径 | 说明 |
-|---------|------|
-| `include/maxscale/routing.hh` | 路由接口定义 |
-| `include/maxscale/filter.hh` | 过滤器接口定义 |
-| `include/maxscale/router.hh` | 路由器接口定义 |
-| `include/maxscale/protocol2.hh` | 协议接口定义 |
-| `include/maxscale/session.hh` | 会话接口定义 |
-| `include/maxscale/target.hh` | Target/Endpoint 接口定义 |
-| `include/maxscale/backend.hh` | 后端接口定义 |
-| `include/maxscale/server.hh` | 服务器接口定义 |
-| `include/maxscale/dcb.hh` | DCB 接口定义 |
-| `include/maxscale/dcbhandler.hh` | DCB 事件处理器接口 |
-
-### 8.3 文档
-
-| 文件路径 | 说明 |
-|---------|------|
-| `Documentation/Getting-Started/Configuration-Guide.md` | 配置指南 |
-
-## 9. 总结
-
-MaxScale 的核心框架设计具有以下特点：
-
-1. **责任链模式 (Chain of Responsibility)**：请求通过 Filter → Router → Backend 的链式结构处理，各环节可以灵活插拔
-
-2. **事件驱动架构**：基于 epoll 的高性能网络 I/O，配合多线程工作池实现高并发
-
-3. **模块化设计**：Protocol、Filter、Router、Monitor 等模块通过统一接口交互，支持热插拔
-
-4. **分层抽象**：
-   - 网络层：DCB 封装 socket 连接
-   - 会话层：Session 管理连接生命周期
-   - 路由层：Target/Endpoint 抽象路由目标
-   - 协议层：ProtocolModule 处理具体协议
-
-5. **状态管理**：
-   - 会话状态（Session State）
-   - 事务状态（Transaction State）
-   - 服务器状态（Server Status）
-   - 连接状态（Backend State）
-
-6. **连接池**：RoutingWorker 维护每个线程的持久连接池，减少连接建立开销
-
-这种设计使得 MaxScale 能够灵活地支持不同的数据库协议、路由策略和过滤逻辑，同时保持高性能和可扩展性。
+本文结合 `server/core/`、`include/maxscale/` 和相关内部头文件，对 MaxScale 核心框架的职责划分、对象关系和运行时交互做一个系统梳理。重点是回答三件事：谁负责什么、对象如何协作、请求如何流转。
+
+## 1. 总体分层
+
+MaxScale 的核心框架可以看成五层：
+
+1. **进程入口与生命周期控制**：`gateway.cc` 负责启动参数、环境准备和关闭流程。
+2. **线程调度层**：`MainWorker` 负责全局协调，`RoutingWorker` 负责事件循环和连接处理。
+3. **配置与资源管理层**：`ConfigManager`、`Service`、`Listener`、`MonitorManager`、`ServerManager` 负责把配置变成可运行对象。
+4. **连接与会话层**：`DCB`、`MXS_SESSION`、`Session`、`ClientConnection`、`BackendConnection` 负责绑定网络连接和逻辑会话。
+5. **路由与过滤层**：`Router` / `RouterSession` 与 `Filter` / `FilterSession` 组成可插拔责任链，决定请求如何被加工、转发和回传。
+
+MaxScale 的整体风格是“事件驱动 + 多线程 worker + 可插拔处理链”。
+
+## 2. 启动与全局控制
+
+### 2.1 `gateway.cc`
+
+`server/core/gateway.cc` 是进程入口，主要做这些事情：
+
+- 解析命令行参数和运行模式
+- 初始化日志、路径、基础库、SSL 和进程级资源
+- 设置 PID 文件、目录锁和用户切换
+- 创建 `MainWorker`
+- 触发配置加载、模块初始化和服务启动
+- 注册信号处理，并在退出时执行清理
+
+它不处理业务请求，而是把系统带到“可以运行”的状态。
+
+### 2.2 `MainWorker`
+
+`include/maxscale/mainworker.hh` 定义了 `MainWorker`。它是一个全局单例风格的 worker，负责：
+
+- 协调系统级任务和信号
+- 创建、启动、停止 routing workers
+- 处理 worker 负载均衡
+- 执行只能在主线程完成的维护任务
+- 在关闭时等待所有 routing worker 退出
+
+`MainWorker` 更像控制平面，而不是数据平面。
+
+### 2.3 `RoutingWorker`
+
+`include/maxscale/routingworker.hh` 定义了 `RoutingWorker`。它是 MaxScale 实际处理 I/O 的执行单元，负责：
+
+- 管理本线程的 epoll / poll 事件循环
+- 维护本线程上的 `DCB`、session 和后端连接
+- 处理客户端和后端的读写事件
+- 执行会话周期任务、超时和迁移
+- 持有 session registry，支持按 id 查找会话
+- 在需要时添加或移除 listener
+
+`RoutingWorker` 的状态机很清晰：
+
+- `ACTIVE`：正常接收和转发请求
+- `DRAINING`：停止接收新会话，等待已有会话结束
+- `DORMANT`：不再监听也不再路由
+
+## 3. 配置、服务和监听器
+
+### 3.1 配置管理
+
+MaxScale 的配置系统由 `config.cc`、`config2.cc` 和 `configmanager.cc` 支撑。它区分两类配置：
+
+- **全局配置**：线程数、日志、路径、同步间隔等
+- **模块配置**：router、filter、listener、monitor、server 的参数定义和校验
+
+`ConfigManager` 负责运行时同步和配置持久化相关逻辑，是主线程上的管理对象，避免配置修改直接穿透到业务线程。
+
+### 3.2 `Service`
+
+`server/core/service.cc` 和 `server/core/internal/service.hh` 定义了 `Service`。它是 MaxScale 里最重要的装配单元之一，负责把以下资源组合成一个可运行服务：
+
+- 一个 router 实例
+- 一个有序 filter 链
+- 一组目标服务器或子服务
+- 一个或多个 listener
+- 服务级参数和能力集合
+
+`Service` 的职责包括：
+
+- 创建、销毁、启动和停止服务
+- 根据配置实例化 router / filter
+- 维护路由目标集合
+- 为 session 提供连接能力、目标列表和配置视图
+- 处理 monitor / server 变化带来的拓扑更新
+- 维护每个 worker 的局部状态
+
+可以把 `Service` 理解为“路由树的根节点”和“运行时控制面”。
+
+### 3.3 `Listener`
+
+`include/maxscale/listener.hh` 定义了 `Listener`。它把一个网络端口或 UNIX socket 绑定到某个 `Service`，并负责：
+
+- 接受客户端连接
+- 创建并共享 `ListenerData`
+- 指定协议模块、认证器、SSL、初始化 SQL 和用户映射
+- 以 shared TCP、unique TCP 或 UNIX socket 方式监听
+- 在运行时启动、停止和重载 TLS
+
+`ListenerData` 是面向 session 的只读共享对象。设计上强调“创建后不要随意变更”，以避免并发问题。
+
+## 4. 会话、连接与协议
+
+### 4.1 `DCB`
+
+`include/maxscale/dcb.hh` 定义了 `DCB`，即 Descriptor Control Block。它是对 socket 的统一封装，负责：
+
+- 表示一个客户端或后端连接
+- 管理 fd、远端地址、SSL 状态、缓冲区和 I/O 状态
+- 将 socket 绑定到当前 worker 的事件循环
+- 持有协议对象并让协议负责握手、读写和关闭
+
+`DCB` 有两个角色：
+
+- `CLIENT`：一个会话对应一个客户端 DCB
+- `BACKEND`：一个会话可以有多个后端 DCB
+
+它关心的是“网络连接本身”，而不是路由决策。
+
+### 4.2 `MXS_SESSION` 与 `Session`
+
+`include/maxscale/session.hh` 定义了通用会话基类 `MXS_SESSION`，而 `server/core/internal/session.hh` 中的 `Session` 是其核心实现。
+
+`MXS_SESSION` 负责：
+
+- 维护会话 id、状态和所属 worker
+- 保存服务引用和客户端 DCB
+- 跟踪协议数据、关闭原因和请求跟踪能力
+- 管理后台连接引用计数，避免对象过早释放
+
+`Session` 补充了更具体的 MaxScale 逻辑：
+
+- 维护 filter 会话列表
+- 持有 router session
+- 处理 `routeQuery()`、`clientReply()` 和 `handleError()`
+- 记录最近语句、事务状态、会话变量和日志
+- 支持 `suspend()`、`resume()`、`restart()`、`move_to()` 等高级控制能力
+
+它可以被看成“一条客户端连接对应的完整业务状态机”。
+
+### 4.3 `ProtocolModule` / `ClientConnection` / `BackendConnection`
+
+`include/maxscale/protocol2.hh` 定义了协议层抽象：
+
+- `ProtocolModule`：协议插件工厂和能力声明
+- `ClientConnection`：客户端侧协议实现
+- `BackendConnection`：后端侧协议实现
+
+协议模块负责：
+
+- 创建客户端和后端协议对象
+- 处理协议握手与关闭
+- 生成错误包和查询包
+- 提取 SQL 文本
+- 提供默认认证器或用户数据管理器
+
+`DCB` 把 socket 交给协议对象，而协议对象决定数据如何解释和编码。
+
+## 5. 路由与过滤链
+
+### 5.1 `Routable`
+
+MaxScale 用 `mxs::Routable` 统一描述可路由对象。它最核心的两个方法是：
+
+- `routeQuery(GWBUF&&)`：下行，把请求往后端送
+- `clientReply(GWBUF&&, ReplyRoute, Reply)`：上行，把回复往客户端送
+
+`FilterSession` 和 `RouterSession` 都继承它，因此 filter 和 router 可以组成一条统一的责任链。
+
+### 5.2 `Filter` / `FilterSession`
+
+`include/maxscale/filter.hh` 中：
+
+- `Filter` 是 filter 模块实例，负责为每个会话创建 `FilterSession`
+- `FilterSession` 是会话级运行时对象
+
+Filter 的职责是：
+
+- 检查、修改或拦截请求和响应
+- 在路由前后做缓存、脱敏、提示处理、审计等逻辑
+- 将请求继续传递给下游，或者短路返回结果
+
+Filter 的上下行都可能参与处理：下行改请求，上行改回复。
+
+### 5.3 `Router` / `RouterSession`
+
+`include/maxscale/router.hh` 中：
+
+- `Router` 是 router 模块实例，负责为每个会话创建 `RouterSession`
+- `RouterSession` 是会话级路由状态对象
+
+Router 的职责是：
+
+- 根据 SQL 分类、事务状态、服务拓扑和配置决定目标后端
+- 创建或复用后端连接
+- 跟踪回复路径并做错误处理
+- 在必要时实现短路、重试、故障转移或读写分离
+
+Router 是“最终决策者”，Filter 是“途中加工者”。
+
+## 6. 后端、目标与监控
+
+### 6.1 `Target`、`Endpoint`、`BackendConnection`
+
+路由链最终会把请求发送到某个 `Target` 的 `Endpoint`。从概念上：
+
+- `Target` 是可路由的目标抽象，可以是 `SERVER` 或 `SERVICE`
+- `Endpoint` 是一个实际连接实例
+- `BackendConnection` 是协议层对后端连接的封装
+
+这样 router 只需要关心“发给谁”，不必直接处理 socket 建连细节。
+
+### 6.2 `Server` 与 `ServerManager`
+
+`server/core/server.cc` 和 `server/core/internal/servermanager.hh` 负责 backend server 对象管理：
+
+- 创建、查找和销毁 server
+- 维护运行时状态、地址、版本信息和能力
+- 为 JSON / REST / API 输出 server 视图
+- 支持重复地址策略和 TLS 管理
+
+`Server` 是 backend 实体的运行时表示，`ServerManager` 是它的管理控制面。
+
+### 6.3 `Monitor` 与 `MonitorManager`
+
+`include/maxscale/monitor.hh`、`server/core/monitor.cc` 和 `server/core/internal/monitormanager.hh` 负责监控子系统。
+
+Monitor 的职责是：
+
+- 周期性检测服务器健康和复制拓扑
+- 更新 server 的状态位和元数据
+- 驱动 service 的目标集合更新
+- 在必要时触发外部脚本或告警
+
+`MonitorManager` 则负责：
+
+- 创建、启动、停止和重配 monitor
+- 将 monitor 结果同步给 service 和 server
+- 提供 JSON 和持久化接口
+
+可以把 Monitor 理解为“拓扑事实来源”，而 Service / Router 是“路由决策消费者”。
+
+## 7. 典型请求流
+
+### 7.1 建连流程
+
+1. `Listener` 接收新的客户端连接。
+2. `RoutingWorker` 创建 `ClientDCB` 并注册到当前 worker。
+3. `MXS_SESSION` / `Session` 被创建，并绑定 `Service` 和 listener 数据。
+4. 协议模块创建 `ClientConnection`，完成握手和认证。
+5. `Service` 为该会话创建 filter sessions 和 router session。
+6. 会话进入可路由状态。
+
+### 7.2 查询下行流程
+
+1. 客户端发送请求，`ClientDCB` 读取数据。
+2. 协议层将数据解析为可路由的 `GWBUF`。
+3. 请求进入 filter 链，逐个调用 `routeQuery()`。
+4. 最终到达 router session。
+5. Router 选择目标 backend，并获取或创建 `BackendConnection`。
+6. 请求通过后端协议写出到后端 DCB。
+
+### 7.3 响应上行流程
+
+1. 后端返回响应，`BackendDCB` 触发读事件。
+2. 后端协议解析响应并生成 `Reply` / `ReplyRoute`。
+3. 响应沿 router / filter 链反向回传，逐层调用 `clientReply()`。
+4. 最终由客户端协议写回 `ClientDCB`。
+5. 会话更新状态、统计和事务信息。
+
+### 7.4 关闭流程
+
+1. 会话超时、错误或显式关闭触发 shutdown。
+2. `Session` 进入停止状态，并停止后续 dcalls。
+3. 所有关联 backend connection 被解除引用。
+4. `ClientDCB` 与 `BackendDCB` 关闭并从 worker 中注销。
+5. worker 清理 session，释放 filter / router session。
+
+## 8. 对象关系与所有权
+
+### 8.1 关系概览
+
+- `MainWorker`：全局单例，管理 routing workers。
+- `RoutingWorker`：线程级执行单元，拥有本线程的 session 和 I/O 处理。
+- `Service`：业务装配中心，拥有 router、filters 和 targets 的组合关系。
+- `Listener`：服务入口，绑定协议和认证器。
+- `Session`：单客户端会话，维护路由链、统计、变量和后台连接引用。
+- `DCB`：单个 socket 连接，封装读写、SSL 和协议对象。
+- `Server` / `Monitor`：后端实体和拓扑控制面。
+
+### 8.2 所有权逻辑
+
+- `Listener` 使用 `shared_ptr` 管理共享配置数据。
+- `Service` 持有 router / filter 实例，并按 worker 初始化局部状态。
+- `Session` 以引用计数方式管理 backend connection 生命周期。
+- `DCB` 由 worker 负责注册和销毁，不能脱离所属 worker 自由移动。
+- `Monitor` 和 `Server` 的变更主要在主线程或监控线程中协调完成，以避免竞态。
+
+## 9. 扩展点
+
+MaxScale 的插件化主要体现在以下几个接口：
+
+- **协议扩展**：`ProtocolModule`、`ClientConnection`、`BackendConnection`
+- **路由扩展**：`Router`、`RouterSession`
+- **过滤扩展**：`Filter`、`FilterSession`
+- **认证扩展**：`AuthenticatorModule`
+- **监控扩展**：`Monitor`
+
+这些扩展点遵循统一的创建、配置、诊断和运行时行为模型，因此不同模块可以在同一套调度框架下协作。
+
+## 10. 总结
+
+MaxScale 核心框架的设计目标很清晰：
+
+- 用 `MainWorker` / `RoutingWorker` 解决全局调度与高并发 I/O
+- 用 `Service`、`Listener`、`Monitor`、`Server` 组织运行时资源
+- 用 `Session`、`DCB`、`ProtocolConnection` 连接网络与逻辑状态
+- 用 `Filter` / `Router` / `Routable` 构建可扩展的请求处理链
+
+这种分层让 MaxScale 在保持高性能的同时，支持多协议、多路由策略和动态运维能力。

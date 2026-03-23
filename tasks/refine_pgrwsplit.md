@@ -27,7 +27,7 @@
     详情见日志：/workspaces/run/mxs/log/maxscale.log
     排查建议：通过日志和代码定位，必要时加日志或者gdb
     复现方式：
-        通过psql 或者 编写一个c++测试文件调用libpq建连即可复现，环境信息已经写入CLAUDE.md
+        通过psql 或者 编写一个c++测试文件调用libpq建连即可复现，环境信息见 Development/pgreadwritesplit-testing.md
     修复说明：
         当配置开启 master_accept_reads 时，select_slave() 可能返回 master（当没有可用 slave 时）。
         init() 中先连接 master，然后 select_slave() 返回 master，最后又调用 prepare_backend(m_current_slave)
@@ -42,7 +42,7 @@
     详细要求：
     1. 阅读 Documentation/REST-API 目录下的文档，获得各资源状态的获取方法
     2. 测试并验证相关方法，可能需要修改配置文件增加admin端口，当前的配置使用的是默认密码
-    3. 总结验证方法写入skills或者CLAUDE.md
+    3. 总结验证方法写入独立开发文档（如 Development/pgreadwritesplit-testing.md）
 
     验证方法总结：
     - MaxScale REST API默认端口: 8989
