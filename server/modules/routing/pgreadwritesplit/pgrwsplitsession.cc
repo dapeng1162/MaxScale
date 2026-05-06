@@ -311,6 +311,12 @@ bool PgRWSplitSession::clientReply(GWBUF&& packet,
                 completed.expected_responses = 0;
                 completed.replier = nullptr;
                 m_sescmd_history.push_back(std::move(completed));
+
+                if (m_sescmd_history.size() > MAX_SESCMD_HISTORY)
+                {
+                    m_sescmd_history.erase(m_sescmd_history.begin());
+                }
+
                 m_current_sescmd.reset();
 
                 if (!m_query_queue.empty())

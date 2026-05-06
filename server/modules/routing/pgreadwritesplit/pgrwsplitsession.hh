@@ -203,6 +203,7 @@ private:
     };
 
     // At most one session command is active at any time.
+    static constexpr size_t       MAX_SESCMD_HISTORY = 50;
     std::optional<SessionCommand> m_current_sescmd;   //< Currently executing session command
     std::vector<SessionCommand>   m_sescmd_history;   //< Completed session commands for replay
     std::deque<GWBUF>             m_query_queue;      //< Queued queries waiting for session cmd completion
