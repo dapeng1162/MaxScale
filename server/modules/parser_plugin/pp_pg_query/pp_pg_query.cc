@@ -408,6 +408,37 @@ public:
     {
         m_type_mask |= sql::TYPE_READ;
         m_op = sql::OP_SELECT;
+
+        // SELECT with FOR UPDATE/SHARE/NO KEY UPDATE/KEY SHARE is a write query
+        if (x.lockingClause)
+        {
+            m_type_mask |= sql::TYPE_WRITE;
+        }
+
+        // Modifying CTEs (INSERT/UPDATE/DELETE in WITH clause) make it a write query
+        if (x.withClause)
+        {
+            for (Node* pNode : pgu::NodeList(x.withClause->ctes))
+            {
+                if (const CommonTableExpr* pCte = pgu::cast<const CommonTableExpr*>(pNode))
+                {
+                    if (pCte->ctequery)
+                    {
+                        switch (pCte->ctequery->type)
+                        {
+                        case T_InsertStmt:
+                        case T_UpdateStmt:
+                        case T_DeleteStmt:
+                            m_type_mask |= sql::TYPE_WRITE;
+                            break;
+
+                        default:
+                            break;
+                        }
+                    }
+                }
+            }
+        }
     }
 
     void analyze(const GrantStmt& x)
@@ -706,6 +737,39 @@ private:
         if (stmt->rarg)
         {
             walker_impl(reinterpret_cast<Node*>(stmt->rarg));
+        }
+
+        // withClause - CTEs may contain subqueries with table/function references
+        if (stmt->withClause)
+        {
+            for (Node* n : pgu::NodeList(stmt->withClause->ctes))
+            {
+                if (auto* cte = reinterpret_cast<CommonTableExpr*>(n))
+                {
+                    if (cte->ctequery)
+                    {
+                        walker_impl(cte->ctequery);
+                    }
+                }
+            }
+        }
+
+        // lockingClause - locked relations (FOR UPDATE/SHARE)
+        if (stmt->lockingClause)
+        {
+            for (Node* n : pgu::NodeList(stmt->lockingClause))
+            {
+                if (auto* lock = reinterpret_cast<LockingClause*>(n))
+                {
+                    if (lock->lockedRels)
+                    {
+                        for (Node* rel : pgu::NodeList(lock->lockedRels))
+                        {
+                            walk_expression(rel);
+                        }
+                    }
+                }
+            }
         }
     }
 

@@ -234,6 +234,107 @@ void test_classify_empty_buffer(TestParserHelper& helper)
     TEST(type == PgQueryClassifier::TYPE_UNKNOWN);
 }
 
+void test_classify_select_for_update(TestParserHelper& helper)
+{
+    printf("Testing PgQueryClassifier::classify(SELECT FOR UPDATE)...\n");
+
+    PgQueryClassifier classifier;
+    GWBUF buffer = helper.create_query_packet("SELECT * FROM users FOR UPDATE");
+    uint32_t type = classifier.classify(buffer, *helper.parser());
+
+    TEST(PgQueryClassifier::is_read_query(type));
+    TEST(PgQueryClassifier::is_write_query(type));
+    TEST((type & PgQueryClassifier::TYPE_WRITE) != 0);
+}
+
+void test_classify_select_for_share(TestParserHelper& helper)
+{
+    printf("Testing PgQueryClassifier::classify(SELECT FOR SHARE)...\n");
+
+    PgQueryClassifier classifier;
+    GWBUF buffer = helper.create_query_packet("SELECT * FROM users FOR SHARE");
+    uint32_t type = classifier.classify(buffer, *helper.parser());
+
+    TEST(PgQueryClassifier::is_read_query(type));
+    TEST(PgQueryClassifier::is_write_query(type));
+}
+
+void test_classify_select_for_no_key_update(TestParserHelper& helper)
+{
+    printf("Testing PgQueryClassifier::classify(SELECT FOR NO KEY UPDATE)...\n");
+
+    PgQueryClassifier classifier;
+    GWBUF buffer = helper.create_query_packet("SELECT * FROM users FOR NO KEY UPDATE");
+    uint32_t type = classifier.classify(buffer, *helper.parser());
+
+    TEST(PgQueryClassifier::is_read_query(type));
+    TEST(PgQueryClassifier::is_write_query(type));
+}
+
+void test_classify_select_for_key_share(TestParserHelper& helper)
+{
+    printf("Testing PgQueryClassifier::classify(SELECT FOR KEY SHARE)...\n");
+
+    PgQueryClassifier classifier;
+    GWBUF buffer = helper.create_query_packet("SELECT * FROM users FOR KEY SHARE");
+    uint32_t type = classifier.classify(buffer, *helper.parser());
+
+    TEST(PgQueryClassifier::is_read_query(type));
+    TEST(PgQueryClassifier::is_write_query(type));
+}
+
+void test_classify_modifying_cte_update(TestParserHelper& helper)
+{
+    printf("Testing PgQueryClassifier::classify(modifying CTE UPDATE)...\n");
+
+    PgQueryClassifier classifier;
+    GWBUF buffer = helper.create_query_packet(
+        "WITH x AS (UPDATE users SET name = 'x' RETURNING *) SELECT * FROM x");
+    uint32_t type = classifier.classify(buffer, *helper.parser());
+
+    TEST(PgQueryClassifier::is_read_query(type));
+    TEST(PgQueryClassifier::is_write_query(type));
+}
+
+void test_classify_modifying_cte_insert(TestParserHelper& helper)
+{
+    printf("Testing PgQueryClassifier::classify(modifying CTE INSERT)...\n");
+
+    PgQueryClassifier classifier;
+    GWBUF buffer = helper.create_query_packet(
+        "WITH x AS (INSERT INTO users VALUES (1)) SELECT * FROM x");
+    uint32_t type = classifier.classify(buffer, *helper.parser());
+
+    TEST(PgQueryClassifier::is_read_query(type));
+    TEST(PgQueryClassifier::is_write_query(type));
+}
+
+void test_classify_modifying_cte_delete(TestParserHelper& helper)
+{
+    printf("Testing PgQueryClassifier::classify(modifying CTE DELETE)...\n");
+
+    PgQueryClassifier classifier;
+    GWBUF buffer = helper.create_query_packet(
+        "WITH x AS (DELETE FROM users) SELECT * FROM x");
+    uint32_t type = classifier.classify(buffer, *helper.parser());
+
+    TEST(PgQueryClassifier::is_read_query(type));
+    TEST(PgQueryClassifier::is_write_query(type));
+}
+
+void test_classify_readonly_cte(TestParserHelper& helper)
+{
+    printf("Testing PgQueryClassifier::classify(read-only CTE)...\n");
+
+    PgQueryClassifier classifier;
+    GWBUF buffer = helper.create_query_packet(
+        "WITH x AS (SELECT 1) SELECT * FROM x");
+    uint32_t type = classifier.classify(buffer, *helper.parser());
+
+    TEST(PgQueryClassifier::is_read_query(type));
+    TEST(!PgQueryClassifier::is_write_query(type));
+}
+
 // ===== Query type check tests =====
 
 void test_is_read_query()
@@ -354,6 +455,14 @@ int main(int argc, char** argv)
     test_classify_create_table(helper);
     test_classify_create_temp_table(helper);
     test_classify_empty_buffer(helper);
+    test_classify_select_for_update(helper);
+    test_classify_select_for_share(helper);
+    test_classify_select_for_no_key_update(helper);
+    test_classify_select_for_key_share(helper);
+    test_classify_modifying_cte_update(helper);
+    test_classify_modifying_cte_insert(helper);
+    test_classify_modifying_cte_delete(helper);
+    test_classify_readonly_cte(helper);
     printf("\n");
 
     printf("=== Query type check tests ===\n");
