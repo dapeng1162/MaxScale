@@ -146,6 +146,10 @@ private:
     PgBackend* select_slave();
     bool route_to_backend(GWBUF&& buffer, PgBackend* backend);
 
+    // Session command broadcast
+    bool route_session_write(GWBUF&& buffer);
+    void replay_session_commands(PgBackend* backend);
+
 
 
     // Response handling
@@ -183,6 +187,11 @@ private:
     std::string      m_lock_reason;
     uint8_t          m_last_target = TARGET_UNDEFINED;
     PgBackend*       m_last_backend = nullptr;
+
+    // Session command broadcast state
+    PgBackend*       m_sescmd_replier = nullptr;      //< Backend that replies to client for session cmd
+    int              m_expected_responses = 0;        //< Responses expected from session cmd broadcast
+    std::vector<std::string> m_session_cmd_history;   //< History of session commands for replay
 
     // Decision log for explain
     mutable std::vector<std::string> m_decision_log;

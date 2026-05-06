@@ -52,6 +52,7 @@ struct RoutingContext
     bool locked_to_master = false;          //< Is session locked to master?
     bool has_tmp_tables = false;            //< Does session have temp tables?
     bool autocommit = true;                 //< Is autocommit enabled?
+    bool is_multi_stmt = false;             //< Is this a multi-statement query?
     uint8_t target = TARGET_UNDEFINED;      //< Determined routing target
     bool final_decision = false;            //< If true, no further rules should be evaluated
     LogHandler* log_handler = nullptr;      //< Log handler for routing decisions

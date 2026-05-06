@@ -75,6 +75,11 @@ bool PgQueryClassifier::creates_temporary_table(uint32_t type)
     return type & TYPE_CREATE_TMP_TABLE;
 }
 
+bool PgQueryClassifier::is_session_write_query(uint32_t type)
+{
+    return type & TYPE_SESSION_WRITE;
+}
+
 mxs::Parser::TableNames PgQueryClassifier::get_table_names(const GWBUF& buffer, mxs::Parser& parser) const
 {
     return parser.get_table_names(buffer);

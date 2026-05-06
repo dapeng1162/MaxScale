@@ -1,0 +1,110 @@
+# pgreadwritesplit pg::QUERY Review Problems
+
+Scope:
+- Compared server/modules/routing/pgreadwritesplit pg::QUERY handling against analysis/pg_protocol_analysis.md.
+- Focused on simple Query routing, classification, transaction/session state, and synthetic responses.
+
+## 1. High - Locking SELECT and modifying CTE can be routed to replicas
+
+**STATUS: RESOLVED**
+
+Fix:
+- `pp_pg_query.cc` `analyze(const SelectStmt& x)` now checks `lockingClause` for `FOR UPDATE/SHARE` and adds `TYPE_WRITE`.
+- It also checks `withClause` for modifying CTEs (`UpdateStmt`/`DeleteStmt`/`InsertStmt` inside CTE) and adds `TYPE_WRITE`.
+
+Verification:
+- `SELECT * FROM t FOR UPDATE` → `TYPE_READ | TYPE_WRITE`
+- `WITH x AS (UPDATE t SET a=1 RETURNING *) SELECT * FROM x` → `TYPE_READ | TYPE_WRITE`
+- Both are now caught by `is_write_query()` and routed to master.
+
+## 2. High - Session state changes are not synchronized or pinned
+
+**STATUS: RESOLVED**
+
+Fixes implemented:
+
+### Routing Rules
+- `QueryTypeRule::apply()` now checks `is_session_write_query()`.
+- Single-statement session writes (`SET`/`RESET`/`DISCARD`/`SET CONSTRAINTS`/etc.) → `TARGET_ALL` (broadcast to all backends).
+- Multi-statement queries containing session writes → `TARGET_MASTER` (documented limitation: may leave other backends with stale state).
+
+### Session Command Broadcast
+- `PgRWSplitSession::route_session_write()` broadcasts session commands to all `in_use()` backends.
+- `m_sescmd_replier` (master or last-used) returns response to client; other backends use `IGNORE_RESPONSE`.
+- `clientReply()` discards responses from non-replier backends during broadcast.
+
+### Session Command History Replay
+- `m_session_cmd_history` stores all session-write SQL strings.
+- `replay_session_commands()` replays history to newly connected backends in `prepare_backend()`.
+
+### Temp Table Pinning
+- `routeQuery()` detects `TYPE_CREATE_TMP_TABLE` and calls `lock_to_master("CREATE TEMP TABLE detected")`.
+- `m_has_tmp_tables` is set to true when a temp table is created.
+
+### New Helper
+- `PgQueryClassifier::is_session_write_query()` static method added.
+
+Code references:
+- `server/modules/routing/pgreadwritesplit/pgrwsplit_rules.cc`
+- `server/modules/routing/pgreadwritesplit/pgrwsplitsession.cc`
+- `server/modules/routing/pgreadwritesplit/pgqueryclassifier.cc`
+
+## 3. High - Temporary table state is never recorded
+
+Problem:
+- The router has `m_has_tmp_tables` and `TemporaryTableRule`, but `m_has_tmp_tables` is initialized to false and is not updated after `CREATE TEMP TABLE`.
+- `CREATE TEMP TABLE tmp AS SELECT 1` is classified as `TYPE_WRITE` but did not include `TYPE_CREATE_TMP_TABLE` in the probe.
+- A later `SELECT * FROM tmp` is classified as `TYPE_READ` and can route to a replica where the temp table does not exist.
+
+Why this is wrong:
+- Temporary objects are backend-session-local state.
+- The protocol analysis says temporary objects must be considered session state and should pin routing or be synchronized.
+
+Code references:
+- `server/modules/routing/pgreadwritesplit/pgrwsplitsession.hh`
+- `server/modules/routing/pgreadwritesplit/pgrwsplit_rules.cc`
+- `server/modules/routing/pgreadwritesplit/pgqueryclassifier.cc`
+- `server/modules/parser_plugin/pp_pg_query/pp_pg_query.cc`
+- `analysis/pg_protocol_analysis.md`
+
+## 4. Medium - Synthetic pg::QUERY responses always report ReadyForQuery idle
+
+Problem:
+- Built-in `SET enable_explain_route` and `SELECT explain_last_route` responses always emit `ReadyForQuery 'I'`.
+- If these commands are executed while a transaction is open, the client sees an idle transaction status even though the real session transaction state has not changed.
+
+Why this is wrong:
+- PostgreSQL `ReadyForQuery` carries transaction status.
+- The synthetic response should reflect the current transaction state (`I`, `T`, or `E`) or reject/route these commands in transaction contexts.
+
+Code references:
+- `server/modules/routing/pgreadwritesplit/pgrwsplit_utils.cc`
+- `server/modules/routing/pgreadwritesplit/pgrwsplit_explain.cc`
+- `analysis/pg_protocol_analysis.md`
+
+## 5. Medium - Transaction pinning depends only on backend reply timing
+
+Problem:
+- `routeQuery()` decides the next route from the current tracker state.
+- The tracker is updated only in `clientReply()` from backend `ReadyForQuery`.
+- If the client pipelines or sends `BEGIN` followed by another `pg::QUERY` before the `ReadyForQuery 'T'` reply is processed, the later read may still be routed as outside a transaction.
+
+Why this is wrong:
+- Once a transaction-control simple Query is sent to a backend, following messages must remain on the same backend until the transaction state is known and later until `ReadyForQuery 'I'`.
+- The protocol analysis requires preserving backend consistency for transaction blocks.
+
+Code references:
+- `server/modules/routing/pgreadwritesplit/pgrwsplitsession.cc`
+- `server/modules/routing/pgreadwritesplit/pgtrxtracker.cc`
+- `analysis/pg_protocol_analysis.md`
+
+## Verification Notes
+
+- `ctest --test-dir .build -R 'test_pgqueryclassifier|test_pgrwsplit_rules|test_pgtrxtracker|test_backend_selection|test_tokenparser' --output-on-failure` found no registered tests.
+- Direct test binaries passed:
+  - `.build/server/modules/routing/pgreadwritesplit/test/test_pgrwsplit_rules`
+  - `.build/server/modules/routing/pgreadwritesplit/test/test_pgtrxtracker`
+  - `.build/server/modules/routing/pgreadwritesplit/test/test_backend_selection`
+  - `.build/server/modules/routing/pgreadwritesplit/test/test_tokenparser`
+  - `.build/server/modules/routing/pgreadwritesplit/test/test_pgqueryclassifier`
+- Ad hoc parser probes reproduced the dangerous classifications listed above.

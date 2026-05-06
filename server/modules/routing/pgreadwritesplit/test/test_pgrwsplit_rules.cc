@@ -86,6 +86,7 @@ struct TestContext
     bool locked_to_master = false;
     bool has_tmp_tables = false;
     bool autocommit = true;
+    bool is_multi_stmt = false;
     uint8_t target = TARGET_UNDEFINED;
     bool final_decision = false;
 
@@ -143,6 +144,20 @@ struct TestContext
                 target = TARGET_MASTER;
                 log_handler.log("QueryTypeRule: Write query -> MASTER");
             }
+            else if (PgQueryClassifier::is_session_write_query(query_type))
+            {
+                // Session writes: broadcast if single-statement, master if multi-statement
+                if (is_multi_stmt)
+                {
+                    target = TARGET_MASTER;
+                    log_handler.log("QueryTypeRule: Multi-statement session write -> MASTER");
+                }
+                else
+                {
+                    target = TARGET_ALL;
+                    log_handler.log("QueryTypeRule: Session write -> ALL");
+                }
+            }
             else if (PgQueryClassifier::is_read_query(query_type))
             {
                 // Only route to slave if not in a RW transaction
@@ -159,8 +174,7 @@ struct TestContext
                     log_handler.log("QueryTypeRule: Read query in RW transaction -> MASTER");
                 }
             }
-            // Note: TYPE_SESSION_WRITE and other types don't match any condition,
-            // so target remains UNDEFINED (left for default handling)
+            // For unknown types, leave as UNDEFINED for default handling
         }
     }
 };
@@ -371,20 +385,34 @@ void test_query_type_rule_read_in_rw_trx()
     TEST(ctx.log_handler.contains("Read query in RW transaction -> MASTER"));
 }
 
-void test_query_type_rule_session_write()
+void test_query_type_rule_session_write_single()
 {
-    printf("Testing QueryTypeRule (SESSION_WRITE) -> UNDEFINED...\n");
+    printf("Testing QueryTypeRule (SESSION_WRITE single-stmt) -> ALL...\n");
 
     TestContext ctx;
     ctx.query_type = PgQueryClassifier::TYPE_SESSION_WRITE;
+    ctx.is_multi_stmt = false;
 
     QueryTypeRule rule;
     ctx.apply(rule);
 
-    // TYPE_SESSION_WRITE does not have TYPE_WRITE flag, so QueryTypeRule
-    // doesn't handle it - target remains UNDEFINED for default handling
-    TEST(ctx.target == TARGET_UNDEFINED);
-    // No log message should be generated for unhandled types
+    TEST(ctx.target == TARGET_ALL);
+    TEST(ctx.log_handler.contains("Session write -> ALL"));
+}
+
+void test_query_type_rule_session_write_multi()
+{
+    printf("Testing QueryTypeRule (SESSION_WRITE multi-stmt) -> MASTER...\n");
+
+    TestContext ctx;
+    ctx.query_type = PgQueryClassifier::TYPE_READ | PgQueryClassifier::TYPE_SESSION_WRITE;
+    ctx.is_multi_stmt = true;
+
+    QueryTypeRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_MASTER);
+    TEST(ctx.log_handler.contains("Multi-statement session write -> MASTER"));
 }
 
 void test_query_type_rule_unknown()
@@ -694,7 +722,8 @@ int main(int argc, char** argv)
     test_query_type_rule_write();
     test_query_type_rule_transaction_command();
     test_query_type_rule_read_in_rw_trx();
-    test_query_type_rule_session_write();
+    test_query_type_rule_session_write_single();
+    test_query_type_rule_session_write_multi();
     test_query_type_rule_unknown();
 
     // Rule properties tests

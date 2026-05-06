@@ -80,6 +80,11 @@ public:
     static bool creates_temporary_table(uint32_t type);
 
     /**
+     * Check if a query type is a session write query
+     */
+    static bool is_session_write_query(uint32_t type);
+
+    /**
      * Get table names from query (if available)
      */
     mxs::Parser::TableNames get_table_names(const GWBUF& buffer, mxs::Parser& parser) const;

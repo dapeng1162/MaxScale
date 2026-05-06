@@ -308,6 +308,19 @@ void test_creates_temporary_table()
     TEST(PgQueryClassifier::creates_temporary_table(PgQueryClassifier::TYPE_WRITE | PgQueryClassifier::TYPE_CREATE_TMP_TABLE));
 }
 
+void test_is_session_write_query()
+{
+    printf("Testing is_session_write_query()...\n");
+
+    TEST(PgQueryClassifier::is_session_write_query(PgQueryClassifier::TYPE_SESSION_WRITE));
+    TEST(!PgQueryClassifier::is_session_write_query(PgQueryClassifier::TYPE_READ));
+    TEST(!PgQueryClassifier::is_session_write_query(PgQueryClassifier::TYPE_WRITE));
+    TEST(!PgQueryClassifier::is_session_write_query(PgQueryClassifier::TYPE_UNKNOWN));
+
+    // Combined type
+    TEST(PgQueryClassifier::is_session_write_query(PgQueryClassifier::TYPE_READ | PgQueryClassifier::TYPE_SESSION_WRITE));
+}
+
 // ===== query_type_to_string tests =====
 
 void test_query_type_to_string()
@@ -383,6 +396,7 @@ int main(int argc, char** argv)
     test_is_write_query();
     test_is_transaction_command();
     test_creates_temporary_table();
+    test_is_session_write_query();
 
     printf("\n=== String conversion tests ===\n");
     // String conversion tests

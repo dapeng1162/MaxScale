@@ -62,6 +62,7 @@ RoutingContext::RoutingContext(const GWBUF& b, PgRWSplitSession* session, LogHan
         locked_to_master = session->is_locked_to_master();
         has_tmp_tables = session->has_tmp_tables();
         autocommit = session->trx_tracker().is_autocommit();
+        is_multi_stmt = parser.is_multi_stmt(b);
     }
 
 }
@@ -130,6 +131,20 @@ void QueryTypeRule::apply(RoutingContext& ctx)
     {
         ctx.target = TARGET_MASTER;
         ctx.log("QueryTypeRule: Write query -> MASTER");
+    }
+    else if (PgQueryClassifier::is_session_write_query(ctx.query_type))
+    {
+        // Session writes: broadcast if single-statement, master if multi-statement
+        if (ctx.is_multi_stmt)
+        {
+            ctx.target = TARGET_MASTER;
+            ctx.log("QueryTypeRule: Multi-statement session write -> MASTER");
+        }
+        else
+        {
+            ctx.target = TARGET_ALL;
+            ctx.log("QueryTypeRule: Session write -> ALL");
+        }
     }
     else if (PgQueryClassifier::is_read_query(ctx.query_type))
     {

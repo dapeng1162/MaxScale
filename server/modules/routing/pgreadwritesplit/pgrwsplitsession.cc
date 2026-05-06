@@ -70,6 +70,13 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
     // Returns RoutingContext containing all routing decision info
     auto routing_ctx = resolve_route(packet, ctx);
     uint8_t target = routing_ctx->target;
+
+    // Handle session-write broadcast for single-statement queries
+    if (cmd == pg::QUERY && target == TARGET_ALL)
+    {
+        return route_session_write(std::move(packet));
+    }
+
     PgBackend* backend = nullptr;
 
     // Handle simple query
@@ -98,7 +105,7 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
         }
         backend = m_current_master;
     }
-    
+
     // Log query info - only compute when info logging is enabled
     if (mxb_log_should_log(LOG_INFO))
     {
@@ -117,7 +124,93 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
                     sql_str.c_str());
     }
 
+    // Track temporary table creation and pin session to master
+    if (PgQueryClassifier::creates_temporary_table(routing_ctx->query_type))
+    {
+        m_has_tmp_tables = true;
+        lock_to_master("CREATE TEMP TABLE detected");
+    }
+
     return route_to_backend(std::move(packet), backend);
+}
+
+bool PgRWSplitSession::route_session_write(GWBUF&& buffer)
+{
+    MXB_INFO("Session write, routing to all servers.");
+
+    // Choose a replier: prefer master, then last used backend, then first in-use backend
+    m_sescmd_replier = nullptr;
+    for (PgBackend* backend : m_raw_backends)
+    {
+        if (backend->in_use())
+        {
+            if (!m_sescmd_replier || backend == m_current_master)
+            {
+                m_sescmd_replier = backend;
+            }
+        }
+    }
+
+    if (!m_sescmd_replier)
+    {
+        MXB_ERROR("No backend available for session command broadcast");
+        return false;
+    }
+
+    // Store SQL for history replay on new backends
+    std::string_view sql_view = pg::get_sql(buffer);
+    if (!sql_view.empty())
+    {
+        m_session_cmd_history.emplace_back(sql_view);
+    }
+
+    // Broadcast to all in-use backends
+    bool ok = true;
+    for (PgBackend* backend : m_raw_backends)
+    {
+        if (backend->in_use())
+        {
+            mxs::Backend::response_type type = (backend == m_sescmd_replier)
+                ? mxs::Backend::EXPECT_RESPONSE
+                : mxs::Backend::IGNORE_RESPONSE;
+
+            if (!backend->write(buffer.shallow_clone(), type))
+            {
+                MXB_ERROR("Failed to execute session command in %s", backend->name());
+                backend->close();
+
+                if (backend == m_sescmd_replier)
+                {
+                    ok = false;
+                }
+            }
+        }
+    }
+
+    if (ok)
+    {
+        m_expected_responses = 1;
+        MXB_INFO("Will return response from '%s' to the client", m_sescmd_replier->name());
+    }
+
+    return ok;
+}
+
+void PgRWSplitSession::replay_session_commands(PgBackend* backend)
+{
+    if (m_session_cmd_history.empty() || !backend || !backend->in_use())
+    {
+        return;
+    }
+
+    MXB_INFO("Replaying %zu session commands to new backend '%s'",
+             m_session_cmd_history.size(), backend->name());
+
+    for (const auto& sql : m_session_cmd_history)
+    {
+        GWBUF buffer = pg::create_query(sql);
+        backend->write(std::move(buffer), mxs::Backend::IGNORE_RESPONSE);
+    }
 }
 
 bool PgRWSplitSession::clientReply(GWBUF&& packet,
@@ -133,6 +226,21 @@ bool PgRWSplitSession::clientReply(GWBUF&& packet,
 
     // Update transaction tracker from reply variable set by postgres protocol module
     update_trx_state_from_response(reply);
+
+    // Handle session command broadcast responses
+    if (m_expected_responses > 0)
+    {
+        if (backend == m_sescmd_replier)
+        {
+            --m_expected_responses;
+            return RouterSession::clientReply(std::move(packet), down, reply);
+        }
+        else
+        {
+            // Discard response from non-replier backends
+            return true;
+        }
+    }
 
     return RouterSession::clientReply(std::move(packet), down, reply);
 }
@@ -293,7 +401,15 @@ bool PgRWSplitSession::prepare_backend(PgBackend* backend)
         return false;
     }
 
-    return backend->connect();
+    if (!backend->connect())
+    {
+        return false;
+    }
+
+    // Replay session command history to new backend to synchronize state
+    replay_session_commands(backend);
+
+    return true;
 }
 
 void PgRWSplitSession::lock_to_master(std::string_view reason)
