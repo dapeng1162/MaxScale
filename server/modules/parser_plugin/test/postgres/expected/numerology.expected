@@ -181,24 +181,24 @@ Functions: max min
 SQL: DROP TABLE TEMP_INT2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: TEMP_INT2
 Functions: (none)
 ---
 SQL: DROP TABLE TEMP_INT4;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: TEMP_INT4
 Functions: (none)
 ---
 SQL: DROP TABLE TEMP_FLOAT;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: TEMP_FLOAT
 Functions: (none)
 ---
 SQL: DROP TABLE TEMP_GROUP;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: TEMP_GROUP
 Functions: (none)
 ---

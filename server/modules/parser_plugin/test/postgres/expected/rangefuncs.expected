@@ -97,7 +97,7 @@ Functions: (none)
 SQL: drop view vw_ord;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_ord
 Functions: (none)
 ---
 SQL: select * from rows from(rngfunct(1),rngfunct(2)) with ordinality as z(a,b,c,d,ord);
@@ -127,7 +127,7 @@ Functions: (none)
 SQL: drop view vw_ord;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_ord
 Functions: (none)
 ---
 SQL: select * from unnest(array[10,20],array['foo','bar'],array[1.0]);
@@ -175,7 +175,7 @@ Functions: (none)
 SQL: drop view vw_ord;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_ord
 Functions: (none)
 ---
 SQL: create temporary view vw_ord as select * from rows from(unnest(array[10,20],array['foo','bar'],array[1.0])) as z(a,b,c);
@@ -199,7 +199,7 @@ Functions: (none)
 SQL: drop view vw_ord;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_ord
 Functions: (none)
 ---
 SQL: create temporary view vw_ord as select * from rows from(unnest(array[10,20],array['foo','bar']), generate_series(1,2)) as z(a,b,c);
@@ -223,7 +223,7 @@ Functions: (none)
 SQL: drop view vw_ord;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_ord
 Functions: (none)
 ---
 SQL: begin;
@@ -415,7 +415,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE VIEW vw_getrngfunc AS SELECT * FROM getrngfunc1(1) WITH ORDINALITY as t1(v,o);
@@ -433,7 +433,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE FUNCTION getrngfunc2(int) RETURNS setof int AS 'SELECT rngfuncid FROM rngfunc WHERE rngfuncid = $1;' LANGUAGE SQL;
@@ -469,7 +469,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE VIEW vw_getrngfunc AS SELECT * FROM getrngfunc2(1) WITH ORDINALITY AS t1(v,o);
@@ -487,7 +487,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE FUNCTION getrngfunc3(int) RETURNS setof text AS 'SELECT rngfuncname FROM rngfunc WHERE rngfuncid = $1;' LANGUAGE SQL;
@@ -523,7 +523,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE VIEW vw_getrngfunc AS SELECT * FROM getrngfunc3(1) WITH ORDINALITY AS t1(v,o);
@@ -541,7 +541,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE FUNCTION getrngfunc4(int) RETURNS rngfunc AS 'SELECT * FROM rngfunc WHERE rngfuncid = $1;' LANGUAGE SQL;
@@ -577,7 +577,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE VIEW vw_getrngfunc AS SELECT * FROM getrngfunc4(1) WITH ORDINALITY AS t1(a,b,c,o);
@@ -595,7 +595,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE FUNCTION getrngfunc5(int) RETURNS setof rngfunc AS 'SELECT * FROM rngfunc WHERE rngfuncid = $1;' LANGUAGE SQL;
@@ -631,7 +631,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE VIEW vw_getrngfunc AS SELECT * FROM getrngfunc5(1) WITH ORDINALITY AS t1(a,b,c,o);
@@ -649,7 +649,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE FUNCTION getrngfunc6(int) RETURNS RECORD AS 'SELECT * FROM rngfunc WHERE rngfuncid = $1;' LANGUAGE SQL;
@@ -685,7 +685,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE VIEW vw_getrngfunc AS SELECT * FROM ROWS FROM( getrngfunc6(1) AS (rngfuncid int, rngfuncsubid int, rngfuncname text) ) WITH ORDINALITY;
@@ -703,7 +703,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE FUNCTION getrngfunc7(int) RETURNS setof record AS 'SELECT * FROM rngfunc WHERE rngfuncid = $1;' LANGUAGE SQL;
@@ -739,7 +739,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE VIEW vw_getrngfunc AS SELECT * FROM ROWS FROM( getrngfunc7(1) AS (rngfuncid int, rngfuncsubid int, rngfuncname text) ) WITH ORDINALITY;
@@ -757,7 +757,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE FUNCTION getrngfunc8(int) RETURNS int AS 'DECLARE rngfuncint int; BEGIN SELECT rngfuncid into rngfuncint FROM rngfunc WHERE rngfuncid = $1; RETURN rngfuncint; END;' LANGUAGE plpgsql;
@@ -793,7 +793,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE VIEW vw_getrngfunc AS SELECT * FROM getrngfunc8(1) WITH ORDINALITY AS t1(v,o);
@@ -811,7 +811,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE FUNCTION getrngfunc9(int) RETURNS rngfunc AS 'DECLARE rngfunctup rngfunc%ROWTYPE; BEGIN SELECT * into rngfunctup FROM rngfunc WHERE rngfuncid = $1; RETURN rngfunctup; END;' LANGUAGE plpgsql;
@@ -847,7 +847,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: CREATE VIEW vw_getrngfunc AS SELECT * FROM getrngfunc9(1) WITH ORDINALITY AS t1(a,b,c,o);
@@ -865,7 +865,7 @@ Functions: (none)
 SQL: DROP VIEW vw_getrngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_getrngfunc
 Functions: (none)
 ---
 SQL: select * from rows from(getrngfunc1(1),getrngfunc2(1),getrngfunc3(1),getrngfunc4(1),getrngfunc5(1), getrngfunc6(1) AS (rngfuncid int, rngfuncsubid int, rngfuncname text), getrngfunc7(1) AS (rngfuncid int, rngfuncsubid int, rngfuncname text), getrngfunc8(1),getrngfunc9(1)) with ordinality as t1(a,b,c,d,e,f,g,h,i,j,k,l,m,o,p,q,r,s,t,u);
@@ -901,7 +901,7 @@ Functions: pg_get_viewdef
 SQL: drop view vw_rngfunc;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vw_rngfunc
 Functions: (none)
 ---
 SQL: DROP FUNCTION getrngfunc1(int);
@@ -967,13 +967,13 @@ Functions: (none)
 SQL: DROP TABLE rngfunc2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rngfunc2
 Functions: (none)
 ---
 SQL: DROP TABLE rngfunc;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rngfunc
 Functions: (none)
 ---
 SQL: CREATE TEMPORARY SEQUENCE rngfunc_rescan_seq1;
@@ -1351,13 +1351,13 @@ Functions: (none)
 SQL: DROP SEQUENCE rngfunc_rescan_seq1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rngfunc_rescan_seq1
 Functions: (none)
 ---
 SQL: DROP SEQUENCE rngfunc_rescan_seq2;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rngfunc_rescan_seq2
 Functions: (none)
 ---
 SQL: CREATE FUNCTION rngfunc(in f1 int, out f2 int) AS 'select $1+1' LANGUAGE sql;
@@ -2207,7 +2207,7 @@ Functions: (none)
 SQL: drop view usersview;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: usersview
 Functions: (none)
 ---
 SQL: drop function get_first_user();
@@ -2225,7 +2225,7 @@ Functions: (none)
 SQL: drop table users;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: users
 Functions: (none)
 ---
 SQL: create or replace function rngfuncbar() returns setof text as $$ select 'foo'::varchar union all select 'bar'::varchar ; $$ language sql stable;

@@ -979,7 +979,7 @@ Functions: (none)
 SQL: drop table events_child, events, other_events;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: events_child events other_events
 Functions: (none)
 ---
 SQL: reset enable_indexonlyscan;
@@ -1093,7 +1093,7 @@ Functions: expensivefunc
 SQL: drop table t3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t3
 Functions: (none)
 ---
 SQL: drop function expensivefunc(int);

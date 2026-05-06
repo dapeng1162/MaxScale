@@ -289,6 +289,6 @@ Functions: (none)
 SQL: DROP TABLE tidscan;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tidscan
 Functions: (none)
 ---

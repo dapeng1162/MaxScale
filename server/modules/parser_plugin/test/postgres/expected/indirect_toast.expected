@@ -150,7 +150,7 @@ Functions: substring
 SQL: DROP TABLE indtoasttest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: indtoasttest
 Functions: (none)
 ---
 SQL: DROP FUNCTION update_using_indirect();

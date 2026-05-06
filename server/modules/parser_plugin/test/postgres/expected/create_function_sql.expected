@@ -439,7 +439,7 @@ Functions: pg_get_functiondef
 SQL: DROP TABLE functest1 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: functest1
 Functions: (none)
 ---
 SQL: CREATE TABLE functest3 (a int);
@@ -475,7 +475,7 @@ Functions: functest_S_14
 SQL: DROP TABLE functest3 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: functest3
 Functions: (none)
 ---
 SQL: CREATE FUNCTION functest_IS_1(a int, b int default 1, c text default 'foo') RETURNS int LANGUAGE SQL AS 'SELECT $1 + $2';
@@ -583,13 +583,13 @@ Functions: (none)
 SQL: DROP SEQUENCE functest1 CASCADE;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: functest1
 Functions: (none)
 ---
 SQL: DROP TABLE functest2 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: functest2
 Functions: (none)
 ---
 SQL: CREATE FUNCTION functest_B_2(bigint) RETURNS bool LANGUAGE 'sql' IMMUTABLE AS 'SELECT $1 > 0';
@@ -667,7 +667,7 @@ Functions: (none)
 SQL: DROP TABLE functest3 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: functest3
 Functions: (none)
 ---
 SQL: CREATE FUNCTION voidtest1(a int) RETURNS VOID LANGUAGE SQL AS $$ SELECT a + 1 $$;

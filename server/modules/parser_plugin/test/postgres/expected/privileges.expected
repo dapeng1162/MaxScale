@@ -1927,13 +1927,13 @@ Functions: (none)
 SQL: drop table dep_priv_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: dep_priv_test
 Functions: (none)
 ---
 SQL: drop sequence x_seq;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: x_seq
 Functions: (none)
 ---
 SQL: DROP AGGREGATE priv_testagg1(int);
@@ -1963,85 +1963,85 @@ Functions: (none)
 SQL: DROP VIEW atestv0;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: atestv0
 Functions: (none)
 ---
 SQL: DROP VIEW atestv1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: atestv1
 Functions: (none)
 ---
 SQL: DROP VIEW atestv2;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: atestv2
 Functions: (none)
 ---
 SQL: DROP VIEW atestv3 CASCADE;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: atestv3
 Functions: (none)
 ---
 SQL: DROP VIEW atestv4;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: atestv4
 Functions: (none)
 ---
 SQL: DROP TABLE atest1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: atest1
 Functions: (none)
 ---
 SQL: DROP TABLE atest2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: atest2
 Functions: (none)
 ---
 SQL: DROP TABLE atest3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: atest3
 Functions: (none)
 ---
 SQL: DROP TABLE atest4;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: atest4
 Functions: (none)
 ---
 SQL: DROP TABLE atest5;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: atest5
 Functions: (none)
 ---
 SQL: DROP TABLE atest6;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: atest6
 Functions: (none)
 ---
 SQL: DROP TABLE atestc;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: atestc
 Functions: (none)
 ---
 SQL: DROP TABLE atestp1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: atestp1
 Functions: (none)
 ---
 SQL: DROP TABLE atestp2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: atestp2
 Functions: (none)
 ---
 SQL: SELECT lo_unlink(oid) FROM pg_largeobject_metadata WHERE oid >= 1000 AND oid < 3000 ORDER BY oid;
@@ -2497,7 +2497,7 @@ Functions: (none)
 SQL: DROP TABLE lock_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lock_table
 Functions: (none)
 ---
 SQL: DROP USER regress_locktable_user;

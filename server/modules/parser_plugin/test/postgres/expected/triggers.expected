@@ -223,19 +223,19 @@ Functions: (none)
 SQL: DROP TABLE pkeys;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pkeys
 Functions: (none)
 ---
 SQL: DROP TABLE fkeys;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fkeys
 Functions: (none)
 ---
 SQL: DROP TABLE fkeys2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fkeys2
 Functions: (none)
 ---
 SQL: create table trigtest (f1 int, f2 text);
@@ -421,7 +421,7 @@ Functions: (none)
 SQL: drop table trigtest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trigtest
 Functions: (none)
 ---
 SQL: create table trigtest ( a integer, b bool default true not null, c text default 'xyzzy' not null);
@@ -499,7 +499,7 @@ Functions: (none)
 SQL: drop table trigtest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trigtest
 Functions: (none)
 ---
 SQL: create sequence ttdummy_seq increment 10 start 0 minvalue 0;
@@ -667,13 +667,13 @@ Functions: (none)
 SQL: drop table tttest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tttest
 Functions: (none)
 ---
 SQL: drop sequence ttdummy_seq;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ttdummy_seq
 Functions: (none)
 ---
 SQL: CREATE TABLE log_table (tstamp timestamp default timeofday()::timestamp);
@@ -924,7 +924,7 @@ Functions: (none)
 SQL: drop table table_with_oids;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: table_with_oids
 Functions: (none)
 ---
 SQL: DROP TRIGGER after_upd_row_trig ON main_table;
@@ -1045,7 +1045,7 @@ Functions: (none)
 SQL: DROP TABLE some_t;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: some_t
 Functions: (none)
 ---
 SQL: CREATE TABLE trigger_test (f1 int, f2 text, f3 text);
@@ -1141,7 +1141,7 @@ Functions: (none)
 SQL: DROP TABLE trigger_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trigger_test
 Functions: (none)
 ---
 SQL: DROP FUNCTION mytrigger();
@@ -1215,7 +1215,7 @@ Functions: (none)
 SQL: DROP TABLE serializable_update_tab;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: serializable_update_tab
 Functions: (none)
 ---
 SQL: CREATE TABLE min_updates_test ( f1	text, f2 int, f3 int);
@@ -1263,7 +1263,7 @@ Functions: (none)
 SQL: DROP TABLE min_updates_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: min_updates_test
 Functions: (none)
 ---
 SQL: CREATE VIEW main_view AS SELECT a, b FROM main_table;
@@ -1529,7 +1529,7 @@ Functions: (none)
 SQL: DROP VIEW main_view;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: main_view
 Functions: (none)
 ---
 SQL: CREATE TABLE country_table ( country_id        serial primary key, country_name    text unique not null, continent        text not null );
@@ -1840,13 +1840,13 @@ Functions: (none)
 SQL: DROP TABLE city_table CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: city_table
 Functions: (none)
 ---
 SQL: DROP TABLE country_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: country_table
 Functions: (none)
 ---
 SQL: create table depth_a (id int not null primary key);
@@ -1970,7 +1970,7 @@ Functions: pg_trigger_depth
 SQL: drop table depth_a, depth_b, depth_c;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: depth_a depth_b depth_c
 Functions: (none)
 ---
 SQL: drop function depth_a_tf();
@@ -2151,7 +2151,7 @@ Functions: (none)
 SQL: drop table parent, child;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parent child
 Functions: (none)
 ---
 SQL: drop function parent_upd_func();
@@ -2283,7 +2283,7 @@ Functions: (none)
 SQL: drop table self_ref_trigger;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: self_ref_trigger
 Functions: (none)
 ---
 SQL: drop function self_ref_trigger_ins_func();
@@ -2349,7 +2349,7 @@ Functions: (none)
 SQL: drop table stmt_trig_on_empty_upd cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: stmt_trig_on_empty_upd
 Functions: (none)
 ---
 SQL: drop function update_stmt_notice();
@@ -2395,7 +2395,7 @@ Functions: (none)
 SQL: drop table trigger_ddl_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trigger_ddl_table
 Functions: (none)
 ---
 SQL: drop function trigger_ddl_func();
@@ -2518,7 +2518,7 @@ Functions: (none)
 SQL: drop table upsert;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: upsert
 Functions: (none)
 ---
 SQL: drop function upsert_before_func();
@@ -2566,13 +2566,13 @@ Functions: (none)
 SQL: drop view my_view;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: my_view
 Functions: (none)
 ---
 SQL: drop table my_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: my_table
 Functions: (none)
 ---
 SQL: create table parted_trig (a int) partition by list (a);
@@ -2602,7 +2602,7 @@ Functions: (none)
 SQL: drop table parted_trig;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_trig
 Functions: (none)
 ---
 SQL: create table trigpart (a int, b int) partition by range (a);
@@ -2674,7 +2674,7 @@ Functions: (none)
 SQL: drop table trigpart2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trigpart2
 Functions: (none)
 ---
 SQL: select tgrelid::regclass, tgname, tgfoid::regproc from pg_trigger where tgrelid::regclass::text like 'trigpart%' order by tgrelid::regclass::text;
@@ -2716,7 +2716,7 @@ Functions: (none)
 SQL: drop table trigpart4;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trigpart4
 Functions: (none)
 ---
 SQL: alter table trigpart attach partition trigpart3 for values from (2000) to (3000);
@@ -2740,7 +2740,7 @@ Functions: (none)
 SQL: drop table trigpart3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trigpart3
 Functions: (none)
 ---
 SQL: select tgrelid::regclass::text, tgname, tgfoid::regproc, tgenabled, tgisinternal from pg_trigger where tgname ~ '^trg1' order by 1;
@@ -2764,7 +2764,7 @@ Functions: (none)
 SQL: drop table trigpart3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trigpart3
 Functions: (none)
 ---
 SQL: create trigger samename after delete on trigpart execute function trigger_nothing();
@@ -2782,7 +2782,7 @@ Functions: (none)
 SQL: drop table trigpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trigpart
 Functions: (none)
 ---
 SQL: drop function trigger_nothing();
@@ -3013,7 +3013,7 @@ Functions: (none)
 SQL: drop table parted_stmt_trig, parted2_stmt_trig;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_stmt_trig parted2_stmt_trig
 Functions: (none)
 ---
 SQL: create table parted_trig (a int) partition by range (a);
@@ -3079,7 +3079,7 @@ Functions: (none)
 SQL: drop table parted_trig;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_trig
 Functions: (none)
 ---
 SQL: create table parted_trig (a int) partition by list (a);
@@ -3143,7 +3143,7 @@ Functions: (none)
 SQL: drop table parted_trig;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_trig
 Functions: (none)
 ---
 SQL: create function bark(text) returns bool language plpgsql immutable as $$ begin raise notice '% <- woof!', $1; return true; end; $$;
@@ -3250,7 +3250,7 @@ Functions: (none)
 SQL: drop table parted_irreg_ancestor;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_irreg_ancestor
 Functions: (none)
 ---
 SQL: create table parted (a int, b int, c text) partition by list (a);
@@ -3430,7 +3430,7 @@ Functions: (none)
 SQL: drop table parted;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted
 Functions: (none)
 ---
 SQL: create table parted (a int, b int, c text) partition by list ((a + b));
@@ -3496,7 +3496,7 @@ Functions: (none)
 SQL: drop table parted;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted
 Functions: (none)
 ---
 SQL: drop function parted_trigfunc();
@@ -3610,7 +3610,7 @@ Functions: (none)
 SQL: drop table parted_constr_ancestor;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_constr_ancestor
 Functions: (none)
 ---
 SQL: drop function bark(text);
@@ -3694,7 +3694,7 @@ Functions: (none)
 SQL: drop table parted_trigger;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_trigger
 Functions: (none)
 ---
 SQL: create table parted_referenced (a int);
@@ -3784,7 +3784,7 @@ Functions: (none)
 SQL: drop table parted_referenced, parted_trigger, unparted_trigger;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_referenced parted_trigger unparted_trigger
 Functions: (none)
 ---
 SQL: create table parted_trigger (a int, b text) partition by range (a);
@@ -3868,7 +3868,7 @@ Functions: (none)
 SQL: drop table parted_trigger;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_trigger
 Functions: (none)
 ---
 SQL: drop function trigger_notice_ab();
@@ -3922,7 +3922,7 @@ Functions: count
 SQL: drop table trg_clone;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trg_clone
 Functions: (none)
 ---
 SQL: create table parent (a int);
@@ -3982,7 +3982,7 @@ Functions: (none)
 SQL: drop table parent, child1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parent child1
 Functions: (none)
 ---
 SQL: create table parent (a int) partition by list (a);
@@ -4048,7 +4048,7 @@ Functions: (none)
 SQL: drop table parent, child1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parent child1
 Functions: (none)
 ---
 SQL: CREATE TABLE trgfire (i int) PARTITION BY RANGE (i);
@@ -4210,7 +4210,7 @@ Functions: (none)
 SQL: DROP TABLE trgfire;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trgfire
 Functions: (none)
 ---
 SQL: DROP FUNCTION tgf();
@@ -4535,7 +4535,7 @@ Functions: (none)
 SQL: drop table child1, child2, child3, parent;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: child1 child2 child3 parent
 Functions: (none)
 ---
 SQL: drop function intercept_insert();
@@ -4595,7 +4595,7 @@ Functions: (none)
 SQL: drop table child, parent;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: child parent
 Functions: (none)
 ---
 SQL: create table parent (a text, b int);
@@ -4835,7 +4835,7 @@ Functions: (none)
 SQL: drop table child1, child2, child3, parent;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: child1 child2 child3 parent
 Functions: (none)
 ---
 SQL: create table parent (a text, b int);
@@ -4889,7 +4889,7 @@ Functions: (none)
 SQL: drop table child, parent;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: child parent
 Functions: (none)
 ---
 SQL: create table table1 (a int);
@@ -4943,13 +4943,13 @@ Functions: (none)
 SQL: drop table table1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: table1
 Functions: (none)
 ---
 SQL: drop table table2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: table2
 Functions: (none)
 ---
 SQL: create table my_table (a int primary key, b text);
@@ -5051,7 +5051,7 @@ Functions: (none)
 SQL: drop table iocdu_tt_parted;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: iocdu_tt_parted
 Functions: (none)
 ---
 SQL: create trigger my_table_multievent_trig after insert or update on my_table referencing new table as new_table for each statement execute procedure dump_insert();
@@ -5069,7 +5069,7 @@ Functions: (none)
 SQL: drop table my_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: my_table
 Functions: (none)
 ---
 SQL: create table refd_table (a int primary key, b text);
@@ -5147,7 +5147,7 @@ Functions: (none)
 SQL: drop table refd_table, trig_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: refd_table trig_table
 Functions: (none)
 ---
 SQL: create table self_ref (a int primary key, b int references self_ref(a) on delete cascade);
@@ -5207,7 +5207,7 @@ Functions: (none)
 SQL: drop table self_ref;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: self_ref
 Functions: (none)
 ---
 SQL: create table merge_target_table (a int primary key, b text);
@@ -5267,7 +5267,7 @@ Functions: (none)
 SQL: drop table merge_source_table, merge_target_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: merge_source_table merge_target_table
 Functions: (none)
 ---
 SQL: drop function dump_insert();
@@ -5355,7 +5355,7 @@ Functions: (none)
 SQL: drop table my_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: my_table
 Functions: (none)
 ---
 SQL: create table parted_trig (a int) partition by range (a);
@@ -5487,7 +5487,7 @@ Functions: (none)
 SQL: drop table parted_trig;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_trig
 Functions: (none)
 ---
 SQL: drop function funcA();
@@ -5677,7 +5677,7 @@ Functions: (none)
 SQL: drop table convslot_test_child, convslot_test_parent;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: convslot_test_child convslot_test_parent
 Functions: (none)
 ---
 SQL: drop function convslot_trig1();
@@ -5761,7 +5761,7 @@ Functions: (none)
 SQL: drop table convslot_test_parent;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: convslot_test_parent
 Functions: (none)
 ---
 SQL: drop function convslot_trig4();
@@ -5863,7 +5863,7 @@ Functions: (none)
 SQL: drop table grandparent;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: grandparent
 Functions: (none)
 ---
 SQL: create table parent (a int);
@@ -5899,7 +5899,7 @@ Functions: (none)
 SQL: drop table parent, child;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parent child
 Functions: (none)
 ---
 SQL: drop function f();

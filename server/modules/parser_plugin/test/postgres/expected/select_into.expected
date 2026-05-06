@@ -7,7 +7,7 @@ Functions: (none)
 SQL: DROP TABLE sitmp1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: sitmp1
 Functions: (none)
 ---
 SQL: SELECT * INTO TABLE sitmp1 FROM onek2 WHERE onek2.unique1 < 2;
@@ -19,7 +19,7 @@ Functions: (none)
 SQL: DROP TABLE sitmp1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: sitmp1
 Functions: (none)
 ---
 SQL: CREATE SCHEMA selinto_schema;
@@ -217,31 +217,31 @@ Functions: (none)
 SQL: DROP TABLE ctas_base;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ctas_base
 Functions: (none)
 ---
 SQL: DROP TABLE ctas_nodata;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ctas_nodata
 Functions: (none)
 ---
 SQL: DROP TABLE ctas_nodata_2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ctas_nodata_2
 Functions: (none)
 ---
 SQL: DROP TABLE ctas_nodata_3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ctas_nodata_3
 Functions: (none)
 ---
 SQL: DROP TABLE ctas_nodata_4;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ctas_nodata_4
 Functions: (none)
 ---
 SQL: CREATE FUNCTION make_table() RETURNS VOID AS $$
@@ -279,13 +279,13 @@ Functions: (none)
 SQL: DROP TABLE created_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: created_table
 Functions: (none)
 ---
 SQL: DROP TABLE easi, easi2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: easi easi2
 Functions: (none)
 ---
 SQL: DECLARE foo CURSOR FOR SELECT 1 INTO int4_tbl;
@@ -363,6 +363,6 @@ Functions: (none)
 SQL: DROP TABLE ctas_ine_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ctas_ine_tbl
 Functions: (none)
 ---

@@ -361,7 +361,7 @@ Functions: (none)
 SQL: drop table insertconflicttest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: insertconflicttest
 Functions: (none)
 ---
 SQL: create table syscolconflicttest(key int4, data text);
@@ -385,7 +385,7 @@ Functions: (none)
 SQL: drop table syscolconflicttest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: syscolconflicttest
 Functions: (none)
 ---
 SQL: create table insertconflict (a bigint, b bigint);
@@ -427,7 +427,7 @@ Functions: (none)
 SQL: drop table insertconflict;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: insertconflict
 Functions: (none)
 ---
 SQL: create table insertconflict (f1 int primary key, f2 text);
@@ -469,13 +469,13 @@ Functions: (none)
 SQL: drop view insertconflictv;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: insertconflictv
 Functions: (none)
 ---
 SQL: drop table insertconflict;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: insertconflict
 Functions: (none)
 ---
 SQL: create table cities ( name		text, population	float8, altitude	int );
@@ -607,13 +607,13 @@ Functions: (none)
 SQL: drop table capitals;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: capitals
 Functions: (none)
 ---
 SQL: drop table cities;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: cities
 Functions: (none)
 ---
 SQL: create table excluded(key int primary key, data text);
@@ -649,7 +649,7 @@ Functions: (none)
 SQL: drop table excluded;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: excluded
 Functions: (none)
 ---
 SQL: create table dropcol(key int primary key, drop1 int, keep1 text, drop2 numeric, keep2 float);
@@ -721,7 +721,7 @@ Functions: (none)
 SQL: DROP TABLE dropcol;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: dropcol
 Functions: (none)
 ---
 SQL: create table twoconstraints (f1 int unique, f2 box, exclude using gist(f2 with &&));
@@ -751,7 +751,7 @@ Functions: (none)
 SQL: drop table twoconstraints;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: twoconstraints
 Functions: (none)
 ---
 SQL: create table selfconflict (f1 int primary key, f2 int);
@@ -877,7 +877,7 @@ Functions: (none)
 SQL: drop table selfconflict;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: selfconflict
 Functions: (none)
 ---
 SQL: create table parted_conflict_test (a int unique, b char) partition by list (a);
@@ -1075,7 +1075,7 @@ Functions: (none)
 SQL: drop table parted_conflict_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_conflict_test
 Functions: (none)
 ---
 SQL: create table parted_conflict (a int primary key, b text) partition by range (a);
@@ -1111,7 +1111,7 @@ Functions: (none)
 SQL: drop table parted_conflict;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_conflict
 Functions: (none)
 ---
 SQL: create table parted_conflict (a int, b text) partition by range (a);
@@ -1165,7 +1165,7 @@ Functions: (none)
 SQL: drop table parted_conflict;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_conflict
 Functions: (none)
 ---
 SQL: create table parted_conflict (a int, b text, c int) partition by range (a);
@@ -1265,7 +1265,7 @@ Functions: (none)
 SQL: drop table parted_conflict;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_conflict
 Functions: (none)
 ---
 SQL: drop function parted_conflict_update_func();

@@ -55,7 +55,7 @@ Functions: MIN MAX
 SQL: DROP TABLE PG_LSN_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PG_LSN_TBL
 Functions: (none)
 ---
 SQL: SELECT '0/16AE7F8' = '0/16AE7F8'::pg_lsn;

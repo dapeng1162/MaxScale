@@ -523,7 +523,7 @@ Functions: (none)
 SQL: drop table some_tab cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: some_tab
 Functions: (none)
 ---
 SQL: create temp table foo(f1 int, f2 int);
@@ -745,7 +745,7 @@ Functions: (none)
 SQL: drop table parted_tab;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_tab
 Functions: (none)
 ---
 SQL: create table mlparted_tab (a int, b char, c text) partition by list (a);
@@ -805,13 +805,13 @@ Functions: (none)
 SQL: drop table mlparted_tab;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mlparted_tab
 Functions: (none)
 ---
 SQL: drop table some_tab cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: some_tab
 Functions: (none)
 ---
 SQL: CREATE TABLE firstparent (tomorrow date default now()::date + 1);
@@ -853,7 +853,7 @@ Functions: (none)
 SQL: DROP TABLE firstparent, secondparent, jointchild, thirdparent, otherchild;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: firstparent secondparent jointchild thirdparent otherchild
 Functions: (none)
 ---
 SQL: insert into d values('test','one','two','three');
@@ -985,19 +985,19 @@ Functions: (none)
 SQL: drop table more_derived;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: more_derived
 Functions: (none)
 ---
 SQL: drop table derived;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: derived
 Functions: (none)
 ---
 SQL: drop table base;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base
 Functions: (none)
 ---
 SQL: create table p1(ff1 int);
@@ -1045,19 +1045,19 @@ Functions: (none)
 SQL: drop table c1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: c1
 Functions: (none)
 ---
 SQL: drop table p2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: p2
 Functions: (none)
 ---
 SQL: drop table p1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: p1
 Functions: (none)
 ---
 SQL: CREATE TABLE ac (aa TEXT);
@@ -1189,13 +1189,13 @@ Functions: pg_get_expr
 SQL: drop table bc;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: bc
 Functions: (none)
 ---
 SQL: drop table ac;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ac
 Functions: (none)
 ---
 SQL: create table ac (a int constraint check_a check (a <> 0));
@@ -1219,13 +1219,13 @@ Functions: pg_get_expr
 SQL: drop table bc;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: bc
 Functions: (none)
 ---
 SQL: drop table ac;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ac
 Functions: (none)
 ---
 SQL: create table ac (a int constraint check_a check (a <> 0));
@@ -1267,19 +1267,19 @@ Functions: pg_get_expr
 SQL: drop table cc;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: cc
 Functions: (none)
 ---
 SQL: drop table bc;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: bc
 Functions: (none)
 ---
 SQL: drop table ac;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ac
 Functions: (none)
 ---
 SQL: create table p1(f1 int);
@@ -1345,13 +1345,13 @@ Functions: (none)
 SQL: drop table p1 cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: p1
 Functions: (none)
 ---
 SQL: drop table p2 cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: p2
 Functions: (none)
 ---
 SQL: create table pp1 (f1 int);
@@ -1387,7 +1387,7 @@ Functions: (none)
 SQL: drop table pp1 cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pp1
 Functions: (none)
 ---
 SQL: CREATE TABLE inht1 (a int, b int);
@@ -1435,7 +1435,7 @@ Functions: (none)
 SQL: DROP TABLE inhts;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: inhts
 Functions: (none)
 ---
 SQL: CREATE TABLE inht2 (x int) INHERITS (inht1);
@@ -1489,7 +1489,7 @@ Functions: (none)
 SQL: DROP TABLE inht1, inhs1 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: inht1 inhs1
 Functions: (none)
 ---
 SQL: CREATE TABLE test_constraints (id int, val1 varchar, val2 int, UNIQUE(val1, val2));
@@ -1513,13 +1513,13 @@ Functions: (none)
 SQL: DROP TABLE test_constraints_inh;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_constraints_inh
 Functions: (none)
 ---
 SQL: DROP TABLE test_constraints;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_constraints
 Functions: (none)
 ---
 SQL: CREATE TABLE test_ex_constraints ( c circle, EXCLUDE USING gist (c WITH &&) );
@@ -1543,13 +1543,13 @@ Functions: (none)
 SQL: DROP TABLE test_ex_constraints_inh;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_ex_constraints_inh
 Functions: (none)
 ---
 SQL: DROP TABLE test_ex_constraints;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_ex_constraints
 Functions: (none)
 ---
 SQL: CREATE TABLE test_primary_constraints(id int PRIMARY KEY);
@@ -1579,19 +1579,19 @@ Functions: (none)
 SQL: DROP TABLE test_foreign_constraints_inh;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_foreign_constraints_inh
 Functions: (none)
 ---
 SQL: DROP TABLE test_foreign_constraints;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_foreign_constraints
 Functions: (none)
 ---
 SQL: DROP TABLE test_primary_constraints;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_primary_constraints
 Functions: (none)
 ---
 SQL: create table inh_fk_1 (a int primary key);
@@ -1651,7 +1651,7 @@ Functions: (none)
 SQL: drop table inh_fk_1, inh_fk_2, inh_fk_2_child;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: inh_fk_1 inh_fk_2 inh_fk_2_child
 Functions: (none)
 ---
 SQL: create table p1(f1 int);
@@ -1699,7 +1699,7 @@ Functions: (none)
 SQL: drop table p1 cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: p1
 Functions: (none)
 ---
 SQL: create table invalid_check_con(f1 int);
@@ -1849,7 +1849,7 @@ Functions: (none)
 SQL: drop table patest0 cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: patest0
 Functions: (none)
 ---
 SQL: create table matest0 (id serial primary key, name text);
@@ -2017,7 +2017,7 @@ Functions: (none)
 SQL: drop table matest0 cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: matest0
 Functions: (none)
 ---
 SQL: create table matest0 (a int, b int, c int, d int);
@@ -2065,7 +2065,7 @@ Functions: (none)
 SQL: drop table matest0 cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: matest0
 Functions: (none)
 ---
 SQL: set enable_seqscan = off;
@@ -2197,7 +2197,7 @@ Functions: (none)
 SQL: drop table cnullparent cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: cnullparent
 Functions: (none)
 ---
 SQL: create table inh_perm_parent (a1 int);
@@ -2263,13 +2263,13 @@ Functions: (none)
 SQL: drop table inh_perm_parent cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: inh_perm_parent
 Functions: (none)
 ---
 SQL: drop table inh_temp_parent cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: inh_temp_parent
 Functions: (none)
 ---
 SQL: create table list_parted ( a	varchar ) partition by list (a);
@@ -2467,13 +2467,13 @@ Functions: (none)
 SQL: drop table list_parted;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: list_parted
 Functions: (none)
 ---
 SQL: drop table range_list_parted;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: range_list_parted
 Functions: (none)
 ---
 SQL: create table mcrparted (a int, b int, c int) partition by range (a, abs(b), c);
@@ -2605,7 +2605,7 @@ Functions: min max
 SQL: drop table parted_minmax;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_minmax
 Functions: (none)
 ---
 SQL: create index mcrparted_a_abs_c_idx on mcrparted (a, abs(b), c);
@@ -2623,7 +2623,7 @@ Functions: (none)
 SQL: drop table mcrparted_def;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mcrparted_def
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mcrparted order by a, abs(b), c;
@@ -2641,7 +2641,7 @@ Functions: (none)
 SQL: drop table mcrparted5;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mcrparted5
 Functions: (none)
 ---
 SQL: create table mcrparted5 partition of mcrparted for values from (20, 20, 20) to (maxvalue, maxvalue, maxvalue) partition by list (a);
@@ -2671,7 +2671,7 @@ Functions: (none)
 SQL: drop table mcrparted5_def;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mcrparted5_def
 Functions: (none)
 ---
 SQL: explain (costs off) select a, abs(b) from mcrparted order by a, abs(b), c;
@@ -2779,7 +2779,7 @@ Functions: (none)
 SQL: drop table mclparted_null;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mclparted_null
 Functions: (none)
 ---
 SQL: create table mclparted_0_null partition of mclparted for values in(0,null);
@@ -2815,7 +2815,7 @@ Functions: (none)
 SQL: drop table mclparted;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mclparted
 Functions: (none)
 ---
 SQL: reset enable_sort;
@@ -2887,7 +2887,7 @@ Functions: (none)
 SQL: drop table mcrparted;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mcrparted
 Functions: (none)
 ---
 SQL: create table bool_lp (b bool) partition by list(b);
@@ -2923,7 +2923,7 @@ Functions: (none)
 SQL: drop table bool_lp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: bool_lp
 Functions: (none)
 ---
 SQL: create table bool_rp (b bool, a int) partition by range(b,a);
@@ -2989,7 +2989,7 @@ Functions: (none)
 SQL: drop table bool_rp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: bool_rp
 Functions: (none)
 ---
 SQL: create table range_parted (a int, b int, c int) partition by range(a, b);
@@ -3031,7 +3031,7 @@ Functions: (none)
 SQL: drop table range_parted;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: range_parted
 Functions: (none)
 ---
 SQL: create table permtest_parent (a int, b text, c text) partition by list (a);
@@ -3175,7 +3175,7 @@ Functions: (none)
 SQL: drop table permtest_parent;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: permtest_parent
 Functions: (none)
 ---
 SQL: CREATE TABLE errtst_parent ( partid int not null, shdata int not null, data int NOT NULL DEFAULT 0, CONSTRAINT shdata_small CHECK(shdata < 3) ) PARTITION BY RANGE (partid);
@@ -3457,6 +3457,6 @@ Functions: (none)
 SQL: DROP TABLE errtst_parent;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: errtst_parent
 Functions: (none)
 ---

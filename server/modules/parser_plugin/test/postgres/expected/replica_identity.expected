@@ -103,30 +103,30 @@ Functions: (none)
 SQL: DROP TABLE test_replica_identity;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_replica_identity
 Functions: (none)
 ---
 SQL: DROP TABLE test_replica_identity2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_replica_identity2
 Functions: (none)
 ---
 SQL: DROP TABLE test_replica_identity3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_replica_identity3
 Functions: (none)
 ---
 SQL: DROP TABLE test_replica_identity4;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_replica_identity4
 Functions: (none)
 ---
 SQL: DROP TABLE test_replica_identity_othertable;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_replica_identity_othertable
 Functions: (none)
 ---

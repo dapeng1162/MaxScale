@@ -661,7 +661,7 @@ Functions: (none)
 SQL: DROP TABLE y;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: y
 Functions: (none)
 ---
 SQL: WITH RECURSIVE x(n) AS (SELECT 1 INTERSECT SELECT n+1 FROM x) SELECT * FROM x;
@@ -1189,7 +1189,7 @@ Functions: (none)
 SQL: DROP TABLE withz;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: withz
 Functions: (none)
 ---
 SQL: CREATE TABLE m AS SELECT i AS k, (i || ' v')::text v FROM generate_series(1, 16, 3) i;
@@ -1267,7 +1267,7 @@ Functions: (none)
 SQL: DROP TABLE m;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: m
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE y;
@@ -1639,6 +1639,6 @@ Functions: (none)
 SQL: drop table with_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: with_test
 Functions: (none)
 ---

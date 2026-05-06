@@ -433,61 +433,61 @@ Functions: (none)
 SQL: DROP VIEW lock_view7;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lock_view7
 Functions: (none)
 ---
 SQL: DROP VIEW lock_view6;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lock_view6
 Functions: (none)
 ---
 SQL: DROP VIEW lock_view5;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lock_view5
 Functions: (none)
 ---
 SQL: DROP VIEW lock_view4;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lock_view4
 Functions: (none)
 ---
 SQL: DROP VIEW lock_view3 CASCADE;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lock_view3
 Functions: (none)
 ---
 SQL: DROP VIEW lock_view1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lock_view1
 Functions: (none)
 ---
 SQL: DROP TABLE lock_tbl3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lock_tbl3
 Functions: (none)
 ---
 SQL: DROP TABLE lock_tbl2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lock_tbl2
 Functions: (none)
 ---
 SQL: DROP TABLE lock_tbl1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lock_tbl1
 Functions: (none)
 ---
 SQL: DROP TABLE lock_tbl1a;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lock_tbl1a
 Functions: (none)
 ---
 SQL: DROP SCHEMA lock_schema1 CASCADE;

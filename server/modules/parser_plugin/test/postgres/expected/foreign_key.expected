@@ -103,13 +103,13 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE ( ptest1 int, ptest2 int, ptest3 text, PRIMARY KEY(ptest1, ptest2) );
@@ -313,13 +313,13 @@ Functions: (none)
 SQL: DROP TABLE PKTABLE CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE ( ptest1 int, ptest2 int, ptest3 text, PRIMARY KEY(ptest1, ptest2) );
@@ -475,19 +475,19 @@ Functions: (none)
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: DROP TABLE PKTABLE CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE ( ptest1 int PRIMARY KEY, ptest2 text );
@@ -613,13 +613,13 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE ( ptest1 int, ptest2 int, PRIMARY KEY(ptest1, ptest2) );
@@ -655,13 +655,13 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE ( ptest1 int, ptest2 int, ptest3 int, ptest4 text, PRIMARY KEY(ptest1, ptest2, ptest3) );
@@ -781,13 +781,13 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE ( ptest1 int, ptest2 int, ptest3 int, ptest4 text, UNIQUE(ptest1, ptest2, ptest3) );
@@ -847,13 +847,13 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE ( ptest1 int, ptest2 int, ptest3 int, ptest4 text, PRIMARY KEY(ptest1, ptest2, ptest3) );
@@ -997,13 +997,13 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE ( ptest1 int, ptest2 int, ptest3 int, ptest4 text, PRIMARY KEY(ptest1, ptest2, ptest3) );
@@ -1153,13 +1153,13 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE ( ptest1 int, ptest2 int, ptest3 int, ptest4 text, PRIMARY KEY(ptest1, ptest2, ptest3) );
@@ -1333,13 +1333,13 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE (tid int, id int, PRIMARY KEY (tid, id));
@@ -1399,13 +1399,13 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE (ptest1 int PRIMARY KEY);
@@ -1429,19 +1429,19 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE_FAIL1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE_FAIL1
 Functions: (none)
 ---
 SQL: DROP TABLE FKTABLE_FAIL2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE_FAIL2
 Functions: (none)
 ---
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE (ptest1 int, ptest2 int, UNIQUE(ptest1, ptest2));
@@ -1459,13 +1459,13 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE_FAIL1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE_FAIL1
 Functions: (none)
 ---
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE (ptest1 int PRIMARY KEY);
@@ -1525,7 +1525,7 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE FKTABLE (ftest1 numeric REFERENCES pktable);
@@ -1537,7 +1537,7 @@ Functions: (none)
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE (ptest1 numeric PRIMARY KEY);
@@ -1585,13 +1585,13 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE (ptest1 int, ptest2 inet, PRIMARY KEY(ptest1, ptest2));
@@ -1639,7 +1639,7 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE FKTABLE (ftest1 int, ftest2 inet, FOREIGN KEY(ftest1, ftest2) REFERENCES pktable(ptest1, ptest2));
@@ -1651,13 +1651,13 @@ Functions: (none)
 SQL: DROP TABLE FKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FKTABLE
 Functions: (none)
 ---
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE (ptest1 int, ptest2 inet, ptest3 int, ptest4 inet, PRIMARY KEY(ptest1, ptest2), FOREIGN KEY(ptest3, ptest4) REFERENCES pktable(ptest1, ptest2));
@@ -1669,7 +1669,7 @@ Functions: (none)
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE (ptest1 int, ptest2 inet, ptest3 int, ptest4 inet, PRIMARY KEY(ptest1, ptest2), FOREIGN KEY(ptest3, ptest4) REFERENCES pktable);
@@ -1681,7 +1681,7 @@ Functions: (none)
 SQL: DROP TABLE PKTABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PKTABLE
 Functions: (none)
 ---
 SQL: CREATE TABLE PKTABLE (ptest1 int, ptest2 inet, ptest3 int, ptest4 inet, PRIMARY KEY(ptest1, ptest2), FOREIGN KEY(ptest3, ptest4) REFERENCES pktable(ptest2, ptest1));
@@ -1777,7 +1777,7 @@ Functions: (none)
 SQL: drop table fktable;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fktable
 Functions: (none)
 ---
 SQL: delete from pktable;
@@ -1849,19 +1849,19 @@ Functions: (none)
 SQL: drop table fktable;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fktable
 Functions: (none)
 ---
 SQL: drop table pktable;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pktable
 Functions: (none)
 ---
 SQL: drop table pktable_base;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pktable_base
 Functions: (none)
 ---
 SQL: create table pktable_base(base1 int not null, base2 int);
@@ -1945,7 +1945,7 @@ Functions: (none)
 SQL: DROP TABLE fktable, pktable;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fktable pktable
 Functions: (none)
 ---
 SQL: CREATE TABLE pktable ( id		INT4 PRIMARY KEY, other	INT4 );
@@ -2011,7 +2011,7 @@ Functions: (none)
 SQL: DROP TABLE fktable, pktable;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fktable pktable
 Functions: (none)
 ---
 SQL: CREATE TABLE pktable ( id		INT4 PRIMARY KEY, other	INT4 );
@@ -2065,7 +2065,7 @@ Functions: (none)
 SQL: DROP TABLE fktable, pktable;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fktable pktable
 Functions: (none)
 ---
 SQL: CREATE TABLE pktable ( id		INT4 PRIMARY KEY, other	INT4 );
@@ -2095,7 +2095,7 @@ Functions: (none)
 SQL: DROP TABLE pktable, fktable;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pktable fktable
 Functions: (none)
 ---
 SQL: CREATE TEMP TABLE pktable ( id1     INT4 PRIMARY KEY, id2     VARCHAR(4) UNIQUE, id3     REAL UNIQUE, UNIQUE(id1, id2, id3) );
@@ -2185,7 +2185,7 @@ Functions: (none)
 SQL: DROP TABLE pktable, fktable;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pktable fktable
 Functions: (none)
 ---
 SQL: CREATE TEMP TABLE pktable ( id int primary key, other int );
@@ -2653,7 +2653,7 @@ Functions: (none)
 SQL: drop table pp, cc;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pp cc
 Functions: (none)
 ---
 SQL: create temp table pp (f1 int primary key);
@@ -2695,7 +2695,7 @@ Functions: (none)
 SQL: drop table pp, cc;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pp cc
 Functions: (none)
 ---
 SQL: create temp table t1 (a integer primary key, b text);
@@ -2767,7 +2767,7 @@ Functions: (none)
 SQL: drop table pktable2, fktable2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pktable2 fktable2
 Functions: (none)
 ---
 SQL: create table pktable1 (a int primary key);
@@ -2797,7 +2797,7 @@ Functions: (none)
 SQL: drop table pktable1, pktable2, fktable2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pktable1 pktable2 fktable2
 Functions: (none)
 ---
 SQL: create table pktable2(f1 int primary key);
@@ -2935,7 +2935,7 @@ Functions: (none)
 SQL: drop table pktable2, fktable2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pktable2 fktable2
 Functions: (none)
 ---
 SQL: create table pktable2 (a float8, b float8, primary key (a, b));
@@ -2995,7 +2995,7 @@ Functions: (none)
 SQL: drop table pktable2, fktable2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pktable2 fktable2
 Functions: (none)
 ---
 SQL: CREATE TABLE fk_notpartitioned_pk (fdrop1 int, a int, fdrop2 int, b int, PRIMARY KEY (a, b));
@@ -3229,7 +3229,7 @@ Functions: (none)
 SQL: DROP TABLE fk_notpartitioned_pk, fk_partitioned_fk;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fk_notpartitioned_pk fk_partitioned_fk
 Functions: (none)
 ---
 SQL: CREATE TABLE fk_notpartitioned_pk (a INT, PRIMARY KEY(a), CHECK (a > 0));
@@ -3277,7 +3277,7 @@ Functions: (none)
 SQL: DROP TABLE fk_notpartitioned_pk, fk_partitioned_fk;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fk_notpartitioned_pk fk_partitioned_fk
 Functions: (none)
 ---
 SQL: CREATE TABLE fk_notpartitioned_pk (a int, b int, primary key (a, b));
@@ -3397,7 +3397,7 @@ Functions: (none)
 SQL: DROP TABLE fk_partitioned_fk_full;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fk_partitioned_fk_full
 Functions: (none)
 ---
 SQL: SELECT tableoid::regclass, a, b FROM fk_partitioned_fk WHERE b IS NULL ORDER BY a;
@@ -3631,7 +3631,7 @@ Functions: (none)
 SQL: DROP TABLE fk_partitioned_fk_2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fk_partitioned_fk_2
 Functions: (none)
 ---
 SQL: CREATE TABLE fk_partitioned_fk_2 PARTITION OF fk_partitioned_fk FOR VALUES IN (1500,1502);
@@ -3655,7 +3655,7 @@ Functions: (none)
 SQL: DROP TABLE fk_partitioned_fk;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fk_partitioned_fk
 Functions: (none)
 ---
 SQL: ROLLBACK;
@@ -3673,7 +3673,7 @@ Functions: (none)
 SQL: DROP TABLE fk_partitioned_fk_2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fk_partitioned_fk_2
 Functions: (none)
 ---
 SQL: CREATE TABLE fk_partitioned_fk_2 (b int, c text, a int, FOREIGN KEY (a, b) REFERENCES fk_notpartitioned_pk ON UPDATE CASCADE ON DELETE CASCADE);
@@ -3697,7 +3697,7 @@ Functions: (none)
 SQL: DROP TABLE fk_partitioned_fk_2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fk_partitioned_fk_2
 Functions: (none)
 ---
 SQL: CREATE TABLE fk_partitioned_fk_4 (a int, b int, FOREIGN KEY (a, b) REFERENCES fk_notpartitioned_pk(a, b) ON UPDATE CASCADE ON DELETE CASCADE) PARTITION BY RANGE (b, a);
@@ -3901,7 +3901,7 @@ Functions: (none)
 SQL: drop table other_partitioned_fk;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: other_partitioned_fk
 Functions: (none)
 ---
 SQL: reset role;
@@ -4687,31 +4687,31 @@ Functions: (none)
 SQL: DROP TABLE droppk_d;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: droppk_d
 Functions: (none)
 ---
 SQL: DROP TABLE droppk2_d;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: droppk2_d
 Functions: (none)
 ---
 SQL: DROP TABLE droppk1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: droppk1
 Functions: (none)
 ---
 SQL: DROP TABLE droppk2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: droppk2
 Functions: (none)
 ---
 SQL: DROP TABLE droppk21;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: droppk21
 Functions: (none)
 ---
 SQL: DELETE FROM dropfk;
@@ -4723,19 +4723,19 @@ Functions: (none)
 SQL: DROP TABLE droppk_d;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: droppk_d
 Functions: (none)
 ---
 SQL: DROP TABLE droppk2_d;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: droppk2_d
 Functions: (none)
 ---
 SQL: DROP TABLE droppk1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: droppk1
 Functions: (none)
 ---
 SQL: ALTER TABLE droppk2 DETACH PARTITION droppk21;
@@ -4747,7 +4747,7 @@ Functions: (none)
 SQL: DROP TABLE droppk2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: droppk2
 Functions: (none)
 ---
 SQL: CREATE SCHEMA fkpart5;
@@ -5101,7 +5101,7 @@ Functions: (none)
 SQL: DROP TABLE pt, ref;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pt ref
 Functions: (none)
 ---
 SQL: CREATE TABLE pt(f1 int, f2 int, f3 int, PRIMARY KEY(f1,f2));
@@ -5191,7 +5191,7 @@ Functions: (none)
 SQL: DROP TABLE pt, ref;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pt ref
 Functions: (none)
 ---
 SQL: CREATE TABLE pt(f1 int, f2 int, f3 int, PRIMARY KEY(f1,f2)) PARTITION BY LIST(f1);
@@ -5269,7 +5269,7 @@ Functions: (none)
 SQL: DROP TABLE pt, ref;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pt ref
 Functions: (none)
 ---
 SQL: CREATE TABLE pt(f1 int, f2 int, f3 int, PRIMARY KEY(f1,f2)) PARTITION BY LIST(f1);
@@ -5353,7 +5353,7 @@ Functions: (none)
 SQL: DROP TABLE pt, ref;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pt ref
 Functions: (none)
 ---
 SQL: DROP SCHEMA fkpart9 CASCADE;
@@ -5473,7 +5473,7 @@ Functions: (none)
 SQL: DROP TABLE fk;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fk
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE pk;
@@ -5551,7 +5551,7 @@ Functions: (none)
 SQL: DROP TABLE fk;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fk
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE pk;
@@ -5629,7 +5629,7 @@ Functions: (none)
 SQL: DROP TABLE fk;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fk
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE pk;
@@ -5707,7 +5707,7 @@ Functions: (none)
 SQL: DROP TABLE fk;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fk
 Functions: (none)
 ---
 SQL: CREATE SCHEMA fkpart7 CREATE TABLE pkpart (a int) PARTITION BY LIST (a) CREATE TABLE pkpart1 PARTITION OF pkpart FOR VALUES IN (1);
@@ -6217,7 +6217,7 @@ Functions: (none)
 SQL: DROP TABLE fkpart11.fk;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fk
 Functions: (none)
 ---
 SQL: CREATE FUNCTION fkpart11.print_row () RETURNS TRIGGER LANGUAGE plpgsql AS $$

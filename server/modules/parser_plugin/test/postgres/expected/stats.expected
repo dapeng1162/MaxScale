@@ -727,7 +727,7 @@ Functions: (none)
 SQL: DROP TABLE drop_stats_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: drop_stats_test
 Functions: (none)
 ---
 SQL: SELECT pg_stat_get_live_tuples(:drop_stats_test_oid);
@@ -781,7 +781,7 @@ Functions: (none)
 SQL: DROP TABLE drop_stats_test_xact;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: drop_stats_test_xact
 Functions: (none)
 ---
 SQL: SELECT pg_stat_get_xact_tuples_inserted(:drop_stats_test_xact_oid);
@@ -847,7 +847,7 @@ Functions: (none)
 SQL: DROP TABLE drop_stats_test_xact;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: drop_stats_test_xact
 Functions: (none)
 ---
 SQL: SELECT pg_stat_get_xact_tuples_inserted(:drop_stats_test_xact_oid);
@@ -925,7 +925,7 @@ Functions: (none)
 SQL: DROP TABLE drop_stats_test_subxact;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: drop_stats_test_subxact
 Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT sp2;
@@ -979,7 +979,7 @@ Functions: (none)
 SQL: DROP TABLE drop_stats_test_subxact;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: drop_stats_test_subxact
 Functions: (none)
 ---
 SQL: SAVEPOINT sp2;
@@ -1027,7 +1027,7 @@ Functions: (none)
 SQL: DROP TABLE drop_stats_test_subxact;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: drop_stats_test_subxact
 Functions: (none)
 ---
 SQL: SAVEPOINT sp2;
@@ -1057,13 +1057,13 @@ Functions: (none)
 SQL: DROP TABLE trunc_stats_test, trunc_stats_test1, trunc_stats_test2, trunc_stats_test3, trunc_stats_test4;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trunc_stats_test trunc_stats_test1 trunc_stats_test2 trunc_stats_test3 trunc_stats_test4
 Functions: (none)
 ---
 SQL: DROP TABLE prevstats;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: prevstats
 Functions: (none)
 ---
 SQL: SELECT sessions AS db_stat_sessions FROM pg_stat_database WHERE datname = (SELECT current_database()) \gset 
@@ -1093,7 +1093,7 @@ Functions: (none)
 SQL: DROP TABLE test_stats_temp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_stats_temp
 Functions: (none)
 ---
 SQL: CHECKPOINT;

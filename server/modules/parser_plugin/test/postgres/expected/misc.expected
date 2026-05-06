@@ -31,7 +31,7 @@ Functions: reverse_name
 SQL: DROP TABLE tmp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tmp
 Functions: (none)
 ---
 SQL: COPY onek TO :'filename';

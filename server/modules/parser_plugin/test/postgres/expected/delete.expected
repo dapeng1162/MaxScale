@@ -55,6 +55,6 @@ Functions: char_length
 SQL: DROP TABLE delete_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: delete_test
 Functions: (none)
 ---

@@ -967,7 +967,7 @@ Functions: (none)
 SQL: drop table coercepart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: coercepart
 Functions: (none)
 ---
 SQL: CREATE TABLE part (a INT, b INT) PARTITION BY LIST (a);
@@ -1237,7 +1237,7 @@ Functions: (none)
 SQL: drop table lp, coll_pruning, rlp, mc3p, mc2p, boolpart, boolrangep, rp, coll_pruning_multi, like_op_noprune, lparted_by_int2, rparted_by_int2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lp coll_pruning rlp mc3p mc2p boolpart boolrangep rp coll_pruning_multi like_op_noprune lparted_by_int2 rparted_by_int2
 Functions: (none)
 ---
 SQL: create table hp (a int, b text, c int) partition by hash (a part_test_int4_ops, b part_test_text_ops);
@@ -1399,13 +1399,13 @@ Functions: (none)
 SQL: drop table hp1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: hp1
 Functions: (none)
 ---
 SQL: drop table hp3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: hp3
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a = 1 and b = 'abcde';
@@ -1423,7 +1423,7 @@ Functions: (none)
 SQL: drop table hp2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: hp2
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a = 1 and b = 'abcde' and (c = 2 or c = 3);
@@ -1435,7 +1435,7 @@ Functions: (none)
 SQL: drop table hp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: hp
 Functions: (none)
 ---
 SQL: create table ab (a int not null, b int not null) partition by list (a);
@@ -1693,7 +1693,7 @@ Functions: (none)
 SQL: drop table list_part;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: list_part
 Functions: (none)
 ---
 SQL: create function explain_parallel_append(text) returns setof text language plpgsql as $$
@@ -2116,7 +2116,7 @@ Functions: (none)
 SQL: drop table ab, lprt_a;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ab lprt_a
 Functions: (none)
 ---
 SQL: create table tbl1(col1 int);
@@ -2332,7 +2332,7 @@ Functions: (none)
 SQL: drop table tbl1, tprt;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl1 tprt
 Functions: (none)
 ---
 SQL: create table part_abc (a int not null, b int not null, c int not null) partition by list (a);
@@ -2398,7 +2398,7 @@ Functions: (none)
 SQL: drop table part_abc;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: part_abc
 Functions: (none)
 ---
 SQL: create table listp (a int, b int) partition by list (a);
@@ -2494,7 +2494,7 @@ Functions: (none)
 SQL: drop table listp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: listp
 Functions: (none)
 ---
 SQL: create table stable_qual_pruning (a timestamp) partition by range (a);
@@ -2572,7 +2572,7 @@ Functions: (none)
 SQL: drop table stable_qual_pruning;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: stable_qual_pruning
 Functions: (none)
 ---
 SQL: create table mc3p (a int, b int, c int) partition by range (a, abs(b), c);
@@ -2650,7 +2650,7 @@ Functions: (none)
 SQL: drop table mc3p;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mc3p
 Functions: (none)
 ---
 SQL: create table boolvalues (value bool not null);
@@ -2698,7 +2698,7 @@ Functions: (none)
 SQL: drop table boolp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: boolp
 Functions: (none)
 ---
 SQL: set enable_seqscan = off;
@@ -2842,7 +2842,7 @@ Functions: (none)
 SQL: drop table ma_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ma_test
 Functions: (none)
 ---
 SQL: reset enable_indexonlyscan;
@@ -2902,7 +2902,7 @@ Functions: (none)
 SQL: drop table pp_arrpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pp_arrpart
 Functions: (none)
 ---
 SQL: create table pph_arrpart (a int[]) partition by hash (a);
@@ -2956,7 +2956,7 @@ Functions: (none)
 SQL: drop table pph_arrpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pph_arrpart
 Functions: (none)
 ---
 SQL: create type pp_colors as enum ('green', 'blue', 'black');
@@ -2998,7 +2998,7 @@ Functions: (none)
 SQL: drop table pp_enumpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pp_enumpart
 Functions: (none)
 ---
 SQL: drop type pp_colors;
@@ -3046,7 +3046,7 @@ Functions: (none)
 SQL: drop table pp_recpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pp_recpart
 Functions: (none)
 ---
 SQL: drop type pp_rectype;
@@ -3088,7 +3088,7 @@ Functions: (none)
 SQL: drop table pp_intrangepart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pp_intrangepart
 Functions: (none)
 ---
 SQL: create table pp_lp (a int, value int) partition by list (a);
@@ -3184,7 +3184,7 @@ Functions: (none)
 SQL: drop table pp_lp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pp_lp
 Functions: (none)
 ---
 SQL: create table inh_lp (a int, value int);
@@ -3238,7 +3238,7 @@ Functions: (none)
 SQL: drop table inh_lp cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: inh_lp
 Functions: (none)
 ---
 SQL: reset enable_partition_pruning;
@@ -3286,7 +3286,7 @@ Functions: (none)
 SQL: drop table pp_temp_parent;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pp_temp_parent
 Functions: (none)
 ---
 SQL: create temp table p (a int, b int, c int) partition by list (a);
@@ -3388,7 +3388,7 @@ Functions: (none)
 SQL: drop table p, q;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: p q
 Functions: (none)
 ---
 SQL: create table listp (a int, b int) partition by list (a);
@@ -3478,7 +3478,7 @@ Functions: (none)
 SQL: drop table listp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: listp
 Functions: (none)
 ---
 SQL: set parallel_setup_cost to 0;
@@ -3538,7 +3538,7 @@ Functions: explain_parallel_append
 SQL: drop table listp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: listp
 Functions: (none)
 ---
 SQL: reset parallel_tuple_cost;
@@ -3616,7 +3616,7 @@ Functions: (none)
 SQL: drop table rangep;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rangep
 Functions: (none)
 ---
 SQL: create table rp_prefix_test1 (a int, b varchar) partition by range(a, b);
@@ -3724,25 +3724,25 @@ Functions: (none)
 SQL: drop table rp_prefix_test1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rp_prefix_test1
 Functions: (none)
 ---
 SQL: drop table rp_prefix_test2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rp_prefix_test2
 Functions: (none)
 ---
 SQL: drop table rp_prefix_test3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rp_prefix_test3
 Functions: (none)
 ---
 SQL: drop table hp_prefix_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: hp_prefix_test
 Functions: (none)
 ---
 SQL: create operator === ( leftarg = int4, rightarg = int4, procedure = int4eq, commutator = ===, hashes );
@@ -3790,7 +3790,7 @@ Functions: (none)
 SQL: drop table hp_contradict_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: hp_contradict_test
 Functions: (none)
 ---
 SQL: drop operator class part_test_int4_ops2 using hash;

@@ -289,7 +289,7 @@ Functions: (none)
 SQL: DROP TABLE ptif_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ptif_test
 Functions: (none)
 ---
 SQL: CREATE TABLE ptif_normal_table(a int);
@@ -319,7 +319,7 @@ Functions: pg_partition_root
 SQL: DROP TABLE ptif_normal_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ptif_normal_table
 Functions: (none)
 ---
 SQL: CREATE VIEW ptif_test_view AS SELECT 1;
@@ -421,18 +421,18 @@ Functions: pg_partition_root
 SQL: DROP VIEW ptif_test_view;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ptif_test_view
 Functions: (none)
 ---
 SQL: DROP MATERIALIZED VIEW ptif_test_matview;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ptif_test_matview
 Functions: (none)
 ---
 SQL: DROP TABLE ptif_li_parent, ptif_li_child;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ptif_li_parent ptif_li_child
 Functions: (none)
 ---

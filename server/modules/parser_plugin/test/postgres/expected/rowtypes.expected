@@ -1279,6 +1279,6 @@ Functions: (none)
 SQL: DROP TABLE compositetable;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: compositetable
 Functions: (none)
 ---

@@ -91,7 +91,7 @@ Functions: (none)
 SQL: DROP TABLE error_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: error_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE CHECK_TBL (x int, CONSTRAINT CHECK_CON CHECK (x > 3));
@@ -361,7 +361,7 @@ Functions: (none)
 SQL: DROP TABLE SYS_COL_CHECK_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: SYS_COL_CHECK_TBL
 Functions: (none)
 ---
 SQL: CREATE TABLE SYS_COL_CHECK_TBL (city text, state text, is_capital bool, altitude int, CHECK (NOT (is_capital AND ctid::text = 'sys_col_check_tbl')));
@@ -409,7 +409,7 @@ Functions: (none)
 SQL: DROP TABLE INSERT_CHILD;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: INSERT_CHILD
 Functions: (none)
 ---
 SQL: CREATE TABLE ATACC1 (TEST INT CHECK (TEST > 0) NO INHERIT);
@@ -439,7 +439,7 @@ Functions: (none)
 SQL: DROP TABLE ATACC1 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ATACC1
 Functions: (none)
 ---
 SQL: CREATE TABLE ATACC1 (TEST INT, TEST2 INT CHECK (TEST > 0), CHECK (TEST2 > 10) NO INHERIT);
@@ -481,7 +481,7 @@ Functions: (none)
 SQL: DROP TABLE ATACC1 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ATACC1
 Functions: (none)
 ---
 SQL: DELETE FROM INSERT_TBL;
@@ -559,7 +559,7 @@ Functions: (none)
 SQL: DROP TABLE tmp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tmp
 Functions: (none)
 ---
 SQL: UPDATE INSERT_TBL SET x = NULL WHERE x = 5;
@@ -673,7 +673,7 @@ Functions: (none)
 SQL: DROP TABLE PRIMARY_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PRIMARY_TBL
 Functions: (none)
 ---
 SQL: CREATE TABLE PRIMARY_TBL (i int, t text, PRIMARY KEY(i,t));
@@ -727,7 +727,7 @@ Functions: (none)
 SQL: DROP TABLE PRIMARY_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: PRIMARY_TBL
 Functions: (none)
 ---
 SQL: CREATE TABLE UNIQUE_TBL (i int UNIQUE, t text);
@@ -805,7 +805,7 @@ Functions: (none)
 SQL: DROP TABLE UNIQUE_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: UNIQUE_TBL
 Functions: (none)
 ---
 SQL: CREATE TABLE UNIQUE_TBL (i int UNIQUE NULLS NOT DISTINCT, t text);
@@ -859,7 +859,7 @@ Functions: (none)
 SQL: DROP TABLE UNIQUE_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: UNIQUE_TBL
 Functions: (none)
 ---
 SQL: CREATE TABLE UNIQUE_TBL (i int, t text, UNIQUE(i,t));
@@ -913,7 +913,7 @@ Functions: (none)
 SQL: DROP TABLE UNIQUE_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: UNIQUE_TBL
 Functions: (none)
 ---
 SQL: CREATE TABLE unique_tbl (i int UNIQUE DEFERRABLE, t text);
@@ -1231,7 +1231,7 @@ Functions: (none)
 SQL: DROP TABLE parted_uniq_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_uniq_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE parted_fk_naming ( id bigint NOT NULL default 1, id_abc bigint, CONSTRAINT dummy_constr FOREIGN KEY (id_abc) REFERENCES parted_fk_naming (id), PRIMARY KEY (id) ) PARTITION BY LIST (id);
@@ -1261,7 +1261,7 @@ Functions: (none)
 SQL: DROP TABLE parted_fk_naming;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_fk_naming
 Functions: (none)
 ---
 SQL: BEGIN;
@@ -1339,7 +1339,7 @@ Functions: (none)
 SQL: DROP TABLE unique_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: unique_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE circles ( c1 CIRCLE, c2 TEXT, EXCLUDE USING gist (c1 WITH &&, (c2::circle) WITH &&) WHERE (circle_center(c1) <> '(0,0)') );

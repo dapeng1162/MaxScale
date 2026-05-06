@@ -1723,7 +1723,7 @@ Functions: (none)
 SQL: DROP TABLE prt2_adv_extra;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: prt2_adv_extra
 Functions: (none)
 ---
 SQL: ALTER TABLE prt2_adv DETACH PARTITION prt2_adv_p3;
@@ -1789,13 +1789,13 @@ Functions: (none)
 SQL: DROP TABLE prt2_adv_p3_1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: prt2_adv_p3_1
 Functions: (none)
 ---
 SQL: DROP TABLE prt2_adv_p3_2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: prt2_adv_p3_2
 Functions: (none)
 ---
 SQL: ANALYZE prt2_adv;
@@ -1897,7 +1897,7 @@ Functions: (none)
 SQL: DROP TABLE prt1_adv_p3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: prt1_adv_p3
 Functions: (none)
 ---
 SQL: ANALYZE prt1_adv;
@@ -1909,7 +1909,7 @@ Functions: (none)
 SQL: DROP TABLE prt2_adv_p3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: prt2_adv_p3
 Functions: (none)
 ---
 SQL: ANALYZE prt2_adv;
@@ -1969,19 +1969,19 @@ Functions: (none)
 SQL: DROP TABLE prt1_adv;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: prt1_adv
 Functions: (none)
 ---
 SQL: DROP TABLE prt2_adv;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: prt2_adv
 Functions: (none)
 ---
 SQL: DROP TABLE prt3_adv;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: prt3_adv
 Functions: (none)
 ---
 SQL: CREATE TABLE prt1_adv (a int, b int, c varchar) PARTITION BY RANGE (a);
@@ -2077,7 +2077,7 @@ Functions: (none)
 SQL: DROP TABLE prt1_adv_p3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: prt1_adv_p3
 Functions: (none)
 ---
 SQL: CREATE TABLE prt1_adv_default PARTITION OF prt1_adv DEFAULT;
@@ -2119,13 +2119,13 @@ Functions: (none)
 SQL: DROP TABLE prt1_adv;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: prt1_adv
 Functions: (none)
 ---
 SQL: DROP TABLE prt2_adv;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: prt2_adv
 Functions: (none)
 ---
 SQL: CREATE TABLE plt1_adv (a int, b int, c text) PARTITION BY LIST (c);
@@ -2347,7 +2347,7 @@ Functions: (none)
 SQL: DROP TABLE plt2_adv_extra;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt2_adv_extra
 Functions: (none)
 ---
 SQL: ALTER TABLE plt2_adv DETACH PARTITION plt2_adv_p2;
@@ -2413,13 +2413,13 @@ Functions: (none)
 SQL: DROP TABLE plt2_adv_p2_1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt2_adv_p2_1
 Functions: (none)
 ---
 SQL: DROP TABLE plt2_adv_p2_2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt2_adv_p2_2
 Functions: (none)
 ---
 SQL: ALTER TABLE plt2_adv ATTACH PARTITION plt2_adv_p2 FOR VALUES IN ('0004', '0006');
@@ -2551,7 +2551,7 @@ Functions: (none)
 SQL: DROP TABLE plt1_adv_p1_null;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt1_adv_p1_null
 Functions: (none)
 ---
 SQL: ALTER TABLE plt1_adv ATTACH PARTITION plt1_adv_p1 FOR VALUES IN ('0001', '0003');
@@ -2581,7 +2581,7 @@ Functions: (none)
 SQL: DROP TABLE plt2_adv_p3_null;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt2_adv_p3_null
 Functions: (none)
 ---
 SQL: ALTER TABLE plt2_adv ATTACH PARTITION plt2_adv_p3 FOR VALUES IN ('0007', '0009');
@@ -2689,13 +2689,13 @@ Functions: (none)
 SQL: DROP TABLE plt1_adv_extra;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt1_adv_extra
 Functions: (none)
 ---
 SQL: DROP TABLE plt2_adv_extra;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt2_adv_extra
 Functions: (none)
 ---
 SQL: ALTER TABLE plt1_adv DETACH PARTITION plt1_adv_p1;
@@ -2713,7 +2713,7 @@ Functions: (none)
 SQL: DROP TABLE plt1_adv_p3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt1_adv_p3
 Functions: (none)
 ---
 SQL: ANALYZE plt1_adv;
@@ -2725,7 +2725,7 @@ Functions: (none)
 SQL: DROP TABLE plt2_adv_p3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt2_adv_p3
 Functions: (none)
 ---
 SQL: ANALYZE plt2_adv;
@@ -2803,7 +2803,7 @@ Functions: (none)
 SQL: DROP TABLE plt2_adv_p2_ext;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt2_adv_p2_ext
 Functions: (none)
 ---
 SQL: ALTER TABLE plt2_adv ATTACH PARTITION plt2_adv_p2 FOR VALUES IN ('0004', '0006');
@@ -2863,7 +2863,7 @@ Functions: (none)
 SQL: DROP TABLE plt2_adv_p1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt2_adv_p1
 Functions: (none)
 ---
 SQL: CREATE TABLE plt2_adv_p1_null PARTITION OF plt2_adv FOR VALUES IN (NULL, '0001', '0003');
@@ -2905,7 +2905,7 @@ Functions: (none)
 SQL: DROP TABLE plt2_adv_p1_null;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt2_adv_p1_null
 Functions: (none)
 ---
 SQL: CREATE TABLE plt2_adv_p1_null PARTITION OF plt2_adv FOR VALUES IN (NULL);
@@ -2941,19 +2941,19 @@ Functions: (none)
 SQL: DROP TABLE plt1_adv;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt1_adv
 Functions: (none)
 ---
 SQL: DROP TABLE plt2_adv;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt2_adv
 Functions: (none)
 ---
 SQL: DROP TABLE plt3_adv;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt3_adv
 Functions: (none)
 ---
 SQL: CREATE TABLE plt1_adv (a int, b int, c text) PARTITION BY LIST (c);
@@ -3127,13 +3127,13 @@ Functions: (none)
 SQL: DROP TABLE plt1_adv;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt1_adv
 Functions: (none)
 ---
 SQL: DROP TABLE plt2_adv;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt2_adv
 Functions: (none)
 ---
 SQL: CREATE TABLE plt1_adv (a int, b int, c text) PARTITION BY LIST (c);
@@ -3241,19 +3241,19 @@ Functions: (none)
 SQL: DROP TABLE plt1_adv;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt1_adv
 Functions: (none)
 ---
 SQL: DROP TABLE plt2_adv;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt2_adv
 Functions: (none)
 ---
 SQL: DROP TABLE plt3_adv;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: plt3_adv
 Functions: (none)
 ---
 SQL: CREATE TABLE alpha (a double precision, b int, c text) PARTITION BY RANGE (a);
@@ -3517,7 +3517,7 @@ Functions: (none)
 SQL: DROP TABLE fract_t;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fract_t
 Functions: (none)
 ---
 SQL: RESET max_parallel_workers_per_gather;

@@ -13,13 +13,13 @@ Functions: (none)
 SQL: DROP TABLE IF EXISTS target;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: target
 Functions: (none)
 ---
 SQL: DROP TABLE IF EXISTS source;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: source
 Functions: (none)
 ---
 SQL: CREATE TABLE target (tid integer, balance integer) WITH (autovacuum_enabled=off);
@@ -181,7 +181,7 @@ Functions: (none)
 SQL: DROP VIEW tv;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tv
 Functions: (none)
 ---
 SQL: CREATE MATERIALIZED VIEW mv AS SELECT * FROM target;
@@ -199,7 +199,7 @@ Functions: (none)
 SQL: DROP MATERIALIZED VIEW mv;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mv
 Functions: (none)
 ---
 SQL: MERGE INTO target USING source2 ON target.tid = source2.sid WHEN MATCHED THEN UPDATE SET balance = 0;
@@ -1153,7 +1153,7 @@ Functions: (none)
 SQL: DROP TABLE wq_target, wq_source;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: wq_target wq_source
 Functions: (none)
 ---
 SQL: create or replace function merge_trigfunc () returns trigger language plpgsql as $$
@@ -1868,7 +1868,7 @@ Functions: explain_merge
 SQL: DROP TABLE ex_msource, ex_mtarget;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ex_msource ex_mtarget
 Functions: (none)
 ---
 SQL: DROP FUNCTION explain_merge(text);
@@ -1952,7 +1952,7 @@ Functions: (none)
 SQL: DROP TABLE sq_target, sq_source CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: sq_target sq_source
 Functions: (none)
 ---
 SQL: CREATE TABLE pa_target (tid integer, balance float, val text) PARTITION BY LIST (tid);
@@ -2078,7 +2078,7 @@ Functions: (none)
 SQL: DROP TABLE pa_target CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pa_target
 Functions: (none)
 ---
 SQL: CREATE TABLE pa_target (tid integer, balance float, val text) PARTITION BY LIST (tid);
@@ -2222,13 +2222,13 @@ Functions: (none)
 SQL: DROP TABLE pa_source;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pa_source
 Functions: (none)
 ---
 SQL: DROP TABLE pa_target CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pa_target
 Functions: (none)
 ---
 SQL: CREATE TABLE pa_target (logts timestamp, tid integer, balance float, val text) PARTITION BY RANGE (logts);
@@ -2324,13 +2324,13 @@ Functions: (none)
 SQL: DROP TABLE pa_source;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pa_source
 Functions: (none)
 ---
 SQL: DROP TABLE pa_target CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pa_target
 Functions: (none)
 ---
 SQL: CREATE TABLE cj_target (tid integer, balance float, val text) WITH (autovacuum_enabled=off);
@@ -2450,7 +2450,7 @@ Functions: (none)
 SQL: DROP TABLE cj_source2, cj_source1, cj_target;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: cj_source2 cj_source1 cj_target
 Functions: (none)
 ---
 SQL: CREATE TABLE fs_target (a int, b int, c text) WITH (autovacuum_enabled=off);
@@ -2480,7 +2480,7 @@ Functions: count
 SQL: DROP TABLE fs_target;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fs_target
 Functions: (none)
 ---
 SQL: CREATE TABLE measurement ( city_id         int not null, logdate         date not null, peaktemp        int, unitsales       int ) WITH (autovacuum_enabled=off);
@@ -2726,7 +2726,7 @@ Functions: (none)
 SQL: DROP TABLE measurement, new_measurement CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: measurement new_measurement
 Functions: (none)
 ---
 SQL: DROP FUNCTION measurement_insert_trigger();
@@ -2744,13 +2744,13 @@ Functions: (none)
 SQL: DROP TABLE target, target2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: target target2
 Functions: (none)
 ---
 SQL: DROP TABLE source, source2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: source source2
 Functions: (none)
 ---
 SQL: DROP FUNCTION merge_trigfunc();

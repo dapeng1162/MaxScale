@@ -367,13 +367,13 @@ Functions: (none)
 SQL: DROP MATERIALIZED VIEW heapmv;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: heapmv
 Functions: (none)
 ---
 SQL: DROP TABLE heaptable;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: heaptable
 Functions: (none)
 ---
 SQL: CREATE TABLE am_partitioned(x INT, y INT) PARTITION BY hash (x);
@@ -391,7 +391,7 @@ Functions: (none)
 SQL: DROP TABLE am_partitioned;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: am_partitioned
 Functions: (none)
 ---
 SQL: BEGIN;

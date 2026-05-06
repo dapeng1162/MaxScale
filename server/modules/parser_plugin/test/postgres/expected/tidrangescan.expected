@@ -259,7 +259,7 @@ Functions: (none)
 SQL: DROP TABLE tidrangescan;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tidrangescan
 Functions: (none)
 ---
 SQL: RESET enable_seqscan;

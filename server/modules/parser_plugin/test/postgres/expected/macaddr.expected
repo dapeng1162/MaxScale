@@ -181,6 +181,6 @@ Functions: (none)
 SQL: DROP TABLE macaddr_data;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: macaddr_data
 Functions: (none)
 ---

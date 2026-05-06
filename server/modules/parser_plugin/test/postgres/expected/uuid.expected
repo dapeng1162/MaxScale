@@ -211,6 +211,6 @@ Functions: count
 SQL: DROP TABLE guid1, guid2 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: guid1 guid2
 Functions: (none)
 ---

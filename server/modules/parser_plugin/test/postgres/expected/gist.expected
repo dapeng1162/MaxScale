@@ -337,7 +337,7 @@ Functions: (none)
 SQL: drop table gist_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: gist_tbl
 Functions: (none)
 ---
 SQL: create unlogged table gist_tbl (b box);
@@ -361,6 +361,6 @@ Functions: box point
 SQL: drop table gist_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: gist_tbl
 Functions: (none)
 ---

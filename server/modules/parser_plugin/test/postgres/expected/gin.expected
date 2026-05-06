@@ -346,7 +346,7 @@ Functions: (none)
 SQL: drop table t_gin_test_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t_gin_test_tbl
 Functions: (none)
 ---
 SQL: create unlogged table t_gin_test_tbl(i int4[], j int4[]);
@@ -370,6 +370,6 @@ Functions: (none)
 SQL: drop table t_gin_test_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t_gin_test_tbl
 Functions: (none)
 ---

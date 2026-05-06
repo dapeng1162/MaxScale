@@ -199,7 +199,7 @@ Functions: (none)
 SQL: DROP TABLE gtestx;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: gtestx
 Functions: (none)
 ---
 SQL: SELECT * FROM gtest1 ORDER BY a;
@@ -259,7 +259,7 @@ Functions: (none)
 SQL: DROP TABLE gtestm;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: gtestm
 Functions: (none)
 ---
 SQL: CREATE VIEW gtest1v AS SELECT * FROM gtest1;
@@ -307,7 +307,7 @@ Functions: (none)
 SQL: DROP VIEW gtest1v;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: gtest1v
 Functions: (none)
 ---
 SQL: WITH foo AS (SELECT * FROM gtest1) SELECT * FROM foo;
@@ -445,7 +445,7 @@ Functions: (none)
 SQL: DROP TABLE gtesty;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: gtesty
 Functions: (none)
 ---
 SQL: CREATE TABLE gtesty (x int, b int GENERATED ALWAYS AS (x * 22) STORED);
@@ -457,7 +457,7 @@ Functions: (none)
 SQL: DROP TABLE gtesty;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: gtesty
 Functions: (none)
 ---
 SQL: CREATE TABLE gtesty (x int, b int DEFAULT 55);
@@ -469,7 +469,7 @@ Functions: (none)
 SQL: DROP TABLE gtesty;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: gtesty
 Functions: (none)
 ---
 SQL: CREATE TABLE gtestp (f1 int);
@@ -511,7 +511,7 @@ Functions: (none)
 SQL: DROP TABLE gtestp CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: gtestp
 Functions: (none)
 ---
 SQL: CREATE TABLE gtest3 (a int, b int GENERATED ALWAYS AS (a * 3) STORED);

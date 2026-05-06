@@ -500,6 +500,6 @@ Functions: (none)
 SQL: DROP TABLE btree_part;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: btree_part
 Functions: (none)
 ---

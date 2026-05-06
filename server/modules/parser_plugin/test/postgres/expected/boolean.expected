@@ -517,24 +517,24 @@ Functions: (none)
 SQL: DROP TABLE  BOOLTBL1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: BOOLTBL1
 Functions: (none)
 ---
 SQL: DROP TABLE  BOOLTBL2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: BOOLTBL2
 Functions: (none)
 ---
 SQL: DROP TABLE  BOOLTBL3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: BOOLTBL3
 Functions: (none)
 ---
 SQL: DROP TABLE  BOOLTBL4;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: BOOLTBL4
 Functions: (none)
 ---

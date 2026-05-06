@@ -535,7 +535,7 @@ Functions: (none)
 SQL: drop table t;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t
 Functions: (none)
 ---
 SQL: set min_parallel_table_scan_size = '1kB';
@@ -637,7 +637,7 @@ Functions: (none)
 SQL: drop table t;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t
 Functions: (none)
 ---
 SQL: set enable_hashagg=off;

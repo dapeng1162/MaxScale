@@ -127,7 +127,7 @@ Functions: (none)
 SQL: DROP TABLE NAME_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: NAME_TBL
 Functions: (none)
 ---
 SQL: DO $$

@@ -1508,7 +1508,7 @@ Functions: (none)
 SQL: drop table comptable;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: comptable
 Functions: (none)
 ---
 SQL: drop type comptype;
@@ -2235,7 +2235,7 @@ Functions: (none)
 SQL: drop table src;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: src
 Functions: (none)
 ---
 SQL: select length(md5((f1[1]).c2)) from dest;
@@ -2247,7 +2247,7 @@ Functions: length md5
 SQL: drop table dest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: dest
 Functions: (none)
 ---
 SQL: drop type textandtext;

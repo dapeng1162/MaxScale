@@ -247,18 +247,18 @@ Functions: (none)
 SQL: DROP TABLE test_missing_target;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_missing_target
 Functions: (none)
 ---
 SQL: DROP TABLE test_missing_target2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_missing_target2
 Functions: (none)
 ---
 SQL: DROP TABLE test_missing_target3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_missing_target3
 Functions: (none)
 ---

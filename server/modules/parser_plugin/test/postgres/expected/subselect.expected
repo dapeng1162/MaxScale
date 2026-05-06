@@ -421,7 +421,7 @@ Functions: (none)
 SQL: DROP TABLE orderstest cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: orderstest
 Functions: (none)
 ---
 SQL: create temp table parts ( partnum     text, cost        float8 );
@@ -1296,7 +1296,7 @@ Functions: (none)
 SQL: drop table sq_limit;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: sq_limit
 Functions: (none)
 ---
 SQL: begin;

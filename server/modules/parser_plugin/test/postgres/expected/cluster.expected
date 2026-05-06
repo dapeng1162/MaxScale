@@ -697,7 +697,7 @@ Functions: (none)
 SQL: drop table clstr_temp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: clstr_temp
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
@@ -709,7 +709,7 @@ Functions: (none)
 SQL: DROP TABLE clustertest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: clustertest
 Functions: (none)
 ---
 SQL: CREATE TABLE clustertest (f1 int PRIMARY KEY);
@@ -835,7 +835,7 @@ Functions: (none)
 SQL: DROP TABLE clstrpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: clstrpart
 Functions: (none)
 ---
 SQL: CREATE TABLE ptnowner(i int unique) PARTITION BY LIST (i);
@@ -913,7 +913,7 @@ Functions: (none)
 SQL: DROP TABLE ptnowner;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ptnowner
 Functions: (none)
 ---
 SQL: DROP ROLE regress_ptnowner;
@@ -1147,37 +1147,37 @@ Functions: (none)
 SQL: DROP TABLE clustertest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: clustertest
 Functions: (none)
 ---
 SQL: DROP TABLE clstr_1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: clstr_1
 Functions: (none)
 ---
 SQL: DROP TABLE clstr_2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: clstr_2
 Functions: (none)
 ---
 SQL: DROP TABLE clstr_3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: clstr_3
 Functions: (none)
 ---
 SQL: DROP TABLE clstr_4;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: clstr_4
 Functions: (none)
 ---
 SQL: DROP TABLE clstr_expression;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: clstr_expression
 Functions: (none)
 ---
 SQL: DROP USER regress_clstr_user;

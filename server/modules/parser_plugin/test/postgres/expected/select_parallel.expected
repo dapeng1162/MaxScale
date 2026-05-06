@@ -205,7 +205,7 @@ Functions: (none)
 SQL: drop table part_pa_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: part_pa_test
 Functions: (none)
 ---
 SQL: set parallel_leader_participation = off;
@@ -716,7 +716,7 @@ Functions: (none)
 SQL: drop table bmscantest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: bmscantest
 Functions: (none)
 ---
 SQL: drop function explain_parallel_sort_stats();

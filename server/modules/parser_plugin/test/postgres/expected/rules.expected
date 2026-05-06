@@ -2113,13 +2113,13 @@ Functions: (none)
 SQL: drop table rules_foo;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rules_foo
 Functions: (none)
 ---
 SQL: drop table rules_foo2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rules_foo2
 Functions: (none)
 ---
 SQL: create table pparent (pid int, txt text);
@@ -2215,19 +2215,19 @@ Functions: (none)
 SQL: drop view vview;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vview
 Functions: (none)
 ---
 SQL: drop table pparent;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pparent
 Functions: (none)
 ---
 SQL: drop table cchild;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: cchild
 Functions: (none)
 ---
 SQL: SELECT viewname, definition FROM pg_views WHERE schemaname = 'pg_catalog' ORDER BY viewname;
@@ -2437,7 +2437,7 @@ Functions: (none)
 SQL: drop view rules_fooview;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rules_fooview
 Functions: (none)
 ---
 SQL: create table rules_fooview (x int, y text);
@@ -2473,7 +2473,7 @@ Functions: (none)
 SQL: drop view rules_fooview;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rules_fooview
 Functions: (none)
 ---
 SQL: create table rules_fooview (x int, y text);
@@ -2503,7 +2503,7 @@ Functions: (none)
 SQL: drop table rules_fooview cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rules_fooview
 Functions: (none)
 ---
 SQL: create table rules_fooview (x int, y text) partition by list (x);
@@ -2533,7 +2533,7 @@ Functions: (none)
 SQL: drop table rules_fooview;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rules_fooview
 Functions: (none)
 ---
 SQL: create table id (id serial primary key, name text);
@@ -2641,7 +2641,7 @@ Functions: (none)
 SQL: drop table id cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: id
 Functions: (none)
 ---
 SQL: create temp table t1 (a integer primary key);
@@ -2767,7 +2767,7 @@ Functions: (none)
 SQL: drop table rules_base;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rules_base
 Functions: (none)
 ---
 SQL: select pg_get_viewdef('shoe'::regclass) as unpretty;
@@ -2911,7 +2911,7 @@ Functions: (none)
 SQL: drop table rule_t1, rule_dest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rule_t1 rule_dest
 Functions: (none)
 ---
 SQL: CREATE TABLE rule_t1 (a INT);
@@ -2965,13 +2965,13 @@ Functions: (none)
 SQL: DROP VIEW rule_v1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rule_v1
 Functions: (none)
 ---
 SQL: DROP TABLE rule_t1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rule_t1
 Functions: (none)
 ---
 SQL: create view rule_v1 as values(1,2);
@@ -2989,7 +2989,7 @@ Functions: (none)
 SQL: drop view rule_v1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rule_v1
 Functions: (none)
 ---
 SQL: create view rule_v1(x) as values(1,2);
@@ -3001,7 +3001,7 @@ Functions: (none)
 SQL: drop view rule_v1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rule_v1
 Functions: (none)
 ---
 SQL: create view rule_v1(x) as select * from (values(1,2)) v;
@@ -3013,7 +3013,7 @@ Functions: (none)
 SQL: drop view rule_v1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rule_v1
 Functions: (none)
 ---
 SQL: create view rule_v1(x) as select * from (values(1,2)) v(q,w);
@@ -3025,7 +3025,7 @@ Functions: (none)
 SQL: drop view rule_v1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rule_v1
 Functions: (none)
 ---
 SQL: CREATE TABLE hats ( hat_name    char(10) primary key, hat_color   char(10) );
@@ -3193,13 +3193,13 @@ Functions: (none)
 SQL: drop table hats;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: hats
 Functions: (none)
 ---
 SQL: drop table hat_data;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: hat_data
 Functions: (none)
 ---
 SQL: CREATE FUNCTION func_with_set_params() RETURNS integer AS 'select 1;' LANGUAGE SQL SET search_path TO PG_CATALOG SET extra_float_digits TO 2 SET work_mem TO '4MB' SET datestyle to iso, mdy SET local_preload_libraries TO "Mixed/Case", 'c:/''a"/path', '', '0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789' IMMUTABLE STRICT;
@@ -3319,7 +3319,7 @@ Functions: (none)
 SQL: DROP TABLE rules_parted_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rules_parted_table
 Functions: (none)
 ---
 SQL: CREATE TABLE rule_merge1 (a int, b text);
@@ -3457,13 +3457,13 @@ Functions: (none)
 SQL: DROP TABLE ruletest1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ruletest1
 Functions: (none)
 ---
 SQL: DROP TABLE ruletest2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ruletest2
 Functions: (none)
 ---
 SQL: CREATE USER regress_rule_user1;
@@ -3535,19 +3535,19 @@ Functions: (none)
 SQL: DROP VIEW ruletest_v1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ruletest_v1
 Functions: (none)
 ---
 SQL: DROP TABLE ruletest_t2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ruletest_t2
 Functions: (none)
 ---
 SQL: DROP TABLE ruletest_t1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ruletest_t1
 Functions: (none)
 ---
 SQL: DROP USER regress_rule_user1;

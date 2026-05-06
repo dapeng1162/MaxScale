@@ -1289,7 +1289,7 @@ Functions: (none)
 SQL: DROP TABLE tab_settings_flags;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tab_settings_flags
 Functions: (none)
 ---
 SQL: ALTER DATABASE regress1 SET application_name = 'test';

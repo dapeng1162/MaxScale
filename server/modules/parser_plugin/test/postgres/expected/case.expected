@@ -371,12 +371,12 @@ Functions: (none)
 SQL: DROP TABLE CASE_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: CASE_TBL
 Functions: (none)
 ---
 SQL: DROP TABLE CASE2_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: CASE2_TBL
 Functions: (none)
 ---

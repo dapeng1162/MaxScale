@@ -24,7 +24,7 @@ Functions: (none)
 SQL: DROP TABLE ext_stats_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ext_stats_test
 Functions: (none)
 ---
 SQL: CREATE TABLE ab1 (a INTEGER, b INTEGER, c INTEGER);
@@ -156,7 +156,7 @@ Functions: (none)
 SQL: DROP TABLE ab1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ab1
 Functions: (none)
 ---
 SQL: SELECT stxname FROM pg_statistic_ext WHERE stxname LIKE 'ab1%';
@@ -240,7 +240,7 @@ Functions: (none)
 SQL: DROP TABLE ab1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ab1
 Functions: (none)
 ---
 SQL: ALTER STATISTICS ab1_a_b_stats SET STATISTICS 0;
@@ -288,7 +288,7 @@ Functions: (none)
 SQL: DROP TABLE ab1 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ab1
 Functions: (none)
 ---
 SQL: CREATE TABLE stxdinh(a int, b int);
@@ -384,7 +384,7 @@ Functions: (none)
 SQL: DROP TABLE stxdinh, stxdinh1, stxdinh2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: stxdinh stxdinh1 stxdinh2
 Functions: (none)
 ---
 SQL: CREATE TABLE stxdinp(i int, a int, b int) PARTITION BY RANGE (i);
@@ -438,7 +438,7 @@ Functions: (none)
 SQL: DROP TABLE stxdinp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: stxdinp
 Functions: (none)
 ---
 SQL: CREATE TABLE ab1 (a INTEGER, b INTEGER, c TIMESTAMP, d TIMESTAMPTZ);
@@ -516,7 +516,7 @@ Functions: (none)
 SQL: DROP TABLE ab1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ab1
 Functions: (none)
 ---
 SQL: CREATE schema tststats;
@@ -2385,7 +2385,7 @@ Functions: (none)
 SQL: DROP TABLE functional_dependencies_multi;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: functional_dependencies_multi
 Functions: (none)
 ---
 SQL: CREATE TABLE mcv_lists ( filler1 TEXT, filler2 NUMERIC, a INT, b VARCHAR, filler3 DATE, c INT, d TEXT, ia INT[] ) WITH (autovacuum_enabled = off);
@@ -3387,7 +3387,7 @@ Functions: (none)
 SQL: DROP TABLE mcv_lists_uuid;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mcv_lists_uuid
 Functions: (none)
 ---
 SQL: CREATE TABLE mcv_lists_arrays ( a TEXT[], b NUMERIC[], c INT[] ) WITH (autovacuum_enabled = off);
@@ -3633,7 +3633,7 @@ Functions: (none)
 SQL: DROP TABLE mcv_lists_partial;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mcv_lists_partial
 Functions: (none)
 ---
 SQL: CREATE TABLE mcv_lists_multi ( a INTEGER, b INTEGER, c INTEGER, d INTEGER ) WITH (autovacuum_enabled = off);
@@ -3759,7 +3759,7 @@ Functions: (none)
 SQL: DROP TABLE mcv_lists_multi;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mcv_lists_multi
 Functions: (none)
 ---
 SQL: CREATE TABLE expr_stats (a int, b int, c int);
@@ -3825,7 +3825,7 @@ Functions: (none)
 SQL: DROP TABLE expr_stats;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: expr_stats
 Functions: (none)
 ---
 SQL: CREATE TABLE expr_stats (a int, b int, c int);
@@ -3897,7 +3897,7 @@ Functions: (none)
 SQL: DROP TABLE expr_stats;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: expr_stats
 Functions: (none)
 ---
 SQL: CREATE TABLE expr_stats (a int, b name, c text);
@@ -3945,7 +3945,7 @@ Functions: (none)
 SQL: DROP TABLE expr_stats;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: expr_stats
 Functions: (none)
 ---
 SQL: CREATE TABLE expr_stats_incompatible_test ( c0 double precision, c1 boolean NOT NULL );
@@ -3981,7 +3981,7 @@ Functions: upper
 SQL: DROP TABLE expr_stats_incompatible_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: expr_stats_incompatible_test
 Functions: (none)
 ---
 SQL: CREATE SCHEMA tststats;
@@ -4131,7 +4131,7 @@ Functions: (none)
 SQL: drop table stts_t1, stts_t2, stts_t3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: stts_t1 stts_t2 stts_t3
 Functions: (none)
 ---
 SQL: drop schema stts_s1, stts_s2 cascade;

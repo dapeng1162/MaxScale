@@ -1225,7 +1225,7 @@ Functions: (none)
 SQL: DROP TABLE TIMESTAMPTZ_TST;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: TIMESTAMPTZ_TST
 Functions: (none)
 ---
 SQL: set TimeZone to 'America/New_York';

@@ -109,7 +109,7 @@ Functions: (none)
 SQL: DROP TABLE inhg;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: inhg
 Functions: (none)
 ---
 SQL: CREATE TABLE inhg (x text, LIKE inhx INCLUDING CONSTRAINTS, y text);
@@ -145,7 +145,7 @@ Functions: (none)
 SQL: DROP TABLE inhg;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: inhg
 Functions: (none)
 ---
 SQL: CREATE TABLE test_like_id_1 (a bigint GENERATED ALWAYS AS IDENTITY, b text);
@@ -205,7 +205,7 @@ Functions: (none)
 SQL: DROP TABLE test_like_id_1, test_like_id_2, test_like_id_3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_like_id_1 test_like_id_2 test_like_id_3
 Functions: (none)
 ---
 SQL: CREATE TABLE test_like_gen_1 (a int, b int GENERATED ALWAYS AS (a * 2) STORED);
@@ -265,7 +265,7 @@ Functions: (none)
 SQL: DROP TABLE test_like_gen_1, test_like_gen_2, test_like_gen_3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_like_gen_1 test_like_gen_2 test_like_gen_3
 Functions: (none)
 ---
 SQL: CREATE TABLE test_like_4 (b int DEFAULT 42, c int GENERATED ALWAYS AS (a * 2) STORED, a int CHECK (a > 0));
@@ -367,13 +367,13 @@ Functions: (none)
 SQL: DROP TABLE test_like_4, test_like_4a, test_like_4b, test_like_4c, test_like_4d;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_like_4 test_like_4a test_like_4b test_like_4c test_like_4d
 Functions: (none)
 ---
 SQL: DROP TABLE test_like_5, test_like_5x, test_like_5c;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_like_5 test_like_5x test_like_5c
 Functions: (none)
 ---
 SQL: CREATE TABLE inhg (x text, LIKE inhx INCLUDING INDEXES, y text);
@@ -397,7 +397,7 @@ Functions: (none)
 SQL: DROP TABLE inhg;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: inhg
 Functions: (none)
 ---
 SQL: CREATE TABLE inhg (x text, LIKE inhx INCLUDING INDEXES, PRIMARY KEY(x));
@@ -445,13 +445,13 @@ Functions: (none)
 SQL: DROP TABLE inhg;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: inhg
 Functions: (none)
 ---
 SQL: DROP TABLE inhz;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: inhz
 Functions: (none)
 ---
 SQL: CREATE TABLE inhz (x text REFERENCES inhz, LIKE inhx INCLUDING INDEXES);
@@ -463,7 +463,7 @@ Functions: (none)
 SQL: DROP TABLE inhz;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: inhz
 Functions: (none)
 ---
 SQL: CREATE TABLE ctlt1 (a text CHECK (length(a) > 2) PRIMARY KEY, b text);
@@ -697,7 +697,7 @@ Functions: (none)
 SQL: DROP TABLE public.pg_attrdef;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pg_attrdef
 Functions: (none)
 ---
 SQL: BEGIN;
@@ -733,7 +733,7 @@ Functions: (none)
 SQL: DROP TABLE ctlt1, ctlt2, ctlt3, ctlt4, ctlt12_storage, ctlt12_comments, ctlt1_inh, ctlt13_inh, ctlt13_like, ctlt_all, ctla, ctlb CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ctlt1 ctlt2 ctlt3 ctlt4 ctlt12_storage ctlt12_comments ctlt1_inh ctlt13_inh ctlt13_like ctlt_all ctla ctlb
 Functions: (none)
 ---
 SQL: CREATE TABLE noinh_con_copy (a int CHECK (a > 0) NO INHERIT);

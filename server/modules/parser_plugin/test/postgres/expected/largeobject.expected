@@ -565,7 +565,7 @@ Functions: (none)
 SQL: DROP TABLE lotest_stash_values;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lotest_stash_values
 Functions: (none)
 ---
 SQL: DROP ROLE regress_lo_user;

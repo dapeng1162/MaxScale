@@ -541,7 +541,7 @@ Functions: pg_get_viewdef
 SQL: DROP VIEW v_window;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: v_window
 Functions: (none)
 ---
 SQL: CREATE TEMP VIEW v_window AS SELECT i, min(i) over (order by i range between '1 day' preceding and '10 days' following) as min_i FROM generate_series(now(), now()+'100 days'::interval, '1 hour') i;
@@ -1555,7 +1555,7 @@ Functions: (none)
 SQL: DROP TABLE empsalary;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: empsalary
 Functions: (none)
 ---
 SQL: CREATE FUNCTION nth_value_def(val anyelement, n integer = 1) RETURNS anyelement LANGUAGE internal WINDOW IMMUTABLE STRICT AS 'window_nth_value';

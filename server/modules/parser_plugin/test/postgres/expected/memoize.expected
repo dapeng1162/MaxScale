@@ -132,7 +132,7 @@ Functions: explain_memoize
 SQL: DROP TABLE flt;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: flt
 Functions: (none)
 ---
 SQL: CREATE TABLE strtest (n name, t text);
@@ -186,7 +186,7 @@ Functions: explain_memoize
 SQL: DROP TABLE strtest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: strtest
 Functions: (none)
 ---
 SQL: SET enable_partitionwise_join TO on;
@@ -252,7 +252,7 @@ Functions: explain_memoize
 SQL: DROP TABLE prt;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: prt
 Functions: (none)
 ---
 SQL: RESET enable_partitionwise_join;

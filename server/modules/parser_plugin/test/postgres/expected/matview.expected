@@ -313,7 +313,7 @@ Functions: (none)
 SQL: DROP MATERIALIZED VIEW IF EXISTS no_such_mv;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: no_such_mv
 Functions: (none)
 ---
 SQL: REFRESH MATERIALIZED VIEW CONCURRENTLY mvtest_tvmm WITH NO DATA;
@@ -337,7 +337,7 @@ Functions: (none)
 SQL: DROP TABLE mvtest_t;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mvtest_t
 Functions: (none)
 ---
 SQL: BEGIN;
@@ -349,7 +349,7 @@ Functions: (none)
 SQL: DROP TABLE mvtest_t CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mvtest_t
 Functions: (none)
 ---
 SQL: ROLLBACK;
@@ -391,7 +391,7 @@ Functions: (none)
 SQL: DROP VIEW mvtest_vt1 CASCADE;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mvtest_vt1
 Functions: (none)
 ---
 SQL: CREATE TABLE mvtest_foo(a, b) AS VALUES(1, 10);
@@ -433,7 +433,7 @@ Functions: (none)
 SQL: DROP TABLE mvtest_foo CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mvtest_foo
 Functions: (none)
 ---
 SQL: CREATE TABLE mvtest_foo(a, b, c) AS VALUES(1, 2, 3);
@@ -493,7 +493,7 @@ Functions: (none)
 SQL: DROP TABLE mvtest_foo CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mvtest_foo
 Functions: (none)
 ---
 SQL: CREATE MATERIALIZED VIEW mvtest_mv1 AS SELECT 1 AS col1 WITH NO DATA;
@@ -511,7 +511,7 @@ Functions: (none)
 SQL: DROP MATERIALIZED VIEW mvtest_mv1 CASCADE;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mvtest_mv1
 Functions: (none)
 ---
 SQL: CREATE TABLE mvtest_boxes (id serial primary key, b box);
@@ -559,7 +559,7 @@ Functions: (none)
 SQL: DROP TABLE mvtest_boxes CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mvtest_boxes
 Functions: (none)
 ---
 SQL: CREATE TABLE mvtest_v (i int, j int);
@@ -679,7 +679,7 @@ Functions: (none)
 SQL: DROP TABLE mvtest_v CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mvtest_v
 Functions: (none)
 ---
 SQL: CREATE MATERIALIZED VIEW mv_unspecified_types AS SELECT 42 as i, 42.5 as num, 'foo' as u, 'foo'::unknown as u2, null as n;
@@ -697,7 +697,7 @@ Functions: (none)
 SQL: DROP MATERIALIZED VIEW mv_unspecified_types;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mv_unspecified_types
 Functions: (none)
 ---
 SQL: create materialized view mvtest_error as select 1/0 as x with no data;
@@ -709,7 +709,7 @@ Functions: (none)
 SQL: drop materialized view mvtest_error;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mvtest_error
 Functions: (none)
 ---
 SQL: CREATE TABLE mvtest_v AS SELECT generate_series(1,10) AS a;
@@ -745,7 +745,7 @@ Functions: (none)
 SQL: DROP TABLE mvtest_v CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mvtest_v
 Functions: (none)
 ---
 SQL: CREATE ROLE regress_user_mvtest;
@@ -985,6 +985,6 @@ Functions: (none)
 SQL: DROP MATERIALIZED VIEW matview_ine_tab;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: matview_ine_tab
 Functions: (none)
 ---

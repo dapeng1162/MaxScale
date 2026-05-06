@@ -330,7 +330,7 @@ Functions: (none)
 SQL: drop table copydml_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: copydml_test
 Functions: (none)
 ---
 SQL: drop function qqq_trig();

@@ -2695,7 +2695,7 @@ Functions: count int4multirange int4range
 SQL: drop table test_multirange_gist;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_multirange_gist
 Functions: (none)
 ---
 SQL: create table reservations ( room_id integer not null, booked_during daterange );
@@ -2995,7 +2995,7 @@ Functions: (none)
 SQL: DROP TABLE nummultirange_test2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: nummultirange_test2
 Functions: (none)
 ---
 SQL: select '{[123.001, 5.e9)}'::float8multirange @> 888.882::float8;
@@ -3025,7 +3025,7 @@ Functions: (none)
 SQL: drop table float8multirange_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: float8multirange_test
 Functions: (none)
 ---
 SQL: create domain mydomain as int4;
@@ -3343,7 +3343,7 @@ Functions: (none)
 SQL: drop table i8mr_array;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: i8mr_array
 Functions: (none)
 ---
 SQL: select arraymultirange(arrayrange(ARRAY[1,2], ARRAY[2,1]));

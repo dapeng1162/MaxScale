@@ -247,7 +247,7 @@ Functions: (none)
 SQL: DROP TABLE truncate_a,trunc_c,trunc_b,trunc_d,trunc_e CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: truncate_a trunc_c trunc_b trunc_d trunc_e
 Functions: (none)
 ---
 SQL: CREATE TABLE trunc_f (col1 integer primary key);
@@ -475,7 +475,7 @@ Functions: (none)
 SQL: DROP TABLE trunc_f CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trunc_f
 Functions: (none)
 ---
 SQL: CREATE TABLE trunc_trigger_test (f1 int, f2 text, f3 text);
@@ -604,13 +604,13 @@ Functions: (none)
 SQL: DROP TABLE trunc_trigger_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trunc_trigger_test
 Functions: (none)
 ---
 SQL: DROP TABLE trunc_trigger_log;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trunc_trigger_log
 Functions: (none)
 ---
 SQL: DROP FUNCTION trunctrigger();
@@ -826,7 +826,7 @@ Functions: (none)
 SQL: DROP TABLE truncate_a;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: truncate_a
 Functions: (none)
 ---
 SQL: CREATE TABLE truncparted (a int, b char) PARTITION BY LIST (a);
@@ -856,7 +856,7 @@ Functions: (none)
 SQL: DROP TABLE truncparted;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: truncparted
 Functions: (none)
 ---
 SQL: CREATE FUNCTION tp_ins_data() RETURNS void LANGUAGE plpgsql AS $$
@@ -984,7 +984,7 @@ Functions: (none)
 SQL: DROP TABLE truncprim, truncpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: truncprim truncpart
 Functions: (none)
 ---
 SQL: DROP FUNCTION tp_ins_data(), tp_chk_data();
@@ -1068,7 +1068,7 @@ Functions: (none)
 SQL: DROP TABLE ref_b;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ref_b
 Functions: (none)
 ---
 SQL: CREATE TABLE ref_c ( c INT PRIMARY KEY, a INT REFERENCES trunc_a(a) ON DELETE CASCADE ) PARTITION BY RANGE (c);
@@ -1116,6 +1116,6 @@ Functions: (none)
 SQL: DROP TABLE trunc_a, ref_c;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trunc_a ref_c
 Functions: (none)
 ---

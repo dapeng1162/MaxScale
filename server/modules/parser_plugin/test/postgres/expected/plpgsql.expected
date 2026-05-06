@@ -2926,7 +2926,7 @@ Functions: (none)
 SQL: drop table perform_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: perform_test
 Functions: (none)
 ---
 SQL: create temp table users(login text, id serial);
@@ -3588,7 +3588,7 @@ Functions: execute_into_test
 SQL: drop table eifoo cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: eifoo
 Functions: (none)
 ---
 SQL: drop type eitype cascade;
@@ -4517,7 +4517,7 @@ Functions: (none)
 SQL: drop table test_01;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_01
 Functions: (none)
 ---
 SQL: reset plpgsql.extra_errors;
@@ -7290,7 +7290,7 @@ Functions: (none)
 SQL: DROP TABLE multi_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: multi_test
 Functions: (none)
 ---
 SQL: DROP FUNCTION multi_test_trig();

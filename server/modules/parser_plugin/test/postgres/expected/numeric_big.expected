@@ -1,61 +1,61 @@
 SQL: DROP TABLE num_data;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: num_data
 Functions: (none)
 ---
 SQL: DROP TABLE num_exp_add;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: num_exp_add
 Functions: (none)
 ---
 SQL: DROP TABLE num_exp_sub;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: num_exp_sub
 Functions: (none)
 ---
 SQL: DROP TABLE num_exp_div;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: num_exp_div
 Functions: (none)
 ---
 SQL: DROP TABLE num_exp_mul;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: num_exp_mul
 Functions: (none)
 ---
 SQL: DROP TABLE num_exp_sqrt;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: num_exp_sqrt
 Functions: (none)
 ---
 SQL: DROP TABLE num_exp_ln;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: num_exp_ln
 Functions: (none)
 ---
 SQL: DROP TABLE num_exp_log10;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: num_exp_log10
 Functions: (none)
 ---
 SQL: DROP TABLE num_exp_power_10_ln;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: num_exp_power_10_ln
 Functions: (none)
 ---
 SQL: DROP TABLE num_result;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: num_result
 Functions: (none)
 ---
 SQL: CREATE TABLE num_data (id int4, val numeric(1000,800));

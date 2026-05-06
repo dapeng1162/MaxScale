@@ -103,7 +103,7 @@ Functions: (none)
 SQL: DROP TABLE CHAR_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: CHAR_TBL
 Functions: (none)
 ---
 SQL: INSERT INTO CHAR_TBL (f1) VALUES ('abcde');

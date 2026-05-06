@@ -235,7 +235,7 @@ Functions: (none)
 SQL: DROP TABLE regress_tblspace_test_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: regress_tblspace_test_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE tbspace_reindex_part (c1 int, c2 int) PARTITION BY RANGE (c1);
@@ -349,7 +349,7 @@ Functions: (none)
 SQL: DROP TABLE tbspace_reindex_part;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbspace_reindex_part
 Functions: (none)
 ---
 SQL: CREATE SCHEMA testschema;
@@ -547,7 +547,7 @@ Functions: (none)
 SQL: DROP TABLE testschema.part;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: part
 Functions: (none)
 ---
 SQL: CREATE TABLE testschema.part (a int) PARTITION BY LIST (a);
@@ -631,7 +631,7 @@ Functions: (none)
 SQL: DROP TABLE testschema.dflt, testschema.dflt2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: dflt dflt2
 Functions: (none)
 ---
 SQL: CREATE TABLE testschema.test_default_tab(id bigint) TABLESPACE regress_tblspace;
@@ -721,7 +721,7 @@ Functions: (none)
 SQL: DROP TABLE testschema.test_default_tab;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_default_tab
 Functions: (none)
 ---
 SQL: CREATE TABLE testschema.test_default_tab_p(id bigint, val bigint) PARTITION BY LIST (id) TABLESPACE regress_tblspace;
@@ -817,7 +817,7 @@ Functions: (none)
 SQL: DROP TABLE testschema.test_default_tab_p;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_default_tab_p
 Functions: (none)
 ---
 SQL: CREATE TABLE testschema.test_tab(id int) TABLESPACE regress_tblspace;
@@ -865,7 +865,7 @@ Functions: (none)
 SQL: DROP TABLE testschema.test_tab;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_tab
 Functions: (none)
 ---
 SQL: CREATE TABLE testschema.test_tab(a int, b int, c int);
@@ -913,7 +913,7 @@ Functions: (none)
 SQL: DROP TABLE testschema.test_tab;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_tab
 Functions: (none)
 ---
 SQL: CREATE TABLE testschema.atable AS VALUES (1), (2);

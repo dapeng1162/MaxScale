@@ -1225,13 +1225,13 @@ Functions: (none)
 SQL: DROP TABLE dependee;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: dependee
 Functions: (none)
 ---
 SQL: DROP TABLE dependee CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: dependee
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM dependent;
@@ -1357,7 +1357,7 @@ Functions: (none)
 SQL: DROP VIEW rec1v, rec2v CASCADE;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rec1v rec2v
 Functions: (none)
 ---
 SQL: CREATE VIEW rec1v WITH (security_barrier) AS SELECT * FROM rec1;
@@ -2437,7 +2437,7 @@ Functions: (none)
 SQL: DROP VIEW rls_view;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rls_view
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_rls_bob;
@@ -2641,7 +2641,7 @@ Functions: (none)
 SQL: DROP VIEW rls_view;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rls_view
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_rls_alice;
@@ -2725,7 +2725,7 @@ Functions: (none)
 SQL: DROP VIEW rls_view;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rls_view
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_rls_bob;
@@ -2905,7 +2905,7 @@ Functions: (none)
 SQL: DROP VIEW rls_view;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rls_view
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_rls_alice;
@@ -3079,7 +3079,7 @@ Functions: (none)
 SQL: DROP VIEW rls_sbv;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rls_sbv
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_rls_bob;
@@ -3103,7 +3103,7 @@ Functions: (none)
 SQL: DROP VIEW rls_sbv;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rls_sbv
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_rls_alice;
@@ -3199,7 +3199,7 @@ Functions: (none)
 SQL: DROP TABLE test_qual_pushdown;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_qual_pushdown
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
@@ -3211,7 +3211,7 @@ Functions: (none)
 SQL: DROP TABLE t1 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t1
 Functions: (none)
 ---
 SQL: CREATE TABLE t1 (a integer);
@@ -3295,7 +3295,7 @@ Functions: (none)
 SQL: DROP TABLE t1 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t1
 Functions: (none)
 ---
 SQL: CREATE TABLE t1 (a integer, b text);
@@ -3535,7 +3535,7 @@ Functions: (none)
 SQL: DROP TABLE blog, comment;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: blog comment
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
@@ -3643,7 +3643,7 @@ Functions: (none)
 SQL: DROP TABLE copy_t CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: copy_t
 Functions: (none)
 ---
 SQL: CREATE TABLE copy_t (a integer, b text);

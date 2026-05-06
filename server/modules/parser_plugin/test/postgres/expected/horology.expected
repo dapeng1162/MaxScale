@@ -853,7 +853,7 @@ Functions: date
 SQL: DROP TABLE TEMP_TIMESTAMP;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: TEMP_TIMESTAMP
 Functions: (none)
 ---
 SQL: SELECT '2202020-10-05'::date > '2020-10-05'::timestamp as t;

@@ -103,7 +103,7 @@ Functions: (none)
 SQL: DROP TABLE cmdata2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: cmdata2
 Functions: (none)
 ---
 SQL: CREATE TABLE cmdata2 (f1 int COMPRESSION pglz);
@@ -193,7 +193,7 @@ Functions: SUBSTR
 SQL: DROP TABLE cmdata2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: cmdata2
 Functions: (none)
 ---
 SQL: CREATE TABLE cmdata2 (f1 int);
@@ -433,7 +433,7 @@ Functions: pg_column_compression
 SQL: DROP TABLE cmdata2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: cmdata2
 Functions: (none)
 ---
 SQL: CREATE TABLE cmdata2 (f1 TEXT COMPRESSION pglz, f2 TEXT COMPRESSION lz4);
@@ -493,6 +493,6 @@ Functions: (none)
 SQL: DROP TABLE badcompresstbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: badcompresstbl
 Functions: (none)
 ---

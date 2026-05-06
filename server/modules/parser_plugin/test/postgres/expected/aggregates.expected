@@ -541,7 +541,7 @@ Functions: float8_regr_combine
 SQL: DROP TABLE regr_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: regr_test
 Functions: (none)
 ---
 SQL: SELECT count(four) AS cnt_1000 FROM onek;
@@ -991,7 +991,7 @@ Functions: min max
 SQL: drop table minmaxtest cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: minmaxtest
 Functions: (none)
 ---
 SQL: select max(min(unique1)) from tenk1;
@@ -1099,25 +1099,25 @@ Functions: (none)
 SQL: drop table t1 cascade;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t1
 Functions: (none)
 ---
 SQL: drop table t2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t2
 Functions: (none)
 ---
 SQL: drop table t3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t3
 Functions: (none)
 ---
 SQL: drop table p_t1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: p_t1
 Functions: (none)
 ---
 SQL: create temp table t1(f1 int, f2 bigint);
@@ -1159,7 +1159,7 @@ Functions: (none)
 SQL: drop table t1, t2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t1 t2
 Functions: (none)
 ---
 SQL: select array_agg(a order by b) from (values (1,4),(2,3),(3,1),(4,2)) v(a,b);
@@ -1399,7 +1399,7 @@ Functions: pg_get_viewdef
 SQL: drop view agg_view1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: agg_view1
 Functions: (none)
 ---
 SQL: select aggfns(distinct a,b,c order by i) from (values (1,1,'foo')) v(a,b,c), generate_series(1,2) i;
@@ -1525,7 +1525,7 @@ Functions: string_agg decode
 SQL: drop table bytea_test_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: bytea_test_table
 Functions: (none)
 ---
 SQL: select min(unique1) filter (where unique1 > 100) from tenk1;
@@ -1819,7 +1819,7 @@ Functions: (none)
 SQL: drop view aggordview1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: aggordview1
 Functions: (none)
 ---
 SQL: select least_agg(q1,q2) from int8_tbl;
@@ -2516,48 +2516,48 @@ Functions: (none)
 SQL: drop table agg_group_1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: agg_group_1
 Functions: (none)
 ---
 SQL: drop table agg_group_2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: agg_group_2
 Functions: (none)
 ---
 SQL: drop table agg_group_3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: agg_group_3
 Functions: (none)
 ---
 SQL: drop table agg_group_4;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: agg_group_4
 Functions: (none)
 ---
 SQL: drop table agg_hash_1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: agg_hash_1
 Functions: (none)
 ---
 SQL: drop table agg_hash_2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: agg_hash_2
 Functions: (none)
 ---
 SQL: drop table agg_hash_3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: agg_hash_3
 Functions: (none)
 ---
 SQL: drop table agg_hash_4;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: agg_hash_4
 Functions: (none)
 ---

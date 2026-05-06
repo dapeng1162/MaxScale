@@ -196,7 +196,7 @@ Functions: (none)
 SQL: DROP TABLE default_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: default_test
 Functions: (none)
 ---
 SQL: CREATE TYPE base_type;

@@ -169,7 +169,7 @@ Functions: (none)
 SQL: DROP TABLE foochild;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: foochild
 Functions: (none)
 ---
 SQL: CREATE TEMP VIEW voo AS SELECT f1, f2 FROM foo;

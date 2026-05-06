@@ -43,7 +43,7 @@ Functions: (none)
 SQL: DROP TABLE unlogged2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: unlogged2
 Functions: (none)
 ---
 SQL: INSERT INTO unlogged1 VALUES (42);
@@ -91,7 +91,7 @@ Functions: (none)
 SQL: DROP TABLE unlogged1, public.unlogged2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: unlogged1 unlogged2
 Functions: (none)
 ---
 SQL: CREATE TABLE as_select1 AS SELECT * FROM pg_class WHERE relkind = 'r';
@@ -115,7 +115,7 @@ Functions: (none)
 SQL: DROP TABLE as_select1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: as_select1
 Functions: (none)
 ---
 SQL: PREPARE select1 AS SELECT 1 as a;
@@ -151,7 +151,7 @@ Functions: (none)
 SQL: DROP TABLE as_select1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: as_select1
 Functions: (none)
 ---
 SQL: DEALLOCATE select1;
@@ -199,7 +199,7 @@ Functions: (none)
 SQL: DROP TABLE withoutoid;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: withoutoid
 Functions: (none)
 ---
 SQL: CREATE TEMP TABLE withoutoid() WITH (oids = false);
@@ -211,7 +211,7 @@ Functions: (none)
 SQL: DROP TABLE withoutoid;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: withoutoid
 Functions: (none)
 ---
 SQL: CREATE TABLE default_expr_column (id int DEFAULT (id));
@@ -271,7 +271,7 @@ Functions: (none)
 SQL: SAVEPOINT q; DROP TABLE remember_create_subid; ROLLBACK TO q;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE|sql::TYPE_SESSION_WRITE
-Tables: (none)
+Tables: remember_create_subid
 Functions: (none)
 ---
 SQL: COMMIT;
@@ -283,7 +283,7 @@ Functions: (none)
 SQL: DROP TABLE remember_create_subid;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: remember_create_subid
 Functions: (none)
 ---
 SQL: CREATE TABLE remember_node_subid (c int);
@@ -307,7 +307,7 @@ Functions: (none)
 SQL: SAVEPOINT q; DROP TABLE remember_node_subid; ROLLBACK TO q;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE|sql::TYPE_SESSION_WRITE
-Tables: (none)
+Tables: remember_node_subid
 Functions: (none)
 ---
 SQL: COMMIT;
@@ -319,7 +319,7 @@ Functions: (none)
 SQL: DROP TABLE remember_node_subid;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: remember_node_subid
 Functions: (none)
 ---
 SQL: CREATE TABLE partitioned ( a int ) INHERITS (some_table) PARTITION BY LIST (a);
@@ -523,7 +523,7 @@ Functions: (none)
 SQL: DROP TABLE partitioned, partitioned2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: partitioned partitioned2
 Functions: (none)
 ---
 SQL: create table partitioned (a int, b int) partition by list ((row(a, b)::partitioned));
@@ -553,7 +553,7 @@ Functions: (none)
 SQL: drop table partitioned;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: partitioned
 Functions: (none)
 ---
 SQL: create table partitioned (a int, b int) partition by list ((partitioned));
@@ -583,7 +583,7 @@ Functions: (none)
 SQL: drop table partitioned;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: partitioned
 Functions: (none)
 ---
 SQL: create domain intdom1 as int;
@@ -757,7 +757,7 @@ Functions: (none)
 SQL: DROP TABLE bools;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: bools
 Functions: (none)
 ---
 SQL: CREATE TABLE moneyp ( a money ) PARTITION BY LIST (a);
@@ -787,7 +787,7 @@ Functions: (none)
 SQL: DROP TABLE moneyp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: moneyp
 Functions: (none)
 ---
 SQL: CREATE TABLE bigintp ( a bigint ) PARTITION BY LIST (a);

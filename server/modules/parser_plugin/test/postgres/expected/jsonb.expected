@@ -5533,7 +5533,7 @@ Functions: (none)
 SQL: drop table test_jsonb_subscript;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_jsonb_subscript
 Functions: (none)
 ---
 SQL: create temp table test_jsonb_subscript ( id text, test_json jsonb );

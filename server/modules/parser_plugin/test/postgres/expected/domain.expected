@@ -306,7 +306,7 @@ Functions: (none)
 SQL: drop table dom_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: dom_table
 Functions: (none)
 ---
 SQL: drop domain inotnull;

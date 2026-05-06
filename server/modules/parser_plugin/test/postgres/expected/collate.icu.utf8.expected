@@ -1055,7 +1055,7 @@ Functions: (none)
 SQL: DROP TABLE collate_dep_test1, collate_dep_test4t;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: collate_dep_test1 collate_dep_test4t
 Functions: (none)
 ---
 SQL: DROP TYPE collate_dep_test2;

@@ -151,18 +151,18 @@ Functions: satisfies_hash_partition
 SQL: DROP TABLE mchash;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mchash
 Functions: (none)
 ---
 SQL: DROP TABLE mcinthash;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: mcinthash
 Functions: (none)
 ---
 SQL: DROP TABLE text_hashp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: text_hashp
 Functions: (none)
 ---

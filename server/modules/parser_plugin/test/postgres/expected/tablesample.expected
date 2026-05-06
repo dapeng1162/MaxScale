@@ -325,6 +325,6 @@ Functions: (none)
 SQL: drop table parted_sample, parted_sample_1, parted_sample_2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_sample parted_sample_1 parted_sample_2
 Functions: (none)
 ---

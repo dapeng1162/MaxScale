@@ -61,7 +61,7 @@ Functions: currtid2
 SQL: DROP MATERIALIZED VIEW tid_matview;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tid_matview
 Functions: (none)
 ---
 SQL: TRUNCATE tid_tab;
@@ -85,7 +85,7 @@ Functions: currtid2
 SQL: DROP SEQUENCE tid_seq;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tid_seq
 Functions: (none)
 ---
 SQL: CREATE INDEX tid_ind ON tid_tab(a);
@@ -109,7 +109,7 @@ Functions: (none)
 SQL: DROP TABLE tid_part;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tid_part
 Functions: (none)
 ---
 SQL: CREATE VIEW tid_view_no_ctid AS SELECT a FROM tid_tab;
@@ -121,7 +121,7 @@ Functions: (none)
 SQL: DROP VIEW tid_view_no_ctid;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tid_view_no_ctid
 Functions: (none)
 ---
 SQL: CREATE VIEW tid_view_with_ctid AS SELECT ctid, a FROM tid_tab;
@@ -145,7 +145,7 @@ Functions: currtid2
 SQL: DROP VIEW tid_view_with_ctid;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tid_view_with_ctid
 Functions: (none)
 ---
 SQL: TRUNCATE tid_tab;
@@ -163,12 +163,12 @@ Functions: (none)
 SQL: DROP VIEW tid_view_fake_ctid;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tid_view_fake_ctid
 Functions: (none)
 ---
 SQL: DROP TABLE tid_tab CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tid_tab
 Functions: (none)
 ---

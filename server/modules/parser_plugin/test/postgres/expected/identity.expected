@@ -247,7 +247,7 @@ Functions: (none)
 SQL: DROP TABLE itest5;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: itest5
 Functions: (none)
 ---
 SQL: INSERT INTO itest3 VALUES (DEFAULT, 'a');
@@ -493,7 +493,7 @@ Functions: (none)
 SQL: DROP VIEW itestv10, itestv11;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: itestv10 itestv11
 Functions: (none)
 ---
 SQL: CREATE TABLE itest13 (a int);

@@ -751,31 +751,31 @@ Functions: count
 SQL: DROP TABLE t1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t1
 Functions: (none)
 ---
 SQL: DROP TABLE t2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t2
 Functions: (none)
 ---
 SQL: DROP TABLE t3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t3
 Functions: (none)
 ---
 SQL: DROP TABLE J1_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: J1_TBL
 Functions: (none)
 ---
 SQL: DROP TABLE J2_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: J2_TBL
 Functions: (none)
 ---
 SQL: CREATE TEMP TABLE t1 (a int, b int);
@@ -3013,13 +3013,13 @@ Functions: (none)
 SQL: drop table join_pt1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: join_pt1
 Functions: (none)
 ---
 SQL: drop table join_ut1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: join_ut1
 Functions: (none)
 ---
 SQL: begin;
@@ -3253,19 +3253,19 @@ Functions: (none)
 SQL: drop table j1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: j1
 Functions: (none)
 ---
 SQL: drop table j2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: j2
 Functions: (none)
 ---
 SQL: drop table j3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: j3
 Functions: (none)
 ---
 SQL: create table j1 (id1 int, id2 int, primary key(id1,id2));
@@ -3445,19 +3445,19 @@ Functions: (none)
 SQL: drop table j1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: j1
 Functions: (none)
 ---
 SQL: drop table j2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: j2
 Functions: (none)
 ---
 SQL: drop table j3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: j3
 Functions: (none)
 ---
 SQL: explain (verbose, costs off) select t1.unique1, t2.hundred from onek t1, tenk1 t2 where exists (select 1 from tenk1 t3 where t3.thousand = t1.unique1 and t3.tenthous = t2.hundred) and t1.unique1 < 1;
@@ -3493,6 +3493,6 @@ Functions: (none)
 SQL: drop table j3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: j3
 Functions: (none)
 ---

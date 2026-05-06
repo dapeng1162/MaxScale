@@ -941,19 +941,19 @@ Functions: (none)
 SQL: DROP TABLE enumtest_child;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: enumtest_child
 Functions: (none)
 ---
 SQL: DROP TABLE enumtest_parent;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: enumtest_parent
 Functions: (none)
 ---
 SQL: DROP TABLE enumtest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: enumtest
 Functions: (none)
 ---
 SQL: DROP TYPE rainbow;

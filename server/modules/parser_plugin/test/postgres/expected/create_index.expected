@@ -1003,7 +1003,7 @@ Functions: COUNT
 SQL: DROP TABLE array_gin_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: array_gin_test
 Functions: (none)
 ---
 SQL: CREATE INDEX gin_relopts_test ON array_index_op_test USING gin (i) WITH (FASTUPDATE=on, GIN_PENDING_LIST_LIMIT=128);
@@ -1027,7 +1027,7 @@ Functions: (none)
 SQL: DROP TABLE unlogged_hash_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: unlogged_hash_table
 Functions: (none)
 ---
 SQL: SET maintenance_work_mem = '1MB';
@@ -1165,7 +1165,7 @@ Functions: pg_get_indexdef
 SQL: DROP TABLE unique_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: unique_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE func_index_heap (f1 text, f2 text);
@@ -1213,7 +1213,7 @@ Functions: (none)
 SQL: DROP TABLE func_index_heap;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: func_index_heap
 Functions: (none)
 ---
 SQL: CREATE TABLE func_index_heap (f1 text, f2 text);
@@ -1315,7 +1315,7 @@ Functions: (none)
 SQL: DROP TABLE covering_index_heap;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: covering_index_heap
 Functions: (none)
 ---
 SQL: CREATE TABLE concur_heap (f1 text, f2 text);
@@ -1512,7 +1512,7 @@ Functions: (none)
 SQL: DROP TABLE cwi_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: cwi_test
 Functions: (none)
 ---
 SQL: CREATE TABLE cwi_test(a int) PARTITION BY hash (a);
@@ -1536,7 +1536,7 @@ Functions: (none)
 SQL: DROP TABLE cwi_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: cwi_test
 Functions: (none)
 ---
 SQL: CREATE TABLE syscol_table (a INT);
@@ -1566,7 +1566,7 @@ Functions: (none)
 SQL: DROP TABLE syscol_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: syscol_table
 Functions: (none)
 ---
 SQL: CREATE TABLE onek_with_null AS SELECT unique1, unique2 FROM onek;
@@ -1872,7 +1872,7 @@ Functions: (none)
 SQL: DROP TABLE onek_with_null;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: onek_with_null
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM tenk1 WHERE thousand = 42 AND (tenthous = 1 OR tenthous = 3 OR tenthous = 42);
@@ -2040,7 +2040,7 @@ Functions: (none)
 SQL: DROP TABLE reindex_verbose;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: reindex_verbose
 Functions: (none)
 ---
 SQL: CREATE TABLE concur_reindex_tab (c1 int);
@@ -2226,7 +2226,7 @@ Functions: obj_description
 SQL: DROP TABLE testcomment;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: testcomment
 Functions: (none)
 ---
 SQL: CREATE TABLE concur_clustered(i int);
@@ -2262,7 +2262,7 @@ Functions: (none)
 SQL: DROP TABLE concur_clustered;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: concur_clustered
 Functions: (none)
 ---
 SQL: CREATE TABLE concur_replident(i int NOT NULL);
@@ -2304,7 +2304,7 @@ Functions: (none)
 SQL: DROP TABLE concur_replident;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: concur_replident
 Functions: (none)
 ---
 SQL: CREATE TABLE concur_appclass_tab(i tsvector, j tsvector, k tsvector);
@@ -2334,7 +2334,7 @@ Functions: (none)
 SQL: DROP TABLE concur_appclass_tab;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: concur_appclass_tab
 Functions: (none)
 ---
 SQL: CREATE TABLE concur_reindex_part (c1 int, c2 int) PARTITION BY RANGE (c1);
@@ -2520,7 +2520,7 @@ Functions: (none)
 SQL: DROP TABLE reindex_index_status;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: reindex_index_status
 Functions: (none)
 ---
 SQL: SELECT create_relfilenode_part('reindex_index_status', 'concur_reindex_part_index');
@@ -2544,7 +2544,7 @@ Functions: (none)
 SQL: DROP TABLE reindex_index_status;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: reindex_index_status
 Functions: (none)
 ---
 SQL: BEGIN;
@@ -2586,7 +2586,7 @@ Functions: (none)
 SQL: DROP TABLE reindex_index_status;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: reindex_index_status
 Functions: (none)
 ---
 SQL: SELECT create_relfilenode_part('reindex_index_status', 'concur_reindex_part_index');
@@ -2610,7 +2610,7 @@ Functions: (none)
 SQL: DROP TABLE reindex_index_status;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: reindex_index_status
 Functions: (none)
 ---
 SQL: DROP FUNCTION create_relfilenode_part;
@@ -2628,7 +2628,7 @@ Functions: (none)
 SQL: DROP TABLE concur_reindex_part;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: concur_reindex_part
 Functions: (none)
 ---
 SQL: BEGIN;
@@ -2688,13 +2688,13 @@ Functions: (none)
 SQL: DROP MATERIALIZED VIEW concur_reindex_matview;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: concur_reindex_matview
 Functions: (none)
 ---
 SQL: DROP TABLE concur_reindex_tab, concur_reindex_tab2, concur_reindex_tab3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: concur_reindex_tab concur_reindex_tab2 concur_reindex_tab3
 Functions: (none)
 ---
 SQL: CREATE TABLE concur_reindex_tab4 (c1 int);
@@ -2748,7 +2748,7 @@ Functions: (none)
 SQL: DROP TABLE concur_reindex_tab4;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: concur_reindex_tab4
 Functions: (none)
 ---
 SQL: CREATE TABLE concur_exprs_tab (c1 int , c2 boolean);
@@ -2880,7 +2880,7 @@ Functions: (none)
 SQL: DROP TABLE concur_exprs_tab;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: concur_exprs_tab
 Functions: (none)
 ---
 SQL: CREATE TEMP TABLE concur_temp_tab_1 (c1 int, c2 text) ON COMMIT PRESERVE ROWS;

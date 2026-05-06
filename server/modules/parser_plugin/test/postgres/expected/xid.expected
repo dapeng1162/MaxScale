@@ -151,7 +151,7 @@ Functions: (none)
 SQL: drop table xid8_t1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: xid8_t1
 Functions: (none)
 ---
 SQL: select '12:13:'::pg_snapshot;

@@ -703,7 +703,7 @@ Functions: (none)
 SQL: DROP TABLE numrange_test2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: numrange_test2
 Functions: (none)
 ---
 SQL: CREATE TABLE textrange_test (tr textrange);
@@ -1759,7 +1759,7 @@ Functions: (none)
 SQL: drop table test_range_elem;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_range_elem
 Functions: (none)
 ---
 SQL: create table test_range_excl( room int4range, speaker int4range, during tsrange, exclude using gist (room with =, during with &&), exclude using gist (speaker with =, during with &&) );
@@ -1861,7 +1861,7 @@ Functions: (none)
 SQL: drop table float8range_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: float8range_test
 Functions: (none)
 ---
 SQL: create domain mydomain as int4;
@@ -2083,7 +2083,7 @@ Functions: (none)
 SQL: drop table i8r_array;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: i8r_array
 Functions: (none)
 ---
 SQL: create type arrayrange as range (subtype=int4[]);

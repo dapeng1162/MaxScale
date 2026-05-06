@@ -37,7 +37,7 @@ Functions: (none)
 SQL: DROP TABLE temptest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: temptest
 Functions: (none)
 ---
 SQL: SELECT * FROM temptest;
@@ -55,7 +55,7 @@ Functions: (none)
 SQL: DROP TABLE temptest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: temptest
 Functions: (none)
 ---
 SQL: CREATE TABLE temptest(col int);
@@ -91,7 +91,7 @@ Functions: (none)
 SQL: DROP TABLE temptest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: temptest
 Functions: (none)
 ---
 SQL: SELECT * FROM temptest;
@@ -103,7 +103,7 @@ Functions: (none)
 SQL: DROP TABLE temptest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: temptest
 Functions: (none)
 ---
 SQL: CREATE TEMP TABLE temptest(col int);
@@ -169,7 +169,7 @@ Functions: (none)
 SQL: DROP TABLE temptest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: temptest
 Functions: (none)
 ---
 SQL: BEGIN;
@@ -205,7 +205,7 @@ Functions: (none)
 SQL: DROP TABLE temptest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: temptest
 Functions: (none)
 ---
 SQL: BEGIN;
@@ -457,7 +457,7 @@ Functions: whoami
 SQL: drop table public.whereami;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: whereami
 Functions: (none)
 ---
 SQL: set search_path = pg_temp, public;
@@ -535,7 +535,7 @@ Functions: (none)
 SQL: drop table temp_parted_oncommit;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: temp_parted_oncommit
 Functions: (none)
 ---
 SQL: begin;
@@ -631,7 +631,7 @@ Functions: (none)
 SQL: drop table temp_parted_oncommit_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: temp_parted_oncommit_test
 Functions: (none)
 ---
 SQL: begin;
@@ -721,7 +721,7 @@ Functions: (none)
 SQL: drop table temp_inh_oncommit_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: temp_inh_oncommit_test
 Functions: (none)
 ---
 SQL: begin;
@@ -907,7 +907,7 @@ Functions: (none)
 SQL: drop table twophase_tab;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: twophase_tab
 Functions: (none)
 ---
 SQL: prepare transaction 'twophase_tab';

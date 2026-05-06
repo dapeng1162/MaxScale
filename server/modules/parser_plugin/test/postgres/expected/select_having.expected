@@ -127,6 +127,6 @@ Functions: (none)
 SQL: DROP TABLE test_having;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_having
 Functions: (none)
 ---

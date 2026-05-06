@@ -889,7 +889,7 @@ Functions: (none)
 SQL: DROP TABLE ref_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ref_table
 Functions: (none)
 ---
 SQL: CREATE FOREIGN TABLE ft1 ( c1 integer OPTIONS ("param 1" 'val1') NOT NULL, c2 text OPTIONS (param2 'val2', param3 'val3') CHECK (c2 <> ''), c3 date, CHECK (c3 BETWEEN '1994-01-01'::date AND '1994-01-31'::date) ) SERVER s0 OPTIONS (delimiter ',', quote '"', "be quoted" 'value');
@@ -931,7 +931,7 @@ Functions: (none)
 SQL: DROP TABLE lt1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lt1
 Functions: (none)
 ---
 SQL: CREATE TABLE lt1 (a INT) PARTITION BY RANGE (a);
@@ -967,7 +967,7 @@ Functions: (none)
 SQL: DROP FOREIGN TABLE ft_part1, ft_part2;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ft_part1 ft_part2
 Functions: (none)
 ---
 SQL: CREATE UNIQUE INDEX ON lt1 (a);
@@ -991,13 +991,13 @@ Functions: (none)
 SQL: DROP TABLE lt1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lt1
 Functions: (none)
 ---
 SQL: DROP FOREIGN TABLE ft_part2;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ft_part2
 Functions: (none)
 ---
 SQL: CREATE TABLE lt1 (a INT) PARTITION BY RANGE (a);
@@ -1051,7 +1051,7 @@ Functions: (none)
 SQL: DROP FOREIGN TABLE ft_part_1_1, ft_part_1_2;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ft_part_1_1 ft_part_1_2
 Functions: (none)
 ---
 SQL: CREATE UNIQUE INDEX ON lt1 (a);
@@ -1087,13 +1087,13 @@ Functions: (none)
 SQL: DROP TABLE lt1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: lt1
 Functions: (none)
 ---
 SQL: DROP FOREIGN TABLE ft_part_1_2;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ft_part_1_2
 Functions: (none)
 ---
 SQL: COMMENT ON FOREIGN TABLE ft1 IS 'foreign table';
@@ -1243,7 +1243,7 @@ Functions: (none)
 SQL: DROP TABLE use_ft1_column_type;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: use_ft1_column_type
 Functions: (none)
 ---
 SQL: ALTER FOREIGN TABLE ft1 ADD CONSTRAINT ft1_c9_check CHECK (c9 < 0) NOT VALID;
@@ -1956,7 +1956,7 @@ Functions: (none)
 SQL: DROP FOREIGN TABLE ft2;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ft2
 Functions: (none)
 ---
 SQL: CREATE FOREIGN TABLE ft2 ( c1 integer NOT NULL, c2 text, c3 date ) SERVER s0 OPTIONS (delimiter ',', quote '"', "be quoted" 'value');
@@ -2124,7 +2124,7 @@ Functions: (none)
 SQL: DROP FOREIGN TABLE ft2 CASCADE;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ft2
 Functions: (none)
 ---
 SQL: CREATE FOREIGN TABLE ft2 ( c1 integer NOT NULL, c2 text, c3 date ) SERVER s0 OPTIONS (delimiter ',', quote '"', "be quoted" 'value');
@@ -2202,19 +2202,19 @@ Functions: (none)
 SQL: DROP TABLE fd_pt1 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fd_pt1
 Functions: (none)
 ---
 SQL: DROP FOREIGN TABLE IF EXISTS no_table;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: no_table
 Functions: (none)
 ---
 SQL: DROP FOREIGN TABLE foreign_schema.foreign_table_1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: foreign_table_1
 Functions: (none)
 ---
 SQL: REASSIGN OWNED BY regress_test_role TO regress_test_role2;
@@ -2250,7 +2250,7 @@ Functions: (none)
 SQL: DROP FOREIGN TABLE fd_pt2_1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fd_pt2_1
 Functions: (none)
 ---
 SQL: CREATE FOREIGN TABLE fd_pt2_1 ( c1 integer NOT NULL, c2 text, c3 date, c4 char ) SERVER s0 OPTIONS (delimiter ',', quote '"', "be quoted" 'value');
@@ -2262,7 +2262,7 @@ Functions: (none)
 SQL: DROP FOREIGN TABLE fd_pt2_1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fd_pt2_1
 Functions: (none)
 ---
 SQL: CREATE FOREIGN TABLE fd_pt2_1 ( c1 integer NOT NULL, c2 text, c3 date ) SERVER s0 OPTIONS (delimiter ',', quote '"', "be quoted" 'value');
@@ -2352,13 +2352,13 @@ Functions: (none)
 SQL: DROP FOREIGN TABLE fd_pt2_1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fd_pt2_1
 Functions: (none)
 ---
 SQL: DROP TABLE fd_pt2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fd_pt2
 Functions: (none)
 ---
 SQL: CREATE TEMP TABLE temp_parted (a int) PARTITION BY LIST (a);
@@ -2376,13 +2376,13 @@ Functions: (none)
 SQL: DROP FOREIGN TABLE foreign_part;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: foreign_part
 Functions: (none)
 ---
 SQL: DROP TABLE temp_parted;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: temp_parted
 Functions: (none)
 ---
 SQL: DROP SCHEMA foreign_schema CASCADE;

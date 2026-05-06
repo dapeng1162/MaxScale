@@ -475,7 +475,7 @@ Functions: (none)
 SQL: DROP TABLE pvactst;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pvactst
 Functions: (none)
 ---
 SQL: CREATE TABLE no_index_cleanup (i INT PRIMARY KEY, t TEXT);
@@ -655,7 +655,7 @@ Functions: (none)
 SQL: DROP TABLE vac_truncate_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vac_truncate_test
 Functions: (none)
 ---
 SQL: CREATE TABLE vacparted (a int, b char) PARTITION BY LIST (a);
@@ -763,7 +763,7 @@ Functions: (none)
 SQL: DROP TABLE vacparted_i;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vacparted_i
 Functions: (none)
 ---
 SQL: VACUUM vaccluster, vactst;
@@ -991,25 +991,25 @@ Functions: (none)
 SQL: DROP TABLE vaccluster;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vaccluster
 Functions: (none)
 ---
 SQL: DROP TABLE vactst;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vactst
 Functions: (none)
 ---
 SQL: DROP TABLE vacparted;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vacparted
 Functions: (none)
 ---
 SQL: DROP TABLE no_index_cleanup;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: no_index_cleanup
 Functions: (none)
 ---
 SQL: CREATE TABLE vacowned (a int);
@@ -1393,13 +1393,13 @@ Functions: (none)
 SQL: DROP TABLE vacowned;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vacowned
 Functions: (none)
 ---
 SQL: DROP TABLE vacowned_parted;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vacowned_parted
 Functions: (none)
 ---
 SQL: DROP ROLE regress_vacuum;

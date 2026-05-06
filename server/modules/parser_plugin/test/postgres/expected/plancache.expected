@@ -31,7 +31,7 @@ Functions: (none)
 SQL: DROP TABLE pcachetest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pcachetest
 Functions: (none)
 ---
 SQL: EXECUTE prepstmt;
@@ -324,7 +324,7 @@ Functions: (none)
 SQL: drop sequence seq;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: seq
 Functions: (none)
 ---
 SQL: create temp sequence seq;
@@ -436,7 +436,7 @@ Functions: (none)
 SQL: drop table pc_list_part_1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pc_list_part_1
 Functions: (none)
 ---
 SQL: execute pstmt_def_insert(1);
@@ -448,7 +448,7 @@ Functions: (none)
 SQL: drop table pc_list_parted, pc_list_part_null;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pc_list_parted pc_list_part_null
 Functions: (none)
 ---
 SQL: deallocate pstmt_def_insert;
@@ -604,6 +604,6 @@ Functions: (none)
 SQL: drop table test_mode;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test_mode
 Functions: (none)
 ---

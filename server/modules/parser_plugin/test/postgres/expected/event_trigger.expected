@@ -245,7 +245,7 @@ Functions: (none)
 SQL: drop table event_trigger_fire2, event_trigger_fire3, event_trigger_fire4, event_trigger_fire5, event_trigger_fire6, event_trigger_fire7;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: event_trigger_fire2 event_trigger_fire3 event_trigger_fire4 event_trigger_fire5 event_trigger_fire6 event_trigger_fire7
 Functions: (none)
 ---
 SQL: drop routine f1(), p1();
@@ -275,7 +275,7 @@ Functions: (none)
 SQL: drop table event_trigger_fire1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: event_trigger_fire1
 Functions: (none)
 ---
 SQL: create foreign data wrapper useless;
@@ -740,7 +740,7 @@ Functions: (none)
 SQL: DROP TABLE a_temp_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: a_temp_tbl
 Functions: (none)
 ---
 SQL: CREATE OPERATOR CLASS evttrigopclass FOR TYPE int USING btree AS STORAGE int;
@@ -842,7 +842,7 @@ Functions: (none)
 SQL: DROP MATERIALIZED VIEW heapmv;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: heapmv
 Functions: (none)
 ---
 SQL: alter table rewriteme alter column foo type numeric(12,4);
@@ -950,7 +950,7 @@ Functions: (none)
 SQL: drop table rewriteme;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rewriteme
 Functions: (none)
 ---
 SQL: drop event trigger no_rewrite_allowed;

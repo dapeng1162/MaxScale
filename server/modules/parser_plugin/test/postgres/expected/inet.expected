@@ -1,7 +1,7 @@
 SQL: DROP TABLE INET_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: INET_TBL
 Functions: (none)
 ---
 SQL: CREATE TABLE INET_TBL (c cidr, i inet);

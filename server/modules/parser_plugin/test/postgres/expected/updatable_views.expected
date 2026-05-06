@@ -475,19 +475,19 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: DROP VIEW ro_view10, ro_view12, ro_view18;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ro_view10 ro_view12 ro_view18
 Functions: (none)
 ---
 SQL: DROP SEQUENCE uv_seq CASCADE;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: uv_seq
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (a int PRIMARY KEY, b text DEFAULT 'Unspecified');
@@ -601,13 +601,13 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: DROP TABLE base_tbl_hist;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl_hist
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (a int PRIMARY KEY, b text DEFAULT 'Unspecified');
@@ -703,7 +703,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (a int PRIMARY KEY, b text DEFAULT 'Unspecified');
@@ -865,7 +865,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (a int PRIMARY KEY, b text DEFAULT 'Unspecified');
@@ -1047,7 +1047,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: DROP FUNCTION rw_view1_trig_fn();
@@ -1101,7 +1101,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE USER regress_view_user1;
@@ -1443,7 +1443,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl(a int, b text, c float);
@@ -1779,7 +1779,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_view_user1;
@@ -2073,7 +2073,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl(a int, b text, c float);
@@ -2577,7 +2577,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: DROP USER regress_view_user1;
@@ -2655,7 +2655,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (a int PRIMARY KEY, b text DEFAULT 'Unspecified');
@@ -2718,7 +2718,7 @@ Functions: (none)
 SQL: DROP VIEW rw_view1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rw_view1
 Functions: (none)
 ---
 SQL: DROP TRIGGER rw_view1_ins_trig on base_tbl;
@@ -2736,7 +2736,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (a int, b int);
@@ -2796,7 +2796,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (a int, arr int[]);
@@ -2832,7 +2832,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl(a float);
@@ -3000,7 +3000,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (id int, idplus1 int GENERATED ALWAYS AS (id + 1) STORED);
@@ -3066,7 +3066,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl_parent (a int);
@@ -3246,13 +3246,13 @@ Functions: (none)
 SQL: DROP TABLE base_tbl_parent, base_tbl_child CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl_parent base_tbl_child
 Functions: (none)
 ---
 SQL: DROP TABLE other_tbl_parent CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: other_tbl_parent
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (a int, b int DEFAULT 10);
@@ -3330,7 +3330,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (a int);
@@ -3474,7 +3474,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (a int);
@@ -3546,7 +3546,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (a int, b int[]);
@@ -3612,7 +3612,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (a int);
@@ -3678,7 +3678,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl, ref_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl ref_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (a int, b int);
@@ -3732,7 +3732,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: DROP FUNCTION base_tbl_trig_fn();
@@ -3902,7 +3902,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: DROP FUNCTION rw_view1_trig_fn();
@@ -3944,7 +3944,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl (person text, visibility text);
@@ -4129,7 +4129,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE base_tbl(id int PRIMARY KEY, data text, deleted boolean);
@@ -4201,7 +4201,7 @@ Functions: (none)
 SQL: DROP TABLE base_tbl CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE t1 (a int, b float, c text);
@@ -4375,7 +4375,7 @@ Functions: (none)
 SQL: DROP TABLE t1, t11, t12, t111 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t1 t11 t12 t111
 Functions: (none)
 ---
 SQL: DROP FUNCTION snoop(anyelement);
@@ -4435,25 +4435,25 @@ Functions: (none)
 SQL: DROP VIEW vx1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vx1
 Functions: (none)
 ---
 SQL: DROP TABLE tx1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tx1
 Functions: (none)
 ---
 SQL: DROP TABLE tx2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tx2
 Functions: (none)
 ---
 SQL: DROP TABLE tx3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tx3
 Functions: (none)
 ---
 SQL: CREATE TABLE tx1 (a integer);
@@ -4507,25 +4507,25 @@ Functions: (none)
 SQL: DROP VIEW vx1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vx1
 Functions: (none)
 ---
 SQL: DROP TABLE tx1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tx1
 Functions: (none)
 ---
 SQL: DROP TABLE tx2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tx2
 Functions: (none)
 ---
 SQL: DROP TABLE tx3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tx3
 Functions: (none)
 ---
 SQL: CREATE TABLE tx1 (a integer, b integer);
@@ -4597,25 +4597,25 @@ Functions: (none)
 SQL: DROP VIEW vx1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vx1
 Functions: (none)
 ---
 SQL: DROP TABLE tx1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tx1
 Functions: (none)
 ---
 SQL: DROP TABLE tx2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tx2
 Functions: (none)
 ---
 SQL: DROP TABLE tx3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tx3
 Functions: (none)
 ---
 SQL: CREATE TABLE t1 (a int, b text, c int);
@@ -4705,25 +4705,25 @@ Functions: (none)
 SQL: DROP VIEW v2;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: v2
 Functions: (none)
 ---
 SQL: DROP VIEW v1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: v1
 Functions: (none)
 ---
 SQL: DROP TABLE t2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t2
 Functions: (none)
 ---
 SQL: DROP TABLE t1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t1
 Functions: (none)
 ---
 SQL: CREATE TABLE t1 (a int, b text);
@@ -4759,13 +4759,13 @@ Functions: (none)
 SQL: DROP VIEW v1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: v1
 Functions: (none)
 ---
 SQL: DROP TABLE t1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t1
 Functions: (none)
 ---
 SQL: create table uv_pt (a int, b int, v varchar) partition by range (a, b);
@@ -4885,13 +4885,13 @@ Functions: (none)
 SQL: drop view uv_ptv, uv_ptv_wco;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: uv_ptv uv_ptv_wco
 Functions: (none)
 ---
 SQL: drop table uv_pt, uv_pt1, uv_pt11;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: uv_pt uv_pt1 uv_pt11
 Functions: (none)
 ---
 SQL: create table wcowrtest (a int) partition by list (a);
@@ -4969,13 +4969,13 @@ Functions: (none)
 SQL: drop view wcowrtest_v, wcowrtest_v2;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: wcowrtest_v wcowrtest_v2
 Functions: (none)
 ---
 SQL: drop table wcowrtest, sometable;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: wcowrtest sometable
 Functions: (none)
 ---
 SQL: create table uv_iocu_tab (a text unique, b float);
@@ -5053,13 +5053,13 @@ Functions: (none)
 SQL: drop view uv_iocu_view;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: uv_iocu_view
 Functions: (none)
 ---
 SQL: drop table uv_iocu_tab;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: uv_iocu_tab
 Functions: (none)
 ---
 SQL: create table uv_iocu_tab (a int unique, b text);
@@ -5167,13 +5167,13 @@ Functions: (none)
 SQL: drop view uv_iocu_view;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: uv_iocu_view
 Functions: (none)
 ---
 SQL: drop table uv_iocu_tab;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: uv_iocu_tab
 Functions: (none)
 ---
 SQL: create user regress_view_user1;
@@ -5389,37 +5389,37 @@ Functions: (none)
 SQL: drop view rw_view5;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rw_view5
 Functions: (none)
 ---
 SQL: drop view rw_view4;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rw_view4
 Functions: (none)
 ---
 SQL: drop view rw_view3;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rw_view3
 Functions: (none)
 ---
 SQL: drop view rw_view2;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rw_view2
 Functions: (none)
 ---
 SQL: drop view rw_view1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rw_view1
 Functions: (none)
 ---
 SQL: drop table base_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tbl
 Functions: (none)
 ---
 SQL: drop user regress_view_user1;
@@ -5767,13 +5767,13 @@ Functions: (none)
 SQL: drop view base_tab_def_view;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tab_def_view
 Functions: (none)
 ---
 SQL: drop table base_tab_def;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tab_def
 Functions: (none)
 ---
 SQL: create table base_tab (a serial, b int[], c text, d text default 'Table default');
@@ -5809,12 +5809,12 @@ Functions: (none)
 SQL: drop view base_tab_view;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tab_view
 Functions: (none)
 ---
 SQL: drop table base_tab;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: base_tab
 Functions: (none)
 ---

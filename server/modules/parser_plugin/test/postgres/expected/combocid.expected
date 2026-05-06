@@ -367,6 +367,6 @@ Functions: (none)
 SQL: DROP TABLE testcase;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: testcase
 Functions: (none)
 ---

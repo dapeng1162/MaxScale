@@ -121,6 +121,6 @@ Functions: (none)
 SQL: drop table test3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: test3
 Functions: (none)
 ---

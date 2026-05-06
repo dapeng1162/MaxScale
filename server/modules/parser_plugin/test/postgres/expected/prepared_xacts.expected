@@ -247,7 +247,7 @@ Functions: (none)
 SQL: DROP TABLE pxtest1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pxtest1
 Functions: (none)
 ---
 SQL: BEGIN;
@@ -337,7 +337,7 @@ Functions: (none)
 SQL: DROP TABLE pxtest3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pxtest3
 Functions: (none)
 ---
 SQL: CREATE TABLE pxtest4 (a int);
@@ -475,18 +475,18 @@ Functions: (none)
 SQL: DROP TABLE pxtest2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pxtest2
 Functions: (none)
 ---
 SQL: DROP TABLE pxtest3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pxtest3
 Functions: (none)
 ---
 SQL: DROP TABLE pxtest4;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: pxtest4
 Functions: (none)
 ---

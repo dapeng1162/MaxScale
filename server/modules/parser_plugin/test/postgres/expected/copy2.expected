@@ -633,13 +633,13 @@ Functions: (none)
 SQL: DROP TABLE forcetest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: forcetest
 Functions: (none)
 ---
 SQL: DROP TABLE vistest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vistest
 Functions: (none)
 ---
 SQL: DROP FUNCTION truncate_in_subxact();
@@ -651,13 +651,13 @@ Functions: (none)
 SQL: DROP TABLE x, y;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: x y
 Functions: (none)
 ---
 SQL: DROP TABLE rls_t1 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: rls_t1
 Functions: (none)
 ---
 SQL: DROP ROLE regress_rls_copy_user;
@@ -687,19 +687,19 @@ Functions: (none)
 SQL: DROP TABLE instead_of_insert_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: instead_of_insert_tbl
 Functions: (none)
 ---
 SQL: DROP VIEW instead_of_insert_tbl_view;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: instead_of_insert_tbl_view
 Functions: (none)
 ---
 SQL: DROP VIEW instead_of_insert_tbl_view_2;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: instead_of_insert_tbl_view_2
 Functions: (none)
 ---
 SQL: DROP FUNCTION fun_instead_of_insert_tbl();

@@ -91,19 +91,19 @@ Functions: (none)
 SQL: DROP VIEW seclabel_view1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: seclabel_view1
 Functions: (none)
 ---
 SQL: DROP TABLE seclabel_tbl1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: seclabel_tbl1
 Functions: (none)
 ---
 SQL: DROP TABLE seclabel_tbl2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: seclabel_tbl2
 Functions: (none)
 ---
 SQL: DROP USER regress_seclabel_user1;

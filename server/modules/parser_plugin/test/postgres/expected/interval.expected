@@ -265,7 +265,7 @@ Functions: (none)
 SQL: DROP TABLE INTERVAL_TBL_OF;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: INTERVAL_TBL_OF
 Functions: (none)
 ---
 SQL: CREATE TABLE INTERVAL_MULDIV_TBL (span interval);
@@ -301,7 +301,7 @@ Functions: (none)
 SQL: DROP TABLE INTERVAL_MULDIV_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: INTERVAL_MULDIV_TBL
 Functions: (none)
 ---
 SQL: SET DATESTYLE = 'postgres';

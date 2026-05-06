@@ -79,7 +79,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (a int, b int, c text) partition by range (a);
@@ -103,7 +103,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: CREATE TABLE idxpart (col1 INT) PARTITION BY RANGE (col1);
@@ -133,7 +133,7 @@ Functions: (none)
 SQL: DROP table idxpart, idxpart_two;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart idxpart_two
 Functions: (none)
 ---
 SQL: CREATE TABLE idxpart (a INT, b TEXT, c INT) PARTITION BY RANGE(a);
@@ -169,7 +169,7 @@ Functions: (none)
 SQL: DROP TABLE idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (a int, b int, c text) partition by range (a);
@@ -241,7 +241,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (a int, b int) partition by range (a, b);
@@ -277,7 +277,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (a int) partition by range (a);
@@ -331,7 +331,7 @@ Functions: (none)
 SQL: drop table idxpart1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart1
 Functions: (none)
 ---
 SQL: select relname, relkind from pg_class where relname like 'idxpart%' order by relname;
@@ -343,7 +343,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create temp table idxpart_temp (a int) partition by range (a);
@@ -379,7 +379,7 @@ Functions: (none)
 SQL: drop table idxpart_temp;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart_temp
 Functions: (none)
 ---
 SQL: create table idxpart (a int, b int) partition by range (a, b);
@@ -493,7 +493,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: select indexrelid::regclass, indrelid::regclass from pg_index where indexrelid::regclass::text like 'idxpart%';
@@ -553,7 +553,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (a int) partition by range (a);
@@ -643,7 +643,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (a int, b int, c text, d bool) partition by range (a);
@@ -715,7 +715,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (a int, b int) partition by range (a);
@@ -787,7 +787,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (a int) partition by range (a);
@@ -889,7 +889,7 @@ Functions: (none)
 SQL: drop table idxpart, idxpart1, idxpart2, idxpart3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart idxpart1 idxpart2 idxpart3
 Functions: (none)
 ---
 SQL: select relname, relkind from pg_class where relname like 'idxpart%' order by relname;
@@ -985,7 +985,7 @@ Functions: (none)
 SQL: drop table idxpart, idxpart1, idxpart2, idxpart3;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart idxpart1 idxpart2 idxpart3
 Functions: (none)
 ---
 SQL: select relname, relkind from pg_class where relname like 'idxpart%' order by relname;
@@ -1033,7 +1033,7 @@ Functions: (none)
 SQL: drop table idxpart, idxpart2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart idxpart2
 Functions: (none)
 ---
 SQL: create table idxpart (a int, b int) partition by range (a);
@@ -1093,7 +1093,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (a text) partition by range (a);
@@ -1171,7 +1171,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (a text) partition by range (a);
@@ -1255,7 +1255,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (col1 int, a int, col2 int, b int) partition by range (a);
@@ -1351,7 +1351,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (a int, b int, c text) partition by range (a);
@@ -1417,7 +1417,7 @@ Functions: pg_get_indexdef
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (col1 int, col2 int, a int, b int) partition by range (a);
@@ -1495,7 +1495,7 @@ Functions: pg_get_indexdef
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (col1 int, a int, col3 int, b int) partition by range (a);
@@ -1567,7 +1567,7 @@ Functions: pg_get_indexdef
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart1 (drop_1 int, drop_2 int, col_keep int, drop_3 int);
@@ -1627,7 +1627,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart(drop_1 int, drop_2 int, col_keep int, drop_3 int) partition by range (col_keep);
@@ -1687,7 +1687,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (a int primary key, b int) partition by range (a);
@@ -1705,7 +1705,7 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---
 SQL: create table idxpart (a int) partition by range (a);
@@ -1723,6 +1723,6 @@ Functions: (none)
 SQL: drop table idxpart;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: idxpart
 Functions: (none)
 ---

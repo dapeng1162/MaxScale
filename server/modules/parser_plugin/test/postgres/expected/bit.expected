@@ -151,7 +151,7 @@ Functions: SUBSTRING
 SQL: DROP TABLE varbit_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: varbit_table
 Functions: (none)
 ---
 SQL: CREATE TABLE varbit_table (a BIT VARYING(16), b BIT VARYING(16));
@@ -181,13 +181,13 @@ Functions: (none)
 SQL: DROP TABLE varbit_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: varbit_table
 Functions: (none)
 ---
 SQL: DROP TABLE bit_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: bit_table
 Functions: (none)
 ---
 SQL: CREATE TABLE bit_table (a BIT(16), b BIT(16));
@@ -217,7 +217,7 @@ Functions: (none)
 SQL: DROP TABLE bit_table;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: bit_table
 Functions: (none)
 ---
 SQL: select B'001' & B'10';
@@ -589,13 +589,13 @@ Functions: (none)
 SQL: DROP TABLE BIT_SHIFT_TABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: BIT_SHIFT_TABLE
 Functions: (none)
 ---
 SQL: DROP TABLE VARBIT_SHIFT_TABLE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: VARBIT_SHIFT_TABLE
 Functions: (none)
 ---
 SQL: SELECT get_bit(B'0101011000100', 10);

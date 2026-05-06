@@ -115,7 +115,7 @@ Functions: (none)
 SQL: DROP TABLE deptest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: deptest
 Functions: (none)
 ---
 SQL: DROP USER regress_dep_user3;

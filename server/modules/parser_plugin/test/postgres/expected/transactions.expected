@@ -343,7 +343,7 @@ Functions: (none)
 SQL: DROP TABLE writetest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: writetest
 Functions: (none)
 ---
 SQL: COMMIT;
@@ -385,7 +385,7 @@ Functions: (none)
 SQL: DROP TABLE trans_foo;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trans_foo
 Functions: (none)
 ---
 SQL: CREATE TABLE trans_bar (a int);
@@ -427,7 +427,7 @@ Functions: (none)
 SQL: drop TABLE trans_foobar;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trans_foobar
 Functions: (none)
 ---
 SQL: CREATE TABLE trans_barbaz (a int);
@@ -1057,7 +1057,7 @@ Functions: (none)
 SQL: DROP TABLE savepoints;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: savepoints
 Functions: (none)
 ---
 SQL: SAVEPOINT one;
@@ -1429,19 +1429,19 @@ Functions: (none)
 SQL: DROP TABLE trans_foo;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trans_foo
 Functions: (none)
 ---
 SQL: DROP TABLE trans_baz;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trans_baz
 Functions: (none)
 ---
 SQL: DROP TABLE trans_barbaz;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: trans_barbaz
 Functions: (none)
 ---
 SQL: create function inverse(int) returns float8 as $$
@@ -1478,7 +1478,7 @@ Functions: (none)
 SQL: drop table revalidate_bug;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: revalidate_bug
 Functions: (none)
 ---
 SQL: drop function inverse(int);
@@ -2068,7 +2068,7 @@ Functions: (none)
 SQL: DROP TABLE abc;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: abc
 Functions: (none)
 ---
 SQL: create temp table i_table (f1 int);
@@ -2344,7 +2344,7 @@ Functions: (none)
 SQL: DROP TABLE abc;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: abc
 Functions: (none)
 ---
 SQL: begin;

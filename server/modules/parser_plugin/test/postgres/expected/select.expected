@@ -517,6 +517,6 @@ Functions: (none)
 SQL: drop table list_parted_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: list_parted_tbl
 Functions: (none)
 ---

@@ -433,12 +433,12 @@ Functions: generate_series
 SQL: DROP TABLE few;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: few
 Functions: (none)
 ---
 SQL: DROP TABLE fewmore;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fewmore
 Functions: (none)
 ---

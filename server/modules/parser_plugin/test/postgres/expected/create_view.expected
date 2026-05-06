@@ -151,13 +151,13 @@ Functions: (none)
 SQL: DROP VIEW viewtest;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: viewtest
 Functions: (none)
 ---
 SQL: DROP TABLE viewtest_tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: viewtest_tbl
 Functions: (none)
 ---
 SQL: CREATE SCHEMA temp_view_test CREATE TABLE base_table (a int, id int) CREATE TABLE base_table2 (a int, id int);
@@ -613,7 +613,7 @@ Functions: (none)
 SQL: DROP VIEW tt1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tt1
 Functions: (none)
 ---
 SQL: CREATE TABLE tt1 (f1 int, f2 int, f3 text);
@@ -1433,7 +1433,7 @@ Functions: (none)
 SQL: drop view tt14v;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tt14v
 Functions: (none)
 ---
 SQL: create view tt14v as select t.f1, t.f4 from tt14f() t;

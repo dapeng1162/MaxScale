@@ -264,7 +264,7 @@ Functions: (none)
 SQL: drop table parted_copytest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parted_copytest
 Functions: (none)
 ---
 SQL: create table tab_progress_reporting ( name text, age int4, location point, salary int4, manager name );
@@ -336,7 +336,7 @@ Functions: (none)
 SQL: drop table tab_progress_reporting;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tab_progress_reporting
 Functions: (none)
 ---
 SQL: create table header_copytest ( a int, b int, c text );
@@ -372,6 +372,6 @@ Functions: (none)
 SQL: drop table header_copytest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: header_copytest
 Functions: (none)
 ---

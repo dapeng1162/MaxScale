@@ -151,25 +151,25 @@ Functions: (none)
 SQL: DROP TABLE distinct_hash_1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: distinct_hash_1
 Functions: (none)
 ---
 SQL: DROP TABLE distinct_hash_2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: distinct_hash_2
 Functions: (none)
 ---
 SQL: DROP TABLE distinct_group_1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: distinct_group_1
 Functions: (none)
 ---
 SQL: DROP TABLE distinct_group_2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: distinct_group_2
 Functions: (none)
 ---
 SQL: SET parallel_tuple_cost=0;

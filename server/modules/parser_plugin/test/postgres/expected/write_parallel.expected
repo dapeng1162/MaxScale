@@ -43,7 +43,7 @@ Functions: length
 SQL: drop table parallel_write;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parallel_write
 Functions: (none)
 ---
 SQL: explain (costs off) select length(stringu1) into parallel_write from tenk1 group by length(stringu1);
@@ -61,7 +61,7 @@ Functions: length
 SQL: drop table parallel_write;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parallel_write
 Functions: (none)
 ---
 SQL: explain (costs off) create materialized view parallel_mat_view as select length(stringu1) from tenk1 group by length(stringu1);
@@ -97,7 +97,7 @@ Functions: (none)
 SQL: drop materialized view parallel_mat_view;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parallel_mat_view
 Functions: (none)
 ---
 SQL: prepare prep_stmt as select length(stringu1) from tenk1 group by length(stringu1);
@@ -121,7 +121,7 @@ Functions: (none)
 SQL: drop table parallel_write;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: parallel_write
 Functions: (none)
 ---
 SQL: rollback;

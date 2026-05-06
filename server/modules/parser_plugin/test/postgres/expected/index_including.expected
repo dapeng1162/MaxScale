@@ -187,7 +187,7 @@ Functions: box
 SQL: DROP TABLE tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, CONSTRAINT covering PRIMARY KEY(c1,c2) INCLUDE(c3,c4));
@@ -259,7 +259,7 @@ Functions: (none)
 SQL: DROP TABLE tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl
 Functions: (none)
 ---
 SQL: RESET enable_seqscan;
@@ -295,7 +295,7 @@ Functions: box
 SQL: DROP TABLE tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, PRIMARY KEY(c1,c2) INCLUDE(c3,c4));
@@ -337,7 +337,7 @@ Functions: (none)
 SQL: DROP TABLE tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, EXCLUDE USING btree (c1 WITH =) INCLUDE(c3,c4));
@@ -373,7 +373,7 @@ Functions: (none)
 SQL: DROP TABLE tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 int);
@@ -409,7 +409,7 @@ Functions: (none)
 SQL: DROP TABLE tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box);
@@ -445,7 +445,7 @@ Functions: (none)
 SQL: DROP TABLE tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, UNIQUE(c1, c2) INCLUDE(c3,c4));
@@ -487,7 +487,7 @@ Functions: (none)
 SQL: DROP TABLE tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE tbl (c1 int, c2 int);
@@ -529,7 +529,7 @@ Functions: (none)
 SQL: DROP TABLE tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, UNIQUE(c1, c2) INCLUDE(c3,c4));
@@ -559,7 +559,7 @@ Functions: (none)
 SQL: DROP TABLE tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, UNIQUE(c1, c2) INCLUDE(c3,c4));
@@ -613,7 +613,7 @@ Functions: (none)
 SQL: DROP TABLE tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE tbl (c1 int,c2 int, c3 box, c4 box);
@@ -667,7 +667,7 @@ Functions: (none)
 SQL: DROP TABLE tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE tbl (c1 int, c2 int, c3 int, c4 box);
@@ -721,7 +721,7 @@ Functions: (none)
 SQL: DROP TABLE tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl
 Functions: (none)
 ---
 SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, UNIQUE(c1, c2) INCLUDE(c3,c4));
@@ -751,6 +751,6 @@ Functions: (none)
 SQL: DROP TABLE tbl;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: tbl
 Functions: (none)
 ---

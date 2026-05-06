@@ -1831,7 +1831,7 @@ Functions: (none)
 SQL: DROP TABLE cursor;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: cursor
 Functions: (none)
 ---
 SQL: begin;
@@ -2011,7 +2011,7 @@ Functions: (none)
 SQL: drop table toasted_data;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: toasted_data
 Functions: (none)
 ---
 SQL: fetch all in held_portal;

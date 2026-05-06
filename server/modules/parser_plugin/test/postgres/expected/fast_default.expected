@@ -281,7 +281,7 @@ Functions: comp
 SQL: DROP TABLE T;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: T
 Functions: (none)
 ---
 SQL: CREATE OR REPLACE FUNCTION foo(a INT) RETURNS TEXT AS $$
@@ -418,7 +418,7 @@ Functions: comp
 SQL: DROP TABLE T;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: T
 Functions: (none)
 ---
 SQL: DROP FUNCTION foo(INT);
@@ -472,7 +472,7 @@ Functions: comp
 SQL: DROP TABLE T;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: T
 Functions: (none)
 ---
 SQL: CREATE TABLE T (pk INT NOT NULL PRIMARY KEY);
@@ -610,7 +610,7 @@ Functions: comp
 SQL: DROP TABLE T;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: T
 Functions: (none)
 ---
 SQL: CREATE TABLE T(pk INT NOT NULL PRIMARY KEY);
@@ -712,7 +712,7 @@ Functions: stddev
 SQL: DROP TABLE T;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: T
 Functions: (none)
 ---
 SQL: CREATE FUNCTION test_trigger() RETURNS trigger LANGUAGE plpgsql AS $$
@@ -785,7 +785,7 @@ Functions: (none)
 SQL: DROP TABLE t;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t
 Functions: (none)
 ---
 SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
@@ -839,7 +839,7 @@ Functions: (none)
 SQL: DROP TABLE t;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t
 Functions: (none)
 ---
 SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
@@ -893,7 +893,7 @@ Functions: (none)
 SQL: DROP TABLE t;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t
 Functions: (none)
 ---
 SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
@@ -947,7 +947,7 @@ Functions: (none)
 SQL: DROP TABLE t;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t
 Functions: (none)
 ---
 SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
@@ -1001,7 +1001,7 @@ Functions: (none)
 SQL: DROP TABLE t;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t
 Functions: (none)
 ---
 SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
@@ -1055,7 +1055,7 @@ Functions: (none)
 SQL: DROP TABLE t;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t
 Functions: (none)
 ---
 SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
@@ -1109,7 +1109,7 @@ Functions: (none)
 SQL: DROP TABLE t;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t
 Functions: (none)
 ---
 SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
@@ -1163,7 +1163,7 @@ Functions: (none)
 SQL: DROP TABLE t;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t
 Functions: (none)
 ---
 SQL: CREATE TABLE leader (a int PRIMARY KEY, b int);
@@ -1391,7 +1391,7 @@ Functions: count
 SQL: DROP FOREIGN TABLE ft1;
 Operation: sql::OP_DROP
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ft1
 Functions: (none)
 ---
 SQL: DROP SERVER s0;
@@ -1409,25 +1409,25 @@ Functions: (none)
 SQL: DROP TABLE vtype;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vtype
 Functions: (none)
 ---
 SQL: DROP TABLE vtype2;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: vtype2
 Functions: (none)
 ---
 SQL: DROP TABLE follower;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: follower
 Functions: (none)
 ---
 SQL: DROP TABLE leader;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: leader
 Functions: (none)
 ---
 SQL: DROP FUNCTION test_trigger();
@@ -1439,7 +1439,7 @@ Functions: (none)
 SQL: DROP TABLE t1;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: t1
 Functions: (none)
 ---
 SQL: DROP FUNCTION set(name);
@@ -1457,13 +1457,13 @@ Functions: (none)
 SQL: DROP TABLE m;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: m
 Functions: (none)
 ---
 SQL: DROP TABLE has_volatile;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: has_volatile
 Functions: (none)
 ---
 SQL: DROP EVENT TRIGGER has_volatile_rewrite;

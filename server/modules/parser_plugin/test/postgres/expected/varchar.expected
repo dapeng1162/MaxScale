@@ -97,7 +97,7 @@ Functions: (none)
 SQL: DROP TABLE VARCHAR_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: VARCHAR_TBL
 Functions: (none)
 ---
 SQL: INSERT INTO VARCHAR_TBL (f1) VALUES ('abcde');

@@ -157,6 +157,6 @@ Functions: (none)
 SQL: DROP TABLE OID_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: OID_TBL
 Functions: (none)
 ---

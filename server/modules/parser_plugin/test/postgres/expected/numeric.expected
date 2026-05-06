@@ -3565,7 +3565,7 @@ Functions: (none)
 SQL: DROP TABLE fract_only;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: fract_only
 Functions: (none)
 ---
 SQL: SELECT (-9223372036854775808.5)::int8;
@@ -3829,7 +3829,7 @@ Functions: ceil ceiling floor round
 SQL: DROP TABLE ceil_floor_round;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: ceil_floor_round
 Functions: (none)
 ---
 SQL: SELECT i as pow, round((-2.5 * 10 ^ i)::numeric, -i), round((-1.5 * 10 ^ i)::numeric, -i), round((-0.5 * 10 ^ i)::numeric, -i), round((0.5 * 10 ^ i)::numeric, -i), round((1.5 * 10 ^ i)::numeric, -i), round((2.5 * 10 ^ i)::numeric, -i) FROM generate_series(-5,5) AS t(i);
@@ -3925,7 +3925,7 @@ Functions: width_bucket
 SQL: DROP TABLE width_bucket_test;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: width_bucket_test
 Functions: (none)
 ---
 SQL: SELECT x, width_bucket(x::float8, 10, 100, 9) as flt, width_bucket(x::numeric, 10, 100, 9) as num FROM generate_series(0, 110, 10) x;
@@ -5605,7 +5605,7 @@ Functions: (none)
 SQL: DROP TABLE num_variance;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: num_variance
 Functions: (none)
 ---
 SQL: SELECT a, b, gcd(a, b), gcd(a, -b), gcd(-b, a), gcd(-b, -a) FROM (VALUES (0::numeric, 0::numeric), (0::numeric, numeric 'NaN'), (0::numeric, 46375::numeric), (433125::numeric, 46375::numeric), (43312.5::numeric, 4637.5::numeric), (4331.250::numeric, 463.75000::numeric), ('inf', '0'), ('inf', '42'), ('inf', 'inf') ) AS v(a, b);

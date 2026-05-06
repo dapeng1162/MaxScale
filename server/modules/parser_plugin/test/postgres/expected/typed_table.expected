@@ -112,7 +112,7 @@ Functions: (none)
 SQL: DROP TABLE stuff;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: stuff
 Functions: (none)
 ---
 SQL: CREATE TYPE person_type AS (id int, name text);

@@ -793,7 +793,7 @@ Functions: (none)
 SQL: DROP TABLE FLOAT8_TBL;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: FLOAT8_TBL
 Functions: (none)
 ---
 SQL: SELECT * FROM FLOAT8_TBL;

@@ -55,6 +55,6 @@ Functions: count
 SQL: DROP TABLE bmscantest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: bmscantest
 Functions: (none)
 ---

@@ -1681,7 +1681,7 @@ Functions: (none)
 SQL: DROP TABLE texttest, byteatest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: texttest byteatest
 Functions: (none)
 ---
 SQL: SELECT 'unknown' || ' and unknown' AS "Concat unknown types";
@@ -1855,7 +1855,7 @@ Functions: pg_relation_size
 SQL: DROP TABLE toasttest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: toasttest
 Functions: (none)
 ---
 SQL: CREATE TABLE toasttest(f1 bytea);
@@ -1921,7 +1921,7 @@ Functions: substr
 SQL: DROP TABLE toasttest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: toasttest
 Functions: (none)
 ---
 SQL: CREATE TABLE toasttest (c char(4096));
@@ -1951,7 +1951,7 @@ Functions: (none)
 SQL: DROP TABLE toasttest;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: toasttest
 Functions: (none)
 ---
 SQL: SELECT length('abcdef') AS "length_6";

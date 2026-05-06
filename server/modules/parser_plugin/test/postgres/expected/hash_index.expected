@@ -367,7 +367,7 @@ Functions: (none)
 SQL: DROP TABLE hash_split_heap;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: hash_split_heap
 Functions: (none)
 ---
 SQL: CREATE TEMP TABLE hash_temp_heap (x int, y int);
@@ -391,7 +391,7 @@ Functions: (none)
 SQL: DROP TABLE hash_temp_heap CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: hash_temp_heap
 Functions: (none)
 ---
 SQL: CREATE TABLE hash_heap_float4 (x float4, y int);
@@ -415,7 +415,7 @@ Functions: (none)
 SQL: DROP TABLE hash_heap_float4 CASCADE;
 Operation: sql::OP_DROP_TABLE
 TypeMask: sql::TYPE_WRITE
-Tables: (none)
+Tables: hash_heap_float4
 Functions: (none)
 ---
 SQL: CREATE INDEX hash_f8_index2 ON hash_f8_heap USING hash (random float8_ops) WITH (fillfactor=9);
