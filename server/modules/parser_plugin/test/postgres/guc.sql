@@ -361,3 +361,11 @@ SELECT name FROM tab_settings_flags
   WHERE no_show_all AND NOT not_in_sample
   ORDER BY 1;
 DROP TABLE tab_settings_flags;
+
+-- ALTER DATABASE SET
+ALTER DATABASE regress1 SET application_name = 'test';
+ALTER DATABASE regress1 SET search_path = public, pg_catalog;
+
+-- ALTER SYSTEM SET
+ALTER SYSTEM SET work_mem = '256MB';
+ALTER SYSTEM RESET work_mem;

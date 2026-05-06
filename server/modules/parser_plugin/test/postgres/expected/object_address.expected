@@ -178,6 +178,12 @@ TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
+SQL: DROP TRANSFORM FOR int LANGUAGE SQL;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
 SQL: SET client_min_messages = 'ERROR';
 Operation: sql::OP_SET
 TypeMask: sql::TYPE_SESSION_WRITE

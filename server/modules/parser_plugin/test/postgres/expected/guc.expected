@@ -1292,3 +1292,27 @@ TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
+SQL: ALTER DATABASE regress1 SET application_name = 'test';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER DATABASE regress1 SET search_path = public, pg_catalog;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER SYSTEM SET work_mem = '256MB';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER SYSTEM RESET work_mem;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
