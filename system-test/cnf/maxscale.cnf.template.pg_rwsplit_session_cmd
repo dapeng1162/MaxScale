@@ -1,0 +1,42 @@
+[maxscale]
+threads=###threads###
+admin_port=8989
+admin_auth=true
+
+# PostgreSQL Monitor
+[PostgreSQL-Monitor]
+type=monitor
+module=pgmon
+servers=master,slave
+user=###pg_user###
+password=###pg_password###
+monitor_interval=2000
+
+# PostgreSQL Read/Write Split Router
+[PostgreSQL-Router]
+type=service
+router=pgreadwritesplit
+servers=master,slave
+user=###pg_user###
+password=###pg_password###
+master_accept_reads=false
+
+# PostgreSQL Listener
+[PostgreSQL-Listener]
+type=listener
+service=PostgreSQL-Router
+protocol=PostgreSQL
+port=4008
+
+# Backend Servers - connection pool disabled for testing
+[master]
+type=server
+address=###pg_master_host###
+port=###pg_master_port###
+persistpoolmax=0
+
+[slave]
+type=server
+address=###pg_slave1_host###
+port=###pg_slave1_port###
+persistpoolmax=0

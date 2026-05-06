@@ -1105,6 +1105,9 @@ add_test_executable(pg_rwsplit_explain_last_route.cc pg_rwsplit_explain_last_rou
 # PostgreSQL Read/Write Split master failure test (with persistpoolmax=0)
 add_test_executable(pg_rwsplit_master_failure.cc pg_rwsplit_master_failure pg_rwsplit_master_failure LABELS POSTGRESQL)
 
+# PostgreSQL Read/Write Split session command broadcast test
+add_test_executable(pg_rwsplit_session_cmd.cc pg_rwsplit_session_cmd pg_rwsplit_session_cmd LABELS POSTGRESQL)
+
 ############################################
 # END: PostgreSQL tests                    #
 ############################################
