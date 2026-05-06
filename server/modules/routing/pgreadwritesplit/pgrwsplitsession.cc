@@ -62,7 +62,7 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
     // If a session command is still being executed, queue the new query.
     // Session commands are executed serially: a new one cannot start until
     // the previous one has received its replier response.
-    if (m_expected_responses > 0 || !m_query_queue.empty())
+    if (m_current_sescmd.has_value() || !m_query_queue.empty())
     {
         MXB_INFO("New query received while session command is active, queuing.");
         m_query_queue.emplace_back(std::move(packet));
@@ -146,41 +146,39 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
 
 bool PgRWSplitSession::route_session_write(GWBUF&& buffer)
 {
-    mxb_assert(m_expected_responses == 0);
-    mxb_assert(m_sescmd_replier == nullptr);
+    // Session commands are executed STRICTLY SERIALLY.
+    // A new session command can only start after the previous one has
+    // fully completed (i.e. the replier's response has been received).
+    // This invariant is enforced by routeQuery(), which queues any new
+    // query while m_current_sescmd is active.
+    mxb_assert(!m_current_sescmd.has_value());
 
     MXB_INFO("Session write, routing to all servers.");
 
     // Choose a replier: prefer master, then last used backend, then first in-use backend
-    m_sescmd_replier = nullptr;
+    PgBackend* replier = nullptr;
     for (PgBackend* backend : m_raw_backends)
     {
         if (backend->in_use())
         {
-            if (!m_sescmd_replier || backend == m_current_master)
+            if (!replier || backend == m_current_master)
             {
-                m_sescmd_replier = backend;
+                replier = backend;
             }
         }
     }
 
-    if (!m_sescmd_replier)
+    if (!replier)
     {
         MXB_ERROR("No backend available for session command broadcast");
         return false;
     }
 
-    // Build SessionCommand context and store for history replay on new backends
-    std::string_view sql_view = pg::get_sql(buffer);
-    if (!sql_view.empty())
-    {
-        SessionCommand cmd;
-        cmd.sql = std::string(sql_view);
-        cmd.pg_command = buffer.empty() ? 0 : buffer[0];
-        // Query type is resolved by the caller (RoutingContext), but we store what we have
-        // For history replay, the command itself determines the type
-        m_session_cmd_history.push_back(std::move(cmd));
-    }
+    // Build the active SessionCommand context
+    SessionCommand cmd;
+    cmd.sql = std::string(pg::get_sql(buffer));
+    cmd.pg_command = buffer.empty() ? 0 : buffer[0];
+    cmd.replier = replier;
 
     // Broadcast to all in-use backends
     bool ok = true;
@@ -188,7 +186,7 @@ bool PgRWSplitSession::route_session_write(GWBUF&& buffer)
     {
         if (backend->in_use())
         {
-            mxs::Backend::response_type type = (backend == m_sescmd_replier)
+            mxs::Backend::response_type type = (backend == replier)
                 ? mxs::Backend::EXPECT_RESPONSE
                 : mxs::Backend::IGNORE_RESPONSE;
 
@@ -197,7 +195,7 @@ bool PgRWSplitSession::route_session_write(GWBUF&& buffer)
                 MXB_ERROR("Failed to execute session command in %s", backend->name());
                 backend->close();
 
-                if (backend == m_sescmd_replier)
+                if (backend == replier)
                 {
                     ok = false;
                 }
@@ -207,12 +205,14 @@ bool PgRWSplitSession::route_session_write(GWBUF&& buffer)
 
     if (ok)
     {
-        m_expected_responses = 1;
-        MXB_INFO("Will return response from '%s' to the client", m_sescmd_replier->name());
+        cmd.expected_responses = 1;
+        m_current_sescmd = std::move(cmd);
+        MXB_INFO("Session command broadcast started, expecting response from '%s'",
+                 replier->name());
     }
     else
     {
-        m_sescmd_replier = nullptr;
+        MXB_ERROR("Session command broadcast failed");
     }
 
     return ok;
@@ -261,15 +261,15 @@ bool PgRWSplitSession::route_stored_query()
 
 void PgRWSplitSession::replay_session_commands(PgBackend* backend)
 {
-    if (m_session_cmd_history.empty() || !backend || !backend->in_use())
+    if (m_sescmd_history.empty() || !backend || !backend->in_use())
     {
         return;
     }
 
     MXB_INFO("Replaying %zu session commands to new backend '%s'",
-             m_session_cmd_history.size(), backend->name());
+             m_sescmd_history.size(), backend->name());
 
-    for (const auto& cmd : m_session_cmd_history)
+    for (const auto& cmd : m_sescmd_history)
     {
         GWBUF buffer = pg::create_query_packet(cmd.sql);
         if (!backend->write(std::move(buffer), mxs::Backend::IGNORE_RESPONSE))
@@ -297,16 +297,21 @@ bool PgRWSplitSession::clientReply(GWBUF&& packet,
     update_trx_state_from_response(reply);
 
     // Handle session command broadcast responses
-    if (m_expected_responses > 0)
+    if (m_current_sescmd.has_value())
     {
-        if (backend == m_sescmd_replier)
+        if (backend == m_current_sescmd->replier)
         {
-            --m_expected_responses;
+            --m_current_sescmd->expected_responses;
 
-            // Session command completed, clear replier and route any queued queries
-            if (m_expected_responses == 0)
+            // Session command completed, move to history and route any queued queries
+            if (m_current_sescmd->expected_responses == 0)
             {
-                m_sescmd_replier = nullptr;
+                // Save completed command to history for future backend replay
+                SessionCommand completed = std::move(*m_current_sescmd);
+                completed.expected_responses = 0;
+                completed.replier = nullptr;
+                m_sescmd_history.push_back(std::move(completed));
+                m_current_sescmd.reset();
 
                 if (!m_query_queue.empty())
                 {
