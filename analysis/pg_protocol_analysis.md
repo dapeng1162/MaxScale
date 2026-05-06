@@ -28,18 +28,21 @@
 
 | 属性 | 值 |
 |------|-----|
-| 协议版本 | 3.2 (PostgreSQL 18 引入) |
-| 向后兼容 | 3.0 (PostgreSQL 7.4+) |
+| 协议版本 | 3.0 (PostgreSQL 7.4+) |
+| PostgreSQL 17.9 支持范围 | `PG_PROTOCOL_EARLIEST = 3.0`, `PG_PROTOCOL_LATEST = 3.0` |
 | 默认端口 | 5432 (IANA 注册) |
 | 传输层 | TCP/IP, Unix-domain sockets |
 | 字节序 | 网络字节序 (大端) |
+
+> 核实：PostgreSQL 17.9 源码中 `src/include/libpq/pqcomm.h` 将最新协议版本定义为 `PG_PROTOCOL(3,0)`。如果客户端请求更高的 minor version 或在 startup packet 中携带未知 `_pq_.` 协议选项，服务端可发送 `NegotiateProtocolVersion`，但连接实际仍按服务端支持的 3.0 语义继续。
 
 ### 1.2 协议特点
 
 - **基于消息**：所有通信都以消息为单位
 - **请求-响应模型**：前端发送请求，后端返回响应
-- **全双工异步**：后端可随时发送异步消息 (Notice/Notify/ParameterStatus)
+- **全双工异步**：后端响应流可穿插 Notice/Notify/ParameterStatus 等附加消息，客户端需异步处理
 - **事务状态感知**：ReadyForQuery 消息携带事务状态标识
+- **连接前置协商**：StartupMessage 前可能先出现 SSLRequest、GSSENCRequest、CancelRequest，PG 17.9 还支持 direct SSL 握手
 
 ---
 
@@ -51,7 +54,7 @@
 
 | 消息标识 | 名称 | 用途 | 大小限制 |
 |---------|------|------|---------|
-| `'Q'` | PqMsg_Query | 简单查询 | PQ_LARGE_MESSAGE_LIMIT (1GB) |
+| `'Q'` | PqMsg_Query | 简单查询 | PQ_LARGE_MESSAGE_LIMIT |
 | `'P'` | PqMsg_Parse | 扩展查询-解析 | PQ_LARGE_MESSAGE_LIMIT |
 | `'B'` | PqMsg_Bind | 扩展查询-绑定 | PQ_LARGE_MESSAGE_LIMIT |
 | `'E'` | PqMsg_Execute | 扩展查询-执行 | PQ_SMALL_MESSAGE_LIMIT |
@@ -68,6 +71,13 @@
 | `'p'` | PqMsg_GSSResponse | GSS 响应 | 动态 |
 | `'p'` | PqMsg_SASLInitialResponse | SASL 初始响应 | 动态 |
 | `'p'` | PqMsg_SASLResponse | SASL 响应 | 动态 |
+
+消息大小限制核实：
+
+- `PQ_SMALL_MESSAGE_LIMIT = 10000`
+- `PQ_LARGE_MESSAGE_LIMIT = MaxAllocSize - 1`，`MaxAllocSize = 0x3fffffff`，约 1GB
+- startup packet 单独限制为 `MAX_STARTUP_PACKET_LENGTH = 10000`
+- 认证阶段 token/SASL 消息有各自更小的限制
 
 ### 2.2 后端发送的消息
 
@@ -100,7 +110,34 @@
 
 ## 3. 连接与认证流程
 
-### 3.1 启动流程 ASCII 图
+### 3.1 连接前置协商
+
+正常 StartupMessage 没有消息类型字节，格式为：
+
+```
+Int32(length)
+Int32(protocol_or_special_code)
+String key/value pairs...
+Byte1(0)
+```
+
+`protocol_or_special_code` 可能是协议版本，也可能是特殊请求码：
+
+| 名称 | 十进制 | 十六进制 | 说明 |
+|------|--------|----------|------|
+| `PG_PROTOCOL(3,0)` | 196608 | `0x00030000` | 正常启动 |
+| `CANCEL_REQUEST_CODE` | 80877102 | `0x04D2162E` | 取消请求，新连接发送 |
+| `NEGOTIATE_SSL_CODE` | 80877103 | `0x04D2162F` | SSLRequest |
+| `NEGOTIATE_GSS_CODE` | 80877104 | `0x04D21630` | GSSENCRequest |
+
+TLS/GSS 协商流程：
+
+- SSLRequest：客户端先发特殊 startup packet，服务端仅回 1 字节 `S` 或 `N`。收到 `S` 后进行 TLS 握手，然后再发送正常 StartupMessage。
+- GSSENCRequest：同理，服务端回 1 字节 `G` 或 `N`。收到 `G` 后进行 GSSAPI 加密握手。
+- PG 17.9 支持 direct SSL：如果连接第一个字节是 TLS handshake 的 `0x16`，服务端会尝试直接 TLS 握手；成功时要求 ALPN 为 `postgresql`。
+- 如果 proxy 不终止 TLS/GSS，就不能解析 SQL，也就不能做基于 SQL 的读写分离；如果终止 TLS/GSS，则认证、channel binding 和后端连接安全性都要由 proxy 重新建模。
+
+### 3.2 启动流程 ASCII 图
 
 ```
 ┌─────────┐                              ┌─────────┐
@@ -138,7 +175,9 @@
      │                                        │
 ```
 
-### 3.2 认证类型代码
+`NegotiateProtocolVersion` 可能出现在 startup/auth 阶段，用于告知服务端支持的最高 minor version 和未识别的 `_pq_.` 选项；它后面仍会跟认证成功、认证失败或错误消息。
+
+### 3.3 认证类型代码
 
 定义在 `src/include/libpq/protocol.h`：
 
@@ -154,15 +193,17 @@
 | 11 | AUTH_REQ_SASL_CONT | SASL 继续 |
 | 12 | AUTH_REQ_SASL_FIN | SASL 最终 |
 
-### 3.3 事务状态标识 (ReadyForQuery)
+### 3.4 事务状态标识 (ReadyForQuery)
 
 后端发送的 `ReadyForQuery` ('Z') 消息包含一个字节的事务状态：
 
 | 状态 | 含义 | 读写分离注意事项 |
 |------|------|-----------------|
-| `'I'` | Idle (空闲) | 连接可以路由到任意节点 |
-| `'T'` | In Transaction Block (事务中) | **必须保持会话一致性** |
-| `'E'` | Failed Transaction (失败事务) | 需要回滚后才能重新路由 |
+| `'I'` | Idle (空闲，不在事务块中) | 事务层面可重新决策，但仍要检查会话状态是否已同步 |
+| `'T'` | In Transaction Block (事务中) | **必须保持同一后端会话** |
+| `'E'` | Failed Transaction (失败事务) | 必须保持同一后端会话，直到 `ROLLBACK`/`COMMIT` 后回到 `'I'` |
+
+注意：`'I'` 只表示当前没有打开的事务块，不表示“可任意切换后端”。prepared statements、portals、cursors、temporary objects、session GUC、LISTEN、advisory locks、sequence cache 等会话状态仍可能要求连接保持 pin 或先完成状态同步。
 
 ---
 
@@ -179,7 +220,7 @@
      │ ─────────────────────────────────────> │
      │    "SELECT * FROM users WHERE id=1"    │
      │                                        │
-     │ 2. RowDescription ('T') [仅SELECT]    │
+     │ 2. RowDescription ('T') [返回行集时] │
      │ <───────────────────────────────────── │
      │    (列名, 类型OID, 格式等)              │
      │                                        │
@@ -227,13 +268,22 @@ ReadyForQuery
 INSERT INTO t VALUES(1); SELECT 1/0; INSERT INTO t VALUES(2);
 ```
 
+关键语义：
+
+- 多语句 Query 默认在一个隐式事务块中执行，除非语句串中包含显式事务控制命令改变边界。
+- PostgreSQL 会先对整个 query string 做词法/语法解析；后面语句的语法错误可能导致前面语句也不执行。
+- 运行期错误会发送 `ErrorResponse`，停止继续执行同一个 Query 消息中剩余的语句，然后发送 `ReadyForQuery`。
+- 一个 Query 消息中间没有额外的 `ReadyForQuery`；proxy 不能按分号拆开后路由到不同后端。
+
+读写分离含义：simple `Query` 消息是协议层最小路由单位。即使能解析出多条 SQL，也必须把整个消息路由到同一个后端，并按最保守的语句类型决定目标节点。
+
 ---
 
 ## 5. 扩展查询协议
 
 扩展查询协议将查询处理分为多个独立阶段，支持预备语句重用和参数绑定。
 
-### 5.1 完整流程 ASCII 图
+### 5.1 典型流程 ASCII 图
 
 ```
 ┌─────────┐                              ┌─────────┐
@@ -260,25 +310,32 @@ INSERT INTO t VALUES(1); SELECT 1/0; INSERT INTO t VALUES(2);
      │ ─────────────────────────────────────> │
      │    (portal_name, max_rows)             │
      │                                        │
-     │ 6. RowDescription ('T') [如果需要]    │
+     │ 6. DataRow ('D') [如果返回行]          │
      │ <───────────────────────────────────── │
-     │                                        │
-     │ 7. DataRow ('D')                        │
      │ <───────────────────────────────────── │
      │    ...                                  │
      │                                        │
-     │ 8. CommandComplete ('C')               │
+     │ 7. CommandComplete ('C')               │
      │ <───────────────────────────────────── │
-     │    或 PortalSuspended ('s')            │
-     │    (如果 max_rows 达到限制)            │
+     │    或 PortalSuspended ('s') [max_rows] │
+     │    或 EmptyQueryResponse/ErrorResponse │
      │                                        │
-     │ 9. Sync ('S')                           │
+     │ 8. Sync ('S')                           │
      │ ─────────────────────────────────────> │
      │                                        │
-     │ 10. ReadyForQuery ('Z')                │
+     │ 9. ReadyForQuery ('Z')                 │
      │ <───────────────────────────────────── │
      │                                        │
 ```
+
+如果客户端需要列元数据，通常会在 Execute 前发送 `Describe`：
+
+```
+Parse -> Bind -> Describe Portal -> Execute -> Sync
+                  ^ RowDescription 或 NoData
+```
+
+`Execute` 本身不会触发 `RowDescription`。`RowDescription` 来自 `Describe`，或来自 simple query 协议中直接返回行集的语句。
 
 ### 5.2 各阶段详解
 
@@ -286,19 +343,25 @@ INSERT INTO t VALUES(1); SELECT 1/0; INSERT INTO t VALUES(2);
 
 - **限制**：一个 Parse 消息只能包含**一条**SQL语句
 - **命名语句**：`stmt_name` 为空字符串表示未命名语句
-- **生命周期**：未命名语句在下一个 Parse 或 Sync 时被替换
+- **命名语句生命周期**：命名 prepared statement 持续到会话结束或 `Close Statement`
+- **未命名语句生命周期**：未命名 prepared statement 会被下一个目标为未命名语句的 `Parse` 替换；simple `Query` 也会丢弃它；`Sync` 不会替换未命名语句
+- **执行位置**：PostgreSQL 在 Parse 阶段执行基础解析、语义分析和重写；它已经可能访问 catalog 和失败
 
 #### Bind 阶段
 
 - **入口 (Portal)**：`portal_name` 为空表示未命名入口
 - **参数绑定**：支持文本或二进制格式
 - **格式代码**：0=文本, 1=二进制
+- **生命周期**：命名 portal 持续到当前事务结束或 `Close Portal`；未命名 portal 会被下一个目标为未命名 portal 的 `Bind` 替换
+- **执行位置**：Bind 会做参数输入转换并通常在此阶段取执行计划，因此必须和对应 prepared statement 在同一后端
 
 #### Execute 阶段
 
 - **max_rows=0**：返回所有行
 - **max_rows>0**：返回指定行数后挂起 (PortalSuspended)
 - **挂起后续**：可以再次 Execute 继续获取
+- **终止消息**：非 COPY 的 Execute 通常以 `CommandComplete`、`EmptyQueryResponse`、`PortalSuspended` 或 `ErrorResponse` 之一结束；COPY 会先进入 Copy 子协议
+- **PortalSuspended 影响**：portal 仍在后端持有执行状态，后续 Execute 必须路由到同一后端
 
 ### 5.3 Describe 消息
 
@@ -318,6 +381,17 @@ Close ('C') + Type ('S'/'P') + Name
 ```
 
 关闭预备语句或入口，释放资源。
+
+### 5.5 Sync 与错误恢复
+
+`Sync` 是 extended query 的恢复边界：
+
+- `Parse`、`Bind`、`Describe`、`Execute`、`Close` 任一阶段发生错误后，后端发送 `ErrorResponse`，随后丢弃前端消息直到遇到 `Sync`。
+- 丢弃期间不会发送 `ReadyForQuery`；处理到 `Sync` 后才发送一个 `ReadyForQuery` 并恢复正常消息处理。
+- 如果错误发生在处理 `Sync` 本身，不会进入“跳过到 Sync”模式，这保证每个 `Sync` 最多对应一个 `ReadyForQuery`。
+- `Sync` 会关闭不在显式 `BEGIN`/`COMMIT` 事务块内的当前事务命令；如果已经处于显式事务块，`Sync` 不会提交或回滚该事务。
+
+读写分离含义：extended query 不能只在 `Execute` 时才决定目标。prepared statement、portal、错误跳过状态和 `Sync` 计数都属于同一个后端会话的协议状态，proxy 必须跟踪并保持一致。
 
 ---
 
@@ -346,8 +420,12 @@ Close ('C') + Type ('S'/'P') + Name
      │                                        │
      │ 5. CommandComplete ('C')               │
      │ <───────────────────────────────────── │
+     │ 6. ReadyForQuery ('Z') [simple协议]    │
+     │ <───────────────────────────────────── │
      │                                        │
 ```
+
+如果 COPY FROM STDIN 由 extended query 发起，`CopyDone`/`CopyFail` 后还需要 `Sync` 才会收到 `ReadyForQuery`。libpq 的 `PQputCopyEnd()` 在 extended query 模式下会自动补发 `Sync`。
 
 ### 6.2 Copy-Out (服务器 → 客户端)
 
@@ -370,6 +448,8 @@ Close ('C') + Type ('S'/'P') + Name
      │ <───────────────────────────────────── │
      │                                        │
      │ 5. CommandComplete ('C')               │
+     │ <───────────────────────────────────── │
+     │ 6. ReadyForQuery ('Z') [simple协议]    │
      │ <───────────────────────────────────── │
      │                                        │
 ```
@@ -399,6 +479,18 @@ Close ('C') + Type ('S'/'P') + Name
      │                                        │
 ```
 
+### 6.4 COPY 状态机要点
+
+- `CopyInResponse`、`CopyOutResponse`、`CopyBothResponse` 都包含整体格式、列数和每列格式。
+- `COPY FROM STDIN` 的 `CopyData` 边界不要求与行边界一致；proxy 应按字节流转发，不应尝试按行拆分。
+- `COPY TO STDOUT` 当前实现通常每行一个 `CopyData`，但 proxy 不应把业务语义绑定到消息边界。
+- Copy-In 模式中后端会忽略 `Flush` 和 `Sync`，直到收到 `CopyData`、`CopyDone` 或 `CopyFail`。
+- Copy-In 出错后，simple query 会丢弃该 Query 的剩余处理并发送 `ReadyForQuery`；extended query 会丢弃前端消息直到 `Sync`，再发送 `ReadyForQuery`。
+- Copy-Out 过程中可能穿插 `NoticeResponse`、`ParameterStatus` 等异步消息。
+- Copy-Both 主要用于 walsender/replication 连接；普通 SQL 读写分离 proxy 通常应将 replication 连接视为特殊模式，不参与 SQL 路由。
+
+读写分离含义：进入 COPY 子协议后连接必须 tunnel 到发起 COPY 的后端，直到 COPY 模式退出并完成对应的 simple/extended 收尾。COPY FROM 非临时表是写操作，应路由主库；COPY TO 可读但仍受事务、快照、会话状态和复制延迟策略约束。
+
 ---
 
 ## 7. 管道化 (Pipelining)
@@ -424,16 +516,18 @@ Close ('C') + Type ('S'/'P') + Name
      │       └──────────────────────────────────────────>   │
      │                                                      │
      │ <──────────────────────────────────────────────────  │
-     │  ParseComplete | BindComplete | RowDescription       │
-     │  DataRow | CommandComplete | ... | ReadyForQuery     │
+     │  ParseComplete | BindComplete | Describe响应         │
+     │  Execute响应 | ... | ReadyForQuery                   │
      │                                                      │
 ```
 
 ### 7.3 关键规则
 
-1. **Sync 作为边界**：Sync 消息标志一个提交段的结束
-2. **错误处理**：出错后后端会跳过所有消息直到遇到 Sync
-3. **响应顺序**：响应按请求顺序返回
+1. **Sync 作为边界**：Sync 结束一个可独立提交/回滚的 extended query 段
+2. **错误处理**：某个 extended 消息出错后，后端跳过后续消息直到遇到 Sync
+3. **响应顺序**：响应按请求顺序返回，但出错后被跳过的消息不会产生对应完成响应
+4. **显式事务例外**：Sync 不会关闭 `BEGIN` 开启的显式事务块
+5. **立即提交命令**：部分不能在事务块中执行的命令成功后会强制 immediate commit，随后 Sync 只负责返回 ReadyForQuery
 
 ### 7.4 ReadyForQuery 计数
 
@@ -476,6 +570,18 @@ while (pending_syncs > 0) {
 ```
 
 ### 8.2 关键消息格式
+
+#### StartupMessage
+```
+Int32(length)                 // 包括自身
+Int32(protocol_version)       // 通常为 196608 / 0x00030000
+String(key)
+String(value)
+...
+Byte1(0)                      // terminator 必须位于 packet 最后
+```
+
+StartupMessage 没有消息类型字节。SSLRequest、GSSENCRequest、CancelRequest 使用同样的 startup packet 外形，只是第二个 Int32 为特殊请求码。
 
 #### Query ('Q')
 ```
@@ -578,11 +684,37 @@ Int32(5)
 Byte1(status)               // 'I'=Idle, 'T'=In transaction, 'E'=Error
 ```
 
+#### BackendKeyData ('K')
+```
+Byte1('K')
+Int32(12)
+Int32(process_id)
+Int32(secret_key)
+```
+
+#### NegotiateProtocolVersion ('v')
+```
+Byte1('v')
+Int32(4 + len)
+Int32(protocol_version)      // 服务端支持的最高版本
+Int32(num_options)
+String[options]             // 未识别的 _pq_. 选项
+```
+
+#### CopyIn/CopyOut/CopyBoth Response ('G'/'H'/'W')
+```
+Byte1('G'/'H'/'W')
+Int32(4 + len)
+Byte1(overall_format)        // 0=text, 1=binary
+Int16(num_columns)
+Int16[column_formats]
+```
+
 ---
 
 ## 9. 异步消息
 
-后端可能在任何时间发送以下异步消息：
+客户端和 proxy 必须能在期望普通响应时处理以下异步或附加消息。`NoticeResponse`、`ParameterStatus` 可能与 COPY/查询响应交错；`NotificationResponse` 通常在命令边界附近发送，但不应把路由状态机写死到某个固定位置。
 
 ### 9.1 ParameterStatus ('S')
 
@@ -655,12 +787,17 @@ String(payload)             // 负载字符串
 
 ```
 Int32(16)                   // 消息长度
-Int32(80877102)             // 取消请求代码 (0x12345678)
+Int32(80877102)             // 取消请求代码 (0x04D2162E)
 Int32(PID)                  // 后端进程ID
 Int32(secret_key)           // 密钥 (从 BackendKeyData 获得)
 ```
 
-**重要**：取消请求通过**新连接**发送，不通过原连接。
+**重要**：
+
+- 取消请求通过**新连接**发送，不通过原连接。
+- 服务端处理后会直接关闭 cancel 连接，不在该连接上返回成功/失败响应。
+- cancel 连接也可以先经过 SSLRequest 或 GSSENCRequest，再发送 CancelRequest。
+- 读写分离 proxy 不应直接暴露真实后端的 `BackendKeyData`。如果一个客户端会话可能切换后端，应向客户端返回 proxy 生成的 PID/key，并维护其到当前执行后端 PID/key 的映射。
 
 ---
 
@@ -674,20 +811,22 @@ Int32(secret_key)           // 密钥 (从 BackendKeyData 获得)
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
 │  1. 事务状态检查 (ReadyForQuery 中的状态)                    │
-│     ├── 'I' (Idle) → 可根据SQL类型路由                      │
-│     ├── 'T' (In Transaction) → 必须保持主库会话             │
-│     └── 'E' (Error) → 必须主库回滚                          │
+│     ├── 'I' (Idle) → 可重新评估，但不能忽略会话状态          │
+│     ├── 'T' (In Transaction) → 必须保持同一后端会话          │
+│     └── 'E' (Error) → 必须保持同一后端直到退出失败事务      │
 │                                                             │
 │  2. SQL 语句类型分析                                         │
-│     ├── SELECT → 从库 (只读副本)                            │
-│     ├── INSERT/UPDATE/DELETE → 主库                         │
-│     ├── BEGIN/COMMIT/ROLLBACK → 关键事务控制                 │
-│     └── SET/SHOW → 视情况而定                               │
+│     ├── 纯只读 SELECT/SHOW/EXPLAIN → 可考虑从库              │
+│     ├── DML/DDL/COPY FROM/SELECT INTO → 主库                 │
+│     ├── SELECT FOR UPDATE/SHARE、修改型 CTE → 主库           │
+│     └── SET/LISTEN/LOCK/函数调用 → 按会话副作用判断          │
 │                                                             │
 │  3. 会话状态追踪                                             │
 │     ├── 预备语句 (Named Prepared Statements)                 │
 │     ├── 入口 (Portals)                                       │
-│     └── 会话参数 (ParameterStatus)                          │
+│     ├── 会话参数 (ParameterStatus/GUC)                       │
+│     ├── 临时对象、游标、LISTEN、advisory locks               │
+│     └── BackendKeyData / cancel 映射                         │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -698,18 +837,23 @@ Int32(secret_key)           // 密钥 (从 BackendKeyData 获得)
 
 | 场景 | 处理建议 |
 |------|---------|
-| 单条 SELECT | 可路由到从库 |
-| 多条语句 | **谨慎**：需要分析每条语句 |
-| 事务控制语句 | 必须主库，保持会话状态 |
+| 单条纯只读 SELECT/SHOW/EXPLAIN | 可路由到从库，但要满足复制延迟、会话状态和函数副作用策略 |
+| SELECT FOR UPDATE/SHARE | 主库或当前 pinned 后端，因为会申请行锁 |
+| WITH 中包含 INSERT/UPDATE/DELETE/MERGE | 主库，PostgreSQL 会标记为 modifying CTE |
+| `nextval()`/`setval()`、写 large object、会话锁等副作用函数 | 主库或会话固定节点 |
+| 多条语句 | 整个 Query 作为一个路由单位，按最保守语句路由 |
+| 事务控制语句 | 事务开始后 pin 到选定后端；显式事务结束并收到 `'I'` 后才可重新评估 |
 
 #### 扩展查询 (Parse/Bind/Execute)
 
 | 阶段 | 处理建议 |
 |------|---------|
-| Parse | 分析 SQL，决定路由目标 |
-| Bind | 必须在同一节点执行 |
-| Execute | 保持与 Parse/Bind 相同节点 |
-| Sync | 可重置路由决策 |
+| Parse | 解析 SQL 并建立 prepared statement，必须发送到最终执行 prepared statement 的后端 |
+| Bind | 依赖 prepared statement，创建 portal，必须在同一后端 |
+| Describe | 依赖 prepared statement 或 portal，必须在对象所在后端 |
+| Execute | 依赖 portal，必须在同一后端；`PortalSuspended` 后继续 pin |
+| Close | 关闭对象所在后端的 prepared statement 或 portal |
+| Sync | 只提供恢复/事务命令边界；不能自动重置 prepared statement、portal 和会话状态 |
 
 #### 事务边界
 
@@ -725,36 +869,29 @@ Int32(secret_key)           // 密钥 (从 BackendKeyData 获得)
 └─────────────┘
 ```
 
+`BEGIN READ ONLY` 或 `START TRANSACTION READ ONLY` 理论上可以选择从库，但一旦选择就必须 pin 到该从库直到事务结束。保守实现可将所有显式事务先路由主库，后续再优化只读事务路由。
+
 ### 11.3 注意事项与限制
 
 #### 1. 事务状态一致性
 
-当 ReadyForQuery 返回 `'T'` (In Transaction) 时：
-- **不能**将后续查询路由到不同节点
-- 会话状态必须在同一节点保持
-在读写分离场景中，事务状态的感知是确保数据一致性（避免主从延迟导致的读取不一致）和事务完整性的核心。通过监听 `PqMsg_ReadyForQuery` ('Z')，代理可以准确维护客户端会话的事务生命周期。
+在读写分离场景中，事务状态的感知是确保数据一致性和协议一致性的核心。通过监听 `PqMsg_ReadyForQuery` ('Z')，代理可以维护客户端会话的事务生命周期。
 
-*   **事务状态指示器**：后端发来的 `ReadyForQuery` ('Z') 消息包含一个单字节负载，明确指出当前的事务状态：
-    *   `I` (Idle)：空闲状态，当前不在事务块中。
-    *   `T` (Transaction)：在事务块中（例如执行了 `BEGIN` 之后）。
-    *   `E` (Error)：在失败的事务块中（例如事务中某条 SQL 报错，必须执行 `ROLLBACK` 才能退出）。
-*   **隐式与显式事务的识别**：
-    *   **显式事务**：客户端显式发送 `BEGIN` 或 `START TRANSACTION`。此时代理收到 'T' 状态，必须将连接“钉死（Pin）”在当前选定的后端节点（通常是写库，除非是明确的只读事务 `BEGIN READ ONLY`）。
-    *   **隐式事务（多语句）**：如果在一个 `Query` ('Q') 消息中包含多条 SQL 语句（`SELECT ...; UPDATE ...;`），PostgreSQL 会在一个隐式事务中执行它们。虽然在多语句执行中间不会有 'Z' 消息中断，但代理必须通过提前的 SQL 解析将整个批处理路由到写库。
-*   **连接锁定与路由绑定 (Connection Pinning)**：
-    *   一旦进入事务态 (`T` 或 `E`)，代理**绝不能**再进行读写分离。所有的查询（包括普通的 `SELECT`）都必须路由到开启事务的同一个后端节点。这保证了事务内的“读己之所写（Read Your Own Writes）”以及 MVCC 快照的强一致性。
-    *   只有当代理接收到事务结束（收到 `I` 状态的 'Z' 消息），意味着接收到了 `COMMIT` 或 `ROLLBACK` 并成功处理后，代理才能解除该会话与特定后端节点的绑定，并在下一条 SQL 到来时重新开启读写分离逻辑。
-*   **错误事务状态 (`E`) 的处理**：
-    *   如果在事务执行期间发生错误（如违反唯一约束，语法错误等），后端会返回 `ErrorResponse` ('E')，随后的 `ReadyForQuery` 会携带负载 `E`。
-    *   在此状态下，任何后续除 `ROLLBACK` 或 `COMMIT`（效果同 `ROLLBACK`）之外的命令都会被后端忽略并返回错误。代理必须继续将请求路由给原后端，直到收到 'I' 状态，防止状态机在此期间被重置而导致请求错乱。
-*   **保存点 (Savepoints) 的穿透**：
-    *   在事务内部可能会使用 `SAVEPOINT` / `ROLLBACK TO SAVEPOINT`。这些操作不会改变宏观的 'T' 或 'E' 状态（除非完全回滚退出事务），因此代理不需要针对子事务实现特殊的连接切换，始终维持连接 Pin 状态即可。
+- `I`：当前不在事务块中，但不代表所有会话状态已同步。
+- `T`：处于事务块中，所有后续消息必须发往开启事务的同一后端。
+- `E`：处于失败事务块中，除允许退出失败事务的命令外，其它命令会继续报错；proxy 必须保持同一后端直到收到 `I`。
+- 多语句 simple Query 中间不会有 `ReadyForQuery`，因此必须在发送前完成整体路由决策。
+- `SAVEPOINT`、`ROLLBACK TO SAVEPOINT`、`RELEASE SAVEPOINT` 不改变宏观 pin 规则，始终保持同一后端即可。
 
 #### 2. 预备语句同步
 
-如果使用命名预备语句：
-- 需要在所有节点同步预备语句
-- 或者在代理层维护语句映射
+需要区分 SQL 层和协议层 prepared statement：
+
+- SQL 层 `PREPARE`/`EXECUTE` 是普通 SQL 命令，会在目标后端创建会话对象。
+- 协议层 `Parse` 创建的 named prepared statement 只存在于该后端会话。
+- unnamed prepared statement 和 unnamed portal 的生命周期较短，但也必须在同一后端完成 Parse/Bind/Execute。
+- 如果 proxy 希望同一 named statement 可在多个后端执行，要么在所有候选后端重放 `Parse`，要么维护 statement 到后端的映射并在 Execute 时路由回原后端。
+- `Close Statement`、`Close Portal`、simple `Query` 对 unnamed 对象的清理也要同步到状态机。
 
 #### 3. 会话参数同步
 
@@ -764,11 +901,20 @@ Int32(secret_key)           // 密钥 (从 BackendKeyData 获得)
                               需要同步到从库
 ```
 
+`ParameterStatus` 是服务端向客户端报告的状态，不是客户端设置请求本身。客户端的 `SET`、`RESET`、startup options、`set_config()` 等会改变后端会话状态。需要特别跟踪：
+
+- `client_encoding`、`DateStyle`、`TimeZone`、`IntervalStyle`、`standard_conforming_strings`
+- `application_name`、`search_path`、`role`、`session_authorization`
+- `in_hot_standby`、`server_version` 等由后端报告但 proxy 可能需要虚拟化的状态
+- `DISCARD ALL`、`DISCARD PLANS`、`DISCARD TEMP` 等会批量清理会话状态的命令
+
 #### 4. COPY 操作
 
 COPY 操作涉及大量数据传输：
-- COPY TO (导出)：可以从从库执行
-- COPY FROM (导入)：必须主库
+- COPY TO (导出)：语义上是读，但仍要满足事务、会话状态、复制延迟和函数副作用策略；无法证明安全时走主库或当前 pinned 后端
+- COPY FROM (导入)：非临时表必须主库；临时表也会制造会话状态，通常需要 pin
+
+进入 COPY 子协议后，proxy 应进入 tunnel 模式并禁止重新路由，直到 Copy 子协议和对应 simple/extended 收尾都结束。
 
 #### 5. 函数调用 (FunctionCall)
 
@@ -779,46 +925,77 @@ FunctionCall 'F' 消息
 └── 修改函数 → 主库
 ```
 
+`FunctionCall` 是 fastpath 协议，客户端传的是函数 OID 和参数，不是 SQL 文本。除非 proxy 能基于 catalog 元数据确认函数无副作用且能保证参数/结果格式一致，否则应保守路由主库或 pin 到当前后端。SQL 中的函数调用同样不能只看外层 `SELECT`，例如 `nextval()`、`setval()` 会写序列状态。
+
+#### 6. 异步消息与通知
+
+- `NoticeResponse` 可与其它响应交错出现。
+- `NotificationResponse` 当前通常在事务外、`ReadyForQuery` 前后发送，但客户端和 proxy 都不应假设固定位置。
+- LISTEN/UNLISTEN/NOTIFY 有会话和事务语义。参与 LISTEN 的连接通常应 pin，或者由 proxy 实现通知订阅聚合。
+
+#### 7. 加密与认证
+
+- 不终止 TLS/GSS 的透明 TCP proxy 无法做 SQL 级读写分离。
+- 终止 TLS/GSS 的 proxy 需要独立处理前端认证、后端认证、SCRAM/SASL、channel binding、`BackendKeyData` 虚拟化和 cancel 转发。
+- 对客户端暴露的 `server_version`、SSL 状态、认证机制等信息应保持一致，避免同一逻辑会话随路由目标变化而变化。
+
 ### 11.4 代理实现建议
 
 #### 状态机设计
 
 ```
-                    ┌─────────────┐
-        ┌───────────│    IDLE     │◄────────────┐
-        │           │   ('Z':'I') │             │
-        │           └──────┬──────┘             │
-        │                  │                     │
-        │    Parse/Query   │                     │
-        │   (分析SQL类型)   │                     │
-        │                  ▼                     │
-        │           ┌─────────────┐              │
-        │     ┌────►│   PARSING   │              │
-        │     │     │   BINDING   │              │
-        │     │     └──────┬──────┘              │
-        │     │            │ Execute             │
-        │     │            ▼                     │
-        │     │     ┌─────────────┐              │
-        │     └─────┤  EXECUTING  │──────────────┤
-        │           └─────────────┘   Sync       │
-        │                                        │
-        │           ┌─────────────┐              │
-        └──────────►│ TRANSACTION │──────────────┘
-                    │   ('Z':'T') │  Commit/Rollback
-                    └─────────────┘
+        ┌─────────────┐
+        │    IDLE     │  ReadyForQuery 'I'
+        └──────┬──────┘
+               │ Query / Parse
+               ▼
+        ┌─────────────┐
+        │ ROUTE_DECIDE│  SQL分类 + 会话状态 + lag策略
+        └──────┬──────┘
+               │
+     ┌─────────┴─────────┐
+     ▼                   ▼
+┌──────────┐        ┌──────────┐
+│ SIMPLE   │        │ EXTENDED │  Parse/Bind/Describe/Execute/Close
+└────┬─────┘        └────┬─────┘
+     │                   │
+     ▼                   ▼
+┌──────────┐        ┌──────────┐
+│ COPY     │        │ SKIP_SYNC│  extended error后跳过到Sync
+└────┬─────┘        └────┬─────┘
+     │                   │
+     └─────────┬─────────┘
+               ▼
+        ┌─────────────┐
+        │ PINNED_TX   │  ReadyForQuery 'T'/'E'
+        └──────┬──────┘
+               │ ReadyForQuery 'I' 且无其它pin原因
+               ▼
+        ┌─────────────┐
+        │    IDLE     │
+        └─────────────┘
 ```
 
 #### 消息缓冲策略
 
 对于扩展查询协议：
 ```
-客户端 ──Parse──> 代理 (缓冲，等待路由决策)
-       ──Bind───> 代理 (缓冲)
-       ──Execute─> 代理 (根据SQL类型决定目标)
-                 │
-                 ├── SELECT → 从库
-                 └── 其他   → 主库
+客户端 ──Parse──> 代理 (解析SQL并选择候选后端)
+       ──Bind───> 代理 (必须发往prepared statement所在后端)
+       ──Describe/Execute/Close──> 代理 (必须发往portal/statement所在后端)
+       ──Sync────> 代理 (更新事务状态和错误恢复状态)
 ```
+
+实现建议：
+
+- 用协议 message boundary 做转发和缓冲，不用分号或字符串拼接恢复边界。
+- 对 simple Query，解析出全部语句后整体决策；解析失败或不支持的语法走主库。
+- 对 extended query，建立 `statement_name -> backend/session/sql_class` 和 `portal_name -> backend/session` 映射。
+- 对 `ReadyForQuery` 维护 transaction status；对 extended error 维护 `ignore_till_sync` 类似状态。
+- 对 COPY 维护 `copy_in/copy_out/copy_both` 模式并 tunnel 数据。
+- 对 cancel 维护 proxy key 到真实后端 key 的映射。
+- 对 session GUC 和 prepared statements 的跨后端同步采用白名单重放，无法证明安全时 pin。
+- 对 replica lag 增加策略层：写后读、显式一致性需求、`SELECT txid_current()` 等场景应走主库或等待从库追上。
 
 ---
 
@@ -829,27 +1006,39 @@ FunctionCall 'F' 消息
 | 文件 | 说明 |
 |------|------|
 | `src/include/libpq/protocol.h` | 消息类型标识符定义 |
+| `src/include/libpq/pqcomm.h` | 协议版本、Startup/Cancel/SSL/GSS 特殊请求码、ALPN 名称、startup packet 长度限制 |
+| `src/include/libpq/libpq.h` | `PQ_SMALL_MESSAGE_LIMIT`、`PQ_LARGE_MESSAGE_LIMIT` |
 | `src/include/libpq/libpq-be.h` | 后端 Port 结构定义 |
+| `doc/src/sgml/protocol.sgml` | 官方协议流程和消息格式说明 |
 | `src/interfaces/libpq/libpq-int.h` | 前端内部结构定义 |
 
 ### 12.2 后端实现
 
 | 文件 | 说明 |
 |------|------|
-| `src/backend/tcop/postgres.c` | 主消息处理循环，包含 exec_simple_query, exec_parse_message, exec_bind_message, exec_execute_message |
+| `src/backend/tcop/postgres.c` | 主消息处理循环，包含 `exec_simple_query`、`exec_parse_message`、`exec_bind_message`、`exec_execute_message`、`ignore_till_sync`、unnamed statement 清理 |
 | `src/backend/tcop/pquery.c` | Portal 查询执行 |
-| `src/backend/tcop/backend_startup.c` | 后端启动和认证流程 |
+| `src/backend/tcop/backend_startup.c` | startup packet、SSL/GSS/direct SSL、CancelRequest、`NegotiateProtocolVersion` |
+| `src/backend/tcop/dest.c` | `ReadyForQuery`、`CommandComplete` 发送 |
+| `src/backend/tcop/utility.c` | utility 命令、事务控制、只读事务限制 |
+| `src/backend/executor/execMain.c` | 执行阶段只读检查、modifying CTE 判定路径 |
+| `src/backend/commands/copy.c` | COPY FROM/TO 分派和只读事务限制 |
+| `src/backend/commands/copyfromparse.c` | Copy-In 前端消息读取和 CopyData/CopyDone/CopyFail 处理 |
+| `src/backend/commands/copyto.c` | Copy-Out 数据与 CopyDone 发送 |
+| `src/backend/commands/async.c` | LISTEN/NOTIFY 通知发送时机 |
 | `src/backend/libpq/pqcomm.c` | 底层通信实现 |
 | `src/backend/libpq/pqformat.c` | 消息格式化 |
 | `src/backend/libpq/auth.c` | 认证处理 |
+| `src/backend/libpq/be-secure-openssl.c` | TLS/ALPN 处理 |
 
 ### 12.3 前端实现 (libpq)
 
 | 文件 | 说明 |
 |------|------|
 | `src/interfaces/libpq/fe-protocol3.c` | 协议解析核心 (pqParseInput3) |
-| `src/interfaces/libpq/fe-connect.c` | 连接建立 |
-| `src/interfaces/libpq/fe-exec.c` | 查询执行 |
+| `src/interfaces/libpq/fe-connect.c` | 连接建立、SSL/GSS/direct SSL 协商、startup/auth 状态机 |
+| `src/interfaces/libpq/fe-cancel.c` | CancelRequest 发送 |
+| `src/interfaces/libpq/fe-exec.c` | 查询执行、extended query 发送、COPY 结束时的 Sync 处理 |
 
 ---
 
@@ -914,6 +1103,6 @@ FunctionCall 'F' 消息
 
 ---
 
-*文档版本: 1.0*
-*分析日期: 2026-03-02*
+*文档版本: 1.1*
+*分析日期: 2026-04-30*
 *基于 PostgreSQL 17.9 源码*

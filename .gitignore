@@ -79,8 +79,11 @@ TAGS
 /.cache/
 .clangd
 compile_commands.json
-.claude/
 jira/
-.claude/settings.local.json
-.devcontainer/devcontainer.json
+.claude/
+.devcontainer/
+.serena/
+secerts/
+.codex/
+
 TODO.txt
