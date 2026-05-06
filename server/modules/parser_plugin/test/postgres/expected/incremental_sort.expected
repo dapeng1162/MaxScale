@@ -1,30 +1,30 @@
 SQL: explain (costs off) select * from (select * from tenk1 order by four) t order by four, ten;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from tenk1 order by four) t order by four, ten limit 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: set work_mem to '2MB';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from tenk1 order by four) t order by four, ten;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset work_mem;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -150,13 +150,13 @@ Functions: (none)
 ---
 SQL: analyze t;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 31;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -167,8 +167,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 32;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -179,8 +179,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 33;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -191,8 +191,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 65;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -203,8 +203,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 66;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -228,13 +228,13 @@ Functions: (none)
 ---
 SQL: analyze t;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 55;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -276,13 +276,13 @@ Functions: (none)
 ---
 SQL: analyze t;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 70;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -293,8 +293,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 5;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -311,32 +311,32 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set local enable_hashjoin = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set local enable_mergejoin = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set local enable_material = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set local enable_sort = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from t left join (select * from (select * from t order by a) v order by a, b) s on s.a = t.a where t.a in (1, 2);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -384,13 +384,13 @@ Functions: (none)
 ---
 SQL: analyze t;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 31;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -401,8 +401,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 32;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -413,8 +413,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 33;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -425,8 +425,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 65;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -437,8 +437,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 66;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -462,13 +462,13 @@ Functions: (none)
 ---
 SQL: analyze t;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 31;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -479,8 +479,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 32;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -491,8 +491,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 33;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -503,8 +503,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 65;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -515,8 +515,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from (select * from t order by a) s order by a, b limit 66;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -539,32 +539,32 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set min_parallel_table_scan_size = '1kB';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set min_parallel_index_scan_size = '1kB';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set parallel_setup_cost = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set parallel_tuple_cost = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set max_parallel_workers_per_gather = 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -588,49 +588,49 @@ Functions: (none)
 ---
 SQL: analyze t;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_incremental_sort = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select a,b,sum(c) from t group by 1,2 order by 1,2,3 limit 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_incremental_sort = on;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select a,b,sum(c) from t group by 1,2 order by 1,2,3 limit 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_hashagg to off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from t union select * from t order by 1,3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select distinct a,b from t;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -641,98 +641,98 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_hashagg=off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_seqscan=off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_incremental_sort = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set parallel_tuple_cost=0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set parallel_setup_cost=0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set min_parallel_table_scan_size = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set min_parallel_index_scan_size = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select distinct sub.unique1, stringu1 from tenk1, lateral (select tenk1.unique1 from generate_series(1, 1000)) as sub;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select sub.unique1, stringu1 from tenk1, lateral (select tenk1.unique1 from generate_series(1, 1000)) as sub order by 1, 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select distinct sub.unique1, md5(stringu1) from tenk1, lateral (select tenk1.unique1 from generate_series(1, 1000)) as sub;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select sub.unique1, md5(stringu1) from tenk1, lateral (select tenk1.unique1 from generate_series(1, 1000)) as sub order by 1, 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select count(*) from tenk1 t1 join tenk1 t2 on t1.unique1 = t2.unique2 join tenk1 t3 on t2.unique1 = t3.unique1 order by count(*);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select distinct unique1, (select t.unique1 from tenk1 where tenk1.unique1 = t.unique1) from tenk1 t, generate_series(1, 1000);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select unique1, (select t.unique1 from tenk1 where tenk1.unique1 = t.unique1) from tenk1 t, generate_series(1, 1000) order by 1, 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select distinct sub.unique1, stringu1 || random()::text from tenk1, lateral (select tenk1.unique1 from generate_series(1, 1000)) as sub;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select sub.unique1, stringu1 || random()::text from tenk1, lateral (select tenk1.unique1 from generate_series(1, 1000)) as sub order by 1, 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---

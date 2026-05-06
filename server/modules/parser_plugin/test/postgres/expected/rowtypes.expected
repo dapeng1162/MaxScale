@@ -305,8 +305,8 @@ Tables: tenk1
 Functions: (none)
 ---
 SQL: explain (costs off) select thousand, tenthous from tenk1 where (thousand, tenthous) >= (997, 5000) order by thousand, tenthous;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -317,8 +317,8 @@ Tables: tenk1
 Functions: (none)
 ---
 SQL: explain (costs off) select thousand, tenthous, four from tenk1 where (thousand, tenthous, four) > (998, 5000, 3) order by thousand, tenthous;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -329,8 +329,8 @@ Tables: tenk1
 Functions: (none)
 ---
 SQL: explain (costs off) select thousand, tenthous from tenk1 where (998, 5000) < (thousand, tenthous) order by thousand, tenthous;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -341,8 +341,8 @@ Tables: tenk1
 Functions: (none)
 ---
 SQL: explain (costs off) select thousand, hundred from tenk1 where (998, 5000) < (thousand, hundred) order by thousand, hundred;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -383,14 +383,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_sort = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select a,b from test_table where (a,b) > ('a','a') order by a,b;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -401,14 +401,14 @@ Tables: test_table
 Functions: (none)
 ---
 SQL: reset enable_sort;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from int8_tbl i8 where i8 in (row(123,456)::int8_tbl, '(4567890123456789,123)');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1139,8 +1139,8 @@ Tables: (none)
 Functions: row_to_json
 ---
 SQL: explain (costs off) select row_to_json(q) from (select thousand, tenthous from tenk1 where thousand = 42 and tenthous < 2000 offset 0) q;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1164,7 +1164,7 @@ Functions: row_to_json
 ---
 SQL: create temp table tt1 as select * from int8_tbl limit 2;
 Operation: sql::OP_CREATE_TABLE
-TypeMask: sql::TYPE_WRITE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
 Tables: tt1 int8_tbl
 Functions: (none)
 ---
@@ -1205,8 +1205,8 @@ Tables: tt3
 Functions: row_to_json
 ---
 SQL: explain (verbose, costs off) select r, r is null as isnull, r is not null as isnotnull from (values (1,row(1,2)), (1,row(null,null)), (1,null), (null,row(1,2)), (null,row(null,null)), (null,null) ) r(a,b);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1217,8 +1217,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (verbose, costs off) with r(a,b) as materialized (values (1,row(1,2)), (1,row(null,null)), (1,null), (null,row(1,2)), (null,row(null,null)), (null,null) ) select r, r is null as isnull, r is not null as isnotnull from r;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---

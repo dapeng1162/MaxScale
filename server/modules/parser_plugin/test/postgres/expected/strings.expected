@@ -11,8 +11,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET standard_conforming_strings TO on;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -167,8 +167,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET standard_conforming_strings TO off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -215,14 +215,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: RESET standard_conforming_strings;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET bytea_output TO hex;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -287,8 +287,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET bytea_output TO escape;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1775,8 +1775,8 @@ Tables: toasttest
 Functions: substr
 ---
 SQL: TRUNCATE TABLE toasttest;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1811,8 +1811,8 @@ Tables: pg_class
 Functions: pg_relation_size
 ---
 SQL: TRUNCATE TABLE toasttest;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2207,8 +2207,8 @@ Tables: (none)
 Functions: md5
 ---
 SQL: SET bytea_output TO hex;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2321,50 +2321,50 @@ Tables: (none)
 Functions: set_byte
 ---
 SQL: set escape_string_warning = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set standard_conforming_strings = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: show escape_string_warning;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: show standard_conforming_strings;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: set escape_string_warning = on;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set standard_conforming_strings = on;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: show escape_string_warning;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: show standard_conforming_strings;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2375,8 +2375,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set standard_conforming_strings = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2387,14 +2387,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set escape_string_warning = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set standard_conforming_strings = on;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2405,8 +2405,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set standard_conforming_strings = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2417,14 +2417,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: reset standard_conforming_strings;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET bytea_output TO escape;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

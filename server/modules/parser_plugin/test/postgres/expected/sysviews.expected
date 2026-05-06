@@ -101,8 +101,8 @@ Tables: pg_timezone_abbrevs
 Functions: count
 ---
 SQL: set timezone_abbreviations = 'Australia';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -113,8 +113,8 @@ Tables: pg_timezone_abbrevs
 Functions: count
 ---
 SQL: set timezone_abbreviations = 'India';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

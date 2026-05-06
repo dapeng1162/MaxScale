@@ -146,38 +146,38 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON TYPE bad IS 'bad comment';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON TYPE default_test_row IS 'good comment';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON TYPE default_test_row IS NULL;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON COLUMN default_test_row.nope IS 'bad comment';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON COLUMN default_test_row.f1 IS 'good comment';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON COLUMN default_test_row.f1 IS NULL;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

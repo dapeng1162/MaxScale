@@ -1,24 +1,24 @@
 SQL: SET enable_partitionwise_aggregate TO true;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET enable_partitionwise_join TO true;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET max_parallel_workers_per_gather TO 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET enable_incremental_sort TO off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -54,13 +54,13 @@ Functions: to_char
 ---
 SQL: ANALYZE pagg_tab;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT c, sum(a), avg(b), count(*), min(a), max(b) FROM pagg_tab GROUP BY c HAVING avg(d) < 15 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -71,8 +71,8 @@ Tables: pagg_tab
 Functions: sum avg count min max
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a, sum(b), avg(b), count(*), min(a), max(b) FROM pagg_tab GROUP BY a HAVING avg(d) < 15 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -83,26 +83,26 @@ Tables: pagg_tab
 Functions: sum avg count min max
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a, c, count(*) FROM pagg_tab GROUP BY a, c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a, c, count(*) FROM pagg_tab GROUP BY c, a;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT c, a, count(*) FROM pagg_tab GROUP BY a, c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT c, sum(a) FROM pagg_tab WHERE 1 = 2 GROUP BY c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -113,8 +113,8 @@ Tables: pagg_tab
 Functions: sum
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT c, sum(a) FROM pagg_tab WHERE c = 'x' GROUP BY c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -125,14 +125,14 @@ Tables: pagg_tab
 Functions: sum
 ---
 SQL: SET enable_hashagg TO false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT c, sum(a), avg(b), count(*) FROM pagg_tab GROUP BY 1 HAVING avg(d) < 15 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -143,8 +143,8 @@ Tables: pagg_tab
 Functions: sum avg count
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a, sum(b), avg(b), count(*) FROM pagg_tab GROUP BY 1 HAVING avg(d) < 15 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -155,8 +155,8 @@ Tables: pagg_tab
 Functions: sum avg count
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT c FROM pagg_tab GROUP BY c ORDER BY 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -167,8 +167,8 @@ Tables: pagg_tab
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a FROM pagg_tab WHERE a < 3 GROUP BY a ORDER BY 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -179,26 +179,26 @@ Tables: pagg_tab
 Functions: (none)
 ---
 SQL: RESET enable_hashagg;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT c, sum(a) FROM pagg_tab GROUP BY rollup(c) ORDER BY 1, 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT c, sum(b order by a) FROM pagg_tab GROUP BY c ORDER BY 1, 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a, sum(b order by a) FROM pagg_tab GROUP BY a ORDER BY 1, 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -264,19 +264,19 @@ Functions: (none)
 ---
 SQL: ANALYZE pagg_tab1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ANALYZE pagg_tab2;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT t1.x, sum(t1.y), count(*) FROM pagg_tab1 t1, pagg_tab2 t2 WHERE t1.x = t2.y GROUP BY t1.x ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -287,8 +287,8 @@ Tables: pagg_tab1 pagg_tab2
 Functions: sum count
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT t1.x, sum(t1.y), count(t1) FROM pagg_tab1 t1, pagg_tab2 t2 WHERE t1.x = t2.y GROUP BY t1.x ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -299,20 +299,20 @@ Tables: pagg_tab1 pagg_tab2
 Functions: sum count
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT t2.y, sum(t1.y), count(*) FROM pagg_tab1 t1, pagg_tab2 t2 WHERE t1.x = t2.y GROUP BY t2.y ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET enable_hashagg TO false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT t1.y, sum(t1.x), count(*) FROM pagg_tab1 t1, pagg_tab2 t2 WHERE t1.x = t2.y GROUP BY t1.y HAVING avg(t1.x) > 10 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -323,14 +323,14 @@ Tables: pagg_tab1 pagg_tab2
 Functions: sum count avg
 ---
 SQL: RESET enable_hashagg;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT b.y, sum(a.y) FROM pagg_tab1 a LEFT JOIN pagg_tab2 b ON a.x = b.y GROUP BY b.y ORDER BY 1 NULLS LAST;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -341,8 +341,8 @@ Tables: pagg_tab1 pagg_tab2
 Functions: sum
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT b.y, sum(a.y) FROM pagg_tab1 a RIGHT JOIN pagg_tab2 b ON a.x = b.y GROUP BY b.y ORDER BY 1 NULLS LAST;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -353,8 +353,8 @@ Tables: pagg_tab1 pagg_tab2
 Functions: sum
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a.x, sum(b.x) FROM pagg_tab1 a FULL OUTER JOIN pagg_tab2 b ON a.x = b.y GROUP BY a.x ORDER BY 1 NULLS LAST;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -365,8 +365,8 @@ Tables: pagg_tab1 pagg_tab2
 Functions: sum
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a.x, b.y, count(*) FROM (SELECT * FROM pagg_tab1 WHERE x < 20) a LEFT JOIN (SELECT * FROM pagg_tab2 WHERE y > 10) b ON a.x = b.y WHERE a.x > 5 or b.y < 20  GROUP BY a.x, b.y ORDER BY 1, 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -377,8 +377,8 @@ Tables: (none)
 Functions: count
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a.x, b.y, count(*) FROM (SELECT * FROM pagg_tab1 WHERE x < 20) a FULL JOIN (SELECT * FROM pagg_tab2 WHERE y > 10) b ON a.x = b.y WHERE a.x > 5 or b.y < 20  GROUP BY a.x, b.y ORDER BY 1, 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -389,8 +389,8 @@ Tables: (none)
 Functions: count
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a.x, a.y, count(*) FROM (SELECT * FROM pagg_tab1 WHERE x = 1 AND x = 2) a LEFT JOIN pagg_tab2 b ON a.x = b.y GROUP BY a.x, a.y ORDER BY 1, 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -432,13 +432,13 @@ Functions: (none)
 ---
 SQL: ANALYZE pagg_tab_m;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a, sum(b), avg(c), count(*) FROM pagg_tab_m GROUP BY a HAVING avg(c) < 22 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -449,8 +449,8 @@ Tables: pagg_tab_m
 Functions: sum avg count
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a, sum(b), avg(c), count(*) FROM pagg_tab_m GROUP BY a, (a+b)/2 HAVING sum(b) < 50 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -461,8 +461,8 @@ Tables: pagg_tab_m
 Functions: sum avg count
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a, c, sum(b), avg(c), count(*) FROM pagg_tab_m GROUP BY (a+b)/2, 2, 1 HAVING sum(b) = 50 AND avg(c) > 25 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -540,25 +540,25 @@ Functions: to_char
 ---
 SQL: ANALYZE pagg_tab_ml;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET max_parallel_workers_per_gather TO 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET parallel_setup_cost = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a, sum(b), array_agg(distinct c), count(*) FROM pagg_tab_ml GROUP BY a HAVING avg(b) < 3 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -569,20 +569,20 @@ Tables: pagg_tab_ml
 Functions: sum array_agg count avg
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a, sum(b), array_agg(distinct c), count(*) FROM pagg_tab_ml GROUP BY a HAVING avg(b) < 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: RESET parallel_setup_cost;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a, sum(b), count(*) FROM pagg_tab_ml GROUP BY a HAVING avg(b) < 3 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -593,8 +593,8 @@ Tables: pagg_tab_ml
 Functions: sum count avg
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT b, sum(a), count(*) FROM pagg_tab_ml GROUP BY b ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -605,8 +605,8 @@ Tables: pagg_tab_ml
 Functions: sum count avg
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a, sum(b), count(*) FROM pagg_tab_ml GROUP BY a, b, c HAVING avg(b) > 7 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -617,20 +617,20 @@ Tables: pagg_tab_ml
 Functions: sum count avg
 ---
 SQL: SET min_parallel_table_scan_size TO '8kB';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET parallel_setup_cost TO 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a, sum(b), count(*) FROM pagg_tab_ml GROUP BY a HAVING avg(b) < 3 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -641,8 +641,8 @@ Tables: pagg_tab_ml
 Functions: sum count avg
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT b, sum(a), count(*) FROM pagg_tab_ml GROUP BY b ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -653,8 +653,8 @@ Tables: pagg_tab_ml
 Functions: sum count avg
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT a, sum(b), count(*) FROM pagg_tab_ml GROUP BY a, b, c HAVING avg(b) > 7 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -665,8 +665,8 @@ Tables: pagg_tab_ml
 Functions: sum count avg
 ---
 SQL: SET parallel_setup_cost TO 10;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -702,13 +702,13 @@ Functions: (none)
 ---
 SQL: ANALYZE pagg_tab_para;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT x, sum(y), avg(y), count(*) FROM pagg_tab_para GROUP BY x HAVING avg(y) < 7 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -719,8 +719,8 @@ Tables: pagg_tab_para
 Functions: sum avg count
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT y, sum(x), avg(x), count(*) FROM pagg_tab_para GROUP BY y HAVING avg(x) < 12 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -744,13 +744,13 @@ Functions: (none)
 ---
 SQL: ANALYZE pagg_tab_para;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT x, sum(y), avg(y), sum(x+y), count(*) FROM pagg_tab_para GROUP BY x HAVING avg(y) < 7 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -768,13 +768,13 @@ Functions: (none)
 ---
 SQL: ANALYZE pagg_tab_para;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT x, sum(y), avg(y), sum(x+y), count(*) FROM pagg_tab_para GROUP BY x HAVING avg(y) < 7 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -785,20 +785,20 @@ Tables: pagg_tab_para
 Functions: sum avg count
 ---
 SQL: RESET min_parallel_table_scan_size;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RESET parallel_setup_cost;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT x, sum(y), avg(y), count(*) FROM pagg_tab_para GROUP BY x HAVING avg(y) < 7 ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---

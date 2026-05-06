@@ -1,12 +1,12 @@
 SQL: SET max_parallel_maintenance_workers TO 4;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET min_parallel_index_scan_size TO '128kB';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -60,7 +60,7 @@ Functions: (none)
 ---
 SQL: VACUUM (PARALLEL 4, INDEX_CLEANUP ON) parallel_vacuum_table;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -71,14 +71,14 @@ Tables: parallel_vacuum_table
 Functions: (none)
 ---
 SQL: RESET max_parallel_maintenance_workers;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RESET min_parallel_index_scan_size;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

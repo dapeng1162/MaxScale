@@ -2940,49 +2940,49 @@ Functions: (none)
 ---
 SQL: VACUUM ANALYZE num_exp_add;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: VACUUM ANALYZE num_exp_sub;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: VACUUM ANALYZE num_exp_div;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: VACUUM ANALYZE num_exp_mul;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: VACUUM ANALYZE num_exp_sqrt;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: VACUUM ANALYZE num_exp_ln;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: VACUUM ANALYZE num_exp_log10;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: VACUUM ANALYZE num_exp_power_10_ln;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

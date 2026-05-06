@@ -5,8 +5,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: comment on domain domaindroptest is 'About to drop this..';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

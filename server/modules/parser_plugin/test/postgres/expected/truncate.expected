@@ -29,8 +29,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE truncate_a;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -53,8 +53,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE truncate_a;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -95,26 +95,26 @@ Tables: trunc_e
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE truncate_a,trunc_b,trunc_e;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE trunc_c,trunc_d,trunc_e;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE trunc_c,trunc_d,trunc_e,truncate_a,trunc_b;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE truncate_a CASCADE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -155,32 +155,32 @@ Tables: trunc_e
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE trunc_c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE trunc_c,truncate_a;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE trunc_c,truncate_a,trunc_d;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE trunc_c,truncate_a,trunc_d,trunc_e;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE trunc_c,truncate_a,trunc_d,trunc_e,trunc_b;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -227,8 +227,8 @@ Tables: trunc_e
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE trunc_c CASCADE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -317,8 +317,8 @@ Tables: trunc_f
 Functions: (none)
 ---
 SQL: TRUNCATE trunc_f;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -347,8 +347,8 @@ Tables: trunc_f
 Functions: (none)
 ---
 SQL: TRUNCATE ONLY trunc_f;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -389,8 +389,8 @@ Tables: trunc_faa
 Functions: (none)
 ---
 SQL: TRUNCATE ONLY trunc_fb, ONLY trunc_fa;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -443,8 +443,8 @@ Tables: trunc_faa
 Functions: (none)
 ---
 SQL: TRUNCATE ONLY trunc_fb, trunc_fa;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -530,8 +530,8 @@ Tables: trunc_trigger_log
 Functions: (none)
 ---
 SQL: TRUNCATE trunc_trigger_test;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -554,8 +554,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: truncate trunc_trigger_log;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -584,8 +584,8 @@ Tables: trunc_trigger_log
 Functions: (none)
 ---
 SQL: TRUNCATE trunc_trigger_test;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -656,8 +656,8 @@ Tables: truncate_a
 Functions: (none)
 ---
 SQL: TRUNCATE truncate_a;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -680,8 +680,8 @@ Tables: truncate_a
 Functions: (none)
 ---
 SQL: TRUNCATE truncate_a RESTART IDENTITY;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -728,8 +728,8 @@ Tables: truncate_b
 Functions: (none)
 ---
 SQL: TRUNCATE truncate_b;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -752,8 +752,8 @@ Tables: truncate_b
 Functions: (none)
 ---
 SQL: TRUNCATE truncate_b RESTART IDENTITY;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -782,8 +782,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE truncate_a RESTART IDENTITY;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -848,8 +848,8 @@ Tables: truncparted
 Functions: (none)
 ---
 SQL: TRUNCATE truncparted;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -922,8 +922,8 @@ Tables: truncpart_2_d
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE truncprim;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -934,8 +934,8 @@ Tables: (none)
 Functions: tp_ins_data
 ---
 SQL: TRUNCATE TABLE truncprim, truncpart;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -952,8 +952,8 @@ Tables: (none)
 Functions: tp_ins_data
 ---
 SQL: TRUNCATE TABLE truncprim CASCADE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -970,8 +970,8 @@ Tables: (none)
 Functions: tp_ins_data
 ---
 SQL: TRUNCATE TABLE truncpart;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1054,8 +1054,8 @@ Tables: ref_b
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE trunc_a1 CASCADE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1096,8 +1096,8 @@ Tables: ref_c
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE trunc_a21 CASCADE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

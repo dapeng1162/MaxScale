@@ -1,6 +1,6 @@
 SQL: VACUUM;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

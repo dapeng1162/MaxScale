@@ -125,20 +125,20 @@ Tables: FKTABLE
 Functions: (none)
 ---
 SQL: COMMENT ON CONSTRAINT constrname_wrong ON FKTABLE IS 'fk constraint comment';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON CONSTRAINT constrname ON FKTABLE IS 'fk constraint comment';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON CONSTRAINT constrname ON FKTABLE IS NULL;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1919,8 +1919,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET CONSTRAINTS ALL DEFERRED;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1991,8 +1991,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET CONSTRAINTS ALL IMMEDIATE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2033,8 +2033,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET CONSTRAINTS ALL DEFERRED;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2045,8 +2045,8 @@ Tables: fktable
 Functions: (none)
 ---
 SQL: SET CONSTRAINTS ALL IMMEDIATE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2244,7 +2244,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT savept1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2268,7 +2268,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT savept1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2280,7 +2280,7 @@ Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT savept1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2310,7 +2310,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT savept1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2322,7 +2322,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO savept1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2717,8 +2717,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) delete from t1 where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2832,7 +2832,7 @@ Functions: (none)
 ---
 SQL: savepoint x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2844,7 +2844,7 @@ Functions: (none)
 ---
 SQL: rollback to x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2868,7 +2868,7 @@ Functions: (none)
 ---
 SQL: savepoint x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2880,7 +2880,7 @@ Functions: (none)
 ---
 SQL: rollback to x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3383,8 +3383,8 @@ Tables: fk_partitioned_fk_full
 Functions: (none)
 ---
 SQL: TRUNCATE fk_partitioned_fk_full;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3845,8 +3845,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set role regress_other_partitioned_fk_owner;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3875,8 +3875,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: reset role;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3887,8 +3887,8 @@ Tables: fk_notpartitioned_pk
 Functions: (none)
 ---
 SQL: set role regress_other_partitioned_fk_owner;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3905,8 +3905,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: reset role;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4193,8 +4193,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set constraints fkpart3.fkey deferred;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4223,8 +4223,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set constraints fkpart3.fkey deferred;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4259,8 +4259,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET search_path TO fkpart3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4595,8 +4595,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET search_path TO fkpart4;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4757,8 +4757,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET search_path TO fkpart5;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4901,8 +4901,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET search_path TO fkpart9;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4949,8 +4949,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET CONSTRAINTS fk_a_fkey DEFERRED;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4973,8 +4973,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET CONSTRAINTS fk_a_fkey DEFERRED;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -5003,8 +5003,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET CONSTRAINTS fk_a_fkey DEFERRED;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -5369,8 +5369,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET search_path TO fkpart6;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -5477,8 +5477,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE pk;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -5555,8 +5555,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE pk;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -5633,8 +5633,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE pk;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

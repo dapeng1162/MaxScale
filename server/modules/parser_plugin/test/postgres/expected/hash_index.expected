@@ -48,25 +48,25 @@ Functions: (none)
 ---
 SQL: ANALYZE hash_i4_heap;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ANALYZE hash_name_heap;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ANALYZE hash_txt_heap;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ANALYZE hash_f8_heap;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -287,44 +287,44 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET enable_seqscan = OFF;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET enable_bitmapscan = OFF;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: DECLARE c CURSOR FOR SELECT * from hash_split_heap WHERE keycol = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: MOVE FORWARD ALL FROM c;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: MOVE BACKWARD 10000 FROM c;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: MOVE BACKWARD ALL FROM c;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CLOSE c;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -348,7 +348,7 @@ Functions: (none)
 ---
 SQL: VACUUM hash_split_heap;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -359,8 +359,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX INDEX hash_split_index;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

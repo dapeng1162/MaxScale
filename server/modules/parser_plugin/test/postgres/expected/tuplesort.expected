@@ -1,12 +1,12 @@
 SQL: SET max_parallel_maintenance_workers = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET max_parallel_workers = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -95,8 +95,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT id, noabort_increasing, noabort_decreasing FROM abbrev_abort_uuids ORDER BY noabort_increasing LIMIT 5;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -107,8 +107,8 @@ Tables: abbrev_abort_uuids
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT id, noabort_increasing, noabort_decreasing FROM abbrev_abort_uuids ORDER BY noabort_decreasing LIMIT 5;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -131,8 +131,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT id, abort_increasing, abort_decreasing FROM abbrev_abort_uuids ORDER BY abort_increasing LIMIT 5;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -143,8 +143,8 @@ Tables: abbrev_abort_uuids
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT id, abort_increasing, abort_decreasing FROM abbrev_abort_uuids ORDER BY abort_decreasing LIMIT 5;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -161,14 +161,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL enable_indexscan = false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CLUSTER abbrev_abort_uuids USING abbrev_abort_uuids__abort_increasing_idx;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -197,14 +197,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL enable_indexscan = false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CLUSTER abbrev_abort_uuids USING abbrev_abort_uuids__abort_decreasing_idx;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -233,14 +233,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL enable_indexscan = false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CLUSTER abbrev_abort_uuids USING abbrev_abort_uuids__noabort_increasing_idx;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -269,14 +269,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL enable_indexscan = false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CLUSTER abbrev_abort_uuids USING abbrev_abort_uuids__noabort_decreasing_idx;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -305,104 +305,104 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL enable_indexscan = false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) DECLARE c SCROLL CURSOR FOR SELECT noabort_decreasing FROM abbrev_abort_uuids ORDER BY noabort_decreasing;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: DECLARE c SCROLL CURSOR FOR SELECT noabort_decreasing FROM abbrev_abort_uuids ORDER BY noabort_decreasing;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH BACKWARD FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH BACKWARD FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH BACKWARD FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH BACKWARD FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH LAST FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH BACKWARD FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH BACKWARD FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -419,110 +419,110 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL enable_indexscan = false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL work_mem = '100kB';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) DECLARE c SCROLL CURSOR FOR SELECT noabort_decreasing FROM abbrev_abort_uuids ORDER BY noabort_decreasing;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: DECLARE c SCROLL CURSOR FOR SELECT noabort_decreasing FROM abbrev_abort_uuids ORDER BY noabort_decreasing;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH BACKWARD FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH BACKWARD FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH BACKWARD FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH BACKWARD FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH LAST FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH BACKWARD FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH BACKWARD FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -545,8 +545,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL work_mem = '100kB';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -581,20 +581,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL enable_nestloop = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL enable_hashjoin = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL enable_material = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -620,8 +620,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL work_mem = '100kB';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

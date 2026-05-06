@@ -29,8 +29,8 @@ Tables: tid_tab
 Functions: max
 ---
 SQL: TRUNCATE tid_tab;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -47,8 +47,8 @@ Tables: tid_tab
 Functions: (none)
 ---
 SQL: REFRESH MATERIALIZED VIEW tid_matview;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -65,8 +65,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE tid_tab;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -149,8 +149,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE tid_tab;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

@@ -1,6 +1,6 @@
 SQL: set plan_cache_mode = force_generic_plan;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -47,74 +47,74 @@ Tables: lp_null
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp where a > 'a' and a < 'd';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp where a > 'a' and a <= 'd';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp where a = 'a';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp where 'a' = a;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp where a is not null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp where a is null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp where a = 'a' or a = 'c';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp where a is not null and (a = 'a' or a = 'c');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp where a <> 'g';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp where a <> 'a' and a <> 'd';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp where a not in ('a', 'd');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -143,14 +143,14 @@ Tables: coll_pruning_def
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coll_pruning where a collate "C" = 'a' collate "C";
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coll_pruning where a collate "POSIX" = 'a' collate "POSIX";
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -281,206 +281,206 @@ Tables: rlp5_1
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a < 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where 1 > a;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a <= 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 1::bigint;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 1::numeric;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a <= 10;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a > 10;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a < 15;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a <= 15;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a > 15 and b = 'ab';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 16;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 16 and b in ('not', 'in', 'here');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 16 and b < 'ab';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 16 and b <= 'ab';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 16 and b is null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 16 and b is not null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a is null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a is not null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a > 30;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 30;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a <= 31;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 1 or a = 7;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 1 or b = 'ab';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a > 20 and a < 27;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 29;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a >= 29;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a < 1 or (a > 20 and a < 25);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 20 or a = 40;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp3 where a = 20;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a > 1 and a = 10;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a > 1 and a >=15;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 1 and a = 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where (a = 1 and a = 3) or (a > 1 and a = 15);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -545,116 +545,116 @@ Tables: mc3p7
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where a = 1 and abs(b) < 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where a = 1 and abs(b) = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where a = 1 and abs(b) = 1 and c < 8;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where a = 10 and abs(b) between 5 and 35;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where a > 10;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where a >= 10;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where a < 10;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where a <= 10 and abs(b) < 10;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where a = 11 and abs(b) = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where a = 20 and abs(b) = 10 and c = 100;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where a > 20;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where a >= 20;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where (a = 1 and abs(b) = 1 and c = 1) or (a = 10 and abs(b) = 5 and c = 10) or (a > 11 and a < 20);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where (a = 1 and abs(b) = 1 and c = 1) or (a = 10 and abs(b) = 5 and c = 10) or (a > 11 and a < 20) or a < 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where (a = 1 and abs(b) = 1 and c = 1) or (a = 10 and abs(b) = 5 and c = 10) or (a > 11 and a < 20) or a < 1 or a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where a = 1 or abs(b) = 1 or c = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where (a = 1 and abs(b) = 1) or (a = 10 and abs(b) = 10);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc3p where (a = 1 and abs(b) = 1) or (a = 10 and abs(b) = 9);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -707,56 +707,56 @@ Tables: mc2p5
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc2p where a < 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc2p where a = 2 and b < 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc2p where a > 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc2p where a = 1 and b > 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc2p where a = 1 and b is null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc2p where a is null and b is null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc2p where a is null and b = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc2p where a is null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc2p where b is null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -785,50 +785,50 @@ Tables: boolpart_f
 Functions: (none)
 ---
 SQL: explain (costs off) select * from boolpart where a in (true, false);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from boolpart where a = false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from boolpart where not a = false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from boolpart where a is true or a is not true;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from boolpart where a is not true;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from boolpart where a is not true and a is not false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from boolpart where a is unknown;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from boolpart where a is not unknown;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -863,8 +863,8 @@ Tables: boolrangep_ff2
 Functions: (none)
 ---
 SQL: explain (costs off)  select * from boolrangep where not a and not b and c = 25;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -893,74 +893,74 @@ Tables: coercepart_cd
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coercepart where a in ('ab', to_char(125, '999'));
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coercepart where a ~ any ('{ab}');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coercepart where a !~ all ('{ab}');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coercepart where a ~ any ('{ab,bc}');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coercepart where a !~ all ('{ab,bc}');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coercepart where a = any ('{ab,bc}');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coercepart where a = any ('{ab,null}');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coercepart where a = any (null::text[]);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coercepart where a = all ('{ab}');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coercepart where a = all ('{ab,bc}');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coercepart where a = all ('{ab,null}');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coercepart where a = all (null::text[]);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1019,32 +1019,32 @@ Tables: part
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT tableoid::regclass as part, a, b FROM part WHERE a IS NULL ORDER BY 1, 2, 3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (VERBOSE, COSTS OFF) SELECT * FROM part p(x) ORDER BY x;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc2p t1, lateral (select count(*) from mc3p t2 where t2.a = t1.b and abs(t2.b) = 1 and t2.c = 1) s where t1.a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc2p t1, lateral (select count(*) from mc3p t2 where t2.c = t1.b and abs(t2.b) = 1 and t2.a = 1) s where t1.a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from mc2p t1, lateral (select count(*) from mc3p t2 where t2.a = 1 and abs(t2.b) = 1 and t2.c = 1) s where t1.a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1073,38 +1073,38 @@ Tables: rp2
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rp where a <> 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rp where a <> 1 and a <> 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp where a <> 'a';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp where a <> 'a' and a is null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lp where (a <> 'a' and a <> 'd') or a is null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rlp where a = 15 and b <> 'ab' and b <> 'cd' and b <> 'xy' and b is not null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1133,20 +1133,20 @@ Tables: coll_pruning_multi3
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coll_pruning_multi where substr(a, 1) = 'e' collate "C";
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coll_pruning_multi where substr(a, 1) = 'a' collate "POSIX";
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from coll_pruning_multi where substr(a, 1) = 'e' collate "C" and substr(a, 1) = 'a' collate "POSIX";
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1169,8 +1169,8 @@ Tables: like_op_noprune2
 Functions: (none)
 ---
 SQL: explain (costs off) select * from like_op_noprune where a like '%BC';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1193,8 +1193,8 @@ Tables: lparted_by_int2_16384
 Functions: (none)
 ---
 SQL: explain (costs off) select * from lparted_by_int2 where a = 100000000000000;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1217,8 +1217,8 @@ Tables: rparted_by_int2_16384
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rparted_by_int2 where a > 100000000000000;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1229,8 +1229,8 @@ Tables: rparted_by_int2_maxvalue
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rparted_by_int2 where a > 100000000000000;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1313,86 +1313,86 @@ Tables: hp
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where b = 'xxx';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a is null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where b is null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a < 1 and b = 'xxx';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a <> 1 and b = 'yyy';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a <> 1 and b <> 'xxx';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a is null and b is null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a = 1 and b is null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a = 1 and b = 'xxx';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a is null and b = 'xxx';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a = 2 and b = 'xxx';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a = 1 and b = 'abcde';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where (a = 1 and b = 'abcde') or (a = 2 and b = 'xxx') or (a is null and b is null);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1409,14 +1409,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a = 1 and b = 'abcde';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a = 1 and b = 'abcde' and (c = 2 or c = 3);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1427,8 +1427,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp where a = 1 and b = 'abcde' and (c = 2 or c = 3);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1517,74 +1517,74 @@ Tables: ab_a3_b3
 Functions: (none)
 ---
 SQL: set enable_indexonlyscan = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: prepare ab_q1 (int, int, int) as select * from ab where a between $1 and $2 and b <= $3;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) execute ab_q1 (2, 2, 3);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) execute ab_q1 (1, 2, 3);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: deallocate ab_q1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_DEALLOC_PREPARE
 Tables: (none)
 Functions: (none)
 ---
 SQL: prepare ab_q1 (int, int) as select a from ab where a between $1 and $2 and b < 3;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) execute ab_q1 (2, 2);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) execute ab_q1 (2, 4);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: prepare ab_q2 (int, int) as select a from ab where a between $1 and $2 and b < (select 3);
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) execute ab_q2 (2, 2);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: prepare ab_q3 (int, int) as select a from ab where b between $1 and $2 and a < (select 3);
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) execute ab_q3 (2, 2);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
@@ -1631,20 +1631,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: declare cur SCROLL CURSOR for select 1 from list_part where a > (select 1) and a < (select 4);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: move 3 from cur;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: fetch backward all from cur;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1667,20 +1667,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from list_part where a = list_part_fn(1);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from list_part where a = list_part_fn(a);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from list_part where a = list_part_fn(1) + a;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1719,31 +1719,31 @@ Functions: (none)
 ---
 SQL: prepare ab_q4 (int, int) as select avg(a) from ab where a between $1 and $2 and b < 4;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: set parallel_setup_cost = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set parallel_tuple_cost = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set min_parallel_table_scan_size = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set max_parallel_workers_per_gather = 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1755,7 +1755,7 @@ Functions: explain_parallel_append
 ---
 SQL: prepare ab_q5 (int, int, int) as select avg(a) from ab where a in($1,$2,$3) and b < 4;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
@@ -1803,7 +1803,7 @@ Functions: (none)
 ---
 SQL: analyze lprt_a;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1862,20 +1862,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_hashjoin = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_mergejoin = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_memoize = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1922,62 +1922,62 @@ Tables: (none)
 Functions: explain_parallel_append
 ---
 SQL: reset enable_hashjoin;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset enable_mergejoin;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset enable_memoize;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset parallel_setup_cost;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset parallel_tuple_cost;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset min_parallel_table_scan_size;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset max_parallel_workers_per_gather;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from ab where a = (select max(a) from lprt_a) and b = (select max(a)-1 from lprt_a);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from (select * from ab where a = 1 union all select * from ab) ab where b = (select 1);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from (select * from ab where a = 1 union all (values(10,5)) union all select * from ab) ab where b = (select 1);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1994,80 +1994,80 @@ Tables: xy_1
 Functions: (none)
 ---
 SQL: set enable_bitmapscan = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_indexscan = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: prepare ab_q6 as select * from ( select tableoid::regclass,a,b from ab union all select tableoid::regclass,x,y from xy_1 union all select tableoid::regclass,a,b from ab ) ab where a = $1 and b = (select -10);
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) execute ab_q6(1);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: execute ab_q6(100);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXECUTE
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset enable_bitmapscan;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset enable_indexscan;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: deallocate ab_q1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_DEALLOC_PREPARE
 Tables: (none)
 Functions: (none)
 ---
 SQL: deallocate ab_q2;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_DEALLOC_PREPARE
 Tables: (none)
 Functions: (none)
 ---
 SQL: deallocate ab_q3;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_DEALLOC_PREPARE
 Tables: (none)
 Functions: (none)
 ---
 SQL: deallocate ab_q4;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_DEALLOC_PREPARE
 Tables: (none)
 Functions: (none)
 ---
 SQL: deallocate ab_q5;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_DEALLOC_PREPARE
 Tables: (none)
 Functions: (none)
 ---
 SQL: deallocate ab_q6;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_DEALLOC_PREPARE
 Tables: (none)
 Functions: (none)
 ---
@@ -2078,8 +2078,8 @@ Tables: ab
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) update ab_a1 set b = 3 from ab where ab.a = 1 and ab.a = ab_a1.a;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2090,8 +2090,8 @@ Tables: ab
 Functions: (none)
 ---
 SQL: truncate ab;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2102,8 +2102,8 @@ Tables: ab
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) update ab_a1 set b = 3 from ab_a2 where ab_a2.b = (select 1);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2216,26 +2216,26 @@ Tables: tprt
 Functions: (none)
 ---
 SQL: set enable_hashjoin = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_mergejoin = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from tbl1 join tprt on tbl1.col1 > tprt.col1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from tbl1 join tprt on tbl1.col1 = tprt.col1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2258,14 +2258,14 @@ Tables: tbl1
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from tbl1 inner join tprt on tbl1.col1 > tprt.col1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from tbl1 inner join tprt on tbl1.col1 = tprt.col1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2294,8 +2294,8 @@ Tables: tbl1
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from tbl1 join tprt on tbl1.col1 < tprt.col1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2318,8 +2318,8 @@ Tables: tbl1
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from tbl1 join tprt on tbl1.col1 = tprt.col1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2379,19 +2379,19 @@ Functions: (none)
 ---
 SQL: prepare part_abc_q1 (int, int, int) as select * from part_abc where a = $1 and b = $2 and c = $3;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) execute part_abc_q1 (1, 2, 3);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: deallocate part_abc_q1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_DEALLOC_PREPARE
 Tables: (none)
 Functions: (none)
 ---
@@ -2439,55 +2439,55 @@ Functions: (none)
 ---
 SQL: prepare q1 (int,int) as select * from listp where b in ($1,$2);
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off)  execute q1 (1,1);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off)  execute q1 (2,2);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off)  execute q1 (0,0);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: deallocate q1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_DEALLOC_PREPARE
 Tables: (none)
 Functions: (none)
 ---
 SQL: prepare q1 (int,int,int,int) as select * from listp where b in($1,$2) and $3 <> b and $4 <> b;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off)  execute q1 (1,2,2,0);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off)  execute q1 (1,2,2,1);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from listp where a = (select null::int);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2522,50 +2522,50 @@ Tables: stable_qual_pruning3
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from stable_qual_pruning where a < localtimestamp;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from stable_qual_pruning where a < '2000-02-01'::timestamptz;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from stable_qual_pruning where a = any(array['2010-02-01', '2020-01-01']::timestamp[]);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from stable_qual_pruning where a = any(array['2000-02-01', '2010-01-01']::timestamp[]);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from stable_qual_pruning where a = any(array['2000-02-01', localtimestamp]::timestamp[]);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from stable_qual_pruning where a = any(array['2010-02-01', '2020-01-01']::timestamptz[]);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from stable_qual_pruning where a = any(array['2000-02-01', '2010-01-01']::timestamptz[]);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from stable_qual_pruning where a = any(null::timestamptz[]);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2606,44 +2606,44 @@ Tables: mc3p
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from mc3p where a < 3 and abs(b) = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: prepare ps1 as select * from mc3p where a = $1 and abs(b) < (select 3);
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) execute ps1(1);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: deallocate ps1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_DEALLOC_PREPARE
 Tables: (none)
 Functions: (none)
 ---
 SQL: prepare ps2 as select * from mc3p where a <= $1 and abs(b) < (select 3);
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) execute ps2(1);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: deallocate ps2;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_DEALLOC_PREPARE
 Tables: (none)
 Functions: (none)
 ---
@@ -2684,14 +2684,14 @@ Tables: boolp_f
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from boolp where a = (select value from boolvalues where value);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from boolp where a = (select value from boolvalues where not value);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2702,14 +2702,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_seqscan = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_sort = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2751,91 +2751,91 @@ Functions: (none)
 ---
 SQL: analyze ma_test;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: prepare mt_q1 (int) as select a from ma_test where a >= $1 and a % 10 = 5 order by b;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) execute mt_q1(15);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: execute mt_q1(15);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXECUTE
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) execute mt_q1(25);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: execute mt_q1(25);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXECUTE
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) execute mt_q1(35);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: execute mt_q1(35);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXECUTE
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: deallocate mt_q1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_DEALLOC_PREPARE
 Tables: (none)
 Functions: (none)
 ---
 SQL: prepare mt_q2 (int) as select * from ma_test where a >= $1 order by b limit 1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, verbose, costs off, summary off, timing off) execute mt_q2 (35);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: deallocate mt_q2;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_DEALLOC_PREPARE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from ma_test where a >= (select min(b) from ma_test_p2) order by b;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset enable_seqscan;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset enable_sort;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2846,8 +2846,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: reset enable_indexonlyscan;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2870,32 +2870,32 @@ Tables: pp_arrpart2
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pp_arrpart where a = '{1}';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pp_arrpart where a = '{1, 2}';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pp_arrpart where a in ('{4, 5}', '{1}');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) update pp_arrpart set a = a where a = '{1}';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) delete from pp_arrpart where a = '{1}';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2936,20 +2936,20 @@ Tables: pph_arrpart
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pph_arrpart where a = '{1}';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pph_arrpart where a = '{1, 2}';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pph_arrpart where a in ('{4, 5}', '{1}');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2984,14 +2984,14 @@ Tables: pp_enumpart_blue
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pp_enumpart where a = 'blue';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pp_enumpart where a = 'black';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -3032,14 +3032,14 @@ Tables: pp_recpart_23
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pp_recpart where a = '(1,1)'::pp_rectype;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pp_recpart where a = '(1,2)'::pp_rectype;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -3074,14 +3074,14 @@ Tables: pp_intrangepart2inf
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pp_intrangepart where a = '[1,2]'::int4range;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pp_intrangepart where a = '(1,2)'::int4range;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -3110,74 +3110,74 @@ Tables: pp_lp2
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pp_lp where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) update pp_lp set value = 10 where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) delete from pp_lp where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_partition_pruning = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set constraint_exclusion = 'partition';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pp_lp where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) update pp_lp set value = 10 where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) delete from pp_lp where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: set constraint_exclusion = 'off';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pp_lp where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) update pp_lp set value = 10 where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) delete from pp_lp where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -3206,32 +3206,32 @@ Tables: inh_lp2
 Functions: (none)
 ---
 SQL: set constraint_exclusion = 'partition';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from inh_lp where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) update inh_lp set value = 10 where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) delete from inh_lp where a = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) update inh_lp1 set value = 10 where a = 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -3242,14 +3242,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: reset enable_partition_pruning;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset constraint_exclusion;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3272,14 +3272,14 @@ Tables: pp_temp_part_def
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pp_temp_parent where true;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from pp_temp_parent where a = 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -3356,8 +3356,8 @@ Tables: q22
 Functions: (none)
 ---
 SQL: explain (costs off) select * from ( select * from p union all select * from q1 union all select 1, 1, 1 ) s(a, b, c) where s.a = 1 and s.b = 1 and s.c = (select 1);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -3369,19 +3369,19 @@ Functions: (none)
 ---
 SQL: prepare q (int, int) as select * from ( select * from p union all select * from q1 union all select 1, 1, 1 ) s(a, b, c) where s.a = $1 and s.b = $2 and s.c = (select 1);
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) execute q (1, 1);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: execute q (1, 1);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXECUTE
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
@@ -3416,62 +3416,62 @@ Tables: listp2_10
 Functions: (none)
 ---
 SQL: explain (analyze, costs off, summary off, timing off) select * from listp where a = (select 2) and b <> 10;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_partition_pruning to off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set constraint_exclusion to 'partition';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from listp1 where a = 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) update listp1 set a = 1 where a = 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: set constraint_exclusion to 'on';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from listp1 where a = 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) update listp1 set a = 1 where a = 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset constraint_exclusion;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset enable_partition_pruning;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3482,14 +3482,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set parallel_setup_cost to 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set parallel_tuple_cost to 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3542,20 +3542,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: reset parallel_tuple_cost;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset parallel_setup_cost;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_sort to 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3602,14 +3602,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (analyze on, costs off, timing off, summary off) select * from rangep where b IN((select 1),(select 2)) order by a;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset enable_sort;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3638,8 +3638,8 @@ Tables: rp_prefix_test1_p2
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rp_prefix_test1 where a <= 1 and b = 'a';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -3662,8 +3662,8 @@ Tables: rp_prefix_test2_p2
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rp_prefix_test2 where a <= 1 and b = 1 and c >= 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -3686,14 +3686,14 @@ Tables: rp_prefix_test3_p2
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rp_prefix_test3 where a >= 1 and b >= 1 and b >= 2 and c >= 2 and d >= 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from rp_prefix_test3 where a >= 1 and b >= 1 and b = 2 and c = 2 and d >= 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -3716,8 +3716,8 @@ Tables: hp_prefix_test_p2
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp_prefix_test where a = 1 and b is null and c = 1 and d = 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -3776,14 +3776,14 @@ Tables: hp_contradict_test_p2
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp_contradict_test where a is null and a === 1 and b === 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from hp_contradict_test where a === 1 and b === 1 and a is null;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---

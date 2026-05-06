@@ -1,6 +1,6 @@
 SQL: SET enable_seqscan TO off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -11,8 +11,8 @@ Tables: tidrangescan
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid < '(1, 0)';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -23,8 +23,8 @@ Tables: tidrangescan
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid > '(9, 0)';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -48,13 +48,13 @@ Functions: substring
 ---
 SQL: VACUUM tidrangescan;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid < '(1,0)';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -65,8 +65,8 @@ Tables: tidrangescan
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid <= '(1,5)';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -77,8 +77,8 @@ Tables: tidrangescan
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid < '(0,0)';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -89,8 +89,8 @@ Tables: tidrangescan
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid > '(2,8)';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -101,8 +101,8 @@ Tables: tidrangescan
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE '(2,8)' < ctid;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -113,8 +113,8 @@ Tables: tidrangescan
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid >= '(2,8)';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -125,8 +125,8 @@ Tables: tidrangescan
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid >= '(100,0)';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -137,8 +137,8 @@ Tables: tidrangescan
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid > '(1,4)' AND '(1,7)' >= ctid;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -149,8 +149,8 @@ Tables: tidrangescan
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE '(1,7)' >= ctid AND ctid > '(1,4)';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -191,8 +191,8 @@ Tables: tidrangescan
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT t.ctid,t2.c FROM tidrangescan t, LATERAL (SELECT count(*) c FROM tidrangescan t2 WHERE t2.ctid <= t.ctid) t2 WHERE t.ctid < '(1,0)';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -203,8 +203,8 @@ Tables: tidrangescan
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) DECLARE c SCROLL CURSOR FOR SELECT ctid FROM tidrangescan WHERE ctid < '(1,0)';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -215,38 +215,38 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: DECLARE c SCROLL CURSOR FOR SELECT ctid FROM tidrangescan WHERE ctid < '(1,0)';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH NEXT c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH PRIOR c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH FIRST c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH LAST c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -263,8 +263,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: RESET enable_seqscan;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

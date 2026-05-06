@@ -1,30 +1,30 @@
 SQL: SHOW track_counts;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET enable_seqscan TO on;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET enable_indexscan TO on;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET enable_indexonlyscan TO off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET track_functions TO 'all';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -35,8 +35,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL stats_fetch_consistency = snapshot;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -101,8 +101,8 @@ Tables: trunc_stats_test
 Functions: (none)
 ---
 SQL: TRUNCATE trunc_stats_test;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -149,8 +149,8 @@ Tables: trunc_stats_test1
 Functions: (none)
 ---
 SQL: TRUNCATE trunc_stats_test1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -186,7 +186,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT p1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -197,8 +197,8 @@ Tables: trunc_stats_test2
 Functions: (none)
 ---
 SQL: TRUNCATE trunc_stats_test2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -210,7 +210,7 @@ Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT p1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -240,7 +240,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT p1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -257,8 +257,8 @@ Tables: trunc_stats_test3
 Functions: (none)
 ---
 SQL: TRUNCATE trunc_stats_test3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -270,7 +270,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT p1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -299,8 +299,8 @@ Tables: trunc_stats_test4
 Functions: (none)
 ---
 SQL: TRUNCATE trunc_stats_test4;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -323,8 +323,8 @@ Tables: tenk2
 Functions: count
 ---
 SQL: SET enable_bitmapscan TO off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -335,8 +335,8 @@ Tables: tenk2
 Functions: count
 ---
 SQL: RESET enable_bitmapscan;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -353,8 +353,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL stats_fetch_consistency = snapshot;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -407,8 +407,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL stats_fetch_consistency = none;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -474,7 +474,7 @@ Functions: stats_test_func2
 ---
 SQL: SAVEPOINT foo;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -486,7 +486,7 @@ Functions: stats_test_func2
 ---
 SQL: ROLLBACK TO SAVEPOINT foo;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -636,7 +636,7 @@ Functions: stats_test_func2
 ---
 SQL: SAVEPOINT a;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -648,7 +648,7 @@ Functions: stats_test_func2
 ---
 SQL: SAVEPOINT b;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -900,7 +900,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT sp1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -918,7 +918,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT sp2;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -930,7 +930,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT sp2;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -972,7 +972,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT sp1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -984,13 +984,13 @@ Functions: (none)
 ---
 SQL: SAVEPOINT sp2;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT sp1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1020,7 +1020,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT sp1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1032,13 +1032,13 @@ Functions: (none)
 ---
 SQL: SAVEPOINT sp2;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT sp1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1098,13 +1098,13 @@ Functions: (none)
 ---
 SQL: CHECKPOINT;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CHECKPOINT;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1235,8 +1235,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL stats_fetch_consistency = snapshot;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1403,8 +1403,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX index CONCURRENTLY stats_test_idx1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1451,8 +1451,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET enable_seqscan TO on;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

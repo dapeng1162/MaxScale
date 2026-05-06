@@ -131,8 +131,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE TIMESTAMP_TBL;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -317,8 +317,8 @@ Tables: TIMESTAMP_TBL
 Functions: (none)
 ---
 SQL: set datestyle to ymd;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -335,8 +335,8 @@ Tables: TIMESTAMP_TBL
 Functions: (none)
 ---
 SQL: reset datestyle;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

@@ -143,8 +143,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_dep_user0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -161,14 +161,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: REASSIGN OWNED BY regress_dep_user0 TO regress_dep_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: REASSIGN OWNED BY regress_dep_user1 TO regress_dep_user0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -191,8 +191,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_dep_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -209,8 +209,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -233,8 +233,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_dep_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -311,14 +311,14 @@ Tables: pg_type pg_class
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: REASSIGN OWNED BY regress_dep_user1 TO regress_dep_user2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

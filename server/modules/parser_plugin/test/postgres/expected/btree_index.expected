@@ -48,25 +48,25 @@ Functions: (none)
 ---
 SQL: ANALYZE bt_i4_heap;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ANALYZE bt_name_heap;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ANALYZE bt_txt_heap;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ANALYZE bt_f8_heap;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -167,26 +167,26 @@ Tables: bt_f8_heap
 Functions: (none)
 ---
 SQL: set enable_seqscan to false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_indexscan to true;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_bitmapscan to false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select proname from pg_proc where proname like E'RI\\_FKey%del' order by 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -197,8 +197,8 @@ Tables: pg_proc
 Functions: (none)
 ---
 SQL: explain (costs off) select proname from pg_proc where proname ilike '00%foo' order by 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -209,26 +209,26 @@ Tables: pg_proc
 Functions: (none)
 ---
 SQL: explain (costs off) select proname from pg_proc where proname ilike 'ri%foo' order by 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_indexscan to false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_bitmapscan to true;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select proname from pg_proc where proname like E'RI\\_FKey%del' order by 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -239,8 +239,8 @@ Tables: pg_proc
 Functions: (none)
 ---
 SQL: explain (costs off) select proname from pg_proc where proname ilike '00%foo' order by 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -251,26 +251,26 @@ Tables: pg_proc
 Functions: (none)
 ---
 SQL: explain (costs off) select proname from pg_proc where proname ilike 'ri%foo' order by 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset enable_seqscan;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset enable_indexscan;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset enable_bitmapscan;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -293,8 +293,8 @@ Tables: btree_bpchar
 Functions: (none)
 ---
 SQL: explain (costs off) select * from btree_bpchar where f1 like 'foo';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -305,8 +305,8 @@ Tables: btree_bpchar
 Functions: (none)
 ---
 SQL: explain (costs off) select * from btree_bpchar where f1 like 'foo%';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -317,8 +317,8 @@ Tables: btree_bpchar
 Functions: (none)
 ---
 SQL: explain (costs off) select * from btree_bpchar where f1::bpchar like 'foo';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -329,8 +329,8 @@ Tables: btree_bpchar
 Functions: (none)
 ---
 SQL: explain (costs off) select * from btree_bpchar where f1::bpchar like 'foo%';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -372,8 +372,8 @@ BEGIN
     END LOOP;
 END$$;
 
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -445,7 +445,7 @@ Functions: (none)
 ---
 SQL: VACUUM delete_test_table;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

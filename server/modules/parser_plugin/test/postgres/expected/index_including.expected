@@ -227,8 +227,8 @@ Tables: tbl
 Functions: (none)
 ---
 SQL: explain (costs off) select * from tbl where (c1,c2,c3) < (2,5,1);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -239,14 +239,14 @@ Tables: tbl
 Functions: (none)
 ---
 SQL: SET enable_seqscan = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (costs off) select * from tbl where (c1,c2,c3) < (262,1,1) limit 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -263,8 +263,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: RESET enable_seqscan;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -587,8 +587,8 @@ Tables: pg_indexes
 Functions: (none)
 ---
 SQL: REINDEX INDEX tbl_c1_c2_c3_c4_key;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

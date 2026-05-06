@@ -1,6 +1,6 @@
 SQL: SET client_min_messages TO 'warning';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -65,8 +65,8 @@ Tables: pg_largeobject_metadata
 Functions: lo_unlink
 ---
 SQL: RESET client_min_messages;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -161,8 +161,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user8;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -173,8 +173,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user9;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -185,8 +185,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user8;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -209,8 +209,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -221,26 +221,26 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user8;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET ROLE pg_read_all_settings;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RESET ROLE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -341,8 +341,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -383,8 +383,8 @@ Tables: atest1
 Functions: (none)
 ---
 SQL: TRUNCATE atest1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -396,7 +396,7 @@ Functions: (none)
 ---
 SQL: LOCK atest1 IN ACCESS EXCLUSIVE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -467,8 +467,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -527,8 +527,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -557,20 +557,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET default_statistics_target = 10000;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: VACUUM ANALYZE atest12;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RESET default_statistics_target;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -605,26 +605,26 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM atest12v x, atest12v y WHERE x.a = y.b;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM atest12 x, atest12 y WHERE x.a = y.b and abs(y.a) <<< 5;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM atest12sbv x, atest12sbv y WHERE x.a = y.b;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -641,38 +641,38 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM atest12 WHERE a >>> 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM atest12v x, atest12v y WHERE x.a = y.b;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM atest12sbv x, atest12sbv y WHERE x.a = y.b;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM atest12v x, atest12v y WHERE x.a = y.b and abs(y.a) <<< 5;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM atest12sbv x, atest12sbv y WHERE x.a = y.b and abs(y.a) <<< 5;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -683,20 +683,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM atest12v x, atest12v y WHERE x.a = y.b;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM atest12 x, atest12 y WHERE x.a = y.b and abs(y.a) <<< 5;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -707,8 +707,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -725,8 +725,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -743,8 +743,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -755,8 +755,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -773,8 +773,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -821,8 +821,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user4;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -845,8 +845,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set constraint_exclusion = on;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -857,8 +857,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: reset constraint_exclusion;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -881,8 +881,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -899,8 +899,8 @@ Tables: atest2
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -935,8 +935,8 @@ Tables: atest5
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user4;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -947,8 +947,8 @@ Tables: atest5
 Functions: (none)
 ---
 SQL: COPY atest5 (one) TO stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -995,8 +995,8 @@ Tables: atest1 atest5
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1007,14 +1007,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user4;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1025,8 +1025,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user4;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1067,8 +1067,8 @@ Tables: atest5
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1079,8 +1079,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user4;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1091,8 +1091,8 @@ Tables: atest5
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1103,8 +1103,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user4;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1121,8 +1121,8 @@ Tables: atest5
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1139,8 +1139,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user4;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1151,14 +1151,14 @@ Tables: atest6
 Functions: (none)
 ---
 SQL: COPY atest6 TO stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1211,8 +1211,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_priv_user4;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1385,8 +1385,8 @@ Tables: (none)
 Functions: has_schema_privilege
 ---
 SQL: SET ROLE regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1553,8 +1553,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: RESET ROLE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1775,8 +1775,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION ROLE regress_schemauser1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1811,8 +1811,8 @@ Tables: pg_namespace pg_roles
 Functions: (none)
 ---
 SQL: set session role regress_schemauser_renamed;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1835,8 +1835,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set session role regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1859,8 +1859,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set session role regress_priv_user2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1871,8 +1871,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set session role regress_priv_user3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1883,8 +1883,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set session role regress_priv_user4;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1895,8 +1895,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set session role regress_priv_user2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1907,8 +1907,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set session role regress_priv_user3;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1919,8 +1919,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set session role regress_priv_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2141,8 +2141,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_locktable_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2154,7 +2154,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ROW EXCLUSIVE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2172,7 +2172,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ACCESS SHARE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2190,7 +2190,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ACCESS EXCLUSIVE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2213,8 +2213,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_locktable_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2226,7 +2226,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ROW EXCLUSIVE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2244,7 +2244,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ACCESS SHARE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2262,7 +2262,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ACCESS EXCLUSIVE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2285,8 +2285,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_locktable_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2298,7 +2298,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ROW EXCLUSIVE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2316,7 +2316,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ACCESS SHARE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2334,7 +2334,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ACCESS EXCLUSIVE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2357,8 +2357,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_locktable_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2370,7 +2370,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ROW EXCLUSIVE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2388,7 +2388,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ACCESS SHARE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2406,7 +2406,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ACCESS EXCLUSIVE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2429,8 +2429,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_locktable_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2442,7 +2442,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ROW EXCLUSIVE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2460,7 +2460,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ACCESS SHARE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2478,7 +2478,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE lock_table IN ACCESS EXCLUSIVE MODE;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2543,8 +2543,8 @@ Tables: (none)
 Functions: has_table_privilege
 ---
 SQL: SET ROLE regress_readallstats;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2561,8 +2561,8 @@ Tables: pg_shmem_allocations
 Functions: COUNT
 ---
 SQL: RESET ROLE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

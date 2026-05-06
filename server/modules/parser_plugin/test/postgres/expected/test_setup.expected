@@ -1,6 +1,6 @@
 SQL: SET synchronous_commit = on;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -24,7 +24,7 @@ Functions: (none)
 ---
 SQL: VACUUM CHAR_TBL;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -42,7 +42,7 @@ Functions: (none)
 ---
 SQL: VACUUM FLOAT8_TBL;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -60,7 +60,7 @@ Functions: (none)
 ---
 SQL: VACUUM INT2_TBL;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -78,7 +78,7 @@ Functions: (none)
 ---
 SQL: VACUUM INT4_TBL;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -96,7 +96,7 @@ Functions: (none)
 ---
 SQL: VACUUM INT8_TBL;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -126,7 +126,7 @@ Functions: (none)
 ---
 SQL: VACUUM TEXT_TBL;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -144,7 +144,7 @@ Functions: (none)
 ---
 SQL: VACUUM VARCHAR_TBL;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -162,7 +162,7 @@ Functions: (none)
 ---
 SQL: VACUUM ANALYZE onek;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -174,7 +174,7 @@ Functions: (none)
 ---
 SQL: VACUUM ANALYZE onek2;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -192,7 +192,7 @@ Functions: (none)
 ---
 SQL: VACUUM ANALYZE tenk1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -204,7 +204,7 @@ Functions: (none)
 ---
 SQL: VACUUM ANALYZE tenk2;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -222,7 +222,7 @@ Functions: (none)
 ---
 SQL: VACUUM ANALYZE person;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -240,7 +240,7 @@ Functions: (none)
 ---
 SQL: VACUUM ANALYZE emp;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -258,7 +258,7 @@ Functions: (none)
 ---
 SQL: VACUUM ANALYZE student;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -276,7 +276,7 @@ Functions: (none)
 ---
 SQL: VACUUM ANALYZE stud_emp;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -294,7 +294,7 @@ Functions: (none)
 ---
 SQL: VACUUM ANALYZE road;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -312,7 +312,7 @@ Functions: (none)
 ---
 SQL: VACUUM ANALYZE ihighway;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -330,7 +330,7 @@ Functions: (none)
 ---
 SQL: VACUUM ANALYZE shighway;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

@@ -12,13 +12,13 @@ Functions: (none)
 ---
 SQL: ANALYZE real_city;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SELECT * INTO TABLE ramp FROM ONLY road WHERE name ~ '.*Ramp';
-Operation: sql::OP_SELECT
-TypeMask: sql::TYPE_READ
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: road
 Functions: (none)
 ---
@@ -41,20 +41,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON VIEW noview IS 'no view';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON VIEW toyemp IS 'is a view';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON VIEW toyemp IS NULL;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -167,8 +167,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET search_path TO temp_view_test, public;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -347,8 +347,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET search_path TO testviewschm2, public;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1365,8 +1365,8 @@ Tables: (none)
 Functions: pg_get_viewdef
 ---
 SQL: explain (verbose, costs off) select * from tt14v;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1467,8 +1467,8 @@ Tables: (none)
 Functions: pg_get_viewdef
 ---
 SQL: explain (verbose, costs off) select * from tt14v;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1581,8 +1581,8 @@ Tables: (none)
 Functions: pg_get_viewdef
 ---
 SQL: explain (costs off) select * from tt18v;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1701,14 +1701,14 @@ Tables: (none)
 Functions: pg_get_viewdef
 ---
 SQL: explain (verbose, costs off) select * from tt24v;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (verbose, costs off) select (r).column2 from (select r from (values(1,2),(3,4)) r limit 1) ss;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1744,7 +1744,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT q;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1762,7 +1762,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO q;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

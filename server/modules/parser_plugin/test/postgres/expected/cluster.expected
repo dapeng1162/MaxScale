@@ -269,8 +269,8 @@ Tables: clstr_tst
 Functions: (none)
 ---
 SQL: CLUSTER clstr_tst_c ON clstr_tst;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -359,8 +359,8 @@ Tables: pg_index pg_class
 Functions: (none)
 ---
 SQL: CLUSTER pg_toast.pg_toast_826 USING pg_toast_826_index;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -443,20 +443,20 @@ Tables: clstr_3
 Functions: (none)
 ---
 SQL: CLUSTER clstr_2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CLUSTER clstr_1_pkey ON clstr_1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CLUSTER clstr_2 USING clstr_2_pkey;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -521,14 +521,14 @@ Tables: clstr_3
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_clstr_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CLUSTER;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -557,8 +557,8 @@ Tables: clstr_1
 Functions: (none)
 ---
 SQL: CLUSTER clstr_1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -647,8 +647,8 @@ Tables: clustertest
 Functions: (none)
 ---
 SQL: CLUSTER clustertest_pkey ON clustertest;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -683,8 +683,8 @@ Tables: clstr_temp
 Functions: (none)
 ---
 SQL: cluster clstr_temp using clstr_temp_pkey;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -701,8 +701,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -719,14 +719,14 @@ Tables: clustertest
 Functions: (none)
 ---
 SQL: CLUSTER clustertest USING clustertest_pkey;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CLUSTER clustertest;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -792,19 +792,19 @@ Functions: (none)
 ---
 SQL: CREATE TEMP TABLE old_cluster_info AS SELECT relname, level, relfilenode, relkind FROM pg_partition_tree('clstrpart'::regclass) AS tree JOIN pg_class c ON c.oid=tree.relid ;
 Operation: sql::OP_CREATE_TABLE
-TypeMask: sql::TYPE_WRITE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
 Tables: old_cluster_info pg_class
 Functions: (none)
 ---
 SQL: CLUSTER clstrpart USING clstrpart_idx;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CREATE TEMP TABLE new_cluster_info AS SELECT relname, level, relfilenode, relkind FROM pg_partition_tree('clstrpart'::regclass) AS tree JOIN pg_class c ON c.oid=tree.relid ;
 Operation: sql::OP_CREATE_TABLE
-TypeMask: sql::TYPE_WRITE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
 Tables: new_cluster_info pg_class
 Functions: (none)
 ---
@@ -815,8 +815,8 @@ Tables: old_cluster_info new_cluster_info
 Functions: (none)
 ---
 SQL: CLUSTER clstrpart;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -882,25 +882,25 @@ Functions: (none)
 ---
 SQL: CREATE TEMP TABLE ptnowner_oldnodes AS SELECT oid, relname, relfilenode FROM pg_partition_tree('ptnowner') AS tree JOIN pg_class AS c ON c.oid=tree.relid;
 Operation: sql::OP_CREATE_TABLE
-TypeMask: sql::TYPE_WRITE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
 Tables: ptnowner_oldnodes pg_class
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_ptnowner;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CLUSTER ptnowner USING ptnowner_i_idx;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -935,20 +935,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set enable_indexscan = off;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set maintenance_work_mem = '1MB';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: cluster clstr_4 using cluster_sort;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -959,14 +959,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: reset enable_indexscan;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset maintenance_work_mem;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1001,14 +1001,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL enable_seqscan = false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM clstr_expression WHERE upper(b) = 'PREFIX3';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1019,8 +1019,8 @@ Tables: clstr_expression
 Functions: upper
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM clstr_expression WHERE -a = -3 ORDER BY -a, b;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1037,8 +1037,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: CLUSTER clstr_expression USING clstr_expression_minus_a;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1055,14 +1055,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL enable_seqscan = false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM clstr_expression WHERE upper(b) = 'PREFIX3';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1073,8 +1073,8 @@ Tables: clstr_expression
 Functions: upper
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM clstr_expression WHERE -a = -3 ORDER BY -a, b;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1091,8 +1091,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: CLUSTER clstr_expression USING clstr_expression_upper_b;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1109,14 +1109,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL enable_seqscan = false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM clstr_expression WHERE upper(b) = 'PREFIX3';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1127,8 +1127,8 @@ Tables: clstr_expression
 Functions: upper
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM clstr_expression WHERE -a = -3 ORDER BY -a, b;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---

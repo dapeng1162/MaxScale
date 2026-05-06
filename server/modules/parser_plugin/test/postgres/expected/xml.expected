@@ -173,8 +173,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET xmlbinary TO base64;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -185,8 +185,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET xmlbinary TO hex;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -528,25 +528,25 @@ Functions: (none)
 ---
 SQL: PREPARE foo (xml) AS SELECT xmlconcat('<foo/>', $1);
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET XML OPTION DOCUMENT;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXECUTE foo ('<bar/>');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXECUTE
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXECUTE foo ('bad');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXECUTE
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
@@ -557,20 +557,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET XML OPTION CONTENT;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXECUTE foo ('<bar/>');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXECUTE
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXECUTE foo ('good');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXECUTE
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---

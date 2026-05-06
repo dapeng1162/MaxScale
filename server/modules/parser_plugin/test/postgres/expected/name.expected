@@ -140,8 +140,8 @@ BEGIN
 END;
 $$;
 
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

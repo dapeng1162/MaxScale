@@ -30,7 +30,7 @@ Functions: (none)
 ---
 SQL: PREPARE TRANSACTION 'foo1';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -48,7 +48,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK PREPARED 'foo1';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -84,7 +84,7 @@ Functions: (none)
 ---
 SQL: PREPARE TRANSACTION 'foo2';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -96,7 +96,7 @@ Functions: (none)
 ---
 SQL: COMMIT PREPARED 'foo2';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -126,7 +126,7 @@ Functions: (none)
 ---
 SQL: PREPARE TRANSACTION 'foo3';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -150,7 +150,7 @@ Functions: (none)
 ---
 SQL: PREPARE TRANSACTION 'foo3';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -162,7 +162,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK PREPARED 'foo3';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -192,7 +192,7 @@ Functions: (none)
 ---
 SQL: PREPARE TRANSACTION 'foo4';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -222,7 +222,7 @@ Functions: (none)
 ---
 SQL: PREPARE TRANSACTION 'foo5';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -234,7 +234,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK PREPARED 'foo4';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -288,7 +288,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT a;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -300,13 +300,13 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO a;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT b;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -318,7 +318,7 @@ Functions: (none)
 ---
 SQL: PREPARE TRANSACTION 'regress-one';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -359,26 +359,26 @@ Tables: pxtest4
 Functions: (none)
 ---
 SQL: DECLARE foo CURSOR FOR SELECT * FROM pxtest4;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH 1 FROM foo;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: PREPARE TRANSACTION 'regress-two';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH 1 FROM foo;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -402,7 +402,7 @@ Functions: (none)
 ---
 SQL: lock table pxtest3 in access share mode nowait;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -426,7 +426,7 @@ Functions: (none)
 ---
 SQL: lock table pxtest3 in access share mode nowait;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -438,7 +438,7 @@ Functions: (none)
 ---
 SQL: COMMIT PREPARED 'regress-one';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -456,7 +456,7 @@ Functions: (none)
 ---
 SQL: COMMIT PREPARED 'regress-two';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

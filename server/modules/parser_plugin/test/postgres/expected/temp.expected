@@ -180,7 +180,7 @@ Functions: (none)
 ---
 SQL: CREATE TEMP TABLE temptest(col) ON COMMIT DELETE ROWS AS SELECT 1;
 Operation: sql::OP_CREATE_TABLE
-TypeMask: sql::TYPE_WRITE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
 Tables: temptest
 Functions: (none)
 ---
@@ -258,7 +258,7 @@ Functions: (none)
 ---
 SQL: CREATE TEMP TABLE temptest(col) ON COMMIT DROP AS SELECT 1;
 Operation: sql::OP_CREATE_TABLE
-TypeMask: sql::TYPE_WRITE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
 Tables: temptest
 Functions: (none)
 ---
@@ -413,8 +413,8 @@ Tables: (none)
 Functions: whoami
 ---
 SQL: set search_path = pg_temp, public;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -431,8 +431,8 @@ Tables: (none)
 Functions: whoami
 ---
 SQL: set search_path = public, pg_temp;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -461,8 +461,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set search_path = pg_temp, public;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -491,8 +491,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: reset search_path;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -738,7 +738,7 @@ Functions: (none)
 ---
 SQL: prepare transaction 'twophase_func';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -762,7 +762,7 @@ Functions: (none)
 ---
 SQL: prepare transaction 'twophase_func';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -780,7 +780,7 @@ Functions: (none)
 ---
 SQL: prepare transaction 'twophase_operator';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -798,7 +798,7 @@ Functions: (none)
 ---
 SQL: prepare transaction 'twophase_type';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -816,7 +816,7 @@ Functions: (none)
 ---
 SQL: prepare transaction 'twophase_view';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -834,7 +834,7 @@ Functions: (none)
 ---
 SQL: prepare transaction 'twophase_sequence';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -858,7 +858,7 @@ Functions: (none)
 ---
 SQL: prepare transaction 'twophase_tab';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -876,7 +876,7 @@ Functions: (none)
 ---
 SQL: prepare transaction 'twophase_tab';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -888,13 +888,13 @@ Functions: (none)
 ---
 SQL: lock twophase_tab in access exclusive mode;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: prepare transaction 'twophase_tab';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -912,13 +912,13 @@ Functions: (none)
 ---
 SQL: prepare transaction 'twophase_tab';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET search_path TO 'pg_temp';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -936,7 +936,7 @@ Functions: current_schema
 ---
 SQL: PREPARE TRANSACTION 'twophase_search';
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

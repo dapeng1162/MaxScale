@@ -95,20 +95,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON TRIGGER check_fkeys2_pkey_bad ON fkeys2 IS 'wrong';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON TRIGGER check_fkeys2_pkey_exist ON fkeys2 IS 'right';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON TRIGGER check_fkeys2_pkey_exist ON fkeys2 IS NULL;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1189,8 +1189,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
@@ -3338,8 +3338,8 @@ Tables: parted
 Functions: (none)
 ---
 SQL: truncate table parted;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3386,8 +3386,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: truncate table parted;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3584,8 +3584,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set constraints parted_trig deferred;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -5248,19 +5248,19 @@ Functions: (none)
 ---
 SQL: merge into merge_target_table t using merge_source_table s on t.a = s.a when not matched then insert values (a, b);
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: merge into merge_target_table t using merge_source_table s on t.a = s.a when matched and s.a <= 2 then update set b = t.b || ' updated by merge' when matched and s.a > 2 then delete when not matched then insert values (a, b);
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: merge into merge_target_table t using merge_source_table s on t.a = s.a when matched and s.a <= 2 then update set b = t.b || ' updated again by merge' when matched and s.a > 2 then delete when not matched then insert values (a, b);
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -5742,13 +5742,13 @@ Functions: (none)
 ---
 SQL: savepoint svp;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: rollback to savepoint svp;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

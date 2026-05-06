@@ -185,8 +185,8 @@ Tables: guid1 guid2
 Functions: COUNT
 ---
 SQL: TRUNCATE guid1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

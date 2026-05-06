@@ -35,32 +35,32 @@ Tables: copydml_test
 Functions: (none)
 ---
 SQL: copy (insert into copydml_test (t) values ('f') returning id) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: copy (update copydml_test set t = 'g' where t = 'f' returning id) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: copy (delete from copydml_test where t = 'g' returning id) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: copy (update copydml_test set t = 'g') to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: copy (delete from copydml_test) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -71,8 +71,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: copy (insert into copydml_test default values) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -89,8 +89,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: copy (insert into copydml_test default values) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -107,8 +107,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: copy (insert into copydml_test default values) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -125,8 +125,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: copy (insert into copydml_test default values) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -143,8 +143,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: copy (update copydml_test set t = 'f') to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -161,8 +161,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: copy (update copydml_test set t = 'f') to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -179,8 +179,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: copy (update copydml_test set t = 'f') to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -197,8 +197,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: copy (update copydml_test set t = 'f') to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -215,8 +215,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: copy (delete from copydml_test) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -233,8 +233,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: copy (delete from copydml_test) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -251,8 +251,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: copy (delete from copydml_test) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -269,8 +269,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: copy (delete from copydml_test) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -310,20 +310,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: copy (insert into copydml_test (t) values ('f') returning id) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: copy (update copydml_test set t = 'g' where t = 'f' returning id) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: copy (delete from copydml_test where t = 'g' returning id) to stdout;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---

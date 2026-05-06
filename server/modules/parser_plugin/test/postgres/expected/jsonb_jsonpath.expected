@@ -1889,8 +1889,8 @@ Tables: (none)
 Functions: jsonb_path_query
 ---
 SQL: set time zone '+00';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1967,8 +1967,8 @@ Tables: (none)
 Functions: jsonb_path_query
 ---
 SQL: set time zone '+10';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2045,8 +2045,8 @@ Tables: (none)
 Functions: jsonb_path_query
 ---
 SQL: set time zone default;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2147,8 +2147,8 @@ Tables: (none)
 Functions: jsonb_path_query
 ---
 SQL: set time zone '+00';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2339,8 +2339,8 @@ Tables: (none)
 Functions: jsonb_path_query
 ---
 SQL: set time zone default;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

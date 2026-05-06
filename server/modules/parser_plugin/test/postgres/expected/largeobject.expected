@@ -1,6 +1,6 @@
 SQL: SET bytea_output TO escape;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -29,8 +29,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON LARGE OBJECT 42 IS 'the ultimate answer';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -371,8 +371,8 @@ Tables: lotest_stash_values
 Functions: lo_unlink
 ---
 SQL: TRUNCATE lotest_stash_values;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -473,8 +473,8 @@ Tables: lotest_stash_values
 Functions: lo_unlink
 ---
 SQL: TRUNCATE lotest_stash_values;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -539,8 +539,8 @@ Tables: (none)
 Functions: lo_from_bytea
 ---
 SQL: SET bytea_output TO hex;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -557,8 +557,8 @@ Tables: (none)
 Functions: lo_create
 ---
 SQL: COMMENT ON LARGE OBJECT 2121 IS 'testing comments';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

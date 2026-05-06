@@ -143,8 +143,8 @@ Tables: (none)
 Functions: query_to_xml_and_xmlschema
 ---
 SQL: DECLARE xc CURSOR WITH HOLD FOR SELECT * FROM testxmlschema.test1 ORDER BY 1, 2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -162,7 +162,7 @@ Functions: cursor_to_xmlschema
 ---
 SQL: MOVE BACKWARD ALL IN xc;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

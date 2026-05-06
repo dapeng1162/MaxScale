@@ -11,8 +11,8 @@ Tables: onek
 Functions: (none)
 ---
 SQL: SELECT two, stringu1, ten, string4 INTO TABLE tmp FROM onek;
-Operation: sql::OP_SELECT
-TypeMask: sql::TYPE_READ
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: onek
 Functions: (none)
 ---

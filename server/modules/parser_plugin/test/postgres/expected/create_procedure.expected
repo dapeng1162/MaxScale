@@ -26,20 +26,20 @@ Tables: (none)
 Functions: pg_get_functiondef
 ---
 SQL: CALL ptest1('a');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest1('xy' || 'zzy');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest1(substring(random()::numeric(20,15)::text, 1, 1));
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -56,8 +56,8 @@ Tables: (none)
 Functions: pg_get_functiondef
 ---
 SQL: CALL ptest1s('b');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -77,14 +77,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest2();
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE cp_test;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -99,8 +99,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest3('b');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -120,8 +120,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest4a(NULL, NULL);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -151,32 +151,32 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE cp_test;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest5(10, 'Hello', 20);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest5(10, 'Hello');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest5(10, b => 'Hello');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest5(b => 'Hello', a => 10);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -196,8 +196,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest6(1, 2);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -211,8 +211,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest7(least('a', 'b'), 'a');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -229,8 +229,8 @@ Tables: (none)
 Functions: pg_get_functiondef
 ---
 SQL: CALL ptest8('');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -245,14 +245,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest9(NULL);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest9(1/0);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -263,32 +263,32 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest10(null, 7, 4);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest10(a => null, b => 8, c => 2);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest10(null, 7, c => 2);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest10(null, c => 4, b => 11);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest10(b => 8, c => 2, a => 0);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -299,8 +299,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest11(null, 11, 12, 13);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -419,14 +419,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET ROLE regress_cp_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RESET ROLE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -437,20 +437,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET ROLE regress_cp_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CALL ptest1('a');
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RESET ROLE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

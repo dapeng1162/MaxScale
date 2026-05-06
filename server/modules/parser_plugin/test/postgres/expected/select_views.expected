@@ -137,8 +137,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_alice;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -149,8 +149,8 @@ Tables: my_property_normal
 Functions: f_leak
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_property_normal WHERE f_leak(passwd);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -161,8 +161,8 @@ Tables: my_property_secure
 Functions: f_leak
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_property_secure WHERE f_leak(passwd);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -173,8 +173,8 @@ Tables: my_property_normal
 Functions: f_leak
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_property_normal v WHERE f_leak('passwd') AND f_leak(passwd);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -185,8 +185,8 @@ Tables: my_property_secure
 Functions: f_leak
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_property_secure v WHERE f_leak('passwd') AND f_leak(passwd);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -197,8 +197,8 @@ Tables: my_credit_card_normal
 Functions: f_leak
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_credit_card_normal WHERE f_leak(cnum);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -209,8 +209,8 @@ Tables: my_credit_card_secure
 Functions: f_leak
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_credit_card_secure WHERE f_leak(cnum);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -221,8 +221,8 @@ Tables: my_credit_card_usage_normal
 Functions: f_leak
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_credit_card_usage_normal WHERE f_leak(cnum) AND ymd >= '2011-10-01' AND ymd < '2011-11-01';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -233,38 +233,38 @@ Tables: my_credit_card_usage_secure
 Functions: f_leak
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_credit_card_usage_secure WHERE f_leak(cnum) AND ymd >= '2011-10-01' AND ymd < '2011-11-01';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: PREPARE p1 AS SELECT * FROM my_property_normal WHERE f_leak(passwd);
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: PREPARE p2 AS SELECT * FROM my_property_secure WHERE f_leak(passwd);
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXECUTE p1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXECUTE
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXECUTE p2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXECUTE
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -281,26 +281,26 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_alice;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXECUTE p1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXECUTE
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXECUTE p2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXECUTE
+TypeMask: sql::TYPE_EXEC_STMT
 Tables: (none)
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

@@ -1,6 +1,6 @@
 SQL: SET allow_in_place_tablespaces = true;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -47,62 +47,62 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE regress_tblspace) TABLE pg_am;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE regress_tblspace) TABLE CONCURRENTLY pg_am;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE regress_tblspace) TABLE pg_authid;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE regress_tblspace) TABLE CONCURRENTLY pg_authid;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE regress_tblspace) INDEX pg_toast.pg_toast_1260_index;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE regress_tblspace) INDEX CONCURRENTLY pg_toast.pg_toast_1260_index;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE regress_tblspace) TABLE pg_toast.pg_toast_1260;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE regress_tblspace) TABLE CONCURRENTLY pg_toast.pg_toast_1260;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE pg_global) TABLE pg_authid;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE pg_global) TABLE CONCURRENTLY pg_authid;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -125,14 +125,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE pg_global) INDEX regress_tblspace_test_tbl_idx;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE pg_global) INDEX CONCURRENTLY regress_tblspace_test_tbl_idx;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -143,14 +143,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE regress_tblspace) INDEX regress_tblspace_test_tbl_idx;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE regress_tblspace) TABLE regress_tblspace_test_tbl;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -209,8 +209,8 @@ Tables: pg_class pg_tablespace
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE regress_tblspace, CONCURRENTLY) TABLE regress_tblspace_test_tbl;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -330,13 +330,13 @@ Functions: (none)
 ---
 SQL: CREATE TEMP TABLE reindex_temp_before AS SELECT oid, relname, relfilenode, reltablespace FROM pg_class WHERE relname ~ 'tbspace_reindex_part_index';
 Operation: sql::OP_CREATE_TABLE
-TypeMask: sql::TYPE_WRITE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
 Tables: reindex_temp_before pg_class
 Functions: (none)
 ---
 SQL: REINDEX (TABLESPACE regress_tblspace, CONCURRENTLY) TABLE tbspace_reindex_part;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -396,7 +396,7 @@ Functions: (none)
 ---
 SQL: PREPARE selectsource(int) AS SELECT $1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
@@ -431,8 +431,8 @@ Tables: testschema.part
 Functions: (none)
 ---
 SQL: SET default_tablespace TO pg_global;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -443,8 +443,8 @@ Tables: testschema.part_1
 Functions: (none)
 ---
 SQL: RESET default_tablespace;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -455,8 +455,8 @@ Tables: testschema.part_1
 Functions: (none)
 ---
 SQL: SET default_tablespace TO regress_tblspace;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -467,8 +467,8 @@ Tables: testschema.part_2
 Functions: (none)
 ---
 SQL: SET default_tablespace TO pg_global;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -521,8 +521,8 @@ Tables: testschema.part_910
 Functions: (none)
 ---
 SQL: RESET default_tablespace;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -539,8 +539,8 @@ Tables: pg_catalog.pg_class pg_catalog.pg_namespace pg_catalog.pg_tablespace
 Functions: (none)
 ---
 SQL: RESET default_tablespace;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -593,8 +593,8 @@ Tables: testschema.dflt
 Functions: (none)
 ---
 SQL: SET default_tablespace TO 'pg_default';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -617,8 +617,8 @@ Tables: testschema.dflt
 Functions: (none)
 ---
 SQL: SET default_tablespace TO '';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -671,8 +671,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET default_tablespace TO regress_tblspace;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -701,8 +701,8 @@ Tables: testschema.test_default_tab
 Functions: (none)
 ---
 SQL: SET default_tablespace TO '';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -767,8 +767,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET default_tablespace TO regress_tblspace;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -797,8 +797,8 @@ Tables: testschema.test_default_tab_p
 Functions: (none)
 ---
 SQL: SET default_tablespace TO '';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -833,8 +833,8 @@ Tables: testschema.test_tab
 Functions: (none)
 ---
 SQL: SET default_tablespace TO regress_tblspace;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -845,8 +845,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET default_tablespace TO '';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -875,8 +875,8 @@ Tables: testschema.test_tab
 Functions: (none)
 ---
 SQL: SET default_tablespace TO regress_tblspace;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -893,8 +893,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET default_tablespace TO '';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -983,8 +983,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: REFRESH MATERIALIZED VIEW testschema.amv;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

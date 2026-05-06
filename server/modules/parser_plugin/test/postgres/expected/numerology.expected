@@ -54,7 +54,7 @@ Functions: (none)
 ---
 SQL: PREPARE p1 AS SELECT $1a;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---

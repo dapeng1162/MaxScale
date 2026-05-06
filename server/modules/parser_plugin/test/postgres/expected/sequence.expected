@@ -431,8 +431,8 @@ Tables: (none)
 Functions: nextval
 ---
 SQL: DISCARD SEQUENCES;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -755,20 +755,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON SEQUENCE asdf IS 'won''t work';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON SEQUENCE sequence_test2 IS 'will work';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON SEQUENCE sequence_test2 IS NULL;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -803,8 +803,8 @@ Tables: (none)
 Functions: lastval
 ---
 SQL: DISCARD SEQUENCES;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -923,8 +923,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -965,8 +965,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1007,8 +1007,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1049,8 +1049,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1097,8 +1097,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1145,8 +1145,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1193,8 +1193,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1241,8 +1241,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1289,8 +1289,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1337,8 +1337,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1356,7 +1356,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT save;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1368,7 +1368,7 @@ Functions: setval
 ---
 SQL: ROLLBACK TO save;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1403,8 +1403,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

@@ -90,7 +90,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT s1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -108,7 +108,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO s1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -143,8 +143,8 @@ Tables: combocidtest
 Functions: (none)
 ---
 SQL: DECLARE c CURSOR FOR SELECT ctid,cmin,* FROM combocidtest;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -155,8 +155,8 @@ Tables: combocidtest
 Functions: (none)
 ---
 SQL: FETCH ALL FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -252,7 +252,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT s1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -282,7 +282,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO s1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -336,7 +336,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT subxact;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -348,7 +348,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT subxact;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

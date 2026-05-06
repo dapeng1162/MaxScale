@@ -143,8 +143,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE TIMESTAMPTZ_TBL;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -329,8 +329,8 @@ Tables: TIMESTAMPTZ_TBL
 Functions: (none)
 ---
 SQL: set datestyle to ymd;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -347,8 +347,8 @@ Tables: TIMESTAMPTZ_TBL
 Functions: (none)
 ---
 SQL: reset datestyle;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -947,8 +947,8 @@ Tables: (none)
 Functions: to_char
 ---
 SQL: SET timezone = '00:00';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -959,8 +959,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '+02:00';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -971,8 +971,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '-13:00';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -983,8 +983,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '-00:30';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -995,8 +995,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '00:30';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1007,8 +1007,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '-04:30';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1019,8 +1019,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '04:30';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1031,8 +1031,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '-04:15';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1043,8 +1043,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '04:15';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1055,14 +1055,14 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: RESET timezone;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET timezone = '00:00';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1073,8 +1073,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '+02:00';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1085,8 +1085,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '-13:00';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1097,8 +1097,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '-00:30';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1109,8 +1109,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '00:30';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1121,8 +1121,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '-04:30';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1133,8 +1133,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '04:30';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1145,8 +1145,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '-04:15';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1157,8 +1157,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: SET timezone = '04:15';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1169,8 +1169,8 @@ Tables: (none)
 Functions: to_char now
 ---
 SQL: RESET timezone;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1229,8 +1229,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set TimeZone to 'America/New_York';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1331,8 +1331,8 @@ Tables: (none)
 Functions: make_timestamptz
 ---
 SQL: RESET TimeZone;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1349,8 +1349,8 @@ Tables: (none)
 Functions: generate_series
 ---
 SQL: SET TimeZone to 'UTC';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1745,8 +1745,8 @@ Tables: (none)
 Functions: to_timestamp
 ---
 SQL: SET TimeZone to 'Europe/Moscow';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1823,8 +1823,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: RESET TimeZone;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1985,8 +1985,8 @@ Tables: tmptz
 Functions: (none)
 ---
 SQL: explain (costs off) select * from tmptz where f1 at time zone 'utc' = '2017-01-18 00:00';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---

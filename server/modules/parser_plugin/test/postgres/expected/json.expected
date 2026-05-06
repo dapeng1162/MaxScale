@@ -89,8 +89,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET max_stack_depth = '100kB';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -107,8 +107,8 @@ Tables: (none)
 Functions: repeat
 ---
 SQL: RESET max_stack_depth;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -198,7 +198,7 @@ Functions: row_to_json
 ---
 SQL: CREATE TEMP TABLE rows AS SELECT x, 'txt' || x as y FROM generate_series(1,3) AS x;
 Operation: sql::OP_CREATE_TABLE
-TypeMask: sql::TYPE_WRITE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
 Tables: rows
 Functions: (none)
 ---
@@ -216,7 +216,7 @@ Functions: row_to_json
 ---
 SQL: analyze rows;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -239,8 +239,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL TIME ZONE 10.5;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -251,8 +251,8 @@ Tables: (none)
 Functions: to_json
 ---
 SQL: SET LOCAL TIME ZONE -8;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

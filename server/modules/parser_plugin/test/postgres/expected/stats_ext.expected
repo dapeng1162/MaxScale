@@ -40,8 +40,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON STATISTICS ab1_a_b_stats IS 'new comment';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -52,14 +52,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_stats_ext;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON STATISTICS ab1_a_b_stats IS 'changed comment';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -76,8 +76,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -191,7 +191,7 @@ Functions: (none)
 ---
 SQL: ANALYZE ab1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -209,7 +209,7 @@ Functions: (none)
 ---
 SQL: ANALYZE ab1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -227,13 +227,13 @@ Functions: (none)
 ---
 SQL: ANALYZE ab1 (a);
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ANALYZE ab1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -281,7 +281,7 @@ Functions: (none)
 ---
 SQL: ANALYZE ab1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -329,7 +329,7 @@ Functions: mod
 ---
 SQL: VACUUM ANALYZE stxdinh, stxdinh1, stxdinh2;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -353,7 +353,7 @@ Functions: (none)
 ---
 SQL: VACUUM ANALYZE stxdinh, stxdinh1, stxdinh2;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -413,7 +413,7 @@ Functions: (none)
 ---
 SQL: VACUUM ANALYZE stxdinp;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -503,7 +503,7 @@ Functions: (none)
 ---
 SQL: ANALYZE ab1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -655,8 +655,8 @@ EXCEPTION WHEN wrong_object_type THEN
 END;
 $$;
 
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -686,7 +686,7 @@ Functions: cash_words
 ---
 SQL: ANALYZE ndistinct;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -752,7 +752,7 @@ Functions: (none)
 ---
 SQL: ANALYZE ndistinct;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -823,8 +823,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE TABLE ndistinct;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -836,7 +836,7 @@ Functions: mod cash_words
 ---
 SQL: ANALYZE ndistinct;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -992,7 +992,7 @@ Functions: (none)
 ---
 SQL: ANALYZE ndistinct;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1052,7 +1052,7 @@ Functions: (none)
 ---
 SQL: ANALYZE ndistinct;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1087,8 +1087,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE ndistinct;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1100,7 +1100,7 @@ Functions: mod
 ---
 SQL: ANALYZE ndistinct;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1160,7 +1160,7 @@ Functions: (none)
 ---
 SQL: ANALYZE ndistinct;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1220,7 +1220,7 @@ Functions: (none)
 ---
 SQL: ANALYZE ndistinct;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1280,7 +1280,7 @@ Functions: (none)
 ---
 SQL: ANALYZE ndistinct;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1340,7 +1340,7 @@ Functions: (none)
 ---
 SQL: ANALYZE ndistinct;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1412,7 +1412,7 @@ Functions: (none)
 ---
 SQL: ANALYZE ndistinct;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1496,7 +1496,7 @@ Functions: mod
 ---
 SQL: ANALYZE functional_dependencies;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1520,7 +1520,7 @@ Functions: (none)
 ---
 SQL: ANALYZE functional_dependencies;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1537,8 +1537,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE functional_dependencies;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1556,7 +1556,7 @@ Functions: (none)
 ---
 SQL: ANALYZE functional_dependencies;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1580,7 +1580,7 @@ Functions: (none)
 ---
 SQL: ANALYZE functional_dependencies;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1597,8 +1597,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE functional_dependencies;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1616,7 +1616,7 @@ Functions: mod
 ---
 SQL: ANALYZE functional_dependencies;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1778,7 +1778,7 @@ Functions: (none)
 ---
 SQL: ANALYZE functional_dependencies;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1952,7 +1952,7 @@ Functions: (none)
 ---
 SQL: ANALYZE functional_dependencies;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2126,7 +2126,7 @@ Functions: (none)
 ---
 SQL: ANALYZE functional_dependencies;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2300,7 +2300,7 @@ Functions: mod
 ---
 SQL: ANALYZE functional_dependencies_multi;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2348,7 +2348,7 @@ Functions: (none)
 ---
 SQL: ANALYZE functional_dependencies_multi;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2402,7 +2402,7 @@ Functions: mod
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2426,7 +2426,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2443,8 +2443,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE mcv_lists;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2462,7 +2462,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2486,7 +2486,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2503,8 +2503,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE mcv_lists;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2522,7 +2522,7 @@ Functions: mod
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2678,7 +2678,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2858,7 +2858,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2869,8 +2869,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE mcv_lists;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2888,7 +2888,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2972,7 +2972,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3062,7 +3062,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3133,8 +3133,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE mcv_lists;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3152,7 +3152,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3194,7 +3194,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3229,8 +3229,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: TRUNCATE mcv_lists;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3242,7 +3242,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3253,8 +3253,8 @@ Tables: pg_statistic_ext pg_statistic_ext_data
 Functions: (none)
 ---
 SQL: TRUNCATE mcv_lists;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3272,7 +3272,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3302,7 +3302,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3344,7 +3344,7 @@ Functions: md5 mod
 ---
 SQL: ANALYZE mcv_lists_uuid;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3368,7 +3368,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists_uuid;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3410,7 +3410,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists_arrays;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3428,7 +3428,7 @@ Functions: mod
 ---
 SQL: ANALYZE mcv_lists_bool;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3464,7 +3464,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists_bool;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3518,7 +3518,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists_partial;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3578,7 +3578,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists_partial;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3650,7 +3650,7 @@ Functions: mod
 ---
 SQL: ANALYZE mcv_lists_multi;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3710,7 +3710,7 @@ Functions: (none)
 ---
 SQL: ANALYZE mcv_lists_multi;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3776,7 +3776,7 @@ Functions: mod
 ---
 SQL: ANALYZE expr_stats;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3800,7 +3800,7 @@ Functions: (none)
 ---
 SQL: ANALYZE expr_stats;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3842,7 +3842,7 @@ Functions: mod
 ---
 SQL: ANALYZE expr_stats;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3872,7 +3872,7 @@ Functions: (none)
 ---
 SQL: ANALYZE expr_stats;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3914,7 +3914,7 @@ Functions: mod md5
 ---
 SQL: ANALYZE expr_stats;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3932,7 +3932,7 @@ Functions: (none)
 ---
 SQL: ANALYZE expr_stats;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -3968,7 +3968,7 @@ Functions: (none)
 ---
 SQL: ANALYZE expr_stats_incompatible_test;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4010,7 +4010,7 @@ Functions: (none)
 ---
 SQL: ANALYZE tststats.priv_test_tbl;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4094,19 +4094,19 @@ Functions: (none)
 ---
 SQL: analyze stts_t1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set search_path to public, stts_s1, stts_s2, tststats;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: set search_path to public, stts_s1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4117,14 +4117,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: set role regress_stats_ext;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: reset role;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4147,8 +4147,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: reset search_path;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4165,8 +4165,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_stats_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4207,8 +4207,8 @@ Tables: tststats.priv_test_tbl
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4225,8 +4225,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_stats_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4243,8 +4243,8 @@ Tables: tststats.priv_test_view
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4261,8 +4261,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION AUTHORIZATION regress_stats_user1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -4291,8 +4291,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: RESET SESSION AUTHORIZATION;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

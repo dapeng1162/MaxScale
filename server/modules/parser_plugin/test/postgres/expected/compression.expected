@@ -1,6 +1,6 @@
 SQL: SET default_toast_compression = 'pglz';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -59,8 +59,8 @@ Tables: cmdata1
 Functions: SUBSTR
 ---
 SQL: SELECT * INTO cmmove1 FROM cmdata;
-Operation: sql::OP_SELECT
-TypeMask: sql::TYPE_READ
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: cmdata
 Functions: (none)
 ---
@@ -323,26 +323,26 @@ Tables: cminh
 Functions: (none)
 ---
 SQL: SET default_toast_compression = '';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET default_toast_compression = 'I do not exist compression';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET default_toast_compression = 'lz4';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET default_toast_compression = 'pglz';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -420,7 +420,7 @@ Functions: pg_column_compression
 ---
 SQL: VACUUM FULL cmdata;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

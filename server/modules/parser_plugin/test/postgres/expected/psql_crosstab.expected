@@ -6,7 +6,7 @@ Functions: (none)
 ---
 SQL: ANALYZE ctv_data;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

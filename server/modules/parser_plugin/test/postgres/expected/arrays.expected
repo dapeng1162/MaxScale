@@ -18,7 +18,7 @@ Functions: (none)
 ---
 SQL: ANALYZE array_op_test;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -330,7 +330,7 @@ Functions: (none)
 ---
 SQL: CREATE TEMP TABLE point_tbl AS SELECT * FROM public.point_tbl;
 Operation: sql::OP_CREATE_TABLE
-TypeMask: sql::TYPE_WRITE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
 Tables: point_tbl public.point_tbl
 Functions: (none)
 ---
@@ -888,8 +888,8 @@ BEGIN
 END
 $$ LANGUAGE plpgsql;
 
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2227,8 +2227,8 @@ Tables: dest
 Functions: length md5
 ---
 SQL: truncate table src;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---

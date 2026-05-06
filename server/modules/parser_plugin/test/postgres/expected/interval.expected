@@ -1,12 +1,12 @@
 SQL: SET DATESTYLE = 'ISO';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET IntervalStyle to postgres;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -239,14 +239,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET enable_seqscan TO false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT f1 FROM INTERVAL_TBL_OF r1 ORDER BY f1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -257,8 +257,8 @@ Tables: INTERVAL_TBL_OF
 Functions: (none)
 ---
 SQL: RESET enable_seqscan;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -305,14 +305,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET DATESTYLE = 'postgres';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET IntervalStyle to postgres_verbose;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -419,14 +419,14 @@ Tables: (none)
 Functions: justify_interval
 ---
 SQL: SET DATESTYLE = 'ISO';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET IntervalStyle TO postgres;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -779,8 +779,8 @@ Tables: interval_tbl
 Functions: (none)
 ---
 SQL: SET IntervalStyle TO sql_standard;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -791,8 +791,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET IntervalStyle TO postgres;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -809,8 +809,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET IntervalStyle TO sql_standard;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -827,8 +827,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET IntervalStyle to iso_8601;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -839,8 +839,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET IntervalStyle to sql_standard;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -851,8 +851,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET IntervalStyle to postgres;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -899,8 +899,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET IntervalStyle to postgres_verbose;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1739,8 +1739,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET IntervalStyle to postgres;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1751,8 +1751,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET IntervalStyle to sql_standard;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1763,8 +1763,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET IntervalStyle to iso_8601;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1775,8 +1775,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET IntervalStyle to postgres_verbose;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

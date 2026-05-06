@@ -53,8 +53,8 @@ Tables: copytest copytest2
 Functions: (none)
 ---
 SQL: truncate copytest2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -83,8 +83,8 @@ Tables: copytest3
 Functions: (none)
 ---
 SQL: copy copytest3 to stdout csv header;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -95,8 +95,8 @@ Tables: copytest4
 Functions: (none)
 ---
 SQL: copy copytest4 to stdout (header);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -155,8 +155,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: truncate parted_copytest;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -173,8 +173,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: truncate parted_copytest;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -197,8 +197,8 @@ Tables: parted_copytest
 Functions: count sum
 ---
 SQL: truncate parted_copytest;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -232,8 +232,8 @@ Tables: parted_copytest
 Functions: count sum
 ---
 SQL: truncate table parted_copytest;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -310,8 +310,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: truncate tab_progress_reporting;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_TRUNCATE
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -358,8 +358,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: copy header_copytest to stdout with (header match);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---

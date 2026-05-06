@@ -35,8 +35,8 @@ Tables: (none)
 Functions: generate_series
 ---
 SQL: explain (verbose, costs off) SELECT generate_series(1, generate_series(1, 3)), generate_series(2, 4);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -59,8 +59,8 @@ Tables: few
 Functions: (none)
 ---
 SQL: explain (verbose, costs off) SELECT unnest(ARRAY[1, 2]) FROM few WHERE false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -71,8 +71,8 @@ Tables: few
 Functions: unnest
 ---
 SQL: explain (verbose, costs off) SELECT * FROM few f1, (SELECT unnest(ARRAY[1,2]) FROM few f2 WHERE false OFFSET 0) ss;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -107,8 +107,8 @@ Tables: few
 Functions: generate_series
 ---
 SQL: SET enable_hashagg TO 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -131,8 +131,8 @@ Tables: few
 Functions: count min max unnest
 ---
 SQL: RESET enable_hashagg;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -215,8 +215,8 @@ Tables: few
 Functions: count min max generate_series
 ---
 SQL: set enable_hashagg = false;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -257,14 +257,14 @@ Tables: few
 Functions: generate_series count
 ---
 SQL: reset enable_hashagg;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: explain (verbose, costs off) select 'foo' as f, generate_series(1,2) as g from few order by 1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -395,8 +395,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: explain (verbose, costs off) select generate_series(1,3) as x, generate_series(1,3) + 1 as xp1;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -407,8 +407,8 @@ Tables: (none)
 Functions: generate_series
 ---
 SQL: explain (verbose, costs off) select generate_series(1,3)+1 order by generate_series(1,3);
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -419,8 +419,8 @@ Tables: (none)
 Functions: generate_series
 ---
 SQL: explain (verbose, costs off) select generate_series(1,3) as x, generate_series(3,6) + 1 as y;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---

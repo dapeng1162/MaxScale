@@ -95,8 +95,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY, DEFERRABLE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_READ|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
@@ -107,8 +107,8 @@ Tables: writetest
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ WRITE; --fail COMMIT;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_WRITE|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
@@ -119,20 +119,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ ONLY;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_READ|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ WRITE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_WRITE|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ ONLY;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_READ|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
@@ -144,13 +144,13 @@ Functions: (none)
 ---
 SQL: SAVEPOINT x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ ONLY;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_READ|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
@@ -161,14 +161,14 @@ Tables: writetest
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ ONLY;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_READ|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ WRITE; --fail COMMIT;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_WRITE|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
@@ -179,26 +179,26 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ WRITE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_WRITE|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ WRITE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_WRITE|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ ONLY;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_READ|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
@@ -209,14 +209,14 @@ Tables: writetest
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ ONLY;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_READ|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ WRITE; --fail COMMIT;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_WRITE|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
@@ -227,20 +227,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ WRITE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_WRITE|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ ONLY;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_READ|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
@@ -252,25 +252,25 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT y;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET TRANSACTION READ ONLY;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_READ|sql::TYPE_NEXT_TRX
 Tables: (none)
 Functions: (none)
 ---
@@ -282,13 +282,13 @@ Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT y;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -299,8 +299,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -324,7 +324,7 @@ Functions: (none)
 ---
 SQL: PREPARE test AS UPDATE writetest SET a = 0;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
@@ -353,8 +353,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET SESSION CHARACTERISTICS AS TRANSACTION READ WRITE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET_TRANSACTION
+TypeMask: sql::TYPE_WRITE|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -378,7 +378,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -396,19 +396,19 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT two;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -420,7 +420,7 @@ Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT two;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -480,7 +480,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -492,19 +492,19 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT two;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -516,19 +516,19 @@ Functions: (none)
 ---
 SQL: RELEASE two;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT three;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT four;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -540,19 +540,19 @@ Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT four;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT three;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT three;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -588,7 +588,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -600,19 +600,19 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT two;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -624,7 +624,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT three;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -636,7 +636,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT four;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -648,7 +648,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT five;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -660,7 +660,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT five;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -690,7 +690,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -702,13 +702,13 @@ Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT two;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -720,7 +720,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT three;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -762,7 +762,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -804,7 +804,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -816,7 +816,7 @@ Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -858,7 +858,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -870,7 +870,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -912,7 +912,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -924,7 +924,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT two;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -936,7 +936,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -948,7 +948,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT two;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -960,7 +960,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT three;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -996,7 +996,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1008,7 +1008,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT two;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1020,7 +1020,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1032,7 +1032,7 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1062,19 +1062,19 @@ Functions: (none)
 ---
 SQL: SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1086,7 +1086,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1098,19 +1098,19 @@ Functions: (none)
 ---
 SQL: SAVEPOINT two;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1139,98 +1139,98 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: DECLARE c CURSOR FOR SELECT unique2 FROM tenk1 ORDER BY unique2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH 10 FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH 10 FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT one;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH 10 FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: CLOSE c;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: DECLARE c CURSOR FOR SELECT unique2/0 FROM tenk1 ORDER BY unique2;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT two;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH 10 FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT two;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH 10 FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ROLLBACK TO SAVEPOINT two;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: RELEASE SAVEPOINT two;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH 10 FROM c;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1374,7 +1374,7 @@ Functions: (none)
 ---
 SQL: savepoint x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1398,7 +1398,7 @@ Functions: (none)
 ---
 SQL: rollback to x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1495,7 +1495,7 @@ Functions: (none)
 ---
 SQL: savepoint x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1518,26 +1518,26 @@ Tables: abc
 Functions: (none)
 ---
 SQL: declare foo cursor for select * from abc;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: fetch from foo;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: rollback to x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: fetch from foo;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1578,38 +1578,38 @@ Tables: abc
 Functions: (none)
 ---
 SQL: declare foo cursor for select * from abc;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: fetch from foo;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: savepoint x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: fetch from foo;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: rollback to x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: fetch from foo;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1646,50 +1646,50 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: DECLARE ok CURSOR FOR SELECT * FROM int8_tbl;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: DECLARE ctt CURSOR FOR SELECT create_temp_tab();
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH ok;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT s1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH ok;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: ROLLBACK TO s1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH ok;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: FETCH ctt;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1718,8 +1718,8 @@ Tables: abc
 Functions: (none)
 ---
 SQL: SET default_transaction_read_only = on;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1730,20 +1730,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_deferrable;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1761,25 +1761,25 @@ Functions: (none)
 ---
 SQL: COMMIT AND CHAIN;
 Operation: sql::OP_UNDEFINED
-TypeMask: sql::TYPE_COMMIT
+TypeMask: sql::TYPE_BEGIN_TRX|sql::TYPE_COMMIT
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_deferrable;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1797,25 +1797,25 @@ Functions: (none)
 ---
 SQL: COMMIT AND CHAIN;
 Operation: sql::OP_UNDEFINED
-TypeMask: sql::TYPE_COMMIT
+TypeMask: sql::TYPE_BEGIN_TRX|sql::TYPE_COMMIT
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_deferrable;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1838,26 +1838,26 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_deferrable;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1869,25 +1869,25 @@ Functions: (none)
 ---
 SQL: COMMIT AND CHAIN;
 Operation: sql::OP_UNDEFINED
-TypeMask: sql::TYPE_COMMIT
+TypeMask: sql::TYPE_BEGIN_TRX|sql::TYPE_COMMIT
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_deferrable;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1910,50 +1910,50 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_deferrable;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SAVEPOINT x;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: COMMIT AND CHAIN;
 Operation: sql::OP_UNDEFINED
-TypeMask: sql::TYPE_COMMIT
+TypeMask: sql::TYPE_BEGIN_TRX|sql::TYPE_COMMIT
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_deferrable;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1970,20 +1970,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_deferrable;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -1995,25 +1995,25 @@ Functions: (none)
 ---
 SQL: ROLLBACK AND CHAIN;
 Operation: sql::OP_UNDEFINED
-TypeMask: sql::TYPE_ROLLBACK
+TypeMask: sql::TYPE_BEGIN_TRX|sql::TYPE_ROLLBACK
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_deferrable;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2025,25 +2025,25 @@ Functions: (none)
 ---
 SQL: ROLLBACK AND CHAIN;
 Operation: sql::OP_UNDEFINED
-TypeMask: sql::TYPE_ROLLBACK
+TypeMask: sql::TYPE_BEGIN_TRX|sql::TYPE_ROLLBACK
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_deferrable;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2060,8 +2060,8 @@ Tables: abc
 Functions: (none)
 ---
 SQL: RESET default_transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2222,14 +2222,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_read_only;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2270,8 +2270,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2288,8 +2288,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2300,8 +2300,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET default_transaction_isolation = 'read committed';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2312,8 +2312,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -2324,14 +2324,14 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SHOW transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SHOW
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
 SQL: RESET default_transaction_isolation;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -2361,7 +2361,7 @@ Functions: (none)
 ---
 SQL: rollback to X;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

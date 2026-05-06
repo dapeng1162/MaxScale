@@ -989,8 +989,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET CONSTRAINTS unique_tbl_i_key DEFERRED;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1109,8 +1109,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET CONSTRAINTS ALL IMMEDIATE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1133,8 +1133,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET CONSTRAINTS ALL DEFERRED;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1145,8 +1145,8 @@ Tables: unique_tbl
 Functions: (none)
 ---
 SQL: SET CONSTRAINTS ALL IMMEDIATE;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1194,7 +1194,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT f;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1206,13 +1206,13 @@ Functions: (none)
 ---
 SQL: ROLLBACK TO f;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET CONSTRAINTS parted_uniq_tbl_i_key DEFERRED;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

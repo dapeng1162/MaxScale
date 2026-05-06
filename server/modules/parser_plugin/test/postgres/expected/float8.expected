@@ -311,8 +311,8 @@ Tables: float8_tbl
 Functions: sign
 ---
 SQL: SET extra_float_digits = 0;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -761,8 +761,8 @@ Tables: (none)
 Functions: atanh
 ---
 SQL: RESET extra_float_digits;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

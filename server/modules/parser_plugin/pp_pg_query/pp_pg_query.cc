@@ -305,6 +305,140 @@ public:
             analyze(pgu::cast<const TransactionStmt&>(x));
             break;
 
+        case T_MergeStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_UNDEFINED;
+            break;
+
+        case T_TruncateStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_TRUNCATE;
+            break;
+
+        case T_CallStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_CALL;
+            break;
+
+        case T_DoStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_CALL;
+            break;
+
+        case T_NotifyStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_UNDEFINED;
+            break;
+
+        case T_VacuumStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_UNDEFINED;
+            break;
+
+        case T_CheckPointStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_UNDEFINED;
+            break;
+
+        case T_ClusterStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_ALTER_TABLE;
+            break;
+
+        case T_ReindexStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_ALTER;
+            break;
+
+        case T_RefreshMatViewStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_ALTER_TABLE;
+            break;
+
+        case T_LoadStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_LOAD;
+            break;
+
+        case T_LockStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_UNDEFINED;
+            break;
+
+        case T_VariableSetStmt:
+            analyze(pgu::cast<const VariableSetStmt&>(x));
+            break;
+
+        case T_ConstraintsSetStmt:
+            m_type_mask |= sql::TYPE_SESSION_WRITE;
+            m_op = sql::OP_SET;
+            break;
+
+        case T_DiscardStmt:
+            m_type_mask |= sql::TYPE_SESSION_WRITE;
+            m_op = sql::OP_SET;
+            break;
+
+        case T_ListenStmt:
+            m_type_mask |= sql::TYPE_SESSION_WRITE;
+            m_op = sql::OP_UNDEFINED;
+            break;
+
+        case T_UnlistenStmt:
+            m_type_mask |= sql::TYPE_SESSION_WRITE;
+            m_op = sql::OP_UNDEFINED;
+            break;
+
+        case T_PrepareStmt:
+            m_type_mask |= (sql::TYPE_SESSION_WRITE | sql::TYPE_PREPARE_NAMED_STMT);
+            m_op = sql::OP_UNDEFINED;
+            break;
+
+        case T_DeallocateStmt:
+            m_type_mask |= (sql::TYPE_SESSION_WRITE | sql::TYPE_DEALLOC_PREPARE);
+            m_op = sql::OP_UNDEFINED;
+            break;
+
+        case T_DeclareCursorStmt:
+            m_type_mask |= (sql::TYPE_SESSION_WRITE | sql::TYPE_READ);
+            m_op = sql::OP_SELECT;
+            break;
+
+        case T_FetchStmt:
+            analyze(pgu::cast<const FetchStmt&>(x));
+            break;
+
+        case T_ClosePortalStmt:
+            m_type_mask |= sql::TYPE_SESSION_WRITE;
+            m_op = sql::OP_UNDEFINED;
+            break;
+
+        case T_VariableShowStmt:
+            m_type_mask |= sql::TYPE_READ;
+            m_op = sql::OP_SHOW;
+            break;
+
+        case T_ExplainStmt:
+            analyze(pgu::cast<const ExplainStmt&>(x));
+            break;
+
+        case T_CopyStmt:
+            analyze(pgu::cast<const CopyStmt&>(x));
+            break;
+
+        case T_CommentStmt:
+        case T_SecLabelStmt:
+        case T_ReassignOwnedStmt:
+        case T_ImportForeignSchemaStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_ALTER;
+            break;
+
+        case T_ExecuteStmt:
+            m_type_mask |= sql::TYPE_EXEC_STMT;
+            m_op = sql::OP_EXECUTE;
+            break;
+
         default:
             nhy_assert();
         }
@@ -367,6 +501,11 @@ public:
     {
         m_type_mask |= sql::TYPE_WRITE;
         m_op = sql::OP_CREATE_TABLE;
+
+        if (x.into && x.into->rel && x.into->rel->relpersistence == RELPERSISTENCE_TEMP)
+        {
+            m_type_mask |= sql::TYPE_CREATE_TMP_TABLE;
+        }
     }
 
     void analyze(const DropStmt& x)
@@ -406,8 +545,22 @@ public:
 
     void analyze(const SelectStmt& x)
     {
-        m_type_mask |= sql::TYPE_READ;
-        m_op = sql::OP_SELECT;
+        // SELECT INTO creates a new table
+        if (x.intoClause)
+        {
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_CREATE_TABLE;
+
+            if (x.intoClause->rel && x.intoClause->rel->relpersistence == RELPERSISTENCE_TEMP)
+            {
+                m_type_mask |= sql::TYPE_CREATE_TMP_TABLE;
+            }
+        }
+        else
+        {
+            m_type_mask |= sql::TYPE_READ;
+            m_op = sql::OP_SELECT;
+        }
 
         // SELECT with FOR UPDATE/SHARE/NO KEY UPDATE/KEY SHARE is a write query
         if (x.lockingClause)
@@ -494,27 +647,169 @@ public:
 
         case TRANS_STMT_COMMIT:
             m_type_mask |= sql::TYPE_COMMIT;
+            if (x.chain)
+            {
+                m_type_mask |= sql::TYPE_BEGIN_TRX;
+            }
             break;
 
         case TRANS_STMT_ROLLBACK:
             m_type_mask |= sql::TYPE_ROLLBACK;
+            if (x.chain)
+            {
+                m_type_mask |= sql::TYPE_BEGIN_TRX;
+            }
             break;
 
         case TRANS_STMT_START:
             m_type_mask |= (sql::TYPE_BEGIN_TRX | get_transaction_type(x));
             break;
 
+        case TRANS_STMT_SAVEPOINT:
+        case TRANS_STMT_RELEASE:
+        case TRANS_STMT_ROLLBACK_TO:
+            m_type_mask |= sql::TYPE_SESSION_WRITE;
+            break;
+
+        case TRANS_STMT_PREPARE:
+        case TRANS_STMT_COMMIT_PREPARED:
+        case TRANS_STMT_ROLLBACK_PREPARED:
+            m_type_mask |= sql::TYPE_WRITE;
+            break;
+
         default:
             mxb_assert(!true);
-            [[fallthrough]];
-        case TRANS_STMT_SAVEPOINT:
-	case TRANS_STMT_RELEASE:
-	case TRANS_STMT_ROLLBACK_TO:
-	case TRANS_STMT_PREPARE:
-	case TRANS_STMT_COMMIT_PREPARED:
-	case TRANS_STMT_ROLLBACK_PREPARED:
-            // TODO: What to do with these?
             break;
+        }
+    }
+
+    uint32_t get_transaction_type_from_setstmt(const VariableSetStmt& x)
+    {
+        uint32_t type_mask = 0;
+
+        if (x.args)
+        {
+            for (Node* pNode : pgu::NodeList(x.args))
+            {
+                if (const DefElem* pDef_elem = pgu::cast<const DefElem*>(pNode))
+                {
+                    if (pDef_elem->defname && strcmp(pDef_elem->defname, "transaction_read_only") == 0)
+                    {
+                        if (const A_Const* pA_const = pgu::cast<const A_Const*>(pDef_elem->arg))
+                        {
+                            if (pgu::is_truthy(*pA_const))
+                            {
+                                type_mask |= sql::TYPE_READ;
+                            }
+                            else
+                            {
+                                type_mask |= sql::TYPE_WRITE;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return type_mask;
+    }
+
+    void analyze(const VariableSetStmt& x)
+    {
+        if (x.kind == VAR_SET_MULTI && x.name)
+        {
+            if (strcasecmp(x.name, "transaction") == 0)
+            {
+                m_type_mask |= (sql::TYPE_NEXT_TRX | get_transaction_type_from_setstmt(x));
+                m_op = sql::OP_SET_TRANSACTION;
+            }
+            else if (strcasecmp(x.name, "session characteristics") == 0)
+            {
+                m_type_mask |= (sql::TYPE_SESSION_WRITE | get_transaction_type_from_setstmt(x));
+                m_op = sql::OP_SET_TRANSACTION;
+            }
+            else
+            {
+                m_type_mask |= sql::TYPE_SESSION_WRITE;
+                m_op = sql::OP_SET;
+            }
+        }
+        else
+        {
+            m_type_mask |= sql::TYPE_SESSION_WRITE;
+            m_op = sql::OP_SET;
+        }
+    }
+
+    void analyze(const CopyStmt& x)
+    {
+        if (x.is_from)
+        {
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_LOAD;
+        }
+        else
+        {
+            m_type_mask |= sql::TYPE_READ;
+            m_op = sql::OP_SELECT;
+        }
+    }
+
+    bool explain_has_analyze(const ExplainStmt& x)
+    {
+        if (x.options)
+        {
+            for (Node* pNode : pgu::NodeList(x.options))
+            {
+                if (const DefElem* pDef_elem = pgu::cast<const DefElem*>(pNode))
+                {
+                    if (pDef_elem->defname && strcmp(pDef_elem->defname, "analyze") == 0)
+                    {
+                        if (pDef_elem->arg)
+                        {
+                            if (const A_Const* pA_const = pgu::cast<const A_Const*>(pDef_elem->arg))
+                            {
+                                return pgu::is_truthy(*pA_const);
+                            }
+                        }
+                        // If arg is null, the option is present without a value (treated as true)
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    void analyze(const ExplainStmt& x)
+    {
+        if (explain_has_analyze(x))
+        {
+            // EXPLAIN ANALYZE executes the sub-statement, inherit its type
+            if (x.query)
+            {
+                analyze(*x.query);
+            }
+            m_op = sql::OP_EXPLAIN;
+        }
+        else
+        {
+            m_type_mask |= sql::TYPE_READ;
+            m_op = sql::OP_EXPLAIN;
+        }
+    }
+
+    void analyze(const FetchStmt& x)
+    {
+        if (x.ismove)
+        {
+            m_type_mask |= sql::TYPE_SESSION_WRITE;
+            m_op = sql::OP_UNDEFINED;
+        }
+        else
+        {
+            m_type_mask |= (sql::TYPE_SESSION_WRITE | sql::TYPE_READ);
+            m_op = sql::OP_SELECT;
         }
     }
 

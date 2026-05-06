@@ -24,7 +24,7 @@ Functions: (none)
 ---
 SQL: vacuum spgist_point_tbl;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -54,7 +54,7 @@ Functions: (none)
 ---
 SQL: vacuum spgist_point_tbl;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -125,8 +125,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: reindex index spgist_point_idx;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -155,8 +155,8 @@ Tables: spgist_domain_tbl
 Functions: (none)
 ---
 SQL: explain (costs off) select * from spgist_domain_tbl where f1 = 'fo';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---

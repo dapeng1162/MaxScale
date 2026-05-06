@@ -5,8 +5,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET client_encoding TO UTF8;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -17,8 +17,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET search_path = collate_tests;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -407,8 +407,8 @@ Tables: pg_class
 Functions: (none)
 ---
 SQL: SET lc_time TO 'tr_TR';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -885,8 +885,8 @@ BEGIN
 END
 $$;
 
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -911,8 +911,8 @@ BEGIN
 END
 $$;
 
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_CALL
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -959,8 +959,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: COMMENT ON COLLATION test0 IS 'US English';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -1121,8 +1121,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET client_min_messages TO warning;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

@@ -47,26 +47,26 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET enable_seqscan = OFF;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET enable_indexscan = ON;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET enable_bitmapscan = OFF;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT * FROM fast_emp4000 WHERE home_base <@ '(200,200),(2000,1000)'::box ORDER BY (home_base[0])[0];
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -77,8 +77,8 @@ Tables: fast_emp4000
 Functions: (none)
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM fast_emp4000 WHERE home_base && '(1000,1000,0,0)'::box;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -89,8 +89,8 @@ Tables: fast_emp4000
 Functions: count
 ---
 SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM fast_emp4000 WHERE home_base IS NULL;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -120,7 +120,7 @@ Functions: (none)
 ---
 SQL: LOCK TABLE fast_emp4000;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -137,20 +137,20 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET default_table_access_method = '';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET default_table_access_method = 'I do not exist AM';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET default_table_access_method = 'btree';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -239,8 +239,8 @@ Tables: tableam_parted_heap2
 Functions: (none)
 ---
 SQL: SET default_table_access_method = 'heap';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -251,8 +251,8 @@ Tables: tableam_parted_a_heap2
 Functions: (none)
 ---
 SQL: SET default_table_access_method = 'heap2';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -263,8 +263,8 @@ Tables: tableam_parted_b_heap2
 Functions: (none)
 ---
 SQL: RESET default_table_access_method;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -401,8 +401,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET LOCAL default_table_access_method = 'heap2';
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -419,8 +419,8 @@ Tables: tableam_tblas_heapx tableam_tbl_heapx
 Functions: (none)
 ---
 SQL: SELECT INTO tableam_tblselectinto_heapx FROM tableam_tbl_heapx;
-Operation: sql::OP_SELECT
-TypeMask: sql::TYPE_READ
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
 Tables: tableam_tbl_heapx
 Functions: (none)
 ---

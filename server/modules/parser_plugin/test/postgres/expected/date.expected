@@ -125,14 +125,14 @@ Tables: DATE_TBL
 Functions: (none)
 ---
 SQL: SET datestyle TO iso;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: SET datestyle TO ymd;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -401,8 +401,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET datestyle TO dmy;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -671,8 +671,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: SET datestyle TO mdy;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -965,8 +965,8 @@ Tables: (none)
 Functions: (none)
 ---
 SQL: RESET datestyle;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_SET
+TypeMask: sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---

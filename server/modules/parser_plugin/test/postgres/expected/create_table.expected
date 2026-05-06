@@ -23,14 +23,14 @@ Tables: pg_class
 Functions: (none)
 ---
 SQL: REINDEX INDEX unlogged1_pkey;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
 SQL: REINDEX INDEX unlogged2_pkey;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -120,7 +120,7 @@ Functions: (none)
 ---
 SQL: PREPARE select1 AS SELECT 1 as a;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_PREPARE_NAMED_STMT
 Tables: (none)
 Functions: (none)
 ---
@@ -156,7 +156,7 @@ Functions: (none)
 ---
 SQL: DEALLOCATE select1;
 Operation: sql::OP_UNDEFINED
-TypeMask: 
+TypeMask: sql::TYPE_SESSION_WRITE|sql::TYPE_DEALLOC_PREPARE
 Tables: (none)
 Functions: (none)
 ---
@@ -270,7 +270,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT q; DROP TABLE remember_create_subid; ROLLBACK TO q;
 Operation: sql::OP_DROP_TABLE
-TypeMask: sql::TYPE_WRITE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -306,7 +306,7 @@ Functions: (none)
 ---
 SQL: SAVEPOINT q; DROP TABLE remember_node_subid; ROLLBACK TO q;
 Operation: sql::OP_DROP_TABLE
-TypeMask: sql::TYPE_WRITE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_SESSION_WRITE
 Tables: (none)
 Functions: (none)
 ---
@@ -545,8 +545,8 @@ Tables: partitioned2
 Functions: (none)
 ---
 SQL: explain (costs off) select * from partitioned where row(a,b)::partitioned = '(1,2)'::partitioned;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
@@ -575,8 +575,8 @@ Tables: partitioned2
 Functions: (none)
 ---
 SQL: explain (costs off) select * from partitioned where partitioned = '(1,2)'::partitioned;
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_EXPLAIN
+TypeMask: sql::TYPE_READ
 Tables: (none)
 Functions: (none)
 ---
