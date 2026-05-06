@@ -149,6 +149,7 @@ private:
     // Session command broadcast
     bool route_session_write(GWBUF&& buffer);
     void replay_session_commands(PgBackend* backend);
+    bool route_stored_query();
 
 
 
@@ -192,6 +193,7 @@ private:
     PgBackend*       m_sescmd_replier = nullptr;      //< Backend that replies to client for session cmd
     int              m_expected_responses = 0;        //< Responses expected from session cmd broadcast
     std::vector<std::string> m_session_cmd_history;   //< History of session commands for replay
+    std::deque<GWBUF> m_query_queue;                  //< Queued queries waiting for session cmd completion
 
     // Decision log for explain
     mutable std::vector<std::string> m_decision_log;

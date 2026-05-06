@@ -59,6 +59,14 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
         return true;
     }
 
+    // If a session command is still being executed, queue the new query
+    if (m_expected_responses > 0 || !m_query_queue.empty())
+    {
+        MXB_INFO("New query received while session command is active, queuing.");
+        m_query_queue.emplace_back(std::move(packet));
+        return true;
+    }
+
     // Get command type
     uint8_t cmd = packet.length() > 0 ? packet[0] : 0;
 
@@ -196,6 +204,47 @@ bool PgRWSplitSession::route_session_write(GWBUF&& buffer)
     return ok;
 }
 
+bool PgRWSplitSession::route_stored_query()
+{
+    if (m_query_queue.empty())
+    {
+        return true;
+    }
+
+    MXB_INFO(">>> Routing stored queries");
+
+    while (!m_query_queue.empty())
+    {
+        auto query = std::move(m_query_queue.front());
+        m_query_queue.pop_front();
+
+        // Store the queue locally to prevent recursive calls
+        decltype(m_query_queue) temp_storage;
+        temp_storage.swap(m_query_queue);
+
+        if (!routeQuery(std::move(query)))
+        {
+            return false;
+        }
+
+        if (m_query_queue.empty())
+        {
+            // Query successfully routed and no responses are expected
+            m_query_queue.swap(temp_storage);
+        }
+        else
+        {
+            // Routing was stopped, wait for a response before retrying
+            temp_storage.push_front(std::move(m_query_queue.front()));
+            m_query_queue = std::move(temp_storage);
+            break;
+        }
+    }
+
+    MXB_INFO("<<< Stored queries routed");
+    return true;
+}
+
 void PgRWSplitSession::replay_session_commands(PgBackend* backend)
 {
     if (m_session_cmd_history.empty() || !backend || !backend->in_use())
@@ -208,7 +257,7 @@ void PgRWSplitSession::replay_session_commands(PgBackend* backend)
 
     for (const auto& sql : m_session_cmd_history)
     {
-        GWBUF buffer = pg::create_query(sql);
+        GWBUF buffer = pg::create_query_packet(sql);
         backend->write(std::move(buffer), mxs::Backend::IGNORE_RESPONSE);
     }
 }
@@ -233,6 +282,14 @@ bool PgRWSplitSession::clientReply(GWBUF&& packet,
         if (backend == m_sescmd_replier)
         {
             --m_expected_responses;
+
+            // Session command completed, route any queued queries
+            if (m_expected_responses == 0 && !m_query_queue.empty())
+            {
+                RouterSession::clientReply(std::move(packet), down, reply);
+                return route_stored_query();
+            }
+
             return RouterSession::clientReply(std::move(packet), down, reply);
         }
         else
