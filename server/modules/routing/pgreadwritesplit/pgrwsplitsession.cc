@@ -59,7 +59,9 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
         return true;
     }
 
-    // If a session command is still being executed, queue the new query
+    // If a session command is still being executed, queue the new query.
+    // Session commands are executed serially: a new one cannot start until
+    // the previous one has received its replier response.
     if (m_expected_responses > 0 || !m_query_queue.empty())
     {
         MXB_INFO("New query received while session command is active, queuing.");
@@ -144,6 +146,9 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
 
 bool PgRWSplitSession::route_session_write(GWBUF&& buffer)
 {
+    mxb_assert(m_expected_responses == 0);
+    mxb_assert(m_sescmd_replier == nullptr);
+
     MXB_INFO("Session write, routing to all servers.");
 
     // Choose a replier: prefer master, then last used backend, then first in-use backend
@@ -204,6 +209,10 @@ bool PgRWSplitSession::route_session_write(GWBUF&& buffer)
     {
         m_expected_responses = 1;
         MXB_INFO("Will return response from '%s' to the client", m_sescmd_replier->name());
+    }
+    else
+    {
+        m_sescmd_replier = nullptr;
     }
 
     return ok;
@@ -294,11 +303,16 @@ bool PgRWSplitSession::clientReply(GWBUF&& packet,
         {
             --m_expected_responses;
 
-            // Session command completed, route any queued queries
-            if (m_expected_responses == 0 && !m_query_queue.empty())
+            // Session command completed, clear replier and route any queued queries
+            if (m_expected_responses == 0)
             {
-                RouterSession::clientReply(std::move(packet), down, reply);
-                return route_stored_query();
+                m_sescmd_replier = nullptr;
+
+                if (!m_query_queue.empty())
+                {
+                    RouterSession::clientReply(std::move(packet), down, reply);
+                    return route_stored_query();
+                }
             }
 
             return RouterSession::clientReply(std::move(packet), down, reply);
