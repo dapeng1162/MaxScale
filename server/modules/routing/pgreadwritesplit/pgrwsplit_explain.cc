@@ -84,7 +84,7 @@ json_t* explain_last_route(PgRWSplitSession* session)
     json_object_set_new(obj, "trx_open", json_boolean(session->m_trx_tracker.is_trx_open()));
     json_object_set_new(obj, "trx_read_only", json_boolean(session->m_trx_tracker.is_trx_read_only()));
     json_object_set_new(obj, "locked_to_master", json_boolean(session->m_locked_to_master));
-    json_object_set_new(obj, "has_tmp_tables", json_boolean(session->m_has_tmp_tables));
+    json_object_set_new(obj, "has_tmp_tables", json_boolean(session->has_tmp_tables()));
 
     return obj;
 }

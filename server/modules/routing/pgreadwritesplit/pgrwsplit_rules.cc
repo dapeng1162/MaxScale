@@ -48,6 +48,8 @@ const char* local_query_type_to_string(uint32_t query_type)
 RoutingContext::RoutingContext(const GWBUF& b, PgRWSplitSession* session, LogHandler* handler, mxs::Parser& parser)
     : buffer(b)
     , log_handler(handler)
+    , session(session)
+    , parser(&parser)
 {
     if (!b.empty())
     {
@@ -82,15 +84,31 @@ void LockToMasterRule::apply(RoutingContext& ctx)
 
 // TemporaryTableRule implementation
 // PRIORITY: HIGH - Evaluated after LockToMasterRule
-// FINAL DECISION: Yes - With temp tables, always route to master
+// FINAL DECISION: Yes - Only when query actually references a temp table
 void TemporaryTableRule::apply(RoutingContext& ctx)
 {
-    if (ctx.has_tmp_tables)
+    if (!ctx.has_tmp_tables || !ctx.session || !ctx.parser)
     {
-        ctx.target = TARGET_MASTER;
-        ctx.final_decision = true;
-        ctx.log("TemporaryTableRule: Session has temp tables -> MASTER [FINAL]");
+        return;
     }
+
+    // Get tables referenced by the current query
+    auto table_names = ctx.session->query_classifier().get_table_names(ctx.buffer, *ctx.parser);
+
+    // Check if any referenced table is a session temp table
+    for (const auto& tn : table_names)
+    {
+        if (ctx.session->has_tmp_table(std::string(tn.table)))
+        {
+            ctx.target = TARGET_MASTER;
+            ctx.final_decision = true;
+            ctx.log("TemporaryTableRule: Query involves temp table '" +
+                    std::string(tn.table) + "' -> MASTER [FINAL]");
+            return;
+        }
+    }
+
+    // Query does not involve any temp table — let other rules decide
 }
 
 // TransactionStateRule implementation

@@ -90,6 +90,10 @@ struct TestContext
     uint8_t target = TARGET_UNDEFINED;
     bool final_decision = false;
 
+    // For fine-grained TemporaryTableRule testing
+    std::unordered_set<std::string> tmp_table_names;  //< Session temp tables
+    std::vector<std::string> query_tables;            //< Tables referenced by current query
+
     TestContext()
         : buffer_data(1, 'Q')  // Single byte buffer with 'Q' command
         , buffer(buffer_data.data(), buffer_data.size())
@@ -112,12 +116,24 @@ struct TestContext
         }
         else if (auto* temp_rule = dynamic_cast<TemporaryTableRule*>(&rule))
         {
-            if (has_tmp_tables)
+            if (!has_tmp_tables || tmp_table_names.empty())
             {
-                target = TARGET_MASTER;
-                final_decision = true;
-                log_handler.log("TemporaryTableRule: Session has temp tables -> MASTER [FINAL]");
+                return;
             }
+
+            for (const auto& table : query_tables)
+            {
+                if (tmp_table_names.count(table))
+                {
+                    target = TARGET_MASTER;
+                    final_decision = true;
+                    log_handler.log("TemporaryTableRule: Query involves temp table '" +
+                                    table + "' -> MASTER [FINAL]");
+                    return;
+                }
+            }
+
+            // Query does not involve any temp table — let other rules decide
         }
         else if (auto* trx_rule = dynamic_cast<TransactionStateRule*>(&rule))
         {
@@ -232,10 +248,12 @@ void test_lock_overrides_other_conditions()
 
 void test_temp_table_rule_active()
 {
-    printf("Testing TemporaryTableRule (has_temp=true) -> MASTER [FINAL]...\n");
+    printf("Testing TemporaryTableRule (has_temp=true, query involves temp table) -> MASTER [FINAL]...\n");
 
     TestContext ctx;
     ctx.has_tmp_tables = true;
+    ctx.tmp_table_names.insert("my_temp");
+    ctx.query_tables = {"my_temp"};
 
     TemporaryTableRule rule;
     ctx.apply(rule);
@@ -260,12 +278,48 @@ void test_temp_table_rule_inactive()
     TEST(!ctx.log_handler.contains("TemporaryTableRule"));
 }
 
+void test_temp_table_rule_not_involved()
+{
+    printf("Testing TemporaryTableRule (has_temp=true, query does NOT involve temp table) -> no change...\n");
+
+    TestContext ctx;
+    ctx.has_tmp_tables = true;
+    ctx.tmp_table_names.insert("my_temp");
+    ctx.query_tables = {"other_table"};
+
+    TemporaryTableRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_UNDEFINED);
+    TEST(ctx.final_decision == false);
+    TEST(!ctx.log_handler.contains("TemporaryTableRule"));
+}
+
+void test_temp_table_rule_multi_table()
+{
+    printf("Testing TemporaryTableRule (multi-table query with temp table) -> MASTER [FINAL]...\n");
+
+    TestContext ctx;
+    ctx.has_tmp_tables = true;
+    ctx.tmp_table_names.insert("my_temp");
+    ctx.query_tables = {"other_table", "my_temp"};
+
+    TemporaryTableRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_MASTER);
+    TEST(ctx.final_decision == true);
+    TEST(ctx.log_handler.contains("TemporaryTableRule"));
+}
+
 void test_temp_table_overrides_transaction()
 {
     printf("Testing TemporaryTableRule overrides transaction state...\n");
 
     TestContext ctx;
     ctx.has_tmp_tables = true;
+    ctx.tmp_table_names.insert("my_temp");
+    ctx.query_tables = {"my_temp"};
     ctx.trx_open = true;
     ctx.trx_read_only = true;
 
@@ -498,6 +552,8 @@ void test_rule_chain_priority_order()
         TestContext ctx;
         ctx.locked_to_master = false;
         ctx.has_tmp_tables = true;
+        ctx.tmp_table_names.insert("my_temp");
+        ctx.query_tables = {"my_temp"};
         ctx.trx_open = true;
         ctx.query_type = PgQueryClassifier::TYPE_READ;
 
@@ -710,6 +766,8 @@ int main(int argc, char** argv)
     // TemporaryTableRule tests
     test_temp_table_rule_active();
     test_temp_table_rule_inactive();
+    test_temp_table_rule_not_involved();
+    test_temp_table_rule_multi_table();
     test_temp_table_overrides_transaction();
 
     // TransactionStateRule tests

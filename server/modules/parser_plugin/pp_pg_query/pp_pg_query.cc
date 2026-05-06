@@ -952,6 +952,10 @@ private:
             walk_create_table_as_stmt(reinterpret_cast<CreateTableAsStmt*>(node));
             break;
 
+        case T_DropStmt:
+            walk_drop_stmt(reinterpret_cast<DropStmt*>(node));
+            break;
+
         default:
             // For other node types, try to walk expressions
             walk_expression(node);
@@ -1343,6 +1347,57 @@ private:
         if (stmt->query)
         {
             walker_impl(stmt->query);
+        }
+    }
+
+    void walk_drop_stmt(DropStmt* stmt)
+    {
+        if (!stmt || !stmt->objects)
+        {
+            return;
+        }
+
+        // Only collect table-like objects (tables, views, matviews, foreign tables, sequences)
+        switch (stmt->removeType)
+        {
+        case OBJECT_TABLE:
+        case OBJECT_VIEW:
+        case OBJECT_MATVIEW:
+        case OBJECT_FOREIGN_TABLE:
+        case OBJECT_SEQUENCE:
+            break;
+
+        default:
+            return;
+        }
+
+        for (Node* node : pgu::NodeList(stmt->objects))
+        {
+            if (!node)
+            {
+                continue;
+            }
+
+            if (IsA(node, RangeVar))
+            {
+                auto* rv = reinterpret_cast<RangeVar*>(node);
+                update_table_name(rv->schemaname, rv->relname);
+            }
+            else if (IsA(node, List))
+            {
+                // For some object types, objects is a list of string lists
+                auto* name_list = reinterpret_cast<List*>(node);
+                Node* last = nullptr;
+                for (Node* n : pgu::NodeList(name_list))
+                {
+                    last = n;
+                }
+                if (last && IsA(last, String))
+                {
+                    char* name = strVal(last);
+                    update_table_name(nullptr, name);
+                }
+            }
         }
     }
 

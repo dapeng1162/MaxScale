@@ -56,6 +56,8 @@ struct RoutingContext
     uint8_t target = TARGET_UNDEFINED;      //< Determined routing target
     bool final_decision = false;            //< If true, no further rules should be evaluated
     LogHandler* log_handler = nullptr;      //< Log handler for routing decisions
+    PgRWSplitSession* session = nullptr;    //< Session for temp table and state lookups
+    mxs::Parser* parser = nullptr;          //< Parser for table name extraction
 
     RoutingContext(const GWBUF& b, PgRWSplitSession* session, LogHandler* handler, mxs::Parser& parser);
 

@@ -364,6 +364,102 @@ void test_classifier_is_read_query()
     TEST(PgQueryClassifier::is_read_query(combined));
 }
 
+// ===== get_table_names tests =====
+
+void test_get_table_names_create_temp_table(TestParserHelper& helper)
+{
+    printf("Testing get_table_names() for CREATE TEMP TABLE...\n");
+
+    GWBUF buf = helper.create_query_packet("CREATE TEMP TABLE tmp_foo (id INT PRIMARY KEY)");
+    PgQueryClassifier classifier;
+    auto table_names = classifier.get_table_names(buf, *helper.parser());
+
+    TEST(table_names.size() == 1);
+    if (table_names.size() == 1)
+    {
+        TEST(std::string(table_names[0].table) == "tmp_foo");
+    }
+}
+
+void test_get_table_names_select(TestParserHelper& helper)
+{
+    printf("Testing get_table_names() for SELECT...\n");
+
+    GWBUF buf = helper.create_query_packet("SELECT * FROM tmp_foo, bar");
+    PgQueryClassifier classifier;
+    auto table_names = classifier.get_table_names(buf, *helper.parser());
+
+    TEST(table_names.size() == 2);
+    if (table_names.size() == 2)
+    {
+        TEST(std::string(table_names[0].table) == "tmp_foo" || std::string(table_names[1].table) == "tmp_foo");
+        TEST(std::string(table_names[0].table) == "bar" || std::string(table_names[1].table) == "bar");
+    }
+}
+
+void test_get_table_names_drop_table(TestParserHelper& helper)
+{
+    printf("Testing get_table_names() for DROP TABLE...\n");
+
+    GWBUF buf = helper.create_query_packet("DROP TABLE tmp_foo");
+    PgQueryClassifier classifier;
+    auto table_names = classifier.get_table_names(buf, *helper.parser());
+
+    TEST(table_names.size() == 1);
+    if (table_names.size() == 1)
+    {
+        TEST(std::string(table_names[0].table) == "tmp_foo");
+    }
+}
+
+void test_get_table_names_create_temp_table_as(TestParserHelper& helper)
+{
+    printf("Testing get_table_names() for CREATE TEMP TABLE AS...\n");
+
+    GWBUF buf = helper.create_query_packet("CREATE TEMP TABLE tmp_dest AS SELECT * FROM src");
+    PgQueryClassifier classifier;
+    auto table_names = classifier.get_table_names(buf, *helper.parser());
+
+    // Should extract both target and source tables
+    TEST(table_names.size() == 2);
+    if (table_names.size() == 2)
+    {
+        bool has_tmp_dest = false;
+        bool has_src = false;
+        for (const auto& tn : table_names)
+        {
+            if (std::string(tn.table) == "tmp_dest")
+                has_tmp_dest = true;
+            if (std::string(tn.table) == "src")
+                has_src = true;
+        }
+        TEST(has_tmp_dest);
+        TEST(has_src);
+    }
+}
+
+// ===== get_operation tests =====
+
+void test_get_operation_drop_table(TestParserHelper& helper)
+{
+    printf("Testing get_operation() for DROP TABLE...\n");
+
+    GWBUF buf = helper.create_query_packet("DROP TABLE tmp_foo");
+    auto op = PgQueryClassifier::get_operation(buf, *helper.parser());
+
+    TEST(op == mxs::sql::OP_DROP_TABLE);
+}
+
+void test_get_operation_create_table(TestParserHelper& helper)
+{
+    printf("Testing get_operation() for CREATE TABLE...\n");
+
+    GWBUF buf = helper.create_query_packet("CREATE TEMP TABLE tmp_foo (id INT)");
+    auto op = PgQueryClassifier::get_operation(buf, *helper.parser());
+
+    TEST(op == mxs::sql::OP_CREATE_TABLE);
+}
+
 } // namespace
 
 int main(int argc, char** argv)
@@ -406,6 +502,16 @@ int main(int argc, char** argv)
     printf("\n=== Classifier method tests ===\n");
     // Classifier method tests
     test_classifier_is_read_query();
+
+    printf("\n=== get_table_names tests ===\n");
+    test_get_table_names_create_temp_table(helper);
+    test_get_table_names_select(helper);
+    test_get_table_names_drop_table(helper);
+    test_get_table_names_create_temp_table_as(helper);
+
+    printf("\n=== get_operation tests ===\n");
+    test_get_operation_drop_table(helper);
+    test_get_operation_create_table(helper);
 
     printf("\n=== Test Summary ===\n");
     if (fails == 0)

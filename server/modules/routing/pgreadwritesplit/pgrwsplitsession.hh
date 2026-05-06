@@ -28,6 +28,7 @@
 #include <map>
 #include <memory>
 #include <unordered_map>
+#include <unordered_set>
 
 namespace pgrwsplit
 {
@@ -102,13 +103,25 @@ public:
     // Check if session is locked to master
     bool is_locked_to_master() const
     {
-        return m_locked_to_master || m_has_tmp_tables;
+        return m_locked_to_master || has_tmp_tables();
     }
 
     // Check if session has temporary tables
     bool has_tmp_tables() const
     {
-        return m_has_tmp_tables;
+        return !m_tmp_table_names.empty();
+    }
+
+    // Check if a specific table is a session temporary table
+    bool has_tmp_table(const std::string& name) const
+    {
+        return m_tmp_table_names.count(name);
+    }
+
+    // Get all temporary table names in this session
+    const std::unordered_set<std::string>& tmp_table_names() const
+    {
+        return m_tmp_table_names;
     }
 
     // Check if explain route is enabled
@@ -183,7 +196,7 @@ private:
 
     // Routing state
     bool             m_locked_to_master = false;
-    bool             m_has_tmp_tables = false;
+    std::unordered_set<std::string> m_tmp_table_names; //< Temporary tables created in this session
     bool             m_enable_explain_route = false;  // Default: explain route disabled
     std::string      m_lock_reason;
     uint8_t          m_last_target = TARGET_UNDEFINED;

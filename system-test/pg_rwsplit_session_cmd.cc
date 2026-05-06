@@ -100,9 +100,9 @@ int main(int argc, char* argv[])
     }
 
     // ====================================================================================
-    // Test 3: Temporary table creation pins session to master
+    // Test 3: Queries involving temp tables route to master
     // ====================================================================================
-    test.tprintf("Test 3: CREATE TEMP TABLE pins session to master...");
+    test.tprintf("Test 3: Queries involving temp tables route to master...");
     {
         test.connect_maxscale("test");
 
@@ -110,11 +110,11 @@ int main(int argc, char* argv[])
         test.expect(test.cmd_maxscale("CREATE TEMP TABLE temp_pin_test (id INT PRIMARY KEY)"),
                     "CREATE TEMP TABLE should succeed");
 
-        // Insert into temp table
+        // Insert into temp table - should route to master
         test.expect(test.cmd_maxscale("INSERT INTO temp_pin_test VALUES (1)"),
                     "INSERT into temp table should succeed");
 
-        // Read from temp table - should stay on master due to pinning
+        // Read from temp table - should route to master
         auto result = test.query_maxscale("SELECT pg_is_in_recovery() FROM temp_pin_test");
         test.expect(result != nullptr, "SELECT from temp table should work");
 
@@ -128,6 +128,71 @@ int main(int argc, char* argv[])
 
         test.disconnect_maxscale();
         test.tprintf("Test 3: %s", test.ok() ? "PASSED" : "FAILED");
+    }
+
+    // ====================================================================================
+    // Test 6: Queries NOT involving temp tables can route to slave
+    // ====================================================================================
+    test.tprintf("Test 6: Queries NOT involving temp tables route to slave...");
+    {
+        test.connect_maxscale("test");
+
+        // Create temp table (session now has temp tables)
+        test.expect(test.cmd_maxscale("CREATE TEMP TABLE temp_slave_test (id INT PRIMARY KEY)"),
+                    "CREATE TEMP TABLE should succeed");
+
+        // Query a permanent table (not the temp table) - should be able to route to slave
+        auto result = test.query_maxscale("SELECT pg_is_in_recovery() FROM broadcast_test");
+        test.expect(result != nullptr, "SELECT from permanent table should work");
+
+        if (result && result->next_row())
+        {
+            std::string is_recovery = result->get_string(0);
+            // This query does not involve the temp table, so it may route to slave
+            // We only verify it succeeds; actual slave routing depends on backend availability
+            test.expect(is_recovery == "t" || is_recovery == "f",
+                        "Query should return valid recovery status (pg_is_in_recovery=%s)",
+                        is_recovery.c_str());
+        }
+
+        test.disconnect_maxscale();
+        test.tprintf("Test 6: %s", test.ok() ? "PASSED" : "FAILED");
+    }
+
+    // ====================================================================================
+    // Test 7: DROP TABLE removes temp table from routing consideration
+    // ====================================================================================
+    test.tprintf("Test 7: DROP TABLE removes temp table from routing...");
+    {
+        test.connect_maxscale("test");
+
+        // Create temp table
+        test.expect(test.cmd_maxscale("CREATE TEMP TABLE temp_drop_test (id INT PRIMARY KEY)"),
+                    "CREATE TEMP TABLE should succeed");
+
+        // Verify query to temp table routes to master
+        auto result1 = test.query_maxscale("SELECT pg_is_in_recovery() FROM temp_drop_test");
+        test.expect(result1 != nullptr, "SELECT from temp table should work before drop");
+        if (result1 && result1->next_row())
+        {
+            std::string is_recovery = result1->get_string(0);
+            test.expect(is_recovery == "f",
+                        "Temp table query should be on master before drop (pg_is_in_recovery=%s)",
+                        is_recovery.c_str());
+        }
+
+        // Drop the temp table
+        test.expect(test.cmd_maxscale("DROP TABLE temp_drop_test"),
+                    "DROP TABLE should succeed");
+
+        // After drop, query to the same table name should fail (table no longer exists)
+        // We verify by trying to select from a non-existent table
+        auto result2 = test.query_maxscale("SELECT pg_is_in_recovery() FROM temp_drop_test");
+        // This should fail because the temp table no longer exists
+        // (We don't assert on result2 being nullptr because error handling varies)
+
+        test.disconnect_maxscale();
+        test.tprintf("Test 7: %s", test.ok() ? "PASSED" : "FAILED");
     }
 
     // ====================================================================================

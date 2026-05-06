@@ -134,11 +134,26 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
                     sql_str.c_str());
     }
 
-    // Track temporary table creation and pin session to master
+    // Track temporary table lifecycle
     if (PgQueryClassifier::creates_temporary_table(routing_ctx->query_type))
     {
-        m_has_tmp_tables = true;
-        lock_to_master("CREATE TEMP TABLE detected");
+        auto table_names = m_query_classifier.get_table_names(packet, parser());
+        for (const auto& tn : table_names)
+        {
+            m_tmp_table_names.insert(std::string(tn.table));
+        }
+        MXB_INFO("Created temp table(s), session now has %zu temp table(s)",
+                 m_tmp_table_names.size());
+    }
+    else if (PgQueryClassifier::get_operation(packet, parser()) == mxs::sql::OP_DROP_TABLE)
+    {
+        auto table_names = m_query_classifier.get_table_names(packet, parser());
+        for (const auto& tn : table_names)
+        {
+            m_tmp_table_names.erase(std::string(tn.table));
+        }
+        MXB_INFO("Dropped table(s), session now has %zu temp table(s)",
+                 m_tmp_table_names.size());
     }
 
     return route_to_backend(std::move(packet), backend);
