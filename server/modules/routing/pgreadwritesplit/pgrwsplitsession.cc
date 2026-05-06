@@ -165,11 +165,16 @@ bool PgRWSplitSession::route_session_write(GWBUF&& buffer)
         return false;
     }
 
-    // Store SQL for history replay on new backends
+    // Build SessionCommand context and store for history replay on new backends
     std::string_view sql_view = pg::get_sql(buffer);
     if (!sql_view.empty())
     {
-        m_session_cmd_history.emplace_back(sql_view);
+        SessionCommand cmd;
+        cmd.sql = std::string(sql_view);
+        cmd.pg_command = buffer.empty() ? 0 : buffer[0];
+        // Query type is resolved by the caller (RoutingContext), but we store what we have
+        // For history replay, the command itself determines the type
+        m_session_cmd_history.push_back(std::move(cmd));
     }
 
     // Broadcast to all in-use backends
@@ -255,10 +260,16 @@ void PgRWSplitSession::replay_session_commands(PgBackend* backend)
     MXB_INFO("Replaying %zu session commands to new backend '%s'",
              m_session_cmd_history.size(), backend->name());
 
-    for (const auto& sql : m_session_cmd_history)
+    for (const auto& cmd : m_session_cmd_history)
     {
-        GWBUF buffer = pg::create_query_packet(sql);
-        backend->write(std::move(buffer), mxs::Backend::IGNORE_RESPONSE);
+        GWBUF buffer = pg::create_query_packet(cmd.sql);
+        if (!backend->write(std::move(buffer), mxs::Backend::IGNORE_RESPONSE))
+        {
+            MXB_ERROR("Failed to replay session command '%s' to %s",
+                      cmd.sql.c_str(), backend->name());
+            backend->close();
+            break;
+        }
     }
 }
 

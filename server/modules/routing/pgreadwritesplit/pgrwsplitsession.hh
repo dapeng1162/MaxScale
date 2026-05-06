@@ -189,10 +189,20 @@ private:
     uint8_t          m_last_target = TARGET_UNDEFINED;
     PgBackend*       m_last_backend = nullptr;
 
+    /**
+     * Session command context - stores a session-affecting command and its routing metadata
+     */
+    struct SessionCommand
+    {
+        std::string sql;            //< SQL text of the session command
+        uint32_t    query_type;     //< Query type mask at the time of broadcast
+        uint8_t     pg_command;     //< PostgreSQL command type (e.g., pg::QUERY)
+    };
+
     // Session command broadcast state
     PgBackend*       m_sescmd_replier = nullptr;      //< Backend that replies to client for session cmd
     int              m_expected_responses = 0;        //< Responses expected from session cmd broadcast
-    std::vector<std::string> m_session_cmd_history;   //< History of session commands for replay
+    std::vector<SessionCommand> m_session_cmd_history; //< History of session commands for replay
     std::deque<GWBUF> m_query_queue;                  //< Queued queries waiting for session cmd completion
 
     // Decision log for explain
