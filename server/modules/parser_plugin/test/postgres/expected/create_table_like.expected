@@ -1,0 +1,750 @@
+SQL: CREATE TABLE inhx (xx text DEFAULT 'text');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inhx
+Functions: (none)
+---
+SQL: CREATE TABLE ctla (aa TEXT);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ctla
+Functions: (none)
+---
+SQL: CREATE TABLE ctlb (bb TEXT) INHERITS (ctla);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ctlb
+Functions: (none)
+---
+SQL: CREATE TABLE foo (LIKE nonexistent);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: (none)
+---
+SQL: CREATE TABLE inhe (ee text, LIKE inhx) inherits (ctlb);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inhe
+Functions: (none)
+---
+SQL: INSERT INTO inhe VALUES ('ee-col1', 'ee-col2', DEFAULT, 'ee-col4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inhe
+Functions: (none)
+---
+SQL: SELECT * FROM inhe;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: inhe
+Functions: (none)
+---
+SQL: SELECT * FROM inhx;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: inhx
+Functions: (none)
+---
+SQL: SELECT * FROM ctlb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: ctlb
+Functions: (none)
+---
+SQL: SELECT * FROM ctla;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: ctla
+Functions: (none)
+---
+SQL: CREATE TABLE inhf (LIKE inhx, LIKE inhx);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inhf
+Functions: (none)
+---
+SQL: CREATE TABLE inhf (LIKE inhx INCLUDING DEFAULTS INCLUDING CONSTRAINTS);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inhf
+Functions: (none)
+---
+SQL: INSERT INTO inhf DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inhf
+Functions: (none)
+---
+SQL: SELECT * FROM inhf;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: inhf
+Functions: (none)
+---
+SQL: ALTER TABLE inhx add constraint foo CHECK (xx = 'text');
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE inhx ADD PRIMARY KEY (xx);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE inhg (LIKE inhx);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inhg
+Functions: (none)
+---
+SQL: INSERT INTO inhg VALUES ('foo');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inhg
+Functions: (none)
+---
+SQL: DROP TABLE inhg;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE inhg (x text, LIKE inhx INCLUDING CONSTRAINTS, y text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inhg
+Functions: (none)
+---
+SQL: INSERT INTO inhg VALUES ('x', 'text', 'y');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inhg
+Functions: (none)
+---
+SQL: INSERT INTO inhg VALUES ('x', 'text', 'y');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inhg
+Functions: (none)
+---
+SQL: INSERT INTO inhg VALUES ('x', 'foo',  'y');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inhg
+Functions: (none)
+---
+SQL: SELECT * FROM inhg;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: inhg
+Functions: (none)
+---
+SQL: DROP TABLE inhg;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE test_like_id_1 (a bigint GENERATED ALWAYS AS IDENTITY, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_id_1
+Functions: (none)
+---
+SQL: INSERT INTO test_like_id_1 (b) VALUES ('b1');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_id_1
+Functions: (none)
+---
+SQL: SELECT * FROM test_like_id_1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_like_id_1
+Functions: (none)
+---
+SQL: CREATE TABLE test_like_id_2 (LIKE test_like_id_1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_id_2
+Functions: (none)
+---
+SQL: INSERT INTO test_like_id_2 (b) VALUES ('b2');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_id_2
+Functions: (none)
+---
+SQL: SELECT * FROM test_like_id_2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_like_id_2
+Functions: (none)
+---
+SQL: CREATE TABLE test_like_id_3 (LIKE test_like_id_1 INCLUDING IDENTITY);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_id_3
+Functions: (none)
+---
+SQL: INSERT INTO test_like_id_3 (b) VALUES ('b3');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_id_3
+Functions: (none)
+---
+SQL: SELECT * FROM test_like_id_3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_like_id_3
+Functions: (none)
+---
+SQL: DROP TABLE test_like_id_1, test_like_id_2, test_like_id_3;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE test_like_gen_1 (a int, b int GENERATED ALWAYS AS (a * 2) STORED);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_gen_1
+Functions: (none)
+---
+SQL: INSERT INTO test_like_gen_1 (a) VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_gen_1
+Functions: (none)
+---
+SQL: SELECT * FROM test_like_gen_1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_like_gen_1
+Functions: (none)
+---
+SQL: CREATE TABLE test_like_gen_2 (LIKE test_like_gen_1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_gen_2
+Functions: (none)
+---
+SQL: INSERT INTO test_like_gen_2 (a) VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_gen_2
+Functions: (none)
+---
+SQL: SELECT * FROM test_like_gen_2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_like_gen_2
+Functions: (none)
+---
+SQL: CREATE TABLE test_like_gen_3 (LIKE test_like_gen_1 INCLUDING GENERATED);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_gen_3
+Functions: (none)
+---
+SQL: INSERT INTO test_like_gen_3 (a) VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_gen_3
+Functions: (none)
+---
+SQL: SELECT * FROM test_like_gen_3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_like_gen_3
+Functions: (none)
+---
+SQL: DROP TABLE test_like_gen_1, test_like_gen_2, test_like_gen_3;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE test_like_4 (b int DEFAULT 42, c int GENERATED ALWAYS AS (a * 2) STORED, a int CHECK (a > 0));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_4
+Functions: (none)
+---
+SQL: CREATE TABLE test_like_4a (LIKE test_like_4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_4a
+Functions: (none)
+---
+SQL: CREATE TABLE test_like_4b (LIKE test_like_4 INCLUDING DEFAULTS);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_4b
+Functions: (none)
+---
+SQL: CREATE TABLE test_like_4c (LIKE test_like_4 INCLUDING GENERATED);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_4c
+Functions: (none)
+---
+SQL: CREATE TABLE test_like_4d (LIKE test_like_4 INCLUDING DEFAULTS INCLUDING GENERATED);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_4d
+Functions: (none)
+---
+SQL: INSERT INTO test_like_4a (a) VALUES(11);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_4a
+Functions: (none)
+---
+SQL: SELECT a, b, c FROM test_like_4a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_like_4a
+Functions: (none)
+---
+SQL: INSERT INTO test_like_4b (a) VALUES(11);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_4b
+Functions: (none)
+---
+SQL: SELECT a, b, c FROM test_like_4b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_like_4b
+Functions: (none)
+---
+SQL: INSERT INTO test_like_4c (a) VALUES(11);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_4c
+Functions: (none)
+---
+SQL: SELECT a, b, c FROM test_like_4c;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_like_4c
+Functions: (none)
+---
+SQL: INSERT INTO test_like_4d (a) VALUES(11);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_4d
+Functions: (none)
+---
+SQL: SELECT a, b, c FROM test_like_4d;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_like_4d
+Functions: (none)
+---
+SQL: CREATE TABLE test_like_5 (x point, y point, z point);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_5
+Functions: (none)
+---
+SQL: CREATE TABLE test_like_5x (p int CHECK (p > 0), q int GENERATED ALWAYS AS (p * 2) STORED);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_5x
+Functions: (none)
+---
+SQL: CREATE TABLE test_like_5c (LIKE test_like_4 INCLUDING ALL) INHERITS (test_like_5, test_like_5x);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_like_5c
+Functions: (none)
+---
+SQL: DROP TABLE test_like_4, test_like_4a, test_like_4b, test_like_4c, test_like_4d;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE test_like_5, test_like_5x, test_like_5c;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE inhg (x text, LIKE inhx INCLUDING INDEXES, y text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inhg
+Functions: (none)
+---
+SQL: INSERT INTO inhg VALUES (5, 10);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inhg
+Functions: (none)
+---
+SQL: INSERT INTO inhg VALUES (20, 10);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inhg
+Functions: (none)
+---
+SQL: DROP TABLE inhg;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE inhg (x text, LIKE inhx INCLUDING INDEXES, PRIMARY KEY(x));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inhg
+Functions: (none)
+---
+SQL: CREATE TABLE inhz (xx text DEFAULT 'text', yy int UNIQUE);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inhz
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX inhz_xx_idx on inhz (xx) WHERE xx <> 'test';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE inhg (x text UNIQUE, LIKE inhz INCLUDING INDEXES);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inhg
+Functions: (none)
+---
+SQL: INSERT INTO inhg (xx, yy, x) VALUES ('test', 5, 10);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inhg
+Functions: (none)
+---
+SQL: INSERT INTO inhg (xx, yy, x) VALUES ('test', 10, 15);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inhg
+Functions: (none)
+---
+SQL: INSERT INTO inhg (xx, yy, x) VALUES ('foo', 10, 15);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inhg
+Functions: (none)
+---
+SQL: DROP TABLE inhg;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE inhz;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE inhz (x text REFERENCES inhz, LIKE inhx INCLUDING INDEXES);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inhz
+Functions: (none)
+---
+SQL: DROP TABLE inhz;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE ctlt1 (a text CHECK (length(a) > 2) PRIMARY KEY, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ctlt1
+Functions: (none)
+---
+SQL: CREATE INDEX ctlt1_b_key ON ctlt1 (b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX ctlt1_fnidx ON ctlt1 ((a || b));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE STATISTICS ctlt1_a_b_stat ON a,b FROM ctlt1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE STATISTICS ctlt1_expr_stat ON (a || b) FROM ctlt1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON STATISTICS ctlt1_a_b_stat IS 'ab stats';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON STATISTICS ctlt1_expr_stat IS 'ab expr stats';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON COLUMN ctlt1.a IS 'A';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON COLUMN ctlt1.b IS 'B';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON CONSTRAINT ctlt1_a_check ON ctlt1 IS 't1_a_check';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON INDEX ctlt1_pkey IS 'index pkey';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON INDEX ctlt1_b_key IS 'index b_key';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE ctlt1 ALTER COLUMN a SET STORAGE MAIN;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE ctlt2 (c text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ctlt2
+Functions: (none)
+---
+SQL: ALTER TABLE ctlt2 ALTER COLUMN c SET STORAGE EXTERNAL;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON COLUMN ctlt2.c IS 'C';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE ctlt3 (a text CHECK (length(a) < 5), c text CHECK (length(c) < 7));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ctlt3
+Functions: (none)
+---
+SQL: ALTER TABLE ctlt3 ALTER COLUMN c SET STORAGE EXTERNAL;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE ctlt3 ALTER COLUMN a SET STORAGE MAIN;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX ctlt3_fnidx ON ctlt3 ((a || c));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON COLUMN ctlt3.a IS 'A3';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON COLUMN ctlt3.c IS 'C';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON CONSTRAINT ctlt3_a_check ON ctlt3 IS 't3_a_check';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE ctlt4 (a text, c text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ctlt4
+Functions: (none)
+---
+SQL: ALTER TABLE ctlt4 ALTER COLUMN c SET STORAGE EXTERNAL;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE ctlt12_storage (LIKE ctlt1 INCLUDING STORAGE, LIKE ctlt2 INCLUDING STORAGE);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ctlt12_storage
+Functions: (none)
+---
+SQL: CREATE TABLE ctlt12_comments (LIKE ctlt1 INCLUDING COMMENTS, LIKE ctlt2 INCLUDING COMMENTS);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ctlt12_comments
+Functions: (none)
+---
+SQL: CREATE TABLE ctlt1_inh (LIKE ctlt1 INCLUDING CONSTRAINTS INCLUDING COMMENTS) INHERITS (ctlt1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ctlt1_inh
+Functions: (none)
+---
+SQL: SELECT description FROM pg_description, pg_constraint c WHERE classoid = 'pg_constraint'::regclass AND objoid = c.oid AND c.conrelid = 'ctlt1_inh'::regclass;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_description pg_constraint
+Functions: (none)
+---
+SQL: CREATE TABLE ctlt13_inh () INHERITS (ctlt1, ctlt3);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ctlt13_inh
+Functions: (none)
+---
+SQL: CREATE TABLE ctlt13_like (LIKE ctlt3 INCLUDING CONSTRAINTS INCLUDING INDEXES INCLUDING COMMENTS INCLUDING STORAGE) INHERITS (ctlt1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ctlt13_like
+Functions: (none)
+---
+SQL: SELECT description FROM pg_description, pg_constraint c WHERE classoid = 'pg_constraint'::regclass AND objoid = c.oid AND c.conrelid = 'ctlt13_like'::regclass;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_description pg_constraint
+Functions: (none)
+---
+SQL: CREATE TABLE ctlt_all (LIKE ctlt1 INCLUDING ALL);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ctlt_all
+Functions: (none)
+---
+SQL: SELECT c.relname, objsubid, description FROM pg_description, pg_index i, pg_class c WHERE classoid = 'pg_class'::regclass AND objoid = i.indexrelid AND c.oid = i.indexrelid AND i.indrelid = 'ctlt_all'::regclass ORDER BY c.relname, objsubid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_description pg_index pg_class
+Functions: (none)
+---
+SQL: SELECT s.stxname, objsubid, description FROM pg_description, pg_statistic_ext s WHERE classoid = 'pg_statistic_ext'::regclass AND objoid = s.oid AND s.stxrelid = 'ctlt_all'::regclass ORDER BY s.stxname, objsubid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_description pg_statistic_ext
+Functions: (none)
+---
+SQL: CREATE TABLE inh_error1 () INHERITS (ctlt1, ctlt4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inh_error1
+Functions: (none)
+---
+SQL: CREATE TABLE inh_error2 (LIKE ctlt4 INCLUDING STORAGE) INHERITS (ctlt1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inh_error2
+Functions: (none)
+---
+SQL: CREATE TABLE pg_attrdef (LIKE ctlt1 INCLUDING ALL);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: pg_attrdef
+Functions: (none)
+---
+SQL: DROP TABLE public.pg_attrdef;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SCHEMA ctl_schema;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL search_path = ctl_schema, public;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE ctlt1 (LIKE ctlt1 INCLUDING ALL);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ctlt1
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE ctlt1, ctlt2, ctlt3, ctlt4, ctlt12_storage, ctlt12_comments, ctlt1_inh, ctlt13_inh, ctlt13_like, ctlt_all, ctla, ctlb CASCADE;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE noinh_con_copy (a int CHECK (a > 0) NO INHERIT);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: noinh_con_copy
+Functions: (none)
+---
+SQL: CREATE TABLE noinh_con_copy1 (LIKE noinh_con_copy INCLUDING CONSTRAINTS);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: noinh_con_copy1
+Functions: (none)
+---

@@ -1,0 +1,1294 @@
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET vacuum_cost_delay TO 40;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET datestyle = 'ISO, YMD';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL vacuum_cost_delay TO 50;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL datestyle = 'SQL';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL vacuum_cost_delay TO 50;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL datestyle = 'SQL';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET vacuum_cost_delay TO 60;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET datestyle = 'German';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET vacuum_cost_delay TO 70;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET datestyle = 'MDY';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT first_sp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET vacuum_cost_delay TO 80.1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET datestyle = 'German, DMY';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO first_sp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT second_sp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET vacuum_cost_delay TO '900us';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET datestyle = 'SQL, YMD';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT third_sp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET vacuum_cost_delay TO 100;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET datestyle = 'Postgres, MDY';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO third_sp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO second_sp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT sp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL vacuum_cost_delay TO 30;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL datestyle = 'Postgres, MDY';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO sp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT sp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL vacuum_cost_delay TO 30;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL datestyle = 'Postgres, MDY';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT sp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET vacuum_cost_delay TO 40;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL vacuum_cost_delay TO 50;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET datestyle = 'ISO, DMY';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL datestyle = 'Postgres, MDY';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SET datestyle = iso, ymd;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '2006-08-13 12:34:56'::timestamptz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SET seq_page_cost TO 'NaN';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET vacuum_cost_delay TO '10s';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET no_such_variable TO 42;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET custom.my_guc = 42;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW custom.my_guc;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET custom.my_guc;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW custom.my_guc;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET custom.my.qualified.guc = 'foo';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW custom.my.qualified.guc;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET custom."bad-guc" = 42;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW custom."bad-guc";
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET special."weird name" = 'foo';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW special."weird name";
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET plpgsql.extra_foo_warnings = true;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: LOAD 'plpgsql';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET plpgsql.extra_foo_warnings = true;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW plpgsql.extra_foo_warnings;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE reset_test ( data text ) ON COMMIT DELETE ROWS;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: reset_test
+Functions: (none)
+---
+SQL: SELECT relname FROM pg_class WHERE relname = 'reset_test';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: DISCARD TEMP;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT relname FROM pg_class WHERE relname = 'reset_test';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: DECLARE foo CURSOR WITH HOLD FOR SELECT 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: PREPARE foo AS SELECT 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: LISTEN foo_event;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET vacuum_cost_delay = 13;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE tmp_foo (data text) ON COMMIT DELETE ROWS;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: tmp_foo
+Functions: (none)
+---
+SQL: CREATE ROLE regress_guc_user;
+Operation: sql::OP_CREATE_ROLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET SESSION AUTHORIZATION regress_guc_user;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_listening_channels();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_listening_channels
+---
+SQL: SELECT name FROM pg_prepared_statements;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_statements
+Functions: (none)
+---
+SQL: SELECT name FROM pg_cursors;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_cursors
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT relname from pg_class where relname = 'tmp_foo';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: SELECT current_user = 'regress_guc_user';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: DISCARD ALL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_listening_channels();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_listening_channels
+---
+SQL: SELECT name FROM pg_prepared_statements;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_statements
+Functions: (none)
+---
+SQL: SELECT name FROM pg_cursors;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_cursors
+Functions: (none)
+---
+SQL: SHOW vacuum_cost_delay;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT relname from pg_class where relname = 'tmp_foo';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: SELECT current_user = 'regress_guc_user';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP ROLE regress_guc_user;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: set search_path = foo, public, not_there_initially;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select current_schemas(false);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: current_schemas
+---
+SQL: create schema not_there_initially;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select current_schemas(false);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: current_schemas
+---
+SQL: drop schema not_there_initially;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select current_schemas(false);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: current_schemas
+---
+SQL: reset search_path;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set work_mem = '3MB';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create function report_guc(text) returns text as $$ select current_setting($1) $$ language sql set work_mem = '1MB';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select report_guc('work_mem'), current_setting('work_mem');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: report_guc current_setting
+---
+SQL: alter function report_guc(text) set work_mem = '2MB';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select report_guc('work_mem'), current_setting('work_mem');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: report_guc current_setting
+---
+SQL: alter function report_guc(text) reset all;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select report_guc('work_mem'), current_setting('work_mem');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: report_guc current_setting
+---
+SQL: create or replace function myfunc(int) returns text as $$
+begin
+  set local work_mem = '2MB';
+  return current_setting('work_mem');
+end $$
+ language plpgsql set work_mem = '1MB';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select myfunc(0), current_setting('work_mem');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: myfunc current_setting
+---
+SQL: alter function myfunc(int) reset all;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select myfunc(0), current_setting('work_mem');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: myfunc current_setting
+---
+SQL: set work_mem = '3MB';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create or replace function myfunc(int) returns text as $$
+begin
+  set work_mem = '2MB';
+  return current_setting('work_mem');
+end $$
+ language plpgsql set work_mem = '1MB';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select myfunc(0), current_setting('work_mem');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: myfunc current_setting
+---
+SQL: set work_mem = '3MB';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create or replace function myfunc(int) returns text as $$
+begin
+  set work_mem = '2MB';
+  perform 1/$1;
+  return current_setting('work_mem');
+end $$
+ language plpgsql set work_mem = '1MB';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select myfunc(0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: myfunc
+---
+SQL: select current_setting('work_mem');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: current_setting
+---
+SQL: select myfunc(1), current_setting('work_mem');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: myfunc current_setting
+---
+SQL: select current_setting('nosuch.setting', true) is null;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: set nosuch.setting = 'nada';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select current_setting('nosuch.setting');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: current_setting
+---
+SQL: select current_setting('nosuch.setting', false);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: current_setting
+---
+SQL: select current_setting('nosuch.setting', true);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: current_setting
+---
+SQL: create function func_with_bad_set() returns int as $$ select 1 $$ language sql set default_text_search_config = no_such_config;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: set check_function_bodies = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create function func_with_bad_set() returns int as $$ select 1 $$ language sql set default_text_search_config = no_such_config;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select func_with_bad_set();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: func_with_bad_set
+---
+SQL: reset check_function_bodies;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set default_with_oids to f;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set default_with_oids to t;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_settings_get_flags(NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_settings_get_flags
+---
+SQL: SELECT pg_settings_get_flags('does_not_exist');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_settings_get_flags
+---
+SQL: CREATE TABLE tab_settings_flags AS SELECT name, category, 'EXPLAIN'          = ANY(flags) AS explain, 'NO_RESET_ALL'     = ANY(flags) AS no_reset_all, 'NO_SHOW_ALL'      = ANY(flags) AS no_show_all, 'NOT_IN_SAMPLE'    = ANY(flags) AS not_in_sample, 'RUNTIME_COMPUTED' = ANY(flags) AS runtime_computed FROM pg_show_all_settings() AS psas, pg_settings_get_flags(psas.name) AS flags;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tab_settings_flags
+Functions: (none)
+---
+SQL: SELECT name FROM tab_settings_flags WHERE category = 'Developer Options' AND NOT not_in_sample ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tab_settings_flags
+Functions: (none)
+---
+SQL: SELECT name FROM tab_settings_flags WHERE category ~ '^Query Tuning' AND NOT explain ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tab_settings_flags
+Functions: (none)
+---
+SQL: SELECT name FROM tab_settings_flags WHERE NOT category = 'Preset Options' AND runtime_computed ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tab_settings_flags
+Functions: (none)
+---
+SQL: SELECT name FROM tab_settings_flags WHERE category = 'Preset Options' AND NOT not_in_sample ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tab_settings_flags
+Functions: (none)
+---
+SQL: SELECT name FROM tab_settings_flags WHERE no_show_all AND NOT no_reset_all ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tab_settings_flags
+Functions: (none)
+---
+SQL: SELECT name FROM tab_settings_flags WHERE NOT no_show_all AND no_reset_all ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tab_settings_flags
+Functions: (none)
+---
+SQL: SELECT name FROM tab_settings_flags WHERE no_show_all AND NOT not_in_sample ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tab_settings_flags
+Functions: (none)
+---
+SQL: DROP TABLE tab_settings_flags;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

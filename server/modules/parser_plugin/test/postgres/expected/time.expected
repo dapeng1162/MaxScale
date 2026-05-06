@@ -1,0 +1,216 @@
+SQL: CREATE TABLE TIME_TBL (f1 time(2));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO TIME_TBL VALUES ('00:00');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO TIME_TBL VALUES ('01:00');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO TIME_TBL VALUES ('02:03 PST');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO TIME_TBL VALUES ('11:59 EDT');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO TIME_TBL VALUES ('12:00');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO TIME_TBL VALUES ('12:01');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO TIME_TBL VALUES ('23:59');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO TIME_TBL VALUES ('11:59:59.99 PM');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO TIME_TBL VALUES ('2003-03-07 15:36:39 America/New_York');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO TIME_TBL VALUES ('2003-07-07 15:36:39 America/New_York');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO TIME_TBL VALUES ('15:36:39 America/New_York');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: SELECT f1 AS "Time" FROM TIME_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: SELECT f1 AS "Three" FROM TIME_TBL WHERE f1 < '05:06:07';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: SELECT f1 AS "Five" FROM TIME_TBL WHERE f1 > '05:06:07';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: SELECT f1 AS "None" FROM TIME_TBL WHERE f1 < '00:00';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: SELECT f1 AS "Eight" FROM TIME_TBL WHERE f1 >= '00:00';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: SELECT '23:59:59.999999'::time;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '23:59:59.9999999'::time;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '23:59:60'::time;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '24:00:00'::time;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '24:00:00.01'::time;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '23:59:60.01'::time;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '24:01:00'::time;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '25:00:00'::time;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT f1 + time '00:01' AS "Illegal" FROM TIME_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TIME_TBL
+Functions: (none)
+---
+SQL: SELECT EXTRACT(MICROSECOND FROM TIME '2020-05-26 13:30:25.575401');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MILLISECOND FROM TIME '2020-05-26 13:30:25.575401');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(SECOND      FROM TIME '2020-05-26 13:30:25.575401');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MINUTE      FROM TIME '2020-05-26 13:30:25.575401');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(HOUR        FROM TIME '2020-05-26 13:30:25.575401');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(EPOCH       FROM TIME '2020-05-26 13:30:25.575401');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT date_part('microsecond', TIME '2020-05-26 13:30:25.575401');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: date_part
+---
+SQL: SELECT date_part('millisecond', TIME '2020-05-26 13:30:25.575401');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: date_part
+---
+SQL: SELECT date_part('second',      TIME '2020-05-26 13:30:25.575401');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: date_part
+---
+SQL: SELECT date_part('epoch',       TIME '2020-05-26 13:30:25.575401');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: date_part
+---

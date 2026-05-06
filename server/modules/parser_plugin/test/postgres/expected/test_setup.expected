@@ -1,0 +1,384 @@
+SQL: SET synchronous_commit = on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT ALL ON SCHEMA public TO public;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE CHAR_TBL(f1 char(4));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CHAR_TBL (f1) VALUES ('a'), ('ab'), ('abcd'), ('abcd    ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: VACUUM CHAR_TBL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE FLOAT8_TBL(f1 float8);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: FLOAT8_TBL
+Functions: (none)
+---
+SQL: INSERT INTO FLOAT8_TBL(f1) VALUES ('0.0'), ('-34.84'), ('-1004.30'), ('-1.2345678901234e+200'), ('-1.2345678901234e-200');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: FLOAT8_TBL
+Functions: (none)
+---
+SQL: VACUUM FLOAT8_TBL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE INT2_TBL(f1 int2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: INSERT INTO INT2_TBL(f1) VALUES ('0   '), ('  1234 '), ('    -1234'), ('32767'), ('-32767');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: VACUUM INT2_TBL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE INT4_TBL(f1 int4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: INT4_TBL
+Functions: (none)
+---
+SQL: INSERT INTO INT4_TBL(f1) VALUES ('   0  '), ('123456     '), ('    -123456'), ('2147483647'), ('-2147483647');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: INT4_TBL
+Functions: (none)
+---
+SQL: VACUUM INT4_TBL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE INT8_TBL(q1 int8, q2 int8);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: INT8_TBL
+Functions: (none)
+---
+SQL: INSERT INTO INT8_TBL VALUES ('  123   ','  456'), ('123   ','4567890123456789'), ('4567890123456789','123'), (+4567890123456789,'4567890123456789'), ('+4567890123456789','-4567890123456789');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: INT8_TBL
+Functions: (none)
+---
+SQL: VACUUM INT8_TBL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE POINT_TBL(f1 point);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: POINT_TBL
+Functions: (none)
+---
+SQL: INSERT INTO POINT_TBL(f1) VALUES ('(0.0,0.0)'), ('(-10.0,0.0)'), ('(-3.0,4.0)'), ('(5.1, 34.5)'), ('(-5.0,-12.0)'), ('(1e-300,-1e-300)'), ('(1e+300,Inf)'), ('(Inf,1e+300)'), (' ( Nan , NaN ) '), ('10.0,10.0');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: POINT_TBL
+Functions: (none)
+---
+SQL: CREATE TABLE TEXT_TBL (f1 text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: TEXT_TBL
+Functions: (none)
+---
+SQL: INSERT INTO TEXT_TBL VALUES ('doh!'), ('hi de ho neighbor');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TEXT_TBL
+Functions: (none)
+---
+SQL: VACUUM TEXT_TBL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE VARCHAR_TBL(f1 varchar(4));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: VARCHAR_TBL
+Functions: (none)
+---
+SQL: INSERT INTO VARCHAR_TBL (f1) VALUES ('a'), ('ab'), ('abcd'), ('abcd    ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: VARCHAR_TBL
+Functions: (none)
+---
+SQL: VACUUM VARCHAR_TBL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE onek ( unique1		int4, unique2		int4, two			int4, four		int4, ten			int4, twenty		int4, hundred		int4, thousand	int4, twothousand	int4, fivethous	int4, tenthous	int4, odd			int4, even		int4, stringu1	name, stringu2	name, string4		name );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: onek
+Functions: (none)
+---
+SQL: COPY onek FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM ANALYZE onek;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE onek2 AS SELECT * FROM onek;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: onek2 onek
+Functions: (none)
+---
+SQL: VACUUM ANALYZE onek2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tenk1 ( unique1		int4, unique2		int4, two			int4, four		int4, ten			int4, twenty		int4, hundred		int4, thousand	int4, twothousand	int4, fivethous	int4, tenthous	int4, odd			int4, even		int4, stringu1	name, stringu2	name, string4		name );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tenk1
+Functions: (none)
+---
+SQL: COPY tenk1 FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM ANALYZE tenk1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tenk2 AS SELECT * FROM tenk1;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tenk2 tenk1
+Functions: (none)
+---
+SQL: VACUUM ANALYZE tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE person ( name 		text, age			int4, location 	point );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: person
+Functions: (none)
+---
+SQL: COPY person FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM ANALYZE person;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE emp ( salary 		int4, manager 	name ) INHERITS (person);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: emp
+Functions: (none)
+---
+SQL: COPY emp FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM ANALYZE emp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE student ( gpa 		float8 ) INHERITS (person);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: student
+Functions: (none)
+---
+SQL: COPY student FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM ANALYZE student;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE stud_emp ( percent 	int4 ) INHERITS (emp, student);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: stud_emp
+Functions: (none)
+---
+SQL: COPY stud_emp FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM ANALYZE stud_emp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE road ( name		text, thepath 	path );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: road
+Functions: (none)
+---
+SQL: COPY road FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM ANALYZE road;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE ihighway () INHERITS (road);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ihighway
+Functions: (none)
+---
+SQL: INSERT INTO ihighway SELECT * FROM ONLY road WHERE name ~ 'I- .*';
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ihighway road
+Functions: (none)
+---
+SQL: VACUUM ANALYZE ihighway;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE shighway ( surface		text ) INHERITS (road);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: shighway
+Functions: (none)
+---
+SQL: INSERT INTO shighway SELECT *, 'asphalt' FROM ONLY road WHERE name ~ 'State Hwy.*';
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shighway road
+Functions: (none)
+---
+SQL: VACUUM ANALYZE shighway;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create type stoplight as enum ('red', 'yellow', 'green');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create type float8range as range (subtype = float8, subtype_diff = float8mi);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create type textrange as range (subtype = text, collation = "C");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function part_hashint4_noop(value int4, seed int8) returns int8 as $$
+    select value + seed;
+    $$ language sql strict immutable parallel safe;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create operator class part_test_int4_ops for type int4 using hash as operator 1 =, function 2 part_hashint4_noop(int4, int8);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function part_hashtext_length(value text, seed int8) returns int8 as $$
+    select length(coalesce(value, ''))::int8
+    $$ language sql strict immutable parallel safe;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create operator class part_test_text_ops for type text using hash as operator 1 =, function 2 part_hashtext_length(text, int8);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

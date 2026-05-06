@@ -1,0 +1,198 @@
+SQL: CREATE FUNCTION alter_op_test_fn(boolean, boolean) RETURNS boolean AS $$ SELECT NULL::BOOLEAN; $$ LANGUAGE sql IMMUTABLE;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION customcontsel(internal, oid, internal, integer) RETURNS float8 AS 'contsel' LANGUAGE internal STABLE STRICT;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE OPERATOR === ( LEFTARG = boolean, RIGHTARG = boolean, PROCEDURE = alter_op_test_fn, COMMUTATOR = ===, NEGATOR = !==, RESTRICT = customcontsel, JOIN = contjoinsel, HASHES, MERGES );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_describe_object(refclassid,refobjid,refobjsubid) as ref, deptype FROM pg_depend WHERE classid = 'pg_operator'::regclass AND objid = '===(bool,bool)'::regoperator ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_depend
+Functions: pg_describe_object
+---
+SQL: ALTER OPERATOR === (boolean, boolean) SET (RESTRICT = NONE);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER OPERATOR === (boolean, boolean) SET (JOIN = NONE);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT oprrest, oprjoin FROM pg_operator WHERE oprname = '===' AND oprleft = 'boolean'::regtype AND oprright = 'boolean'::regtype;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_operator
+Functions: (none)
+---
+SQL: SELECT pg_describe_object(refclassid,refobjid,refobjsubid) as ref, deptype FROM pg_depend WHERE classid = 'pg_operator'::regclass AND objid = '===(bool,bool)'::regoperator ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_depend
+Functions: pg_describe_object
+---
+SQL: ALTER OPERATOR === (boolean, boolean) SET (RESTRICT = contsel);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER OPERATOR === (boolean, boolean) SET (JOIN = contjoinsel);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT oprrest, oprjoin FROM pg_operator WHERE oprname = '===' AND oprleft = 'boolean'::regtype AND oprright = 'boolean'::regtype;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_operator
+Functions: (none)
+---
+SQL: SELECT pg_describe_object(refclassid,refobjid,refobjsubid) as ref, deptype FROM pg_depend WHERE classid = 'pg_operator'::regclass AND objid = '===(bool,bool)'::regoperator ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_depend
+Functions: pg_describe_object
+---
+SQL: ALTER OPERATOR === (boolean, boolean) SET (RESTRICT = NONE, JOIN = NONE);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT oprrest, oprjoin FROM pg_operator WHERE oprname = '===' AND oprleft = 'boolean'::regtype AND oprright = 'boolean'::regtype;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_operator
+Functions: (none)
+---
+SQL: SELECT pg_describe_object(refclassid,refobjid,refobjsubid) as ref, deptype FROM pg_depend WHERE classid = 'pg_operator'::regclass AND objid = '===(bool,bool)'::regoperator ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_depend
+Functions: pg_describe_object
+---
+SQL: ALTER OPERATOR === (boolean, boolean) SET (RESTRICT = customcontsel, JOIN = contjoinsel);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT oprrest, oprjoin FROM pg_operator WHERE oprname = '===' AND oprleft = 'boolean'::regtype AND oprright = 'boolean'::regtype;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_operator
+Functions: (none)
+---
+SQL: SELECT pg_describe_object(refclassid,refobjid,refobjsubid) as ref, deptype FROM pg_depend WHERE classid = 'pg_operator'::regclass AND objid = '===(bool,bool)'::regoperator ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_depend
+Functions: pg_describe_object
+---
+SQL: ALTER OPERATOR === (boolean, boolean) SET (COMMUTATOR = ====);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER OPERATOR === (boolean, boolean) SET (NEGATOR = ====);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER OPERATOR === (boolean, boolean) SET (RESTRICT = non_existent_func);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER OPERATOR === (boolean, boolean) SET (JOIN = non_existent_func);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER OPERATOR === (boolean, boolean) SET (COMMUTATOR = !==);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER OPERATOR === (boolean, boolean) SET (NEGATOR = !==);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER OPERATOR & (bit, bit) SET ("Restrict" = _int_contsel, "Join" = _int_contjoinsel);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE USER regress_alter_op_user;
+Operation: sql::OP_CREATE_USER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET SESSION AUTHORIZATION regress_alter_op_user;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER OPERATOR === (boolean, boolean) SET (RESTRICT = NONE);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET SESSION AUTHORIZATION;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP USER regress_alter_op_user;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP OPERATOR === (boolean, boolean);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FUNCTION customcontsel(internal, oid, internal, integer);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FUNCTION alter_op_test_fn(boolean, boolean);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

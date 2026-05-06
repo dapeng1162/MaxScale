@@ -1,0 +1,66 @@
+SQL: SELECT pg_notify('notify_async1','sample message1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_notify
+---
+SQL: SELECT pg_notify('notify_async1','');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_notify
+---
+SQL: SELECT pg_notify('notify_async1',NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_notify
+---
+SQL: SELECT pg_notify('','sample message1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_notify
+---
+SQL: SELECT pg_notify(NULL,'sample message1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_notify
+---
+SQL: SELECT pg_notify('notify_async_channel_name_too_long______________________________','sample_message1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_notify
+---
+SQL: NOTIFY notify_async2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: LISTEN notify_async2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UNLISTEN notify_async2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UNLISTEN *;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_notification_queue_usage();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_notification_queue_usage
+---

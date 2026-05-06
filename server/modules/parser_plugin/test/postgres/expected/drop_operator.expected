@@ -1,0 +1,72 @@
+SQL: CREATE OPERATOR === ( PROCEDURE = int8eq, LEFTARG = bigint, RIGHTARG = bigint, COMMUTATOR = === );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE OPERATOR !== ( PROCEDURE = int8ne, LEFTARG = bigint, RIGHTARG = bigint, NEGATOR = ===, COMMUTATOR = !== );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP OPERATOR !==(bigint, bigint);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT  ctid, oprcom FROM    pg_catalog.pg_operator fk WHERE   oprcom != 0 AND NOT EXISTS(SELECT 1 FROM pg_catalog.pg_operator pk WHERE pk.oid = fk.oprcom);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_catalog.pg_operator
+Functions: (none)
+---
+SQL: SELECT  ctid, oprnegate FROM    pg_catalog.pg_operator fk WHERE   oprnegate != 0 AND NOT EXISTS(SELECT 1 FROM pg_catalog.pg_operator pk WHERE pk.oid = fk.oprnegate);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_catalog.pg_operator
+Functions: (none)
+---
+SQL: DROP OPERATOR ===(bigint, bigint);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE OPERATOR <| ( PROCEDURE = int8lt, LEFTARG = bigint, RIGHTARG = bigint );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE OPERATOR |> ( PROCEDURE = int8gt, LEFTARG = bigint, RIGHTARG = bigint, NEGATOR = <|, COMMUTATOR = <| );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP OPERATOR |>(bigint, bigint);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT  ctid, oprcom FROM    pg_catalog.pg_operator fk WHERE   oprcom != 0 AND NOT EXISTS(SELECT 1 FROM pg_catalog.pg_operator pk WHERE pk.oid = fk.oprcom);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_catalog.pg_operator
+Functions: (none)
+---
+SQL: SELECT  ctid, oprnegate FROM    pg_catalog.pg_operator fk WHERE   oprnegate != 0 AND NOT EXISTS(SELECT 1 FROM pg_catalog.pg_operator pk WHERE pk.oid = fk.oprnegate);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_catalog.pg_operator
+Functions: (none)
+---
+SQL: DROP OPERATOR <|(bigint, bigint);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

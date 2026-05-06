@@ -1,0 +1,126 @@
+SQL: create table test1 (id serial, t text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test1
+Functions: (none)
+---
+SQL: insert into test1 (t) values ('a');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test1
+Functions: (none)
+---
+SQL: insert into test1 (t) values ('b');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test1
+Functions: (none)
+---
+SQL: insert into test1 (t) values ('c');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test1
+Functions: (none)
+---
+SQL: insert into test1 (t) values ('d');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test1
+Functions: (none)
+---
+SQL: insert into test1 (t) values ('e');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test1
+Functions: (none)
+---
+SQL: create table test2 (id serial, t text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test2
+Functions: (none)
+---
+SQL: insert into test2 (t) values ('A');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test2
+Functions: (none)
+---
+SQL: insert into test2 (t) values ('B');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test2
+Functions: (none)
+---
+SQL: insert into test2 (t) values ('C');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test2
+Functions: (none)
+---
+SQL: insert into test2 (t) values ('D');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test2
+Functions: (none)
+---
+SQL: insert into test2 (t) values ('E');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test2
+Functions: (none)
+---
+SQL: create view v_test1 as select 'v_'||t from test1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy test1 to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy v_test1 to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (select t from test1 where id=1) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (select t from test1 where id=3 for update) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (select t into temp test3 from test1 where id=3) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: 2 
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from test3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test3
+Functions: (none)
+---
+SQL: drop table test3;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

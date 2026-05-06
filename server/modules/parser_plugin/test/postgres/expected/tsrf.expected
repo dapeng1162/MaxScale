@@ -1,0 +1,444 @@
+SQL: SELECT generate_series(1, 3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: SELECT generate_series(1, 3), generate_series(3,5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: SELECT generate_series(1, 2), generate_series(1,4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: SELECT generate_series(1, generate_series(1, 3));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: SELECT * FROM generate_series(1, generate_series(1, 3));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT generate_series(generate_series(1,3), generate_series(2, 4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: explain (verbose, costs off) SELECT generate_series(1, generate_series(1, 3)), generate_series(2, 4);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT generate_series(1, generate_series(1, 3)), generate_series(2, 4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: CREATE TABLE few(id int, dataa text, datab text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: few
+Functions: (none)
+---
+SQL: INSERT INTO few VALUES(1, 'a', 'foo'),(2, 'a', 'bar'),(3, 'b', 'bar');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: few
+Functions: (none)
+---
+SQL: explain (verbose, costs off) SELECT unnest(ARRAY[1, 2]) FROM few WHERE false;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT unnest(ARRAY[1, 2]) FROM few WHERE false;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: unnest
+---
+SQL: explain (verbose, costs off) SELECT * FROM few f1, (SELECT unnest(ARRAY[1,2]) FROM few f2 WHERE false OFFSET 0) ss;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM few f1, (SELECT unnest(ARRAY[1,2]) FROM few f2 WHERE false OFFSET 0) ss;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: (none)
+---
+SQL: SELECT few.id, generate_series(1,3) g FROM few ORDER BY id DESC;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: generate_series
+---
+SQL: SELECT few.id, generate_series(1,3) g FROM few ORDER BY id, g DESC;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: generate_series
+---
+SQL: SELECT few.id, generate_series(1,3) g FROM few ORDER BY id, generate_series(1,3) DESC;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: generate_series
+---
+SQL: SELECT few.id FROM few ORDER BY id, generate_series(1,3) DESC;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: generate_series
+---
+SQL: SET enable_hashagg TO 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT few.dataa, count(*), min(id), max(id), unnest('{1,1,3}'::int[]) FROM few WHERE few.id = 1 GROUP BY few.dataa;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: count min max unnest
+---
+SQL: SELECT few.dataa, count(*), min(id), max(id), unnest('{1,1,3}'::int[]) FROM few WHERE few.id = 1 GROUP BY few.dataa, unnest('{1,1,3}'::int[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: count min max unnest
+---
+SQL: SELECT few.dataa, count(*), min(id), max(id), unnest('{1,1,3}'::int[]) FROM few WHERE few.id = 1 GROUP BY few.dataa, 5;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: count min max unnest
+---
+SQL: RESET enable_hashagg;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT dataa, generate_series(1,1), count(*) FROM few GROUP BY 1 HAVING count(*) > 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: generate_series count
+---
+SQL: SELECT dataa, generate_series(1,1), count(*) FROM few GROUP BY 1, 2 HAVING count(*) > 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: generate_series count
+---
+SQL: SELECT few.dataa, count(*) FROM few WHERE dataa = 'a' GROUP BY few.dataa ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: count
+---
+SQL: SELECT few.dataa, count(*) FROM few WHERE dataa = 'a' GROUP BY few.dataa, unnest('{1,1,3}'::int[]) ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: count unnest
+---
+SQL: SELECT q1, case when q1 > 0 then generate_series(1,3) else 0 end FROM int8_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int8_tbl
+Functions: (none)
+---
+SQL: SELECT q1, coalesce(generate_series(1,3), 0) FROM int8_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int8_tbl
+Functions: (none)
+---
+SQL: SELECT min(generate_series(1, 3)) FROM few;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: min generate_series
+---
+SQL: SELECT sum((3 = ANY(SELECT generate_series(1,4)))::int);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum
+---
+SQL: SELECT sum((3 = ANY(SELECT lag(x) over(order by x) FROM generate_series(1,4) x))::int);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum
+---
+SQL: SELECT min(generate_series(1, 3)) OVER() FROM few;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: min generate_series
+---
+SQL: SELECT id,lag(id) OVER(), count(*) OVER(), generate_series(1,3) FROM few;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: lag count generate_series
+---
+SQL: SELECT SUM(count(*)) OVER(PARTITION BY generate_series(1,3) ORDER BY generate_series(1,3)), generate_series(1,3) g FROM few GROUP BY g;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: SUM count generate_series
+---
+SQL: SELECT few.dataa, count(*), min(id), max(id), generate_series(1,3) FROM few GROUP BY few.dataa ORDER BY 5, 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: count min max generate_series
+---
+SQL: set enable_hashagg = false;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT dataa, datab b, generate_series(1,2) g, count(*) FROM few GROUP BY CUBE(dataa, datab);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: generate_series count
+---
+SQL: SELECT dataa, datab b, generate_series(1,2) g, count(*) FROM few GROUP BY CUBE(dataa, datab) ORDER BY dataa;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: generate_series count
+---
+SQL: SELECT dataa, datab b, generate_series(1,2) g, count(*) FROM few GROUP BY CUBE(dataa, datab) ORDER BY g;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: generate_series count
+---
+SQL: SELECT dataa, datab b, generate_series(1,2) g, count(*) FROM few GROUP BY CUBE(dataa, datab, g);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: generate_series count
+---
+SQL: SELECT dataa, datab b, generate_series(1,2) g, count(*) FROM few GROUP BY CUBE(dataa, datab, g) ORDER BY dataa;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: generate_series count
+---
+SQL: SELECT dataa, datab b, generate_series(1,2) g, count(*) FROM few GROUP BY CUBE(dataa, datab, g) ORDER BY g;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: generate_series count
+---
+SQL: reset enable_hashagg;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select 'foo' as f, generate_series(1,2) as g from few order by 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select 'foo' as f, generate_series(1,2) as g from few order by 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: generate_series
+---
+SQL: CREATE TABLE fewmore AS SELECT generate_series(1,3) AS data;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: fewmore
+Functions: generate_series
+---
+SQL: INSERT INTO fewmore VALUES(generate_series(4,5));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: fewmore
+Functions: (none)
+---
+SQL: SELECT * FROM fewmore;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: fewmore
+Functions: (none)
+---
+SQL: UPDATE fewmore SET data = generate_series(4,9);
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: fewmore
+Functions: generate_series
+---
+SQL: INSERT INTO fewmore VALUES(1) RETURNING generate_series(1,3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: fewmore
+Functions: generate_series
+---
+SQL: VALUES(1, generate_series(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT int4mul(generate_series(1,2), 10);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: int4mul generate_series
+---
+SQL: SELECT generate_series(1,3) IS DISTINCT FROM 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: SELECT * FROM int4mul(generate_series(1,2), 10);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT DISTINCT ON (a) a, b, generate_series(1,3) g FROM (VALUES (3, 2), (3,1), (1,1), (1,4), (5,3), (5,1)) AS t(a, b);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: SELECT DISTINCT ON (a) a, b, generate_series(1,3) g FROM (VALUES (3, 2), (3,1), (1,1), (1,4), (5,3), (5,1)) AS t(a, b) ORDER BY a, b DESC;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: SELECT DISTINCT ON (a) a, b, generate_series(1,3) g FROM (VALUES (3, 2), (3,1), (1,1), (1,4), (5,3), (5,1)) AS t(a, b) ORDER BY a, b DESC, g DESC;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: SELECT DISTINCT ON (a, b, g) a, b, generate_series(1,3) g FROM (VALUES (3, 2), (3,1), (1,1), (1,4), (5,3), (5,1)) AS t(a, b) ORDER BY a, b DESC, g DESC;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: SELECT DISTINCT ON (g) a, b, generate_series(1,3) g FROM (VALUES (3, 2), (3,1), (1,1), (1,4), (5,3), (5,1)) AS t(a, b);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: SELECT a, generate_series(1,2) FROM (VALUES(1),(2),(3)) r(a) LIMIT 2 OFFSET 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: SELECT 1 LIMIT generate_series(1,3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: SELECT (SELECT generate_series(1,3) LIMIT 1 OFFSET few.id) FROM few;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: few
+Functions: (none)
+---
+SQL: SELECT (SELECT generate_series(1,3) LIMIT 1 OFFSET g.i) FROM generate_series(0,3) g(i);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE OPERATOR |@| (PROCEDURE = unnest, RIGHTARG = ANYARRAY);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT |@|ARRAY[1,2,3];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select generate_series(1,3) as x, generate_series(1,3) + 1 as xp1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select generate_series(1,3) as x, generate_series(1,3) + 1 as xp1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: explain (verbose, costs off) select generate_series(1,3)+1 order by generate_series(1,3);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select generate_series(1,3)+1 order by generate_series(1,3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: explain (verbose, costs off) select generate_series(1,3) as x, generate_series(3,6) + 1 as y;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select generate_series(1,3) as x, generate_series(3,6) + 1 as y;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: generate_series
+---
+SQL: DROP TABLE few;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE fewmore;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

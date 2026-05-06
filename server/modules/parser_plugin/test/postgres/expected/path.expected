@@ -1,0 +1,114 @@
+SQL: CREATE TABLE PATH_TBL (f1 path);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PATH_TBL VALUES ('[(1,2),(3,4)]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PATH_TBL VALUES (' ( ( 1 , 2 ) , ( 3 , 4 ) ) ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PATH_TBL VALUES ('[ (0,0),(3,0),(4,5),(1,6) ]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PATH_TBL VALUES ('((1,2) ,(3,4 ))');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PATH_TBL VALUES ('1,2 ,3,4 ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PATH_TBL VALUES (' [1,2,3, 4] ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PATH_TBL VALUES ('((10,20))');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PATH_TBL VALUES ('[ 11,12,13,14 ]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PATH_TBL VALUES ('( 11,12,13,14) ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PATH_TBL VALUES ('[]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PATH_TBL VALUES ('[(,2),(3,4)]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PATH_TBL VALUES ('[(1,2),(3,4)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PATH_TBL VALUES ('(1,2,3,4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PATH_TBL VALUES ('(1,2),(3,4)]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PATH_TBL
+Functions: (none)
+---
+SQL: SELECT f1 AS open_path FROM PATH_TBL WHERE isopen(f1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: PATH_TBL
+Functions: isopen
+---
+SQL: SELECT f1 AS closed_path FROM PATH_TBL WHERE isclosed(f1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: PATH_TBL
+Functions: isclosed
+---
+SQL: SELECT pclose(f1) AS closed_path FROM PATH_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: PATH_TBL
+Functions: pclose
+---
+SQL: SELECT popen(f1) AS open_path FROM PATH_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: PATH_TBL
+Functions: popen
+---

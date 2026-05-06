@@ -17,20 +17,20 @@ Tables: mytable
 Functions: func1 func2
 ---
 SQL: INSERT INTO test_table VALUES (1, 'hello')
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
 Tables: test_table
 Functions: (none)
 ---
 SQL: UPDATE schema1.users SET name = 'John' WHERE id = 1
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
 Tables: schema1.users
 Functions: (none)
 ---
 SQL: DELETE FROM accounts WHERE status = 'inactive'
-Operation: sql::OP_UNDEFINED
-TypeMask: 
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
 Tables: accounts
 Functions: (none)
 ---

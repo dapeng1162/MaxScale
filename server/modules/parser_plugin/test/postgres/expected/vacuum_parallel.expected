@@ -1,0 +1,84 @@
+SQL: SET max_parallel_maintenance_workers TO 4;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET min_parallel_index_scan_size TO '128kB';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE parallel_vacuum_table (a int) WITH (autovacuum_enabled = off);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parallel_vacuum_table
+Functions: (none)
+---
+SQL: INSERT INTO parallel_vacuum_table SELECT i from generate_series(1, 10000) i;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parallel_vacuum_table
+Functions: (none)
+---
+SQL: CREATE INDEX regular_sized_index ON parallel_vacuum_table(a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX typically_sized_index ON parallel_vacuum_table(a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX vacuum_in_leader_small_index ON parallel_vacuum_table((1));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT EXISTS ( SELECT 1 FROM pg_class WHERE oid = 'vacuum_in_leader_small_index'::regclass AND pg_relation_size(oid) < pg_size_bytes(current_setting('min_parallel_index_scan_size')) ) as leader_will_handle_small_index;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) as trigger_parallel_vacuum_nindexes FROM pg_class WHERE oid in ('regular_sized_index'::regclass, 'typically_sized_index'::regclass) AND pg_relation_size(oid) >= pg_size_bytes(current_setting('min_parallel_index_scan_size'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: count pg_relation_size pg_size_bytes current_setting
+---
+SQL: DELETE FROM parallel_vacuum_table;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: parallel_vacuum_table
+Functions: (none)
+---
+SQL: VACUUM (PARALLEL 4, INDEX_CLEANUP ON) parallel_vacuum_table;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO parallel_vacuum_table SELECT i FROM generate_series(1, 10000) i;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parallel_vacuum_table
+Functions: (none)
+---
+SQL: RESET max_parallel_maintenance_workers;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET min_parallel_index_scan_size;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---

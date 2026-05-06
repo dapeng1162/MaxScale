@@ -1,0 +1,1008 @@
+SQL: SET allow_in_place_tablespaces = true;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLESPACE regress_tblspacewith LOCATION '' WITH (random_page_cost = 3.0);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT spcoptions FROM pg_tablespace WHERE spcname = 'regress_tblspacewith';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_tablespace
+Functions: (none)
+---
+SQL: DROP TABLESPACE regress_tblspacewith;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLESPACE regress_tblspace LOCATION '';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT regexp_replace(pg_tablespace_location(oid), '(pg_tblspc)/(\d+)', '\1/NNN') FROM pg_tablespace  WHERE spcname = 'regress_tblspace';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_tablespace
+Functions: regexp_replace pg_tablespace_location
+---
+SQL: ALTER TABLESPACE regress_tblspace SET (random_page_cost = 1.0, seq_page_cost = 1.1);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLESPACE regress_tblspace RESET (random_page_cost, effective_io_concurrency);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE regress_tblspace) TABLE pg_am;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE regress_tblspace) TABLE CONCURRENTLY pg_am;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE regress_tblspace) TABLE pg_authid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE regress_tblspace) TABLE CONCURRENTLY pg_authid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE regress_tblspace) INDEX pg_toast.pg_toast_1260_index;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE regress_tblspace) INDEX CONCURRENTLY pg_toast.pg_toast_1260_index;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE regress_tblspace) TABLE pg_toast.pg_toast_1260;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE regress_tblspace) TABLE CONCURRENTLY pg_toast.pg_toast_1260;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE pg_global) TABLE pg_authid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE pg_global) TABLE CONCURRENTLY pg_authid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE regress_tblspace_test_tbl (num1 bigint, num2 double precision, t text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: regress_tblspace_test_tbl
+Functions: (none)
+---
+SQL: INSERT INTO regress_tblspace_test_tbl (num1, num2, t) SELECT round(random()*100), random(), 'text' FROM generate_series(1, 10) s(i);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: regress_tblspace_test_tbl
+Functions: round random
+---
+SQL: CREATE INDEX regress_tblspace_test_tbl_idx ON regress_tblspace_test_tbl (num1);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE pg_global) INDEX regress_tblspace_test_tbl_idx;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE pg_global) INDEX CONCURRENTLY regress_tblspace_test_tbl_idx;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE regress_tblspace) INDEX regress_tblspace_test_tbl_idx;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE regress_tblspace) TABLE regress_tblspace_test_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT c.relname FROM pg_class c, pg_tablespace s WHERE c.reltablespace = s.oid AND s.spcname = 'regress_tblspace';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_tablespace
+Functions: (none)
+---
+SQL: SELECT relfilenode as main_filenode FROM pg_class WHERE relname = 'regress_tblspace_test_tbl_idx' \gset SELECT relfilenode as toast_filenode FROM pg_class WHERE oid = (SELECT i.indexrelid FROM pg_class c, pg_index i WHERE i.indrelid = c.reltoastrelid AND c.relname = 'regress_tblspace_test_tbl') \gset REINDEX (TABLESPACE regress_tblspace) TABLE regress_tblspace_test_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT c.relname FROM pg_class c, pg_tablespace s WHERE c.reltablespace = s.oid AND s.spcname = 'regress_tblspace' ORDER BY c.relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_tablespace
+Functions: (none)
+---
+SQL: ALTER TABLE regress_tblspace_test_tbl SET TABLESPACE regress_tblspace;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE regress_tblspace_test_tbl SET TABLESPACE pg_default;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT c.relname FROM pg_class c, pg_tablespace s WHERE c.reltablespace = s.oid AND s.spcname = 'regress_tblspace' ORDER BY c.relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_tablespace
+Functions: (none)
+---
+SQL: ALTER INDEX regress_tblspace_test_tbl_idx SET TABLESPACE pg_default;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT c.relname FROM pg_class c, pg_tablespace s WHERE c.reltablespace = s.oid AND s.spcname = 'regress_tblspace' ORDER BY c.relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_tablespace
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE regress_tblspace, CONCURRENTLY) TABLE regress_tblspace_test_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT c.relname FROM pg_class c, pg_tablespace s WHERE c.reltablespace = s.oid AND s.spcname = 'regress_tblspace' ORDER BY c.relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_tablespace
+Functions: (none)
+---
+SQL: SELECT relfilenode = :main_filenode AS main_same FROM pg_class WHERE relname = 'regress_tblspace_test_tbl_idx';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT relfilenode = :toast_filenode as toast_same FROM pg_class WHERE oid = (SELECT i.indexrelid FROM pg_class c, pg_index i WHERE i.indrelid = c.reltoastrelid AND c.relname = 'regress_tblspace_test_tbl');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE regress_tblspace_test_tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbspace_reindex_part (c1 int, c2 int) PARTITION BY RANGE (c1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbspace_reindex_part
+Functions: (none)
+---
+SQL: CREATE TABLE tbspace_reindex_part_0 PARTITION OF tbspace_reindex_part FOR VALUES FROM (0) TO (10) PARTITION BY list (c2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbspace_reindex_part_0
+Functions: (none)
+---
+SQL: CREATE TABLE tbspace_reindex_part_0_1 PARTITION OF tbspace_reindex_part_0 FOR VALUES IN (1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbspace_reindex_part_0_1
+Functions: (none)
+---
+SQL: CREATE TABLE tbspace_reindex_part_0_2 PARTITION OF tbspace_reindex_part_0 FOR VALUES IN (2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbspace_reindex_part_0_2
+Functions: (none)
+---
+SQL: CREATE TABLE tbspace_reindex_part_10 PARTITION OF tbspace_reindex_part FOR VALUES FROM (10) TO (20) PARTITION BY list (c2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbspace_reindex_part_10
+Functions: (none)
+---
+SQL: CREATE INDEX tbspace_reindex_part_index ON ONLY tbspace_reindex_part (c1);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX tbspace_reindex_part_index_0 ON ONLY tbspace_reindex_part_0 (c1);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX tbspace_reindex_part_index ATTACH PARTITION tbspace_reindex_part_index_0;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX tbspace_reindex_part_index_10 ON ONLY tbspace_reindex_part_10 (c1);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX tbspace_reindex_part_index ATTACH PARTITION tbspace_reindex_part_index_10;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX tbspace_reindex_part_index_0_1 ON ONLY tbspace_reindex_part_0_1 (c1);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX tbspace_reindex_part_index_0 ATTACH PARTITION tbspace_reindex_part_index_0_1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX tbspace_reindex_part_index_0_2 ON ONLY tbspace_reindex_part_0_2 (c1);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX tbspace_reindex_part_index_0 ATTACH PARTITION tbspace_reindex_part_index_0_2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT relid, parentrelid, level FROM pg_partition_tree('tbspace_reindex_part_index') ORDER BY relid, level;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE reindex_temp_before AS SELECT oid, relname, relfilenode, reltablespace FROM pg_class WHERE relname ~ 'tbspace_reindex_part_index';
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: reindex_temp_before pg_class
+Functions: (none)
+---
+SQL: REINDEX (TABLESPACE regress_tblspace, CONCURRENTLY) TABLE tbspace_reindex_part;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT b.relname, CASE WHEN a.relfilenode = b.relfilenode THEN 'relfilenode is unchanged' ELSE 'relfilenode has changed' END AS filenode, CASE WHEN a.reltablespace = b.reltablespace THEN 'reltablespace is unchanged' ELSE 'reltablespace has changed' END AS tbspace FROM reindex_temp_before b JOIN pg_class a ON b.relname = a.relname ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: reindex_temp_before pg_class
+Functions: (none)
+---
+SQL: DROP TABLE tbspace_reindex_part;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SCHEMA testschema;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.foo (i int) TABLESPACE regress_tblspace;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.foo
+Functions: (none)
+---
+SQL: SELECT relname, spcname FROM pg_catalog.pg_tablespace t, pg_catalog.pg_class c where c.reltablespace = t.oid AND c.relname = 'foo';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_catalog.pg_tablespace pg_catalog.pg_class
+Functions: (none)
+---
+SQL: INSERT INTO testschema.foo VALUES(1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.foo
+Functions: (none)
+---
+SQL: INSERT INTO testschema.foo VALUES(2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.foo
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.asselect TABLESPACE regress_tblspace AS SELECT 1;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.asselect
+Functions: (none)
+---
+SQL: SELECT relname, spcname FROM pg_catalog.pg_tablespace t, pg_catalog.pg_class c where c.reltablespace = t.oid AND c.relname = 'asselect';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_catalog.pg_tablespace pg_catalog.pg_class
+Functions: (none)
+---
+SQL: PREPARE selectsource(int) AS SELECT $1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.asexecute TABLESPACE regress_tblspace AS EXECUTE selectsource(2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.asexecute
+Functions: (none)
+---
+SQL: SELECT relname, spcname FROM pg_catalog.pg_tablespace t, pg_catalog.pg_class c where c.reltablespace = t.oid AND c.relname = 'asexecute';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_catalog.pg_tablespace pg_catalog.pg_class
+Functions: (none)
+---
+SQL: CREATE INDEX foo_idx on testschema.foo(i) TABLESPACE regress_tblspace;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT relname, spcname FROM pg_catalog.pg_tablespace t, pg_catalog.pg_class c where c.reltablespace = t.oid AND c.relname = 'foo_idx';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_catalog.pg_tablespace pg_catalog.pg_class
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.part (a int) PARTITION BY LIST (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.part
+Functions: (none)
+---
+SQL: SET default_tablespace TO pg_global;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.part_1 PARTITION OF testschema.part FOR VALUES IN (1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.part_1
+Functions: (none)
+---
+SQL: RESET default_tablespace;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.part_1 PARTITION OF testschema.part FOR VALUES IN (1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.part_1
+Functions: (none)
+---
+SQL: SET default_tablespace TO regress_tblspace;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.part_2 PARTITION OF testschema.part FOR VALUES IN (2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.part_2
+Functions: (none)
+---
+SQL: SET default_tablespace TO pg_global;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.part_3 PARTITION OF testschema.part FOR VALUES IN (3);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.part_3
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.part SET TABLESPACE regress_tblspace;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.part_3 PARTITION OF testschema.part FOR VALUES IN (3);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.part_3
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.part_4 PARTITION OF testschema.part FOR VALUES IN (4) TABLESPACE pg_default;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.part_4
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.part_56 PARTITION OF testschema.part FOR VALUES IN (5, 6) PARTITION BY LIST (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.part_56
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.part SET TABLESPACE pg_default;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.part_78 PARTITION OF testschema.part FOR VALUES IN (7, 8) PARTITION BY LIST (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.part_78
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.part_910 PARTITION OF testschema.part FOR VALUES IN (9, 10) PARTITION BY LIST (a) TABLESPACE regress_tblspace;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.part_910
+Functions: (none)
+---
+SQL: RESET default_tablespace;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.part_78 PARTITION OF testschema.part FOR VALUES IN (7, 8) PARTITION BY LIST (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.part_78
+Functions: (none)
+---
+SQL: SELECT relname, spcname FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON (c.relnamespace = n.oid) LEFT JOIN pg_catalog.pg_tablespace t ON c.reltablespace = t.oid where c.relname LIKE 'part%' AND n.nspname = 'testschema' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_catalog.pg_class pg_catalog.pg_namespace pg_catalog.pg_tablespace
+Functions: (none)
+---
+SQL: RESET default_tablespace;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE testschema.part;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.part (a int) PARTITION BY LIST (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.part
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.part1 PARTITION OF testschema.part FOR VALUES IN (1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.part1
+Functions: (none)
+---
+SQL: CREATE INDEX part_a_idx ON testschema.part (a) TABLESPACE regress_tblspace;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.part2 PARTITION OF testschema.part FOR VALUES IN (2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.part2
+Functions: (none)
+---
+SQL: SELECT relname, spcname FROM pg_catalog.pg_tablespace t, pg_catalog.pg_class c where c.reltablespace = t.oid AND c.relname LIKE 'part%_idx';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_catalog.pg_tablespace pg_catalog.pg_class
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.dflt (a int PRIMARY KEY) PARTITION BY LIST (a) TABLESPACE pg_default;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.dflt
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.dflt (a int PRIMARY KEY USING INDEX TABLESPACE pg_default) PARTITION BY LIST (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.dflt
+Functions: (none)
+---
+SQL: SET default_tablespace TO 'pg_default';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.dflt (a int PRIMARY KEY) PARTITION BY LIST (a) TABLESPACE regress_tblspace;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.dflt
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.dflt (a int PRIMARY KEY USING INDEX TABLESPACE regress_tblspace) PARTITION BY LIST (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.dflt
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.dflt (a int PRIMARY KEY USING INDEX TABLESPACE regress_tblspace) PARTITION BY LIST (a) TABLESPACE regress_tblspace;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.dflt
+Functions: (none)
+---
+SQL: SET default_tablespace TO '';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.dflt2 (a int PRIMARY KEY) PARTITION BY LIST (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.dflt2
+Functions: (none)
+---
+SQL: DROP TABLE testschema.dflt, testschema.dflt2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.test_default_tab(id bigint) TABLESPACE regress_tblspace;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.test_default_tab
+Functions: (none)
+---
+SQL: INSERT INTO testschema.test_default_tab VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.test_default_tab
+Functions: (none)
+---
+SQL: CREATE INDEX test_index1 on testschema.test_default_tab (id);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX test_index2 on testschema.test_default_tab (id) TABLESPACE regress_tblspace;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_default_tab ADD CONSTRAINT test_index3 PRIMARY KEY (id);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_default_tab ADD CONSTRAINT test_index4 UNIQUE (id) USING INDEX TABLESPACE regress_tblspace;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET default_tablespace TO regress_tblspace;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_default_tab ALTER id TYPE bigint;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM testschema.test_default_tab;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testschema.test_default_tab
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_default_tab ALTER id TYPE int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM testschema.test_default_tab;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testschema.test_default_tab
+Functions: (none)
+---
+SQL: SET default_tablespace TO '';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_default_tab ALTER id TYPE int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_default_tab ALTER id TYPE bigint;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE testschema.test_default_tab;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.test_default_tab_p(id bigint, val bigint) PARTITION BY LIST (id) TABLESPACE regress_tblspace;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.test_default_tab_p
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.test_default_tab_p1 PARTITION OF testschema.test_default_tab_p FOR VALUES IN (1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.test_default_tab_p1
+Functions: (none)
+---
+SQL: INSERT INTO testschema.test_default_tab_p VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.test_default_tab_p
+Functions: (none)
+---
+SQL: CREATE INDEX test_index1 on testschema.test_default_tab_p (val);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX test_index2 on testschema.test_default_tab_p (val) TABLESPACE regress_tblspace;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_default_tab_p ADD CONSTRAINT test_index3 PRIMARY KEY (id);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_default_tab_p ADD CONSTRAINT test_index4 UNIQUE (id) USING INDEX TABLESPACE regress_tblspace;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET default_tablespace TO regress_tblspace;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_default_tab_p ALTER val TYPE bigint;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM testschema.test_default_tab_p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testschema.test_default_tab_p
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_default_tab_p ALTER val TYPE int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM testschema.test_default_tab_p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testschema.test_default_tab_p
+Functions: (none)
+---
+SQL: SET default_tablespace TO '';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_default_tab_p ALTER val TYPE int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_default_tab_p ALTER val TYPE bigint;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE testschema.test_default_tab_p;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.test_tab(id int) TABLESPACE regress_tblspace;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.test_tab
+Functions: (none)
+---
+SQL: INSERT INTO testschema.test_tab VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.test_tab
+Functions: (none)
+---
+SQL: SET default_tablespace TO regress_tblspace;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_tab ADD CONSTRAINT test_tab_unique UNIQUE (id);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET default_tablespace TO '';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_tab ADD CONSTRAINT test_tab_pkey PRIMARY KEY (id);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM testschema.test_tab;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testschema.test_tab
+Functions: (none)
+---
+SQL: DROP TABLE testschema.test_tab;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.test_tab(a int, b int, c int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.test_tab
+Functions: (none)
+---
+SQL: SET default_tablespace TO regress_tblspace;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_tab ADD CONSTRAINT test_tab_unique UNIQUE (a);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX test_tab_a_idx ON testschema.test_tab (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET default_tablespace TO '';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX test_tab_b_idx ON testschema.test_tab (b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.test_tab ALTER b TYPE bigint, ADD UNIQUE (c);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE testschema.test_tab;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testschema.atable AS VALUES (1), (2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.atable
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX anindex ON testschema.atable(column1);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE testschema.atable SET TABLESPACE regress_tblspace;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX testschema.anindex SET TABLESPACE regress_tblspace;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX testschema.part_a_idx SET TABLESPACE pg_global;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX testschema.part_a_idx SET TABLESPACE pg_default;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX testschema.part_a_idx SET TABLESPACE regress_tblspace;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO testschema.atable VALUES(3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.atable
+Functions: (none)
+---
+SQL: SELECT COUNT(*) FROM testschema.atable;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testschema.atable
+Functions: COUNT
+---
+SQL: CREATE MATERIALIZED VIEW testschema.amv AS SELECT * FROM testschema.atable;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testschema.amv testschema.atable
+Functions: (none)
+---
+SQL: ALTER MATERIALIZED VIEW testschema.amv SET TABLESPACE regress_tblspace;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW testschema.amv;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT COUNT(*) FROM testschema.amv;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testschema.amv
+Functions: COUNT
+---
+SQL: CREATE TABLESPACE regress_badspace LOCATION '/no/such/location';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE bar (i int) TABLESPACE regress_nosuchspace;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bar
+Functions: (none)
+---

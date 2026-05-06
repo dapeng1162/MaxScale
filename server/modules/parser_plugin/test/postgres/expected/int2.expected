@@ -1,0 +1,258 @@
+SQL: INSERT INTO INT2_TBL(f1) VALUES ('34.5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: INSERT INTO INT2_TBL(f1) VALUES ('100000');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: INSERT INTO INT2_TBL(f1) VALUES ('asdf');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: INSERT INTO INT2_TBL(f1) VALUES ('    ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: INSERT INTO INT2_TBL(f1) VALUES ('- 1234');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: INSERT INTO INT2_TBL(f1) VALUES ('4 444');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: INSERT INTO INT2_TBL(f1) VALUES ('123 dt');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: INSERT INTO INT2_TBL(f1) VALUES ('');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT * FROM INT2_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT * FROM INT2_TBL AS f(a, b);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT * FROM (TABLE int2_tbl) AS s (a, b);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT i.* FROM INT2_TBL i WHERE i.f1 <> int2 '0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.* FROM INT2_TBL i WHERE i.f1 <> int4 '0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.* FROM INT2_TBL i WHERE i.f1 = int2 '0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.* FROM INT2_TBL i WHERE i.f1 = int4 '0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.* FROM INT2_TBL i WHERE i.f1 < int2 '0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.* FROM INT2_TBL i WHERE i.f1 < int4 '0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.* FROM INT2_TBL i WHERE i.f1 <= int2 '0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.* FROM INT2_TBL i WHERE i.f1 <= int4 '0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.* FROM INT2_TBL i WHERE i.f1 > int2 '0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.* FROM INT2_TBL i WHERE i.f1 > int4 '0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.* FROM INT2_TBL i WHERE i.f1 >= int2 '0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.* FROM INT2_TBL i WHERE i.f1 >= int4 '0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.* FROM INT2_TBL i WHERE (i.f1 % int2 '2') = int2 '1';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.* FROM INT2_TBL i WHERE (i.f1 % int4 '2') = int2 '0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.f1, i.f1 * int2 '2' AS x FROM INT2_TBL i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.f1, i.f1 * int2 '2' AS x FROM INT2_TBL i WHERE abs(f1) < 16384;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: abs
+---
+SQL: SELECT i.f1, i.f1 * int4 '2' AS x FROM INT2_TBL i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.f1, i.f1 + int2 '2' AS x FROM INT2_TBL i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.f1, i.f1 + int2 '2' AS x FROM INT2_TBL i WHERE f1 < 32766;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.f1, i.f1 + int4 '2' AS x FROM INT2_TBL i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.f1, i.f1 - int2 '2' AS x FROM INT2_TBL i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.f1, i.f1 - int2 '2' AS x FROM INT2_TBL i WHERE f1 > -32767;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.f1, i.f1 - int4 '2' AS x FROM INT2_TBL i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.f1, i.f1 / int2 '2' AS x FROM INT2_TBL i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT i.f1, i.f1 / int4 '2' AS x FROM INT2_TBL i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: INT2_TBL
+Functions: (none)
+---
+SQL: SELECT (-1::int2<<15)::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ((-1::int2<<15)+1::int2)::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT (-32768)::int2 * (-1)::int2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT (-32768)::int2 / (-1)::int2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT (-32768)::int2 % (-1)::int2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT x, x::int2 AS int2_value FROM (VALUES (-2.5::float8), (-1.5::float8), (-0.5::float8), (0.0::float8), (0.5::float8), (1.5::float8), (2.5::float8)) t(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT x, x::int2 AS int2_value FROM (VALUES (-2.5::numeric), (-1.5::numeric), (-0.5::numeric), (0.0::numeric), (0.5::numeric), (1.5::numeric), (2.5::numeric)) t(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---

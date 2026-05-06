@@ -1,0 +1,505 @@
+SQL: CREATE TABLE bt_i4_heap ( seqno 		int4, random 		int4 );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bt_i4_heap
+Functions: (none)
+---
+SQL: CREATE TABLE bt_name_heap ( seqno 		name, random 		int4 );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bt_name_heap
+Functions: (none)
+---
+SQL: CREATE TABLE bt_txt_heap ( seqno 		text, random 		int4 );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bt_txt_heap
+Functions: (none)
+---
+SQL: CREATE TABLE bt_f8_heap ( seqno 		float8, random 		int4 );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bt_f8_heap
+Functions: (none)
+---
+SQL: COPY bt_i4_heap FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COPY bt_name_heap FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COPY bt_txt_heap FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COPY bt_f8_heap FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE bt_i4_heap;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE bt_name_heap;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE bt_txt_heap;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE bt_f8_heap;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX bt_i4_index ON bt_i4_heap USING btree (seqno int4_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX bt_name_index ON bt_name_heap USING btree (seqno name_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX bt_txt_index ON bt_txt_heap USING btree (seqno text_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX bt_f8_index ON bt_f8_heap USING btree (seqno float8_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT b.* FROM bt_i4_heap b WHERE b.seqno < 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bt_i4_heap
+Functions: (none)
+---
+SQL: SELECT b.* FROM bt_i4_heap b WHERE b.seqno >= 9999;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bt_i4_heap
+Functions: (none)
+---
+SQL: SELECT b.* FROM bt_i4_heap b WHERE b.seqno = 4500;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bt_i4_heap
+Functions: (none)
+---
+SQL: SELECT b.* FROM bt_name_heap b WHERE b.seqno < '1'::name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bt_name_heap
+Functions: (none)
+---
+SQL: SELECT b.* FROM bt_name_heap b WHERE b.seqno >= '9999'::name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bt_name_heap
+Functions: (none)
+---
+SQL: SELECT b.* FROM bt_name_heap b WHERE b.seqno = '4500'::name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bt_name_heap
+Functions: (none)
+---
+SQL: SELECT b.* FROM bt_txt_heap b WHERE b.seqno < '1'::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bt_txt_heap
+Functions: (none)
+---
+SQL: SELECT b.* FROM bt_txt_heap b WHERE b.seqno >= '9999'::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bt_txt_heap
+Functions: (none)
+---
+SQL: SELECT b.* FROM bt_txt_heap b WHERE b.seqno = '4500'::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bt_txt_heap
+Functions: (none)
+---
+SQL: SELECT b.* FROM bt_f8_heap b WHERE b.seqno < '1'::float8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bt_f8_heap
+Functions: (none)
+---
+SQL: SELECT b.* FROM bt_f8_heap b WHERE b.seqno >= '9999'::float8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bt_f8_heap
+Functions: (none)
+---
+SQL: SELECT b.* FROM bt_f8_heap b WHERE b.seqno = '4500'::float8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bt_f8_heap
+Functions: (none)
+---
+SQL: set enable_seqscan to false;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_indexscan to true;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_bitmapscan to false;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select proname from pg_proc where proname like E'RI\\_FKey%del' order by 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select proname from pg_proc where proname like E'RI\\_FKey%del' order by 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_proc
+Functions: (none)
+---
+SQL: explain (costs off) select proname from pg_proc where proname ilike '00%foo' order by 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select proname from pg_proc where proname ilike '00%foo' order by 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_proc
+Functions: (none)
+---
+SQL: explain (costs off) select proname from pg_proc where proname ilike 'ri%foo' order by 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_indexscan to false;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_bitmapscan to true;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select proname from pg_proc where proname like E'RI\\_FKey%del' order by 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select proname from pg_proc where proname like E'RI\\_FKey%del' order by 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_proc
+Functions: (none)
+---
+SQL: explain (costs off) select proname from pg_proc where proname ilike '00%foo' order by 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select proname from pg_proc where proname ilike '00%foo' order by 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_proc
+Functions: (none)
+---
+SQL: explain (costs off) select proname from pg_proc where proname ilike 'ri%foo' order by 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_seqscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_indexscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_bitmapscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table btree_bpchar (f1 text collate "C");
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: btree_bpchar
+Functions: (none)
+---
+SQL: create index on btree_bpchar(f1 bpchar_ops) WITH (deduplicate_items=on);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into btree_bpchar values ('foo'), ('fool'), ('bar'), ('quux');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: btree_bpchar
+Functions: (none)
+---
+SQL: explain (costs off) select * from btree_bpchar where f1 like 'foo';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from btree_bpchar where f1 like 'foo';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: btree_bpchar
+Functions: (none)
+---
+SQL: explain (costs off) select * from btree_bpchar where f1 like 'foo%';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from btree_bpchar where f1 like 'foo%';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: btree_bpchar
+Functions: (none)
+---
+SQL: explain (costs off) select * from btree_bpchar where f1::bpchar like 'foo';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from btree_bpchar where f1::bpchar like 'foo';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: btree_bpchar
+Functions: (none)
+---
+SQL: explain (costs off) select * from btree_bpchar where f1::bpchar like 'foo%';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from btree_bpchar where f1::bpchar like 'foo%';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: btree_bpchar
+Functions: (none)
+---
+SQL: insert into btree_bpchar select 'foo' from generate_series(1,1500);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: btree_bpchar
+Functions: (none)
+---
+SQL: CREATE TABLE dedup_unique_test_table (a int) WITH (autovacuum_enabled=false);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: dedup_unique_test_table
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX dedup_unique ON dedup_unique_test_table (a) WITH (deduplicate_items=on);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX plain_unique ON dedup_unique_test_table (a) WITH (deduplicate_items=off);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DO $$
+BEGIN
+    FOR r IN 1..1350 LOOP
+        DELETE FROM dedup_unique_test_table;
+        INSERT INTO dedup_unique_test_table SELECT 1;
+    END LOOP;
+END$$;
+
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP INDEX plain_unique;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM dedup_unique_test_table WHERE a = 1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: dedup_unique_test_table
+Functions: (none)
+---
+SQL: INSERT INTO dedup_unique_test_table SELECT i FROM generate_series(0,450) i;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: dedup_unique_test_table
+Functions: (none)
+---
+SQL: create table btree_tall_tbl(id int4, t text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: btree_tall_tbl
+Functions: (none)
+---
+SQL: alter table btree_tall_tbl alter COLUMN t set storage plain;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index btree_tall_idx on btree_tall_tbl (t, id) with (fillfactor = 10);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into btree_tall_tbl select g, repeat('x', 250) from generate_series(1, 130) g;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: btree_tall_tbl
+Functions: repeat
+---
+SQL: CREATE TABLE delete_test_table (a bigint, b bigint, c bigint, d bigint);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: delete_test_table
+Functions: (none)
+---
+SQL: INSERT INTO delete_test_table SELECT i, 1, 2, 3 FROM generate_series(1,80000) i;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: delete_test_table
+Functions: (none)
+---
+SQL: ALTER TABLE delete_test_table ADD PRIMARY KEY (a,b,c,d);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM delete_test_table WHERE a < 79990;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: delete_test_table
+Functions: (none)
+---
+SQL: VACUUM delete_test_table;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO delete_test_table SELECT i, 1, 2, 3 FROM generate_series(1,1000) i;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: delete_test_table
+Functions: (none)
+---
+SQL: create index on btree_tall_tbl (id int4_ops(foo=1));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX btree_tall_idx2 ON btree_tall_tbl (id);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX btree_tall_idx2 ALTER COLUMN id SET (n_distinct=100);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP INDEX btree_tall_idx2;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE btree_part (id int4) PARTITION BY RANGE (id);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: btree_part
+Functions: (none)
+---
+SQL: CREATE INDEX btree_part_idx ON btree_part(id);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX btree_part_idx ALTER COLUMN id SET (n_distinct=100);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE btree_part;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

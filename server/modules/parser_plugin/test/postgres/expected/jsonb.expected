@@ -1,0 +1,5916 @@
+SQL: CREATE TABLE testjsonb ( j jsonb );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testjsonb
+Functions: (none)
+---
+SQL: COPY testjsonb FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '""'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '"abc"'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '"\n\"\\"'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '1'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0.1'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '9223372036854775808'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '1e100'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '1.3e100'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[1,2]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"abc":1}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"abc":1,"def":2,"ghi":[3,4],"hij":{"klm":5,"nop":[6]}}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SET max_stack_depth = '100kB';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT repeat('[', 10000)::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: repeat
+---
+SQL: SELECT repeat('{"a":', 10000)::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: repeat
+---
+SQL: RESET max_stack_depth;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'true'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'false'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'null'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ' true '::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{ "one": 1, "two":"two", "three": true}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{ "one": 1, "two":"two", "averyveryveryveryveryveryveryveryveryverylongfieldname":}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE rows AS SELECT x, 'txt' || x as y FROM generate_series(1,3) AS x;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rows
+Functions: (none)
+---
+SQL: analyze rows;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select attname, to_jsonb(histogram_bounds) histogram_bounds from pg_stats where tablename = 'rows' and schemaname = pg_my_temp_schema()::regnamespace::text order by 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_stats
+Functions: to_jsonb pg_my_temp_schema
+---
+SQL: select to_jsonb(timestamp '2014-05-28 12:22:35.614298');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_jsonb
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL TIME ZONE 10.5;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select to_jsonb(timestamptz '2014-05-28 12:22:35.614298-04');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_jsonb
+---
+SQL: SET LOCAL TIME ZONE -8;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select to_jsonb(timestamptz '2014-05-28 12:22:35.614298-04');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_jsonb
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: select to_jsonb(date '2014-05-28');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_jsonb
+---
+SQL: select to_jsonb(date 'Infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_jsonb
+---
+SQL: select to_jsonb(date '-Infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_jsonb
+---
+SQL: select to_jsonb(timestamp 'Infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_jsonb
+---
+SQL: select to_jsonb(timestamp '-Infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_jsonb
+---
+SQL: select to_jsonb(timestamptz 'Infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_jsonb
+---
+SQL: select to_jsonb(timestamptz '-Infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_jsonb
+---
+SQL: SELECT jsonb_agg(q) FROM ( SELECT $$a$$ || x AS b, y AS c, ARRAY[ROW(x.*,ARRAY[1,2,3]), ROW(y.*,ARRAY[4,5,6])] AS z FROM generate_series(1,2) x, generate_series(4,5) y) q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_agg
+---
+SQL: SELECT jsonb_agg(q ORDER BY x, y) FROM rows q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rows
+Functions: jsonb_agg
+---
+SQL: UPDATE rows SET x = NULL WHERE x = 1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rows
+Functions: (none)
+---
+SQL: SELECT jsonb_agg(q ORDER BY x NULLS FIRST, y) FROM rows q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rows
+Functions: jsonb_agg
+---
+SQL: CREATE TEMP TABLE test_jsonb ( json_type text, test_json jsonb );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: INSERT INTO test_jsonb VALUES ('scalar','"a scalar"'), ('array','["zero", "one","two",null,"four","five", [1,2,3],{"f1":9}]'), ('object','{"field1":"val1","field2":"val2","field3":null, "field4": 4, "field5": [1,2,3], "field6": {"f1":9}}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json -> 'x' FROM test_jsonb WHERE json_type = 'scalar';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json -> 'x' FROM test_jsonb WHERE json_type = 'array';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json -> 'x' FROM test_jsonb WHERE json_type = 'object';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json -> 'field2' FROM test_jsonb WHERE json_type = 'object';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json ->> 'field2' FROM test_jsonb WHERE json_type = 'scalar';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json ->> 'field2' FROM test_jsonb WHERE json_type = 'array';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json ->> 'field2' FROM test_jsonb WHERE json_type = 'object';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json -> 2 FROM test_jsonb WHERE json_type = 'scalar';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json -> 2 FROM test_jsonb WHERE json_type = 'array';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json -> 9 FROM test_jsonb WHERE json_type = 'array';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json -> 2 FROM test_jsonb WHERE json_type = 'object';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json ->> 6 FROM test_jsonb WHERE json_type = 'array';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json ->> 7 FROM test_jsonb WHERE json_type = 'array';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json ->> 'field4' FROM test_jsonb WHERE json_type = 'object';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json ->> 'field5' FROM test_jsonb WHERE json_type = 'object';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json ->> 'field6' FROM test_jsonb WHERE json_type = 'object';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json ->> 2 FROM test_jsonb WHERE json_type = 'scalar';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json ->> 2 FROM test_jsonb WHERE json_type = 'array';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT test_json ->> 2 FROM test_jsonb WHERE json_type = 'object';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT jsonb_object_keys(test_json) FROM test_jsonb WHERE json_type = 'scalar';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: jsonb_object_keys
+---
+SQL: SELECT jsonb_object_keys(test_json) FROM test_jsonb WHERE json_type = 'array';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: jsonb_object_keys
+---
+SQL: SELECT jsonb_object_keys(test_json) FROM test_jsonb WHERE json_type = 'object';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: jsonb_object_keys
+---
+SQL: SELECT (test_json->'field3') IS NULL AS expect_false FROM test_jsonb WHERE json_type = 'object';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT (test_json->>'field3') IS NULL AS expect_true FROM test_jsonb WHERE json_type = 'object';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT (test_json->3) IS NULL AS expect_false FROM test_jsonb WHERE json_type = 'array';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: SELECT (test_json->>3) IS NULL AS expect_true FROM test_jsonb WHERE json_type = 'array';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb
+Functions: (none)
+---
+SQL: select '{"a": [{"b": "c"}, {"b": "cc"}]}'::jsonb -> null::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": [{"b": "c"}, {"b": "cc"}]}'::jsonb -> null::int;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": [{"b": "c"}, {"b": "cc"}]}'::jsonb -> 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": [{"b": "c"}, {"b": "cc"}]}'::jsonb -> 'z';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": [{"b": "c"}, {"b": "cc"}]}'::jsonb -> '';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[{"b": "c"}, {"b": "cc"}]'::jsonb -> 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[{"b": "c"}, {"b": "cc"}]'::jsonb -> 3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[{"b": "c"}, {"b": "cc"}]'::jsonb -> 'z';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": "c", "b": null}'::jsonb -> 'b';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '"foo"'::jsonb -> 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '"foo"'::jsonb -> 'z';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": [{"b": "c"}, {"b": "cc"}]}'::jsonb ->> null::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": [{"b": "c"}, {"b": "cc"}]}'::jsonb ->> null::int;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": [{"b": "c"}, {"b": "cc"}]}'::jsonb ->> 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": [{"b": "c"}, {"b": "cc"}]}'::jsonb ->> 'z';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": [{"b": "c"}, {"b": "cc"}]}'::jsonb ->> '';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[{"b": "c"}, {"b": "cc"}]'::jsonb ->> 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[{"b": "c"}, {"b": "cc"}]'::jsonb ->> 3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[{"b": "c"}, {"b": "cc"}]'::jsonb ->> 'z';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": "c", "b": null}'::jsonb ->> 'b';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '"foo"'::jsonb ->> 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '"foo"'::jsonb ->> 'z';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"x":"y"}'::jsonb = '{"x":"y"}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"x":"y"}'::jsonb = '{"x":"z"}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"x":"y"}'::jsonb <> '{"x":"y"}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"x":"y"}'::jsonb <> '{"x":"z"}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_contains('{"a":"b", "b":1, "c":null}', '{"a":"b"}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_contains
+---
+SQL: SELECT jsonb_contains('{"a":"b", "b":1, "c":null}', '{"a":"b", "c":null}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_contains
+---
+SQL: SELECT jsonb_contains('{"a":"b", "b":1, "c":null}', '{"a":"b", "g":null}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_contains
+---
+SQL: SELECT jsonb_contains('{"a":"b", "b":1, "c":null}', '{"g":null}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_contains
+---
+SQL: SELECT jsonb_contains('{"a":"b", "b":1, "c":null}', '{"a":"c"}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_contains
+---
+SQL: SELECT jsonb_contains('{"a":"b", "b":1, "c":null}', '{"a":"b"}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_contains
+---
+SQL: SELECT jsonb_contains('{"a":"b", "b":1, "c":null}', '{"a":"b", "c":"q"}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_contains
+---
+SQL: SELECT '{"a":"b", "b":1, "c":null}'::jsonb @> '{"a":"b"}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b", "b":1, "c":null}'::jsonb @> '{"a":"b", "c":null}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b", "b":1, "c":null}'::jsonb @> '{"a":"b", "g":null}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b", "b":1, "c":null}'::jsonb @> '{"g":null}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b", "b":1, "c":null}'::jsonb @> '{"a":"c"}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b", "b":1, "c":null}'::jsonb @> '{"a":"b"}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b", "b":1, "c":null}'::jsonb @> '{"a":"b", "c":"q"}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[1,2]'::jsonb @> '[1,2,2]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[1,1,2]'::jsonb @> '[1,2,2]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[[1,2]]'::jsonb @> '[[1,2,2]]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[1,2,2]'::jsonb <@ '[1,2]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[1,2,2]'::jsonb <@ '[1,1,2]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[[1,2,2]]'::jsonb <@ '[[1,2]]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_contained('{"a":"b"}', '{"a":"b", "b":1, "c":null}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_contained
+---
+SQL: SELECT jsonb_contained('{"a":"b", "c":null}', '{"a":"b", "b":1, "c":null}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_contained
+---
+SQL: SELECT jsonb_contained('{"a":"b", "g":null}', '{"a":"b", "b":1, "c":null}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_contained
+---
+SQL: SELECT jsonb_contained('{"g":null}', '{"a":"b", "b":1, "c":null}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_contained
+---
+SQL: SELECT jsonb_contained('{"a":"c"}', '{"a":"b", "b":1, "c":null}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_contained
+---
+SQL: SELECT jsonb_contained('{"a":"b"}', '{"a":"b", "b":1, "c":null}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_contained
+---
+SQL: SELECT jsonb_contained('{"a":"b", "c":"q"}', '{"a":"b", "b":1, "c":null}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_contained
+---
+SQL: SELECT '{"a":"b"}'::jsonb <@ '{"a":"b", "b":1, "c":null}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b", "c":null}'::jsonb <@ '{"a":"b", "b":1, "c":null}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b", "g":null}'::jsonb <@ '{"a":"b", "b":1, "c":null}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"g":null}'::jsonb <@ '{"a":"b", "b":1, "c":null}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"c"}'::jsonb <@ '{"a":"b", "b":1, "c":null}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b"}'::jsonb <@ '{"a":"b", "b":1, "c":null}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b", "c":"q"}'::jsonb <@ '{"a":"b", "b":1, "c":null}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[5]'::jsonb @> '[5]';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '5'::jsonb @> '5';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[5]'::jsonb @> '5';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '5'::jsonb @> '[5]';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["9", ["7", "3"], 1]'::jsonb @> '["9", ["7", "3"], 1]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["9", ["7", "3"], ["1"]]'::jsonb @> '["9", ["7", "3"], ["1"]]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{ "name": "Bob", "tags": [ "enim", "qui"]}'::jsonb @> '{"tags":["qu"]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_array_length('[1,2,3,{"f1":1,"f2":[5,6]},4]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_array_length
+---
+SQL: SELECT jsonb_array_length('[]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_array_length
+---
+SQL: SELECT jsonb_array_length('{"f1":1,"f2":[5,6]}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_array_length
+---
+SQL: SELECT jsonb_array_length('4');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_array_length
+---
+SQL: SELECT jsonb_each('{"f1":[1,2,3],"f2":{"f3":1},"f4":null}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_each
+---
+SQL: SELECT jsonb_each('{"a":{"b":"c","c":"b","1":"first"},"b":[1,2],"c":"cc","1":"first","n":null}'::jsonb) AS q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_each
+---
+SQL: SELECT * FROM jsonb_each('{"f1":[1,2,3],"f2":{"f3":1},"f4":null,"f5":99,"f6":"stringy"}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_each('{"a":{"b":"c","c":"b","1":"first"},"b":[1,2],"c":"cc","1":"first","n":null}'::jsonb) AS q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_each_text('{"f1":[1,2,3],"f2":{"f3":1},"f4":null,"f5":"null"}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_each_text
+---
+SQL: SELECT jsonb_each_text('{"a":{"b":"c","c":"b","1":"first"},"b":[1,2],"c":"cc","1":"first","n":null}'::jsonb) AS q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_each_text
+---
+SQL: SELECT * FROM jsonb_each_text('{"f1":[1,2,3],"f2":{"f3":1},"f4":null,"f5":99,"f6":"stringy"}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_each_text('{"a":{"b":"c","c":"b","1":"first"},"b":[1,2],"c":"cc","1":"first","n":null}'::jsonb) AS q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_exists('{"a":null, "b":"qq"}', 'a');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_exists
+---
+SQL: SELECT jsonb_exists('{"a":null, "b":"qq"}', 'b');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_exists
+---
+SQL: SELECT jsonb_exists('{"a":null, "b":"qq"}', 'c');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_exists
+---
+SQL: SELECT jsonb_exists('{"a":"null", "b":"qq"}', 'a');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_exists
+---
+SQL: SELECT jsonb '{"a":null, "b":"qq"}' ? 'a';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb '{"a":null, "b":"qq"}' ? 'b';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb '{"a":null, "b":"qq"}' ? 'c';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb '{"a":"null", "b":"qq"}' ? 'a';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) from testjsonb  WHERE j->'array' ? 'bar';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) from testjsonb  WHERE j->'array' ? '5'::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) from testjsonb  WHERE j->'array' @> '5'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT jsonb_exists_any('{"a":null, "b":"qq"}', ARRAY['a','b']);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_exists_any
+---
+SQL: SELECT jsonb_exists_any('{"a":null, "b":"qq"}', ARRAY['b','a']);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_exists_any
+---
+SQL: SELECT jsonb_exists_any('{"a":null, "b":"qq"}', ARRAY['c','a']);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_exists_any
+---
+SQL: SELECT jsonb_exists_any('{"a":null, "b":"qq"}', ARRAY['c','d']);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_exists_any
+---
+SQL: SELECT jsonb_exists_any('{"a":null, "b":"qq"}', '{}'::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_exists_any
+---
+SQL: SELECT jsonb '{"a":null, "b":"qq"}' ?| ARRAY['a','b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb '{"a":null, "b":"qq"}' ?| ARRAY['b','a'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb '{"a":null, "b":"qq"}' ?| ARRAY['c','a'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb '{"a":null, "b":"qq"}' ?| ARRAY['c','d'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb '{"a":null, "b":"qq"}' ?| '{}'::text[];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_exists_all('{"a":null, "b":"qq"}', ARRAY['a','b']);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_exists_all
+---
+SQL: SELECT jsonb_exists_all('{"a":null, "b":"qq"}', ARRAY['b','a']);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_exists_all
+---
+SQL: SELECT jsonb_exists_all('{"a":null, "b":"qq"}', ARRAY['c','a']);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_exists_all
+---
+SQL: SELECT jsonb_exists_all('{"a":null, "b":"qq"}', ARRAY['c','d']);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_exists_all
+---
+SQL: SELECT jsonb_exists_all('{"a":null, "b":"qq"}', '{}'::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_exists_all
+---
+SQL: SELECT jsonb '{"a":null, "b":"qq"}' ?& ARRAY['a','b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb '{"a":null, "b":"qq"}' ?& ARRAY['b','a'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb '{"a":null, "b":"qq"}' ?& ARRAY['c','a'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb '{"a":null, "b":"qq"}' ?& ARRAY['c','d'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb '{"a":null, "b":"qq"}' ?& ARRAY['a','a', 'b', 'b', 'b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb '{"a":null, "b":"qq"}' ?& '{}'::text[];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_typeof('{}') AS object;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_typeof('{"c":3,"p":"o"}') AS object;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_typeof('[]') AS array;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_typeof('["a", 1]') AS array;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_typeof('null') AS "null";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_typeof('1') AS number;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_typeof('-1') AS number;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_typeof('1.0') AS number;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_typeof('1e2') AS number;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_typeof('-1.0') AS number;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_typeof('true') AS boolean;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_typeof('false') AS boolean;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_typeof('"hello"') AS string;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_typeof('"true"') AS string;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_typeof('"1.0"') AS string;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_typeof
+---
+SQL: SELECT jsonb_build_array('a',1,'b',1.2,'c',true,'d',null,'e',json '{"x": 3, "y": [1,2,3]}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_array
+---
+SQL: SELECT jsonb_build_array('a', NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_array
+---
+SQL: SELECT jsonb_build_array(VARIADIC NULL::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_array
+---
+SQL: SELECT jsonb_build_array(VARIADIC '{}'::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_array
+---
+SQL: SELECT jsonb_build_array(VARIADIC '{a,b,c}'::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_array
+---
+SQL: SELECT jsonb_build_array(VARIADIC ARRAY['a', NULL]::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_array
+---
+SQL: SELECT jsonb_build_array(VARIADIC '{1,2,3,4}'::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_array
+---
+SQL: SELECT jsonb_build_array(VARIADIC '{1,2,3,4}'::int[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_array
+---
+SQL: SELECT jsonb_build_array(VARIADIC '{{1,4},{2,5},{3,6}}'::int[][]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_array
+---
+SQL: SELECT jsonb_build_object('a',1,'b',1.2,'c',true,'d',null,'e',json '{"x": 3, "y": [1,2,3]}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_build_object( 'a', jsonb_build_object('b',false,'c',99), 'd', jsonb_build_object('e',array[9,8,7]::int[], 'f', (select row_to_json(r) from ( select relkind, oid::regclass as name from pg_class where relname = 'pg_class') r)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_build_object('a', NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_build_object(VARIADIC NULL::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_build_object(VARIADIC '{}'::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_build_object(VARIADIC ARRAY['a', NULL]::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_build_object(VARIADIC '{1,2,3,4}'::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_build_object(VARIADIC '{1,2,3,4}'::int[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_build_object(VARIADIC '{{1,4},{2,5},{3,6}}'::int[][]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_build_array();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_array
+---
+SQL: SELECT jsonb_build_object();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_build_object(1,2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_build_object(null,2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_build_object(r,2) FROM (SELECT 1 AS a, 2 AS b) r;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_build_object(json '{"a":1,"b":2}', 3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_build_object('{1,2,3}'::int[], 3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_build_object
+---
+SQL: SELECT jsonb_object_agg(1, NULL::jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object_agg
+---
+SQL: SELECT jsonb_object_agg(NULL, '{"a":1}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object_agg
+---
+SQL: CREATE TEMP TABLE foo (serial_num int, name text, type text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: foo
+Functions: (none)
+---
+SQL: INSERT INTO foo VALUES (847001,'t15','GE1043');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: (none)
+---
+SQL: INSERT INTO foo VALUES (847002,'t16','GE1043');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: (none)
+---
+SQL: INSERT INTO foo VALUES (847003,'sub-alpha','GESS90');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: (none)
+---
+SQL: SELECT jsonb_build_object('turbines',jsonb_object_agg(serial_num,jsonb_build_object('name',name,'type',type))) FROM foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: jsonb_build_object jsonb_object_agg
+---
+SQL: SELECT jsonb_object_agg(name, type) FROM foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: jsonb_object_agg
+---
+SQL: INSERT INTO foo VALUES (999999, NULL, 'bar');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: (none)
+---
+SQL: SELECT jsonb_object_agg(name, type) FROM foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: jsonb_object_agg
+---
+SQL: SELECT jsonb_object('{}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object
+---
+SQL: SELECT jsonb_object('{}', '{}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object
+---
+SQL: SELECT jsonb_object('{a,1,b,2,3,NULL,"d e f","a b c"}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object
+---
+SQL: SELECT jsonb_object('{{a,1},{b,2},{3,NULL},{"d e f","a b c"}}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object
+---
+SQL: SELECT jsonb_object('{a,b,c}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object
+---
+SQL: SELECT jsonb_object('{{a},{b}}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object
+---
+SQL: SELECT jsonb_object('{{a,b,c},{b,c,d}}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object
+---
+SQL: SELECT jsonb_object('{{{a,b},{c,d}},{{b,c},{d,e}}}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object
+---
+SQL: select jsonb_object('{a,b,c,"d e f"}','{1,2,3,"a b c"}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object
+---
+SQL: SELECT jsonb_object('{{a,1},{b,2},{3,NULL},{"d e f","a b c"}}', '{{a,1},{b,2},{3,NULL},{"d e f","a b c"}}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object
+---
+SQL: select jsonb_object('{a,b,c,"d e f",g}','{1,2,3,"a b c"}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object
+---
+SQL: select jsonb_object('{a,b,c,"d e f"}','{1,2,3,"a b c",g}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object
+---
+SQL: select jsonb_object('{a,b,NULL,"d e f"}','{1,2,3,"a b c"}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object
+---
+SQL: select jsonb_object('{a,b,"","d e f"}','{1,2,3,"a b c"}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_object
+---
+SQL: SELECT jsonb_extract_path('{"f2":{"f3":1},"f4":{"f5":99,"f6":"stringy"}}','f4','f6');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_extract_path
+---
+SQL: SELECT jsonb_extract_path('{"f2":{"f3":1},"f4":{"f5":99,"f6":"stringy"}}','f2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_extract_path
+---
+SQL: SELECT jsonb_extract_path('{"f2":["f3",1],"f4":{"f5":99,"f6":"stringy"}}','f2',0::text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_extract_path
+---
+SQL: SELECT jsonb_extract_path('{"f2":["f3",1],"f4":{"f5":99,"f6":"stringy"}}','f2',1::text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_extract_path
+---
+SQL: SELECT jsonb_extract_path_text('{"f2":{"f3":1},"f4":{"f5":99,"f6":"stringy"}}','f4','f6');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_extract_path_text
+---
+SQL: SELECT jsonb_extract_path_text('{"f2":{"f3":1},"f4":{"f5":99,"f6":"stringy"}}','f2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_extract_path_text
+---
+SQL: SELECT jsonb_extract_path_text('{"f2":["f3",1],"f4":{"f5":99,"f6":"stringy"}}','f2',0::text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_extract_path_text
+---
+SQL: SELECT jsonb_extract_path_text('{"f2":["f3",1],"f4":{"f5":99,"f6":"stringy"}}','f2',1::text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_extract_path_text
+---
+SQL: SELECT jsonb_extract_path('{"f2":{"f3":1},"f4":{"f5":null,"f6":"stringy"}}','f4','f5') IS NULL AS expect_false;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_extract_path_text('{"f2":{"f3":1},"f4":{"f5":null,"f6":"stringy"}}','f4','f5') IS NULL AS expect_true;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_extract_path('{"f2":{"f3":1},"f4":[0,1,2,null]}','f4','3') IS NULL AS expect_false;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_extract_path_text('{"f2":{"f3":1},"f4":[0,1,2,null]}','f4','3') IS NULL AS expect_true;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"f2":{"f3":1},"f4":{"f5":99,"f6":"stringy"}}'::jsonb#>array['f4','f6'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"f2":{"f3":1},"f4":{"f5":99,"f6":"stringy"}}'::jsonb#>array['f2'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"f2":["f3",1],"f4":{"f5":99,"f6":"stringy"}}'::jsonb#>array['f2','0'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"f2":["f3",1],"f4":{"f5":99,"f6":"stringy"}}'::jsonb#>array['f2','1'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"f2":{"f3":1},"f4":{"f5":99,"f6":"stringy"}}'::jsonb#>>array['f4','f6'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"f2":{"f3":1},"f4":{"f5":99,"f6":"stringy"}}'::jsonb#>>array['f2'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"f2":["f3",1],"f4":{"f5":99,"f6":"stringy"}}'::jsonb#>>array['f2','0'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"f2":["f3",1],"f4":{"f5":99,"f6":"stringy"}}'::jsonb#>>array['f2','1'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #> '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[1,2,3]'::jsonb #> '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '"foo"'::jsonb #> '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '42'::jsonb #> '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select 'null'::jsonb #> '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #> array['a'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #> array['a', null];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #> array['a', ''];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #> array['a','b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #> array['a','b','c'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #> array['a','b','c','d'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #> array['a','z','c'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": [{"b": "c"}, {"b": "cc"}]}'::jsonb #> array['a','1','b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": [{"b": "c"}, {"b": "cc"}]}'::jsonb #> array['a','z','b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[{"b": "c"}, {"b": "cc"}]'::jsonb #> array['1','b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[{"b": "c"}, {"b": "cc"}]'::jsonb #> array['z','b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[{"b": "c"}, {"b": null}]'::jsonb #> array['1','b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '"foo"'::jsonb #> array['z'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '42'::jsonb #> array['f2'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '42'::jsonb #> array['0'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #>> '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[1,2,3]'::jsonb #>> '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '"foo"'::jsonb #>> '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '42'::jsonb #>> '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select 'null'::jsonb #>> '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #>> array['a'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #>> array['a', null];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #>> array['a', ''];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #>> array['a','b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #>> array['a','b','c'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #>> array['a','b','c','d'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": {"b":{"c": "foo"}}}'::jsonb #>> array['a','z','c'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": [{"b": "c"}, {"b": "cc"}]}'::jsonb #>> array['a','1','b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a": [{"b": "c"}, {"b": "cc"}]}'::jsonb #>> array['a','z','b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[{"b": "c"}, {"b": "cc"}]'::jsonb #>> array['1','b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[{"b": "c"}, {"b": "cc"}]'::jsonb #>> array['z','b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[{"b": "c"}, {"b": null}]'::jsonb #>> array['1','b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '"foo"'::jsonb #>> array['z'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '42'::jsonb #>> array['f2'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '42'::jsonb #>> array['0'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_array_elements('[1,true,[1,[2,3]],null,{"f1":1,"f2":[7,8,9]},false]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_array_elements
+---
+SQL: SELECT * FROM jsonb_array_elements('[1,true,[1,[2,3]],null,{"f1":1,"f2":[7,8,9]},false]') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_array_elements_text('[1,true,[1,[2,3]],null,{"f1":1,"f2":[7,8,9]},false,"stringy"]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_array_elements_text
+---
+SQL: SELECT * FROM jsonb_array_elements_text('[1,true,[1,[2,3]],null,{"f1":1,"f2":[7,8,9]},false,"stringy"]') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TYPE jbpop AS (a text, b int, c timestamp);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE DOMAIN jsb_int_not_null  AS int     NOT NULL;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE DOMAIN jsb_int_array_1d  AS int[]   CHECK(array_length(VALUE, 1) = 3);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE DOMAIN jsb_int_array_2d  AS int[][] CHECK(array_length(VALUE, 2) = 3);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create type jb_unordered_pair as (x int, y int);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create domain jb_ordered_pair as jb_unordered_pair check((value).x <= (value).y);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TYPE jsbrec AS ( i	int, ia	_int4, ia1	int[], ia2	int[][], ia3	int[][][], ia1d	jsb_int_array_1d, ia2d	jsb_int_array_2d, t	text, ta	text[], c	char(10), ca	char(10)[], ts	timestamp, js	json, jsb	jsonb, jsa	json[], rec	jbpop, reca	jbpop[] );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TYPE jsbrec_i_not_null AS ( i	jsb_int_not_null );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_record(NULL::jbpop,'{"a":"blurfl","x":43.2}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_record(row('x',3,'2012-12-31 15:30:56')::jbpop,'{"a":"blurfl","x":43.2}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_record(NULL::jbpop,'{"a":"blurfl","x":43.2}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_record(row('x',3,'2012-12-31 15:30:56')::jbpop,'{"a":"blurfl","x":43.2}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_record(NULL::jbpop,'{"a":[100,200,false],"x":43.2}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_record(row('x',3,'2012-12-31 15:30:56')::jbpop,'{"a":[100,200,false],"x":43.2}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_record(row('x',3,'2012-12-31 15:30:56')::jbpop,'{"c":[100,200,false],"x":43.2}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_record(row('x',3,'2012-12-31 15:30:56')::jbpop, '{}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT i FROM jsonb_populate_record(NULL::jsbrec_i_not_null, '{"x": 43.2}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT i FROM jsonb_populate_record(NULL::jsbrec_i_not_null, '{"i": null}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT i FROM jsonb_populate_record(NULL::jsbrec_i_not_null, '{"i": 12345}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia FROM jsonb_populate_record(NULL::jsbrec, '{"ia": null}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia FROM jsonb_populate_record(NULL::jsbrec, '{"ia": 123}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia FROM jsonb_populate_record(NULL::jsbrec, '{"ia": [1, "2", null, 4]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia FROM jsonb_populate_record(NULL::jsbrec, '{"ia": [[1, 2], [3, 4]]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia FROM jsonb_populate_record(NULL::jsbrec, '{"ia": [[1], 2]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia FROM jsonb_populate_record(NULL::jsbrec, '{"ia": [[1], [2, 3]]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia FROM jsonb_populate_record(NULL::jsbrec, '{"ia": "{1,2,3}"}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia1 FROM jsonb_populate_record(NULL::jsbrec, '{"ia1": null}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia1 FROM jsonb_populate_record(NULL::jsbrec, '{"ia1": 123}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia1 FROM jsonb_populate_record(NULL::jsbrec, '{"ia1": [1, "2", null, 4]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia1 FROM jsonb_populate_record(NULL::jsbrec, '{"ia1": [[1, 2, 3]]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia1d FROM jsonb_populate_record(NULL::jsbrec, '{"ia1d": null}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia1d FROM jsonb_populate_record(NULL::jsbrec, '{"ia1d": 123}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia1d FROM jsonb_populate_record(NULL::jsbrec, '{"ia1d": [1, "2", null, 4]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia1d FROM jsonb_populate_record(NULL::jsbrec, '{"ia1d": [1, "2", null]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia2 FROM jsonb_populate_record(NULL::jsbrec, '{"ia2": [1, "2", null, 4]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia2 FROM jsonb_populate_record(NULL::jsbrec, '{"ia2": [[1, 2], [null, 4]]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia2 FROM jsonb_populate_record(NULL::jsbrec, '{"ia2": [[], []]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia2 FROM jsonb_populate_record(NULL::jsbrec, '{"ia2": [[1, 2], [3]]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia2 FROM jsonb_populate_record(NULL::jsbrec, '{"ia2": [[1, 2], 3, 4]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia2d FROM jsonb_populate_record(NULL::jsbrec, '{"ia2d": [[1, "2"], [null, 4]]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia2d FROM jsonb_populate_record(NULL::jsbrec, '{"ia2d": [[1, "2", 3], [null, 5, 6]]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia3 FROM jsonb_populate_record(NULL::jsbrec, '{"ia3": [1, "2", null, 4]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia3 FROM jsonb_populate_record(NULL::jsbrec, '{"ia3": [[1, 2], [null, 4]]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia3 FROM jsonb_populate_record(NULL::jsbrec, '{"ia3": [ [[], []], [[], []], [[], []] ]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia3 FROM jsonb_populate_record(NULL::jsbrec, '{"ia3": [ [[1, 2]], [[3, 4]] ]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia3 FROM jsonb_populate_record(NULL::jsbrec, '{"ia3": [ [[1, 2], [3, 4]], [[5, 6], [7, 8]] ]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ia3 FROM jsonb_populate_record(NULL::jsbrec, '{"ia3": [ [[1, 2], [3, 4]], [[5, 6], [7, 8], [9, 10]] ]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ta FROM jsonb_populate_record(NULL::jsbrec, '{"ta": null}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ta FROM jsonb_populate_record(NULL::jsbrec, '{"ta": 123}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ta FROM jsonb_populate_record(NULL::jsbrec, '{"ta": [1, "2", null, 4]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ta FROM jsonb_populate_record(NULL::jsbrec, '{"ta": [[1, 2, 3], {"k": "v"}]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT c FROM jsonb_populate_record(NULL::jsbrec, '{"c": null}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT c FROM jsonb_populate_record(NULL::jsbrec, '{"c": "aaa"}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT c FROM jsonb_populate_record(NULL::jsbrec, '{"c": "aaaaaaaaaa"}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT c FROM jsonb_populate_record(NULL::jsbrec, '{"c": "aaaaaaaaaaaaa"}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ca FROM jsonb_populate_record(NULL::jsbrec, '{"ca": null}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ca FROM jsonb_populate_record(NULL::jsbrec, '{"ca": 123}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ca FROM jsonb_populate_record(NULL::jsbrec, '{"ca": [1, "2", null, 4]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ca FROM jsonb_populate_record(NULL::jsbrec, '{"ca": ["aaaaaaaaaaaaaaaa"]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ca FROM jsonb_populate_record(NULL::jsbrec, '{"ca": [[1, 2, 3], {"k": "v"}]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT js FROM jsonb_populate_record(NULL::jsbrec, '{"js": null}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT js FROM jsonb_populate_record(NULL::jsbrec, '{"js": true}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT js FROM jsonb_populate_record(NULL::jsbrec, '{"js": 123.45}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT js FROM jsonb_populate_record(NULL::jsbrec, '{"js": "123.45"}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT js FROM jsonb_populate_record(NULL::jsbrec, '{"js": "abc"}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT js FROM jsonb_populate_record(NULL::jsbrec, '{"js": [123, "123", null, {"key": "value"}]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT js FROM jsonb_populate_record(NULL::jsbrec, '{"js": {"a": "bbb", "b": null, "c": 123.45}}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsb FROM jsonb_populate_record(NULL::jsbrec, '{"jsb": null}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsb FROM jsonb_populate_record(NULL::jsbrec, '{"jsb": true}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsb FROM jsonb_populate_record(NULL::jsbrec, '{"jsb": 123.45}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsb FROM jsonb_populate_record(NULL::jsbrec, '{"jsb": "123.45"}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsb FROM jsonb_populate_record(NULL::jsbrec, '{"jsb": "abc"}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsb FROM jsonb_populate_record(NULL::jsbrec, '{"jsb": [123, "123", null, {"key": "value"}]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsb FROM jsonb_populate_record(NULL::jsbrec, '{"jsb": {"a": "bbb", "b": null, "c": 123.45}}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsa FROM jsonb_populate_record(NULL::jsbrec, '{"jsa": null}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsa FROM jsonb_populate_record(NULL::jsbrec, '{"jsa": 123}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsa FROM jsonb_populate_record(NULL::jsbrec, '{"jsa": [1, "2", null, 4]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsa FROM jsonb_populate_record(NULL::jsbrec, '{"jsa": ["aaa", null, [1, 2, "3", {}], { "k" : "v" }]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT rec FROM jsonb_populate_record(NULL::jsbrec, '{"rec": 123}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT rec FROM jsonb_populate_record(NULL::jsbrec, '{"rec": [1, 2]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT rec FROM jsonb_populate_record(NULL::jsbrec, '{"rec": {"a": "abc", "c": "01.02.2003", "x": 43.2}}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT rec FROM jsonb_populate_record(NULL::jsbrec, '{"rec": "(abc,42,01.02.2003)"}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT reca FROM jsonb_populate_record(NULL::jsbrec, '{"reca": 123}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT reca FROM jsonb_populate_record(NULL::jsbrec, '{"reca": [1, 2]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT reca FROM jsonb_populate_record(NULL::jsbrec, '{"reca": [{"a": "abc", "b": 456}, null, {"c": "01.02.2003", "x": 43.2}]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT reca FROM jsonb_populate_record(NULL::jsbrec, '{"reca": ["(abc,42,01.02.2003)"]}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT reca FROM jsonb_populate_record(NULL::jsbrec, '{"reca": "{\"(abc,42,01.02.2003)\"}"}') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT rec FROM jsonb_populate_record( row(NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL, row('x',3,'2012-12-31 15:30:56')::jbpop,NULL)::jsbrec, '{"rec": {"a": "abc", "c": "01.02.2003", "x": 43.2}}' ) q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_populate_record(null::record, '{"x": 0, "y": 1}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_populate_record
+---
+SQL: SELECT jsonb_populate_record(row(1,2), '{"f1": 0, "f2": 1}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_populate_record
+---
+SQL: SELECT * FROM jsonb_populate_record(null::record, '{"x": 776}') AS (x int, y int);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_populate_record(null::jb_ordered_pair, '{"x": 0, "y": 1}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_populate_record
+---
+SQL: SELECT jsonb_populate_record(row(1,2)::jb_ordered_pair, '{"x": 0}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_populate_record
+---
+SQL: SELECT jsonb_populate_record(row(1,2)::jb_ordered_pair, '{"x": 1, "y": 0}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_populate_record
+---
+SQL: SELECT * FROM jsonb_populate_recordset(NULL::jbpop,'[{"a":"blurfl","x":43.2},{"b":3,"c":"2012-01-20 10:42:53"}]') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_recordset(row('def',99,NULL)::jbpop,'[{"a":"blurfl","x":43.2},{"b":3,"c":"2012-01-20 10:42:53"}]') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_recordset(NULL::jbpop,'[{"a":"blurfl","x":43.2},{"b":3,"c":"2012-01-20 10:42:53"}]') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_recordset(row('def',99,NULL)::jbpop,'[{"a":"blurfl","x":43.2},{"b":3,"c":"2012-01-20 10:42:53"}]') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_recordset(row('def',99,NULL)::jbpop,'[{"a":[100,200,300],"x":43.2},{"a":{"z":true},"b":3,"c":"2012-01-20 10:42:53"}]') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_recordset(row('def',99,NULL)::jbpop,'[{"c":[100,200,300],"x":43.2},{"a":{"z":true},"b":3,"c":"2012-01-20 10:42:53"}]') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_recordset(NULL::jbpop,'[{"a":"blurfl","x":43.2},{"b":3,"c":"2012-01-20 10:42:53"}]') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_recordset(row('def',99,NULL)::jbpop,'[{"a":"blurfl","x":43.2},{"b":3,"c":"2012-01-20 10:42:53"}]') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_recordset(row('def',99,NULL)::jbpop,'[{"a":[100,200,300],"x":43.2},{"a":{"z":true},"b":3,"c":"2012-01-20 10:42:53"}]') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_populate_recordset(null::record, '[{"x": 0, "y": 1}]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_populate_recordset
+---
+SQL: SELECT jsonb_populate_recordset(row(1,2), '[{"f1": 0, "f2": 1}]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_populate_recordset
+---
+SQL: SELECT i, jsonb_populate_recordset(row(i,50), '[{"f1":"42"},{"f2":"43"}]') FROM (VALUES (1),(2)) v(i);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_populate_recordset
+---
+SQL: SELECT * FROM jsonb_populate_recordset(null::record, '[{"x": 776}]') AS (x int, y int);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_populate_recordset(null::record, '[]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_populate_recordset
+---
+SQL: SELECT jsonb_populate_recordset(row(1,2), '[]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_populate_recordset
+---
+SQL: SELECT * FROM jsonb_populate_recordset(NULL::jbpop,'[]') q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM jsonb_populate_recordset(null::record, '[]') AS (x int, y int);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT jsonb_populate_recordset(null::jb_ordered_pair, '[{"x": 0, "y": 1}]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_populate_recordset
+---
+SQL: SELECT jsonb_populate_recordset(row(1,2)::jb_ordered_pair, '[{"x": 0}, {"y": 3}]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_populate_recordset
+---
+SQL: SELECT jsonb_populate_recordset(row(1,2)::jb_ordered_pair, '[{"x": 1, "y": 0}]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_populate_recordset
+---
+SQL: select * from jsonb_populate_recordset(row(0::int),'[{"a":"1","b":"2"},{"a":"3"}]') q (a text, b text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_populate_recordset(row(0::int,0::int),'[{"a":"1","b":"2"},{"a":"3"}]') q (a text, b text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_populate_recordset(row(0::int,0::int,0::int),'[{"a":"1","b":"2"},{"a":"3"}]') q (a text, b text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_populate_recordset(row(1000000000::int,50::int),'[{"b":"2"},{"a":"3"}]') q (a text, b text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"a":1,"b":"foo","c":"bar"}') as x(a int, b text, d text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_recordset('[{"a":1,"b":"foo","d":false},{"a":2,"b":"bar","c":true}]') as x(a int, b text, c boolean);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select *, c is null as c_is_null from jsonb_to_record('{"a":1, "b":{"c":16, "d":2}, "x":8, "ca": ["1 2", 3], "ia": [[1,2],[3,4]], "r": {"a": "aaa", "b": 123}}'::jsonb) as t(a int, b jsonb, c text, x int, ca char(5)[], ia int[][], r jbpop);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select *, c is null as c_is_null from jsonb_to_recordset('[{"a":1, "b":{"c":16, "d":2}, "x":8}]'::jsonb) as t(a int, b jsonb, c text, x int);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"ia": null}') as x(ia _int4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"ia": 123}') as x(ia _int4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"ia": [1, "2", null, 4]}') as x(ia _int4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"ia": [[1, 2], [3, 4]]}') as x(ia _int4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"ia": [[1], 2]}') as x(ia _int4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"ia": [[1], [2, 3]]}') as x(ia _int4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"ia2": [1, 2, 3]}') as x(ia2 int[][]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"ia2": [[1, 2], [3, 4]]}') as x(ia2 int4[][]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"ia2": [[[1], [2], [3]]]}') as x(ia2 int4[][]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"out": {"key": 1}}') as x(out json);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"out": [{"key": 1}]}') as x(out json);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"out": "{\"key\": 1}"}') as x(out json);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"out": {"key": 1}}') as x(out jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"out": [{"key": 1}]}') as x(out jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from jsonb_to_record('{"out": "{\"key\": 1}"}') as x(out jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE jsbpoptest (js jsonb);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: jsbpoptest
+Functions: (none)
+---
+SQL: INSERT INTO jsbpoptest SELECT '{ "jsa": [1, "2", null, 4], "rec": {"a": "abc", "c": "01.02.2003", "x": 43.2}, "reca": [{"a": "abc", "b": 456}, null, {"c": "01.02.2003", "x": 43.2}] }'::jsonb FROM generate_series(1, 3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: jsbpoptest
+Functions: (none)
+---
+SQL: SELECT (jsonb_populate_record(NULL::jsbrec, js)).* FROM jsbpoptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: jsbpoptest
+Functions: (none)
+---
+SQL: DROP TYPE jsbrec;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TYPE jsbrec_i_not_null;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP DOMAIN jsb_int_not_null;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP DOMAIN jsb_int_array_1d;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP DOMAIN jsb_int_array_2d;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP DOMAIN jb_ordered_pair;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TYPE jb_unordered_pair;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"wait":null}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"wait":"CC"}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"wait":"CC", "public":true}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"age":25}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"age":25.0}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j ? 'public';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j ? 'bar';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j ?| ARRAY['public','disabled'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j ?& ARRAY['public','disabled'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.wait == null';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '"CC" == $.wait';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.wait == "CC" && true == $.public';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.age == 25';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.age == 25.0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($.public)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($.bar)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($.public) || exists($.disabled)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($.public) && exists($.disabled)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.wait ? (@ == null)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.wait ? ("CC" == @)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$ ? (@.wait == "CC" && true == @.public)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.age ? (@ == 25)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$ ? (@.age == 25.0)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.public';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.bar';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: CREATE INDEX jidx ON testjsonb USING gin (j);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_seqscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"wait":null}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"wait":"CC"}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"wait":"CC", "public":true}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"age":25}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"age":25.0}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"array":["foo"]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"array":["bar"]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j ? 'public';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j ? 'bar';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j ?| ARRAY['public','disabled'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j ?& ARRAY['public','disabled'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM testjsonb WHERE j @@ '$.wait == null';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.wait == null';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($ ? (@.wait == null))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($.wait ? (@ == null))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '"CC" == $.wait';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.wait == "CC" && true == $.public';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.age == 25';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.age == 25.0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.array[*] == "foo"';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.array[*] == "bar"';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($ ? (@.array[*] == "bar"))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($.array ? (@[*] == "bar"))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($.array[*] ? (@ == "bar"))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($.public)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($.bar)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($.public) || exists($.disabled)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($.public) && exists($.disabled)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM testjsonb WHERE j @? '$.wait ? (@ == null)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.wait ? (@ == null)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.wait ? ("CC" == @)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$ ? (@.wait == "CC" && true == @.public)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.age ? (@ == 25)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$ ? (@.age == 25.0)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$ ? (@.array[*] == "bar")';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.array ? (@[*] == "bar")';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.array[*] ? (@ == "bar")';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.public';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.bar';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: CREATE INDEX jidx_array ON testjsonb USING gin((j->'array'));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) from testjsonb  WHERE j->'array' ? 'bar';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) from testjsonb  WHERE j->'array' ? '5'::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) from testjsonb  WHERE j->'array' @> '5'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: RESET enable_seqscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM (SELECT (jsonb_each(j)).key FROM testjsonb) AS wow;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: SELECT key, count(*) FROM (SELECT (jsonb_each(j)).key FROM testjsonb) AS wow GROUP BY key ORDER BY count DESC, key;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: SELECT count(distinct j) FROM testjsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SET enable_hashagg = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM (SELECT j FROM (SELECT * FROM testjsonb UNION ALL SELECT * FROM testjsonb) js GROUP BY j) js2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: SET enable_hashagg = on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_sort = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM (SELECT j FROM (SELECT * FROM testjsonb UNION ALL SELECT * FROM testjsonb) js GROUP BY j) js2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: SELECT distinct * FROM (values (jsonb '{}' || ''::text),('{}')) v(j);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_sort = on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET enable_hashagg;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET enable_sort;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP INDEX jidx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP INDEX jidx_array;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX jidx ON testjsonb USING btree (j);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_seqscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j > '{"p":1}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j = '{"pos":98, "line":371, "node":"CBA", "indexed":true}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: DROP INDEX jidx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX jidx ON testjsonb USING gin (j jsonb_path_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_seqscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"wait":null}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"wait":"CC"}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"wait":"CC", "public":true}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"age":25}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{"age":25.0}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @> '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.wait == null';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($ ? (@.wait == null))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($.wait ? (@ == null))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '"CC" == $.wait';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.wait == "CC" && true == $.public';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.age == 25';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.age == 25.0';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.array[*] == "foo"';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ '$.array[*] == "bar"';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($ ? (@.array[*] == "bar"))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($.array ? (@[*] == "bar"))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($.array[*] ? (@ == "bar"))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @@ 'exists($)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM testjsonb WHERE j @? '$.wait ? (@ == null)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.wait ? (@ == null)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.wait ? ("CC" == @)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$ ? (@.wait == "CC" && true == @.public)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.age ? (@ == 25)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$ ? (@.age == 25.0)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$ ? (@.array[*] == "bar")';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.array ? (@[*] == "bar")';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.array[*] ? (@ == "bar")';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.public';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: SELECT count(*) FROM testjsonb WHERE j @? '$.bar';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testjsonb
+Functions: count
+---
+SQL: RESET enable_seqscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP INDEX jidx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"ff":{"a":12,"b":16}}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"ff":{"a":12,"b":16},"qq":123}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"aa":["a","aaa"],"qq":{"a":12,"b":16,"c":["c1","c2"],"d":{"d1":"d1","d2":"d2","d1":"d3"}}}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"aa":["a","aaa"],"qq":{"a":"12","b":"16","c":["c1","c2"],"d":{"d1":"d1","d2":"d2"}}}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"aa":["a","aaa"],"qq":{"a":"12","b":"16","c":["c1","c2",["c3"],{"c4":4}],"d":{"d1":"d1","d2":"d2"}}}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"ff":["a","aaa"]}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"ff":{"a":12,"b":16},"qq":123,"x":[1,2],"Y":null}'::jsonb -> 'ff', '{"ff":{"a":12,"b":16},"qq":123,"x":[1,2],"Y":null}'::jsonb -> 'qq', ('{"ff":{"a":12,"b":16},"qq":123,"x":[1,2],"Y":null}'::jsonb -> 'Y') IS NULL AS f, ('{"ff":{"a":12,"b":16},"qq":123,"x":[1,2],"Y":null}'::jsonb ->> 'Y') IS NULL AS t, '{"ff":{"a":12,"b":16},"qq":123,"x":[1,2],"Y":null}'::jsonb -> 'x';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":[1,2],"c":"b"}'::jsonb @> '{"a":[1,2]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":[2,1],"c":"b"}'::jsonb @> '{"a":[1,2]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":{"1":2},"c":"b"}'::jsonb @> '{"a":[1,2]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":{"2":1},"c":"b"}'::jsonb @> '{"a":[1,2]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":{"1":2},"c":"b"}'::jsonb @> '{"a":{"1":2}}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":{"2":1},"c":"b"}'::jsonb @> '{"a":{"1":2}}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["a","b"]'::jsonb @> '["a","b","c","b"]';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["a","b","c","b"]'::jsonb @> '["a","b"]';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["a","b","c",[1,2]]'::jsonb @> '["a",[1,2]]';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["a","b","c",[1,2]]'::jsonb @> '["b",[1,2]]';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":[1,2],"c":"b"}'::jsonb @> '{"a":[1]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":[1,2],"c":"b"}'::jsonb @> '{"a":[2]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":[1,2],"c":"b"}'::jsonb @> '{"a":[3]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":[1,2,{"c":3,"x":4}],"c":"b"}'::jsonb @> '{"a":[{"c":3}]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":[1,2,{"c":3,"x":4}],"c":"b"}'::jsonb @> '{"a":[{"x":4}]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":[1,2,{"c":3,"x":4}],"c":"b"}'::jsonb @> '{"a":[{"x":4},3]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":[1,2,{"c":3,"x":4}],"c":"b"}'::jsonb @> '{"a":[{"x":4},1]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table nestjsonb (j jsonb);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: nestjsonb
+Functions: (none)
+---
+SQL: insert into nestjsonb (j) values ('{"a":[["b",{"x":1}],["b",{"x":2}]],"c":3}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nestjsonb
+Functions: (none)
+---
+SQL: insert into nestjsonb (j) values ('[[14,2,3]]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nestjsonb
+Functions: (none)
+---
+SQL: insert into nestjsonb (j) values ('[1,[14,2,3]]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nestjsonb
+Functions: (none)
+---
+SQL: create index on nestjsonb using gin(j jsonb_path_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_seqscan = on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_bitmapscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from nestjsonb where j @> '{"a":[[{"x":2}]]}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nestjsonb
+Functions: (none)
+---
+SQL: select * from nestjsonb where j @> '{"c":3}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nestjsonb
+Functions: (none)
+---
+SQL: select * from nestjsonb where j @> '[[14]]';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nestjsonb
+Functions: (none)
+---
+SQL: set enable_seqscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_bitmapscan = on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from nestjsonb where j @> '{"a":[[{"x":2}]]}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nestjsonb
+Functions: (none)
+---
+SQL: select * from nestjsonb where j @> '{"c":3}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nestjsonb
+Functions: (none)
+---
+SQL: select * from nestjsonb where j @> '[[14]]';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nestjsonb
+Functions: (none)
+---
+SQL: reset enable_seqscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_bitmapscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"n":null,"a":1,"b":[1,2],"c":{"1":2},"d":{"1":[2,3]}}'::jsonb -> 'n';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"n":null,"a":1,"b":[1,2],"c":{"1":2},"d":{"1":[2,3]}}'::jsonb -> 'a';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"n":null,"a":1,"b":[1,2],"c":{"1":2},"d":{"1":[2,3]}}'::jsonb -> 'b';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"n":null,"a":1,"b":[1,2],"c":{"1":2},"d":{"1":[2,3]}}'::jsonb -> 'c';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"n":null,"a":1,"b":[1,2],"c":{"1":2},"d":{"1":[2,3]}}'::jsonb -> 'd';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"n":null,"a":1,"b":[1,2],"c":{"1":2},"d":{"1":[2,3]}}'::jsonb -> 'd' -> '1';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"n":null,"a":1,"b":[1,2],"c":{"1":2},"d":{"1":[2,3]}}'::jsonb -> 'e';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"n":null,"a":1,"b":[1,2],"c":{"1":2},"d":{"1":[2,3]}}'::jsonb -> 0; --expecting error SELECT '["a","b","c",[1,2],null]'::jsonb -> 0;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["a","b","c",[1,2],null]'::jsonb -> 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["a","b","c",[1,2],null]'::jsonb -> 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["a","b","c",[1,2],null]'::jsonb -> 3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["a","b","c",[1,2],null]'::jsonb -> 3 -> 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["a","b","c",[1,2],null]'::jsonb -> 4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["a","b","c",[1,2],null]'::jsonb -> 5;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["a","b","c",[1,2],null]'::jsonb -> -1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["a","b","c",[1,2],null]'::jsonb -> -5;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '["a","b","c",[1,2],null]'::jsonb -> -6;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b","c":[1,2,3]}'::jsonb #> '{0}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b","c":[1,2,3]}'::jsonb #> '{a}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b","c":[1,2,3]}'::jsonb #> '{c}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b","c":[1,2,3]}'::jsonb #> '{c,0}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b","c":[1,2,3]}'::jsonb #> '{c,1}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b","c":[1,2,3]}'::jsonb #> '{c,2}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b","c":[1,2,3]}'::jsonb #> '{c,3}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b","c":[1,2,3]}'::jsonb #> '{c,-1}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b","c":[1,2,3]}'::jsonb #> '{c,-3}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"a":"b","c":[1,2,3]}'::jsonb #> '{c,-4}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[0,1,2,[3,4],{"5":"five"}]'::jsonb #> '{0}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[0,1,2,[3,4],{"5":"five"}]'::jsonb #> '{3}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[0,1,2,[3,4],{"5":"five"}]'::jsonb #> '{4}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '[0,1,2,[3,4],{"5":"five"}]'::jsonb #> '{4,5}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"n":null,"a":1,"b":[1,2],"c":{"1":2},"d":{"1":[2,3]}}'::jsonb ? 'n';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"n":null,"a":1,"b":[1,2],"c":{"1":2},"d":{"1":[2,3]}}'::jsonb ? 'a';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"n":null,"a":1,"b":[1,2],"c":{"1":2},"d":{"1":[2,3]}}'::jsonb ? 'b';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"n":null,"a":1,"b":[1,2],"c":{"1":2},"d":{"1":[2,3]}}'::jsonb ? 'c';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"n":null,"a":1,"b":[1,2],"c":{"1":2},"d":{"1":[2,3]}}'::jsonb ? 'd';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{"n":null,"a":1,"b":[1,2],"c":{"1":2},"d":{"1":[2,3]}}'::jsonb ? 'e';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select jsonb_strip_nulls(null);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_strip_nulls
+---
+SQL: select jsonb_strip_nulls('1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_strip_nulls
+---
+SQL: select jsonb_strip_nulls('"a string"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_strip_nulls
+---
+SQL: select jsonb_strip_nulls('null');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_strip_nulls
+---
+SQL: select jsonb_strip_nulls('[1,2,null,3,4]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_strip_nulls
+---
+SQL: select jsonb_strip_nulls('{"a":1,"b":null,"c":[2,null,3],"d":{"e":4,"f":null}}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_strip_nulls
+---
+SQL: select jsonb_strip_nulls('[1,{"a":1,"b":null,"c":2},3]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_strip_nulls
+---
+SQL: select jsonb_strip_nulls('{"a": {"b": null, "c": null}, "d": {} }');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_strip_nulls
+---
+SQL: select jsonb_pretty('{"a": "test", "b": [1, 2, 3], "c": "test3", "d":{"dd": "test4", "dd2":{"ddd": "test5"}}}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_pretty
+---
+SQL: select jsonb_pretty('[{"f1":1,"f2":null},2,null,[[{"x":true},6,7],8],3]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_pretty
+---
+SQL: select jsonb_pretty('{"a":["b", "c"], "d": {"e":"f"}}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_pretty
+---
+SQL: select jsonb_concat('{"d": "test", "a": [1, 2]}', '{"g": "test2", "c": {"c1":1, "c2":2}}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_concat
+---
+SQL: select '{"aa":1 , "b":2, "cq":3}'::jsonb || '{"cq":"l", "b":"g", "fg":false}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"aa":1 , "b":2, "cq":3}'::jsonb || '{"aq":"l"}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"aa":1 , "b":2, "cq":3}'::jsonb || '{"aa":"l"}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"aa":1 , "b":2, "cq":3}'::jsonb || '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '["a", "b"]'::jsonb || '["c"]';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '["a", "b"]'::jsonb || '["c", "d"]';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '["c"]' || '["a", "b"]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '["a", "b"]'::jsonb || '"c"';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '"c"' || '["a", "b"]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[]'::jsonb || '["a"]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[]'::jsonb || '"a"'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '"b"'::jsonb || '"a"'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{}'::jsonb || '{"a":"b"}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[]'::jsonb || '{"a":"b"}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a":"b"}'::jsonb || '[]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '"a"'::jsonb || '{"a":1}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a":1}' || '"a"'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[3]'::jsonb || '{}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '3'::jsonb || '[]'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '3'::jsonb || '4'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '3'::jsonb || '{}'::jsonb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '["a", "b"]'::jsonb || '{"c":1}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"c": 1}'::jsonb || '["a", "b"]';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{}'::jsonb || '{"cq":"l", "b":"g", "fg":false}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select pg_column_size('{}'::jsonb || '{}'::jsonb) = pg_column_size('{}'::jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_column_size
+---
+SQL: select pg_column_size('{"aa":1}'::jsonb || '{"b":2}'::jsonb) = pg_column_size('{"aa":1, "b":2}'::jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_column_size
+---
+SQL: select pg_column_size('{"aa":1, "b":2}'::jsonb || '{}'::jsonb) = pg_column_size('{"aa":1, "b":2}'::jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_column_size
+---
+SQL: select pg_column_size('{}'::jsonb || '{"aa":1, "b":2}'::jsonb) = pg_column_size('{"aa":1, "b":2}'::jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_column_size
+---
+SQL: select jsonb_delete('{"a":1 , "b":2, "c":3}'::jsonb, 'a');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_delete
+---
+SQL: select jsonb_delete('{"a":null , "b":2, "c":3}'::jsonb, 'a');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_delete
+---
+SQL: select jsonb_delete('{"a":1 , "b":2, "c":3}'::jsonb, 'b');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_delete
+---
+SQL: select jsonb_delete('{"a":1 , "b":2, "c":3}'::jsonb, 'c');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_delete
+---
+SQL: select jsonb_delete('{"a":1 , "b":2, "c":3}'::jsonb, 'd');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_delete
+---
+SQL: select '{"a":1 , "b":2, "c":3}'::jsonb - 'a';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a":null , "b":2, "c":3}'::jsonb - 'a';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a":1 , "b":2, "c":3}'::jsonb - 'b';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a":1 , "b":2, "c":3}'::jsonb - 'c';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a":1 , "b":2, "c":3}'::jsonb - 'd';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select pg_column_size('{"a":1 , "b":2, "c":3}'::jsonb - 'b') = pg_column_size('{"a":1, "b":2}'::jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_column_size
+---
+SQL: select '["a","b","c"]'::jsonb - 3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '["a","b","c"]'::jsonb - 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '["a","b","c"]'::jsonb - 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '["a","b","c"]'::jsonb - 0;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '["a","b","c"]'::jsonb - -1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '["a","b","c"]'::jsonb - -2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '["a","b","c"]'::jsonb - -3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '["a","b","c"]'::jsonb - -4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a":1 , "b":2, "c":3}'::jsonb - '{b}'::text[];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a":1 , "b":2, "c":3}'::jsonb - '{c,b}'::text[];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"a":1 , "b":2, "c":3}'::jsonb - '{}'::text[];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select jsonb_set('{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}'::jsonb, '{n}', '[1,2,3]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}'::jsonb, '{b,-1}', '[1,2,3]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}'::jsonb, '{d,1,0}', '[1,2,3]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}'::jsonb, '{d,NULL,0}', '[1,2,3]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}'::jsonb, '{n}', '{"1": 2}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}'::jsonb, '{b,-1}', '{"1": 2}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}'::jsonb, '{d,1,0}', '{"1": 2}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}'::jsonb, '{d,NULL,0}', '{"1": 2}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}'::jsonb, '{b,-1}', '"test"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}'::jsonb, '{b,-1}', '{"f": "test"}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_delete_path('{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}', '{n}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_delete_path
+---
+SQL: select jsonb_delete_path('{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}', '{b,-1}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_delete_path
+---
+SQL: select jsonb_delete_path('{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}', '{d,1,0}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_delete_path
+---
+SQL: select '{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}'::jsonb #- '{n}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}'::jsonb #- '{b,-1}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}'::jsonb #- '{b,-1e}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{"n":null, "a":1, "b":[1,2], "c":{"1":2}, "d":{"1":[2,3]}}'::jsonb #- '{d,1,0}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{}'::jsonb - 'a';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[]'::jsonb - 'a';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[]'::jsonb - 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{}'::jsonb #- '{a}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[]'::jsonb #- '{a}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select jsonb_set('"a"','{a}','"b"'); --error select jsonb_set('{}','{a}','"b"', false);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('[]','{1}','"b"', false);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('[{"f1":1,"f2":null},2,null,3]', '{0}','[2,3,4]', false);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"a":1,"b":[0,1,2],"c":{"d":4}}','{b,-33}','{"foo":123}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"a":1,"b":[0,1,2],"c":{"d":4}}','{b,33}','{"foo":123}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"a":1,"b":[4,5,[0,1,2],6,7],"c":{"d":4}}','{b,2,33}','{"foo":123}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"a":1,"b":[0,1,2],"c":{"d":4}}','{c,e}','{"foo":123}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"a":1,"b":[0,1,2],"c":{"d":4}}','{x,-33}','{"foo":123}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"a":1,"b":[0,1,2],"c":{"d":4}}','{x,y}','{"foo":123}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{}','{x}','{"foo":123}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('[]','{0}','{"foo":123}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('[]','{99}','{"foo":123}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('[]','{-99}','{"foo":123}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"a": [1, 2, 3]}', '{a, non_integer}', '"new_value"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"a": {"b": [1, 2, 3]}}', '{a, b, non_integer}', '"new_value"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set('{"a": {"b": [1, 2, 3]}}', '{a, b, NULL}', '"new_value"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set
+---
+SQL: select jsonb_set_lax('{"a":1,"b":2}','{b}','5') ;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set_lax
+---
+SQL: select jsonb_set_lax('{"a":1,"b":2}','{d}','6', true) ;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set_lax
+---
+SQL: select jsonb_set_lax('{"a":1,"b":2}','{b}',null);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set_lax
+---
+SQL: select jsonb_set_lax('{"a":1,"b":2}','{d}',null,true);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set_lax
+---
+SQL: select jsonb_set_lax('{"a":1,"b":2}', '{b}', null, true, 'no_such_treatment');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set_lax
+---
+SQL: select jsonb_set_lax('{"a":1,"b":2}', '{b}', null, null_value_treatment => 'raise_exception') as raise_exception;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set_lax
+---
+SQL: select jsonb_set_lax('{"a":1,"b":2}', '{b}', null, null_value_treatment => 'return_target') as return_target;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set_lax
+---
+SQL: select jsonb_set_lax('{"a":1,"b":2}', '{b}', null, null_value_treatment => 'delete_key') as delete_key;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set_lax
+---
+SQL: select jsonb_set_lax('{"a":1,"b":2}', '{b}', null, null_value_treatment => 'use_json_null') as use_json_null;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_set_lax
+---
+SQL: select jsonb_insert('{"a": [0,1,2]}', '{a, 1}', '"new_value"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": [0,1,2]}', '{a, 1}', '"new_value"', true);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": {"b": {"c": [0, 1, "test1", "test2"]}}}', '{a, b, c, 2}', '"new_value"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": {"b": {"c": [0, 1, "test1", "test2"]}}}', '{a, b, c, 2}', '"new_value"', true);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": [0,1,2]}', '{a, 1}', '{"b": "value"}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": [0,1,2]}', '{a, 1}', '["value1", "value2"]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": [0,1,2]}', '{a, 0}', '"new_value"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": [0,1,2]}', '{a, 0}', '"new_value"', true);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": [0,1,2]}', '{a, 2}', '"new_value"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": [0,1,2]}', '{a, 2}', '"new_value"', true);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": [0,1,2]}', '{a, -1}', '"new_value"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": [0,1,2]}', '{a, -1}', '"new_value"', true);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('[]', '{1}', '"new_value"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('[]', '{1}', '"new_value"', true);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": []}', '{a, 1}', '"new_value"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": []}', '{a, 1}', '"new_value"', true);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": [0,1,2]}', '{a, 10}', '"new_value"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": [0,1,2]}', '{a, -10}', '"new_value"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": {"b": "value"}}', '{a, c}', '"new_value"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": {"b": "value"}}', '{a, c}', '"new_value"', true);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": {"b": "value"}}', '{a, b}', '"new_value"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select jsonb_insert('{"a": {"b": "value"}}', '{a, b}', '"new_value"', true);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_insert
+---
+SQL: select ('123'::jsonb)['a'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('123'::jsonb)[0];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('123'::jsonb)[NULL];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('{"a": 1}'::jsonb)['a'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('{"a": 1}'::jsonb)[0];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('{"a": 1}'::jsonb)['not_exist'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('{"a": 1}'::jsonb)[NULL];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('[1, "2", null]'::jsonb)['a'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('[1, "2", null]'::jsonb)[0];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('[1, "2", null]'::jsonb)['1'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('[1, "2", null]'::jsonb)[1.0];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('[1, "2", null]'::jsonb)[2];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('[1, "2", null]'::jsonb)[3];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('[1, "2", null]'::jsonb)[-2];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('[1, "2", null]'::jsonb)[1]['a'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('[1, "2", null]'::jsonb)[1][0];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('{"a": 1, "b": "c", "d": [1, 2, 3]}'::jsonb)['b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('{"a": 1, "b": "c", "d": [1, 2, 3]}'::jsonb)['d'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('{"a": 1, "b": "c", "d": [1, 2, 3]}'::jsonb)['d'][1];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('{"a": 1, "b": "c", "d": [1, 2, 3]}'::jsonb)['d']['a'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('{"a": {"a1": {"a2": "aaa"}}, "b": "bbb", "c": "ccc"}'::jsonb)['a']['a1'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('{"a": {"a1": {"a2": "aaa"}}, "b": "bbb", "c": "ccc"}'::jsonb)['a']['a1']['a2'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('{"a": {"a1": {"a2": "aaa"}}, "b": "bbb", "c": "ccc"}'::jsonb)['a']['a1']['a2']['a3'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('{"a": ["a1", {"b1": ["aaa", "bbb", "ccc"]}], "b": "bb"}'::jsonb)['a'][1]['b1'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('{"a": ["a1", {"b1": ["aaa", "bbb", "ccc"]}], "b": "bb"}'::jsonb)['a'][1]['b1'][2];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('{"a": 1}'::jsonb)['a':'b'];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('[1, "2", null]'::jsonb)[1:2];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('[1, "2", null]'::jsonb)[:2];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('[1, "2", null]'::jsonb)[1:];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ('[1, "2", null]'::jsonb)[:];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: create TEMP TABLE test_jsonb_subscript ( id int, test_json jsonb );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, '{}'), (2, '{"key": "value"}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a'] = '1' where id = 1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a'] = '1' where id = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a'] = '"test"';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a'] = '{"b": 1}'::jsonb;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a'] = '[1, 2, 3]'::jsonb;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript where test_json['key'] = '"value"';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript where test_json['key_doesnt_exists'] = '"value"';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript where test_json['key'] = '"wrong_value"';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json[NULL] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['another_key'] = NULL;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (3, NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a'] = '1' where id = 3;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json = NULL where id = 3;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json[0] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: delete from test_jsonb_subscript;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, '[0]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json[5] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json[-4] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json[-8] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: delete from test_jsonb_subscript;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, '[]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json[5] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: delete from test_jsonb_subscript;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, '{}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a'][0]['b'][0]['c'] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: delete from test_jsonb_subscript;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, '{}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a'][2]['b'][2]['c'][2] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: delete from test_jsonb_subscript;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, '{"b": 1}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a'][0] = '2';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: delete from test_jsonb_subscript;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, '{}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json[0]['a'] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: delete from test_jsonb_subscript;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, '[]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json[0]['a'] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json[2]['b'] = '2';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: delete from test_jsonb_subscript;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, '{}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a']['b'][1] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a']['b'][10] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: delete from test_jsonb_subscript;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, '[]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json[0][0][0] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json[0][0][1] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: delete from test_jsonb_subscript;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, '{}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a']['b'][10] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a'][10][10] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: delete from test_jsonb_subscript;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, '{"a": {}}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a']['b']['c'][2] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: delete from test_jsonb_subscript;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, '{"a": []}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a'][1]['c'][2] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select * from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: delete from test_jsonb_subscript;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, '{"a": 1}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a']['b'] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a']['b']['c'] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a'][0] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a'][0]['c'] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json['a'][0][0] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: delete from test_jsonb_subscript;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values (1, 'null');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json[0] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: update test_jsonb_subscript set test_json[0][0] = '1';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: drop table test_jsonb_subscript;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table test_jsonb_subscript ( id text, test_json jsonb );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript values('foo', '{"foo": "bar"}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: insert into test_jsonb_subscript select s, ('{"' || s || '": "bar"}')::jsonb from repeat('xyzzy', 500) s;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select length(id), test_json[id] from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: length
+---
+SQL: update test_jsonb_subscript set test_json[id] = '"baz"';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select length(id), test_json[id] from test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: length
+---
+SQL: table test_jsonb_subscript;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_jsonb_subscript
+Functions: (none)
+---
+SQL: select to_tsvector('{"a": "aaa bbb ddd ccc", "b": ["eee fff ggg"], "c": {"d": "hhh iii"}}'::jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: select to_tsvector('simple', '{"a": "aaa bbb ddd ccc", "b": ["eee fff ggg"], "c": {"d": "hhh iii"}}'::jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: select to_tsvector('english', '{"a": "aaa in bbb ddd ccc", "b": ["the eee fff ggg"], "c": {"d": "hhh. iii"}}'::jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: select to_tsvector('english', '{"a": "aaa in bbb ddd ccc", "b": 123, "c": 456}'::jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '"all"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '"key"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '"string"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '"numeric"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '"boolean"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '["string", "numeric"]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '"all"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '"key"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '"string"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '"numeric"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '"boolean"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '["string", "numeric"]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select to_tsvector('""'::jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: select to_tsvector('{}'::jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: select to_tsvector('[]'::jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: select to_tsvector('null'::jsonb);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: select jsonb_to_tsvector('""'::jsonb, '"all"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('{}'::jsonb, '"all"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('[]'::jsonb, '"all"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('null'::jsonb, '"all"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '""');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '{}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '[]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, 'null');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select jsonb_to_tsvector('english', '{"a": "aaa in bbb", "b": 123, "c": 456, "d": true, "f": false, "g": null}'::jsonb, '["all", null]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: jsonb_to_tsvector
+---
+SQL: select ts_headline('{"a": "aaa bbb", "b": {"c": "ccc ddd fff", "c1": "ccc1 ddd1"}, "d": ["ggg hhh", "iii jjj"]}'::jsonb, tsquery('bbb & ddd & hhh'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_headline tsquery
+---
+SQL: select ts_headline('english', '{"a": "aaa bbb", "b": {"c": "ccc ddd fff"}, "d": ["ggg hhh", "iii jjj"]}'::jsonb, tsquery('bbb & ddd & hhh'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_headline tsquery
+---
+SQL: select ts_headline('{"a": "aaa bbb", "b": {"c": "ccc ddd fff", "c1": "ccc1 ddd1"}, "d": ["ggg hhh", "iii jjj"]}'::jsonb, tsquery('bbb & ddd & hhh'), 'StartSel = <, StopSel = >');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_headline tsquery
+---
+SQL: select ts_headline('english', '{"a": "aaa bbb", "b": {"c": "ccc ddd fff", "c1": "ccc1 ddd1"}, "d": ["ggg hhh", "iii jjj"]}'::jsonb, tsquery('bbb & ddd & hhh'), 'StartSel = <, StopSel = >');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_headline tsquery
+---
+SQL: select ts_headline('null'::jsonb, tsquery('aaa & bbb'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_headline tsquery
+---
+SQL: select ts_headline('{}'::jsonb, tsquery('aaa & bbb'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_headline tsquery
+---
+SQL: select ts_headline('[]'::jsonb, tsquery('aaa & bbb'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_headline tsquery
+---
+SQL: select 'true'::jsonb::bool;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[]'::jsonb::bool;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '1.0'::jsonb::float;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '[1.0]'::jsonb::float;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '12345'::jsonb::int4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '"hello"'::jsonb::int4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '12345'::jsonb::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{}'::jsonb::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '12345.05'::jsonb::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '12345.05'::jsonb::float4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '12345.05'::jsonb::float8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '12345.05'::jsonb::int2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '12345.05'::jsonb::int4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '12345.05'::jsonb::int8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '12345.0000000000000000000000000000000000000000000005'::jsonb::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '12345.0000000000000000000000000000000000000000000005'::jsonb::float4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '12345.0000000000000000000000000000000000000000000005'::jsonb::float8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '12345.0000000000000000000000000000000000000000000005'::jsonb::int2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '12345.0000000000000000000000000000000000000000000005'::jsonb::int4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '12345.0000000000000000000000000000000000000000000005'::jsonb::int8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---

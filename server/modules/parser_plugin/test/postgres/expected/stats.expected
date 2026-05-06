@@ -1,0 +1,1470 @@
+SQL: SHOW track_counts;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_seqscan TO on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_indexscan TO on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_indexonlyscan TO off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET track_functions TO 'all';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT oid AS dboid from pg_database where datname = current_database() \gset BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL stats_fetch_consistency = snapshot;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE prevstats AS SELECT t.seq_scan, t.seq_tup_read, t.idx_scan, t.idx_tup_fetch, (b.heap_blks_read + b.heap_blks_hit) AS heap_blks, (b.idx_blks_read + b.idx_blks_hit) AS idx_blks, pg_stat_get_snapshot_timestamp() as snap_ts FROM pg_catalog.pg_stat_user_tables AS t, pg_catalog.pg_statio_user_tables AS b WHERE t.relname='tenk2' AND b.relname='tenk2';
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: prevstats pg_catalog.pg_stat_user_tables pg_catalog.pg_statio_user_tables
+Functions: pg_stat_get_snapshot_timestamp
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_stats_test(id serial);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_stats_test1(id serial, stuff text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test1
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_stats_test2(id serial);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test2
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_stats_test3(id serial, stuff text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test3
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_stats_test4(id serial);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test4
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test
+Functions: (none)
+---
+SQL: TRUNCATE trunc_stats_test;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test1 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test1
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test1 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test1
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test1 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test1
+Functions: (none)
+---
+SQL: UPDATE trunc_stats_test1 SET id = id + 10 WHERE id IN (1, 2);
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test1
+Functions: (none)
+---
+SQL: DELETE FROM trunc_stats_test1 WHERE id = 3;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test1
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE trunc_stats_test1 SET id = id + 100;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test1
+Functions: (none)
+---
+SQL: TRUNCATE trunc_stats_test1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test1 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test1
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test2 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test2
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test2 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test2
+Functions: (none)
+---
+SQL: SAVEPOINT p1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test2 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test2
+Functions: (none)
+---
+SQL: TRUNCATE trunc_stats_test2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test2 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test2
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT p1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test3 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test3
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test3 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test3
+Functions: (none)
+---
+SQL: SAVEPOINT p1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test3 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test3
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test3 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test3
+Functions: (none)
+---
+SQL: TRUNCATE trunc_stats_test3;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test3 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test3
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT p1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test4 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test4
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test4 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test4
+Functions: (none)
+---
+SQL: TRUNCATE trunc_stats_test4;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trunc_stats_test4 DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_stats_test4
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM tenk2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk2
+Functions: count
+---
+SQL: SET enable_bitmapscan TO off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM tenk2 WHERE unique1 = 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk2
+Functions: count
+---
+SQL: RESET enable_bitmapscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_force_next_flush();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_force_next_flush
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL stats_fetch_consistency = snapshot;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT relname, n_tup_ins, n_tup_upd, n_tup_del, n_live_tup, n_dead_tup FROM pg_stat_user_tables WHERE relname like 'trunc_stats_test%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_stat_user_tables
+Functions: (none)
+---
+SQL: SELECT st.seq_scan >= pr.seq_scan + 1, st.seq_tup_read >= pr.seq_tup_read + cl.reltuples, st.idx_scan >= pr.idx_scan + 1, st.idx_tup_fetch >= pr.idx_tup_fetch + 1 FROM pg_stat_user_tables AS st, pg_class AS cl, prevstats AS pr WHERE st.relname='tenk2' AND cl.relname='tenk2';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_stat_user_tables pg_class prevstats
+Functions: (none)
+---
+SQL: SELECT st.heap_blks_read + st.heap_blks_hit >= pr.heap_blks + cl.relpages, st.idx_blks_read + st.idx_blks_hit >= pr.idx_blks + 1 FROM pg_statio_user_tables AS st, pg_class AS cl, prevstats AS pr WHERE st.relname='tenk2' AND cl.relname='tenk2';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_statio_user_tables pg_class prevstats
+Functions: (none)
+---
+SQL: SELECT pr.snap_ts < pg_stat_get_snapshot_timestamp() as snapshot_newer FROM prevstats AS pr;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: prevstats
+Functions: pg_stat_get_snapshot_timestamp
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION stats_test_func1() RETURNS VOID LANGUAGE plpgsql AS $$BEGIN END;$$;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'stats_test_func1()'::regprocedure::oid AS stats_test_func1_oid \gset CREATE FUNCTION stats_test_func2() RETURNS VOID LANGUAGE plpgsql AS $$BEGIN END;$$;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'stats_test_func2()'::regprocedure::oid AS stats_test_func2_oid \gset BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL stats_fetch_consistency = none;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_function_calls(:stats_test_func1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_xact_function_calls(:stats_test_func1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_test_func1();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stats_test_func1
+---
+SQL: SELECT pg_stat_get_xact_function_calls(:stats_test_func1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_test_func1();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stats_test_func1
+---
+SQL: SELECT pg_stat_get_xact_function_calls(:stats_test_func1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_function_calls(:stats_test_func1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_test_func2();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stats_test_func2
+---
+SQL: SAVEPOINT foo;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_test_func2();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stats_test_func2
+---
+SQL: ROLLBACK TO SAVEPOINT foo;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_xact_function_calls(:stats_test_func2_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_test_func2();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stats_test_func2
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_test_func2();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stats_test_func2
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_force_next_flush();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_force_next_flush
+---
+SQL: SELECT funcname, calls FROM pg_stat_user_functions WHERE funcid = :stats_test_func1_oid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT funcname, calls FROM pg_stat_user_functions WHERE funcid = :stats_test_func2_oid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT funcname, calls FROM pg_stat_user_functions WHERE funcid = :stats_test_func1_oid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FUNCTION stats_test_func1();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT funcname, calls FROM pg_stat_user_functions WHERE funcid = :stats_test_func1_oid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_function_calls(:stats_test_func1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT funcname, calls FROM pg_stat_user_functions WHERE funcid = :stats_test_func1_oid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_function_calls(:stats_test_func1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FUNCTION stats_test_func1();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT funcname, calls FROM pg_stat_user_functions WHERE funcid = :stats_test_func1_oid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_function_calls(:stats_test_func1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_test_func2();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stats_test_func2
+---
+SQL: SAVEPOINT a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_test_func2();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stats_test_func2
+---
+SQL: SAVEPOINT b;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FUNCTION stats_test_func2();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT funcname, calls FROM pg_stat_user_functions WHERE funcid = :stats_test_func2_oid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_function_calls(:stats_test_func2_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE drop_stats_test();
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: drop_stats_test
+Functions: (none)
+---
+SQL: INSERT INTO drop_stats_test DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: drop_stats_test
+Functions: (none)
+---
+SQL: SELECT 'drop_stats_test'::regclass::oid AS drop_stats_test_oid \gset CREATE TABLE drop_stats_test_xact();
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO drop_stats_test_xact DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: drop_stats_test_xact
+Functions: (none)
+---
+SQL: SELECT 'drop_stats_test_xact'::regclass::oid AS drop_stats_test_xact_oid \gset CREATE TABLE drop_stats_test_subxact();
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO drop_stats_test_subxact DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: drop_stats_test_subxact
+Functions: (none)
+---
+SQL: SELECT 'drop_stats_test_subxact'::regclass::oid AS drop_stats_test_subxact_oid \gset SELECT pg_stat_force_next_flush();
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_live_tuples(:drop_stats_test_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE drop_stats_test;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_live_tuples(:drop_stats_test_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_xact_tuples_inserted(:drop_stats_test_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_live_tuples(:drop_stats_test_xact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_tuples_inserted(:drop_stats_test_xact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_xact_tuples_inserted(:drop_stats_test_xact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO drop_stats_test_xact DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: drop_stats_test_xact
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_xact_tuples_inserted(:drop_stats_test_xact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE drop_stats_test_xact;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_xact_tuples_inserted(:drop_stats_test_xact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_force_next_flush();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_force_next_flush
+---
+SQL: SELECT pg_stat_get_live_tuples(:drop_stats_test_xact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_tuples_inserted(:drop_stats_test_xact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_live_tuples(:drop_stats_test_xact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_tuples_inserted(:drop_stats_test_xact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO drop_stats_test_xact DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: drop_stats_test_xact
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_xact_tuples_inserted(:drop_stats_test_xact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE drop_stats_test_xact;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_xact_tuples_inserted(:drop_stats_test_xact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_force_next_flush();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_force_next_flush
+---
+SQL: SELECT pg_stat_get_live_tuples(:drop_stats_test_xact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_tuples_inserted(:drop_stats_test_xact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_live_tuples(:drop_stats_test_subxact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO drop_stats_test_subxact DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: drop_stats_test_subxact
+Functions: (none)
+---
+SQL: SAVEPOINT sp1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO drop_stats_test_subxact DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: drop_stats_test_subxact
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_xact_tuples_inserted(:drop_stats_test_subxact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT sp2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE drop_stats_test_subxact;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT sp2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_xact_tuples_inserted(:drop_stats_test_subxact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_force_next_flush();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_force_next_flush
+---
+SQL: SELECT pg_stat_get_live_tuples(:drop_stats_test_subxact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_live_tuples(:drop_stats_test_subxact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT sp1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE drop_stats_test_subxact;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT sp2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT sp1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_live_tuples(:drop_stats_test_subxact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_live_tuples(:drop_stats_test_subxact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT sp1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE drop_stats_test_subxact;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT sp2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT sp1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_live_tuples(:drop_stats_test_subxact_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE trunc_stats_test, trunc_stats_test1, trunc_stats_test2, trunc_stats_test3, trunc_stats_test4;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE prevstats;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT sessions AS db_stat_sessions FROM pg_stat_database WHERE datname = (SELECT current_database()) \gset 
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_force_next_flush();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_force_next_flush
+---
+SQL: SELECT sessions > :db_stat_sessions FROM pg_stat_database WHERE datname = (SELECT current_database());
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT checkpoints_req AS rqst_ckpts_before FROM pg_stat_bgwriter \gset SELECT wal_bytes AS wal_bytes_before FROM pg_stat_wal \gset CREATE TABLE test_stats_temp AS SELECT 17;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE test_stats_temp;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CHECKPOINT;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CHECKPOINT;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT checkpoints_req > :rqst_ckpts_before FROM pg_stat_bgwriter;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT wal_bytes > :wal_bytes_before FROM pg_stat_wal;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset AS slru_commit_ts_reset_ts FROM pg_stat_slru WHERE name = 'CommitTs' \gset SELECT stats_reset AS slru_notify_reset_ts FROM pg_stat_slru WHERE name = 'Notify' \gset SELECT pg_stat_reset_slru('CommitTs');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset > :'slru_commit_ts_reset_ts'::timestamptz FROM pg_stat_slru WHERE name = 'CommitTs';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset AS slru_commit_ts_reset_ts FROM pg_stat_slru WHERE name = 'CommitTs' \gset SELECT pg_stat_reset_slru(NULL);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset > :'slru_commit_ts_reset_ts'::timestamptz FROM pg_stat_slru WHERE name = 'CommitTs';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset > :'slru_notify_reset_ts'::timestamptz FROM pg_stat_slru WHERE name = 'Notify';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset AS archiver_reset_ts FROM pg_stat_archiver \gset SELECT pg_stat_reset_shared('archiver');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset > :'archiver_reset_ts'::timestamptz FROM pg_stat_archiver;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset AS archiver_reset_ts FROM pg_stat_archiver \gset SELECT stats_reset AS bgwriter_reset_ts FROM pg_stat_bgwriter \gset SELECT pg_stat_reset_shared('bgwriter');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset > :'bgwriter_reset_ts'::timestamptz FROM pg_stat_bgwriter;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset AS bgwriter_reset_ts FROM pg_stat_bgwriter \gset SELECT stats_reset AS wal_reset_ts FROM pg_stat_wal \gset SELECT pg_stat_reset_shared('wal');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset > :'wal_reset_ts'::timestamptz FROM pg_stat_wal;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset AS wal_reset_ts FROM pg_stat_wal \gset SELECT pg_stat_reset_shared(NULL);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset = :'archiver_reset_ts'::timestamptz FROM pg_stat_archiver;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset = :'bgwriter_reset_ts'::timestamptz FROM pg_stat_bgwriter;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset = :'wal_reset_ts'::timestamptz FROM pg_stat_wal;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_reset();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_stat_reset
+---
+SQL: SELECT stats_reset AS db_reset_ts FROM pg_stat_database WHERE datname = (SELECT current_database()) \gset SELECT pg_stat_reset();
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT stats_reset > :'db_reset_ts'::timestamptz FROM pg_stat_database WHERE datname = (SELECT current_database());
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL stats_fetch_consistency = snapshot;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_snapshot_timestamp();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_get_snapshot_timestamp
+---
+SQL: SELECT pg_stat_get_function_calls(0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_get_function_calls
+---
+SQL: SELECT pg_stat_get_snapshot_timestamp() >= NOW();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_get_snapshot_timestamp NOW
+---
+SQL: SELECT pg_stat_clear_snapshot();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_clear_snapshot
+---
+SQL: SELECT pg_stat_get_snapshot_timestamp();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_get_snapshot_timestamp
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_have_stats('bgwriter', 0, 0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_have_stats
+---
+SQL: SELECT pg_stat_have_stats('zaphod', 0, 0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_have_stats
+---
+SQL: SELECT pg_stat_have_stats('database', :dboid, 1);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_have_stats('database', :dboid, 0);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE table stats_test_tab1 as select generate_series(1,10) a;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: stats_test_tab1
+Functions: generate_series
+---
+SQL: CREATE index stats_test_idx1 on stats_test_tab1(a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'stats_test_idx1'::regclass::oid AS stats_test_idx1_oid \gset SET enable_seqscan TO off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select a from stats_test_tab1 where a = 3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: stats_test_tab1
+Functions: (none)
+---
+SQL: SELECT pg_stat_have_stats('relation', :dboid, :stats_test_idx1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_have_stats('relation', :dboid, :stats_test_idx1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP index stats_test_idx1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_have_stats('relation', :dboid, :stats_test_idx1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE index stats_test_idx1 on stats_test_tab1(a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'stats_test_idx1'::regclass::oid AS stats_test_idx1_oid \gset select a from stats_test_tab1 where a = 3;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_have_stats('relation', :dboid, :stats_test_idx1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_have_stats('relation', :dboid, :stats_test_idx1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE index stats_test_idx1 on stats_test_tab1(a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'stats_test_idx1'::regclass::oid AS stats_test_idx1_oid \gset select a from stats_test_tab1 where a = 3;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_have_stats('relation', :dboid, :stats_test_idx1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX index CONCURRENTLY stats_test_idx1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_have_stats('relation', :dboid, :stats_test_idx1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'stats_test_idx1'::regclass::oid AS stats_test_idx1_oid \gset SELECT pg_stat_have_stats('relation', :dboid, :stats_test_idx1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_have_stats('relation', :dboid, :stats_test_idx1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP index stats_test_idx1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_have_stats('relation', :dboid, :stats_test_idx1_oid);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_seqscan TO on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_stat_get_replication_slot(NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_get_replication_slot
+---
+SQL: SELECT pg_stat_get_subscription_stats(NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_stat_get_subscription_stats
+---

@@ -1,0 +1,330 @@
+SQL: create table inserttest (col1 int4, col2 int4 NOT NULL, col3 text default 'testing');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (col1, col2, col3) values (DEFAULT, DEFAULT, DEFAULT);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (col2, col3) values (3, DEFAULT);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (col1, col2, col3) values (DEFAULT, 5, DEFAULT);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest values (DEFAULT, 5, 'test');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest values (DEFAULT, 7);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: select * from inserttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (col1, col2, col3) values (DEFAULT, DEFAULT);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (col1, col2, col3) values (1, 2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (col1) values (1, 2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (col1) values (DEFAULT, DEFAULT);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: select * from inserttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest values(10, 20, '40'), (-1, 2, DEFAULT), ((select 2), (select i from (values(3)) as foo (i)), 'values are fun!');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: select * from inserttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest values(30, 50, repeat('x', 10000));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: select col1, col2, char_length(col3) from inserttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: inserttest
+Functions: char_length
+---
+SQL: drop table inserttest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE large_tuple_test (a int, b text) WITH (fillfactor = 10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: large_tuple_test
+Functions: (none)
+---
+SQL: ALTER TABLE large_tuple_test ALTER COLUMN b SET STORAGE plain;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO large_tuple_test (select 1, NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: large_tuple_test
+Functions: (none)
+---
+SQL: INSERT INTO large_tuple_test (select 2, repeat('a', 1000));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: large_tuple_test
+Functions: repeat
+---
+SQL: SELECT pg_size_pretty(pg_relation_size('large_tuple_test'::regclass, 'main'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_size_pretty pg_relation_size
+---
+SQL: INSERT INTO large_tuple_test (select 3, NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: large_tuple_test
+Functions: (none)
+---
+SQL: INSERT INTO large_tuple_test (select 4, repeat('a', 8126));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: large_tuple_test
+Functions: repeat
+---
+SQL: DROP TABLE large_tuple_test;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create type insert_test_type as (if1 int, if2 text[]);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table inserttest (f1 int, f2 int[], f3 insert_test_type, f4 insert_test_type[]);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (f2[1], f2[2]) values (1,2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (f2[1], f2[2]) values (3,4), (5,6);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (f2[1], f2[2]) select 7,8;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (f2[1], f2[2]) values (1,default);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (f3.if1, f3.if2) values (1,array['foo']);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (f3.if1, f3.if2) values (1,'{foo}'), (2,'{bar}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (f3.if1, f3.if2) select 3, '{baz,quux}';
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (f3.if1, f3.if2) values (1,default);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (f3.if2[1], f3.if2[2]) values ('foo', 'bar');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (f3.if2[1], f3.if2[2]) values ('foo', 'bar'), ('baz', 'quux');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (f3.if2[1], f3.if2[2]) select 'bear', 'beer';
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (f4[1].if2[1], f4[1].if2[2]) values ('foo', 'bar');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (f4[1].if2[1], f4[1].if2[2]) values ('foo', 'bar'), ('baz', 'quux');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: insert into inserttest (f4[1].if2[1], f4[1].if2[2]) select 'bear', 'beer';
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest
+Functions: (none)
+---
+SQL: select * from inserttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: inserttest
+Functions: (none)
+---
+SQL: create table inserttest2 (f1 bigint, f2 text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inserttest2
+Functions: (none)
+---
+SQL: create rule irule1 as on insert to inserttest2 do also insert into inserttest (f3.if2[1], f3.if2[2]) values (new.f1,new.f2);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule irule2 as on insert to inserttest2 do also insert into inserttest (f4[1].if1, f4[1].if2[2]) values (1,'fool'),(new.f1,new.f2);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule irule3 as on insert to inserttest2 do also insert into inserttest (f4[1].if1, f4[1].if2[2]) select new.f1, new.f2;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table inserttest2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table inserttest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop type insert_test_type;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table range_parted ( a text, b int ) partition by range (a, (b+0));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: range_parted
+Functions: (none)
+---
+SQL: insert into range_parted values ('a', 11);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: range_parted
+Functions: (none)
+---
+SQL: create table part1 partition of range_parted for values from ('a', 1) to ('a', 10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part1
+Functions: (none)
+---
+SQL: create table part2 partition of range_parted for values from ('a', 10) to ('a', 20);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part2
+Functions: (none)
+---
+SQL: create table part3 partition of range_parted for values from ('b', 1) to ('b', 10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part3
+Functions: (none)
+---
+SQL: create table part4 partition of range_parted for values from ('b', 10) to ('b', 20);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part4
+Functions: (none)
+---

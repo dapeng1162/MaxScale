@@ -1,0 +1,174 @@
+SQL: SELECT char 'c' = char 'c' AS true;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE CHAR_TBL(f1 char);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CHAR_TBL (f1) VALUES ('a');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CHAR_TBL (f1) VALUES ('A');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CHAR_TBL (f1) VALUES ('1');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CHAR_TBL (f1) VALUES (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CHAR_TBL (f1) VALUES ('3');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CHAR_TBL (f1) VALUES ('');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CHAR_TBL (f1) VALUES ('cd');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CHAR_TBL (f1) VALUES ('c     ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: SELECT * FROM CHAR_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: SELECT c.* FROM CHAR_TBL c WHERE c.f1 <> 'a';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: SELECT c.* FROM CHAR_TBL c WHERE c.f1 = 'a';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: SELECT c.* FROM CHAR_TBL c WHERE c.f1 < 'a';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: SELECT c.* FROM CHAR_TBL c WHERE c.f1 <= 'a';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: SELECT c.* FROM CHAR_TBL c WHERE c.f1 > 'a';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: SELECT c.* FROM CHAR_TBL c WHERE c.f1 >= 'a';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: DROP TABLE CHAR_TBL;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO CHAR_TBL (f1) VALUES ('abcde');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: SELECT * FROM CHAR_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: SELECT 'a'::"char";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '\101'::"char";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '\377'::"char";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'a'::"char"::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '\377'::"char"::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '\000'::"char"::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'a'::text::"char";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '\377'::text::"char";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ''::text::"char";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---

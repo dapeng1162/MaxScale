@@ -1,0 +1,24 @@
+SQL: CREATE ROLE regress_subscription_user LOGIN SUPERUSER;
+Operation: sql::OP_CREATE_ROLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE ROLE regress_subscription_user2;
+Operation: sql::OP_CREATE_ROLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE ROLE regress_subscription_user_dummy LOGIN NOSUPERUSER;
+Operation: sql::OP_CREATE_ROLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET SESSION AUTHORIZATION 'regress_subscription_user';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---

@@ -1,0 +1,976 @@
+SQL: CREATE TYPE rainbow AS ENUM ('red', 'orange', 'yellow', 'green', 'blue', 'purple');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT COUNT(*) FROM pg_enum WHERE enumtypid = 'rainbow'::regtype;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_enum
+Functions: COUNT
+---
+SQL: SELECT 'red'::rainbow;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'mauve'::rainbow;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TYPE planets AS ENUM ( 'venus', 'earth', 'mars' );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT enumlabel, enumsortorder FROM pg_enum WHERE enumtypid = 'planets'::regtype ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_enum
+Functions: (none)
+---
+SQL: ALTER TYPE planets ADD VALUE 'uranus';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT enumlabel, enumsortorder FROM pg_enum WHERE enumtypid = 'planets'::regtype ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_enum
+Functions: (none)
+---
+SQL: ALTER TYPE planets ADD VALUE 'mercury' BEFORE 'venus';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE planets ADD VALUE 'saturn' BEFORE 'uranus';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE planets ADD VALUE 'jupiter' AFTER 'mars';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE planets ADD VALUE 'neptune' AFTER 'uranus';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT enumlabel, enumsortorder FROM pg_enum WHERE enumtypid = 'planets'::regtype ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_enum
+Functions: (none)
+---
+SQL: SELECT enumlabel, enumsortorder FROM pg_enum WHERE enumtypid = 'planets'::regtype ORDER BY enumlabel::planets;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_enum
+Functions: (none)
+---
+SQL: ALTER TYPE planets ADD VALUE 'pluto' AFTER 'zeus';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE planets ADD VALUE 'mercury';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE planets ADD VALUE IF NOT EXISTS 'mercury';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT enum_last(NULL::planets);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: enum_last
+---
+SQL: ALTER TYPE planets ADD VALUE IF NOT EXISTS 'pluto';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT enum_last(NULL::planets);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: enum_last
+---
+SQL: create type insenum as enum ('L1', 'L2');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i1' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i2' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i3' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i4' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i5' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i6' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i7' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i8' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i9' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i10' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i11' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i12' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i13' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i14' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i15' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i16' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i17' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i18' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i19' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i20' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i21' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i22' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i23' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i24' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i25' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i26' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i27' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i28' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i29' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter type insenum add value 'i30' before 'L2';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT enumlabel, case when enumsortorder > 20 then null else enumsortorder end as so FROM pg_enum WHERE enumtypid = 'insenum'::regtype ORDER BY enumsortorder;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_enum
+Functions: (none)
+---
+SQL: CREATE TABLE enumtest (col rainbow);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: enumtest
+Functions: (none)
+---
+SQL: INSERT INTO enumtest values ('red'), ('orange'), ('yellow'), ('green');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: enumtest
+Functions: (none)
+---
+SQL: SELECT * FROM enumtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: (none)
+---
+SQL: SELECT * FROM enumtest WHERE col = 'orange';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: (none)
+---
+SQL: SELECT * FROM enumtest WHERE col <> 'orange' ORDER BY col;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: (none)
+---
+SQL: SELECT * FROM enumtest WHERE col > 'yellow' ORDER BY col;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: (none)
+---
+SQL: SELECT * FROM enumtest WHERE col >= 'yellow' ORDER BY col;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: (none)
+---
+SQL: SELECT * FROM enumtest WHERE col < 'green' ORDER BY col;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: (none)
+---
+SQL: SELECT * FROM enumtest WHERE col <= 'green' ORDER BY col;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: (none)
+---
+SQL: SELECT 'red'::rainbow::text || 'hithere';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'red'::text::rainbow = 'red'::rainbow;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT min(col) FROM enumtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: min
+---
+SQL: SELECT max(col) FROM enumtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: max
+---
+SQL: SELECT max(col) FROM enumtest WHERE col < 'green';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: max
+---
+SQL: SET enable_seqscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_bitmapscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX enumtest_btree ON enumtest USING btree (col);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM enumtest WHERE col = 'orange';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: (none)
+---
+SQL: SELECT * FROM enumtest WHERE col <> 'orange' ORDER BY col;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: (none)
+---
+SQL: SELECT * FROM enumtest WHERE col > 'yellow' ORDER BY col;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: (none)
+---
+SQL: SELECT * FROM enumtest WHERE col >= 'yellow' ORDER BY col;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: (none)
+---
+SQL: SELECT * FROM enumtest WHERE col < 'green' ORDER BY col;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: (none)
+---
+SQL: SELECT * FROM enumtest WHERE col <= 'green' ORDER BY col;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: (none)
+---
+SQL: SELECT min(col) FROM enumtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: min
+---
+SQL: SELECT max(col) FROM enumtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: max
+---
+SQL: SELECT max(col) FROM enumtest WHERE col < 'green';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: max
+---
+SQL: DROP INDEX enumtest_btree;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX enumtest_hash ON enumtest USING hash (col);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM enumtest WHERE col = 'orange';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: enumtest
+Functions: (none)
+---
+SQL: DROP INDEX enumtest_hash;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET enable_seqscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET enable_bitmapscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE DOMAIN rgb AS rainbow CHECK (VALUE IN ('red', 'green', 'blue'));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'red'::rgb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'purple'::rgb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'purple'::rainbow::rgb;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP DOMAIN rgb;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{red,green,blue}'::rainbow[];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ('{red,green,blue}'::rainbow[])[2];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'red' = ANY ('{red,green,blue}'::rainbow[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'yellow' = ANY ('{red,green,blue}'::rainbow[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'red' = ALL ('{red,green,blue}'::rainbow[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'red' = ALL ('{red,red}'::rainbow[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT enum_first(NULL::rainbow);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: enum_first
+---
+SQL: SELECT enum_last('green'::rainbow);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: enum_last
+---
+SQL: SELECT enum_range(NULL::rainbow);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: enum_range
+---
+SQL: SELECT enum_range('orange'::rainbow, 'green'::rainbow);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: enum_range
+---
+SQL: SELECT enum_range(NULL, 'green'::rainbow);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: enum_range
+---
+SQL: SELECT enum_range('orange'::rainbow, NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: enum_range
+---
+SQL: SELECT enum_range(NULL::rainbow, NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: enum_range
+---
+SQL: CREATE FUNCTION echo_me(anyenum) RETURNS text AS $$
+BEGIN
+RETURN $1::text || 'omg';
+END
+$$ LANGUAGE plpgsql;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT echo_me('red'::rainbow);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: echo_me
+---
+SQL: CREATE FUNCTION echo_me(rainbow) RETURNS text AS $$
+BEGIN
+RETURN $1::text || 'wtf';
+END
+$$ LANGUAGE plpgsql;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT echo_me('red'::rainbow);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: echo_me
+---
+SQL: DROP FUNCTION echo_me(anyenum);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT echo_me('red');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: echo_me
+---
+SQL: DROP FUNCTION echo_me(rainbow);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE enumtest_parent (id rainbow PRIMARY KEY);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: enumtest_parent
+Functions: (none)
+---
+SQL: CREATE TABLE enumtest_child (parent rainbow REFERENCES enumtest_parent);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: enumtest_child
+Functions: (none)
+---
+SQL: INSERT INTO enumtest_parent VALUES ('red');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: enumtest_parent
+Functions: (none)
+---
+SQL: INSERT INTO enumtest_child VALUES ('red');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: enumtest_child
+Functions: (none)
+---
+SQL: CREATE TYPE bogus AS ENUM('good', 'bad', 'ugly');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE enumtest_bogus_child(parent bogus REFERENCES enumtest_parent);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: enumtest_bogus_child
+Functions: (none)
+---
+SQL: DROP TYPE bogus;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE rainbow RENAME VALUE 'red' TO 'crimson';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT enumlabel, enumsortorder FROM pg_enum WHERE enumtypid = 'rainbow'::regtype ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_enum
+Functions: (none)
+---
+SQL: ALTER TYPE rainbow RENAME VALUE 'red' TO 'crimson';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE rainbow RENAME VALUE 'blue' TO 'green';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TYPE bogus AS ENUM('good');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE bogus ADD VALUE 'new';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'new'::bogus;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT enum_first(null::bogus);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: enum_first
+---
+SQL: SELECT enum_last(null::bogus);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: enum_last
+---
+SQL: ROLLBACK TO x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT enum_range(null::bogus);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: enum_range
+---
+SQL: ROLLBACK TO x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'new'::bogus;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT enumlabel, enumsortorder FROM pg_enum WHERE enumtypid = 'bogus'::regtype ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_enum
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE bogus RENAME TO bogon;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE bogon ADD VALUE 'bad';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'bad'::bogon;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE bogus RENAME VALUE 'good' to 'bad';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'bad'::bogus;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TYPE bogus;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TYPE bogus AS ENUM('good','bad','ugly');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE bogus RENAME TO bogon;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select enum_range(null::bogon);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: enum_range
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TYPE bogus AS ENUM('good');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE bogus RENAME TO bogon;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE bogon ADD VALUE 'bad';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TYPE bogon ADD VALUE 'ugly';
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE enumtest_child;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE enumtest_parent;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE enumtest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TYPE rainbow;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT COUNT(*) FROM pg_type WHERE typname = 'rainbow';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_type
+Functions: COUNT
+---
+SQL: SELECT * FROM pg_enum WHERE NOT EXISTS (SELECT 1 FROM pg_type WHERE pg_type.oid = enumtypid);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_enum
+Functions: (none)
+---

@@ -1,0 +1,354 @@
+SQL: UPDATE onek SET unique1 = onek.unique1 + 1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: onek
+Functions: (none)
+---
+SQL: UPDATE onek SET unique1 = onek.unique1 - 1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: onek
+Functions: (none)
+---
+SQL: SELECT two, stringu1, ten, string4 INTO TABLE tmp FROM onek;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: (none)
+---
+SQL: UPDATE tmp SET stringu1 = reverse_name(onek.stringu1) FROM onek WHERE onek.stringu1 = 'JBAAAA' and onek.stringu1 = tmp.stringu1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: tmp onek
+Functions: reverse_name
+---
+SQL: UPDATE tmp SET stringu1 = reverse_name(onek2.stringu1) FROM onek2 WHERE onek2.stringu1 = 'JCAAAA' and onek2.stringu1 = tmp.stringu1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: tmp onek2
+Functions: reverse_name
+---
+SQL: DROP TABLE tmp;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: COPY onek TO :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE onek_copy (LIKE onek);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: onek_copy
+Functions: (none)
+---
+SQL: COPY onek_copy FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM onek EXCEPT ALL SELECT * FROM onek_copy;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek onek_copy
+Functions: (none)
+---
+SQL: SELECT * FROM onek_copy EXCEPT ALL SELECT * FROM onek;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek_copy onek
+Functions: (none)
+---
+SQL: COPY BINARY stud_emp TO :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE stud_emp_copy (LIKE stud_emp);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: stud_emp_copy
+Functions: (none)
+---
+SQL: COPY BINARY stud_emp_copy FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM stud_emp_copy;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: stud_emp_copy
+Functions: (none)
+---
+SQL: CREATE TABLE hobbies_r ( name		text, person 		text );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: hobbies_r
+Functions: (none)
+---
+SQL: CREATE TABLE equipment_r ( name 		text, hobby		text );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: equipment_r
+Functions: (none)
+---
+SQL: INSERT INTO hobbies_r (name, person) SELECT 'posthacking', p.name FROM person* p WHERE p.name = 'mike' or p.name = 'jeff';
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hobbies_r person
+Functions: (none)
+---
+SQL: INSERT INTO hobbies_r (name, person) SELECT 'basketball', p.name FROM person p WHERE p.name = 'joe' or p.name = 'sally';
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hobbies_r person
+Functions: (none)
+---
+SQL: INSERT INTO hobbies_r (name) VALUES ('skywalking');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hobbies_r
+Functions: (none)
+---
+SQL: INSERT INTO equipment_r (name, hobby) VALUES ('advil', 'posthacking');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: equipment_r
+Functions: (none)
+---
+SQL: INSERT INTO equipment_r (name, hobby) VALUES ('peet''s coffee', 'posthacking');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: equipment_r
+Functions: (none)
+---
+SQL: INSERT INTO equipment_r (name, hobby) VALUES ('hightops', 'basketball');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: equipment_r
+Functions: (none)
+---
+SQL: INSERT INTO equipment_r (name, hobby) VALUES ('guts', 'skywalking');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: equipment_r
+Functions: (none)
+---
+SQL: CREATE FUNCTION hobbies(person) RETURNS setof hobbies_r AS 'select * from hobbies_r where person = $1.name' LANGUAGE SQL;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION hobby_construct(text, text) RETURNS hobbies_r AS 'select $1 as name, $2 as hobby' LANGUAGE SQL;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION hobby_construct_named(name text, hobby text) RETURNS hobbies_r AS 'select name, hobby' LANGUAGE SQL;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION hobbies_by_name(hobbies_r.name%TYPE) RETURNS hobbies_r.person%TYPE AS 'select person from hobbies_r where name = $1' LANGUAGE SQL;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION equipment(hobbies_r) RETURNS setof equipment_r AS 'select * from equipment_r where hobby = $1.name' LANGUAGE SQL;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION equipment_named(hobby hobbies_r) RETURNS setof equipment_r AS 'select * from equipment_r where equipment_r.hobby = equipment_named.hobby.name' LANGUAGE SQL;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION equipment_named_ambiguous_1a(hobby hobbies_r) RETURNS setof equipment_r AS 'select * from equipment_r where hobby = equipment_named_ambiguous_1a.hobby.name' LANGUAGE SQL;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION equipment_named_ambiguous_1b(hobby hobbies_r) RETURNS setof equipment_r AS 'select * from equipment_r where equipment_r.hobby = hobby.name' LANGUAGE SQL;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION equipment_named_ambiguous_1c(hobby hobbies_r) RETURNS setof equipment_r AS 'select * from equipment_r where hobby = hobby.name' LANGUAGE SQL;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION equipment_named_ambiguous_2a(hobby text) RETURNS setof equipment_r AS 'select * from equipment_r where hobby = equipment_named_ambiguous_2a.hobby' LANGUAGE SQL;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION equipment_named_ambiguous_2b(hobby text) RETURNS setof equipment_r AS 'select * from equipment_r where equipment_r.hobby = hobby' LANGUAGE SQL;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT p.name, name(p.hobbies) FROM ONLY person p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: person
+Functions: name
+---
+SQL: SELECT p.name, name(p.hobbies) FROM person* p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: person
+Functions: name
+---
+SQL: SELECT DISTINCT hobbies_r.name, name(hobbies_r.equipment) FROM hobbies_r ORDER BY 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hobbies_r
+Functions: name
+---
+SQL: SELECT hobbies_r.name, (hobbies_r.equipment).name FROM hobbies_r;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hobbies_r
+Functions: (none)
+---
+SQL: SELECT p.name, name(p.hobbies), name(equipment(p.hobbies)) FROM ONLY person p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: person
+Functions: name equipment
+---
+SQL: SELECT p.name, name(p.hobbies), name(equipment(p.hobbies)) FROM person* p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: person
+Functions: name equipment
+---
+SQL: SELECT name(equipment(p.hobbies)), p.name, name(p.hobbies) FROM ONLY person p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: person
+Functions: name equipment
+---
+SQL: SELECT (p.hobbies).equipment.name, p.name, name(p.hobbies) FROM person* p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: person
+Functions: name
+---
+SQL: SELECT (p.hobbies).equipment.name, name(p.hobbies), p.name FROM ONLY person p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: person
+Functions: name
+---
+SQL: SELECT name(equipment(p.hobbies)), name(p.hobbies), p.name FROM person* p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: person
+Functions: name equipment
+---
+SQL: SELECT name(equipment(hobby_construct(text 'skywalking', text 'mer')));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: name equipment hobby_construct
+---
+SQL: SELECT name(equipment(hobby_construct_named(text 'skywalking', text 'mer')));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: name equipment hobby_construct_named
+---
+SQL: SELECT name(equipment_named(hobby_construct_named(text 'skywalking', text 'mer')));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: name equipment_named hobby_construct_named
+---
+SQL: SELECT name(equipment_named_ambiguous_1a(hobby_construct_named(text 'skywalking', text 'mer')));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: name equipment_named_ambiguous_1a hobby_construct_named
+---
+SQL: SELECT name(equipment_named_ambiguous_1b(hobby_construct_named(text 'skywalking', text 'mer')));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: name equipment_named_ambiguous_1b hobby_construct_named
+---
+SQL: SELECT name(equipment_named_ambiguous_1c(hobby_construct_named(text 'skywalking', text 'mer')));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: name equipment_named_ambiguous_1c hobby_construct_named
+---
+SQL: SELECT name(equipment_named_ambiguous_2a(text 'skywalking'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: name equipment_named_ambiguous_2a
+---
+SQL: SELECT name(equipment_named_ambiguous_2b(text 'skywalking'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: name equipment_named_ambiguous_2b
+---
+SQL: SELECT hobbies_by_name('basketball');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: hobbies_by_name
+---
+SQL: SELECT name, overpaid(emp.*) FROM emp;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: emp
+Functions: overpaid
+---
+SQL: SELECT * FROM equipment(ROW('skywalking', 'mer'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name(equipment(ROW('skywalking', 'mer')));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: name equipment
+---
+SQL: SELECT *, name(equipment(h.*)) FROM hobbies_r h;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hobbies_r
+Functions: name equipment
+---
+SQL: SELECT *, (equipment(CAST((h.*) AS hobbies_r))).name FROM hobbies_r h;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hobbies_r
+Functions: (none)
+---

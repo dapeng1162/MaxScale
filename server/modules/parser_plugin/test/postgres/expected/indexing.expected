@@ -1,0 +1,1728 @@
+SQL: create table idxpart (a int, b int, c text) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create index idxpart_idx on idxpart (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relhassubclass from pg_class where relname = 'idxpart_idx';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: select indexdef from pg_indexes where indexname like 'idxpart_idx%';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: drop index idxpart_idx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart1 partition of idxpart for values from (0) to (10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create table idxpart2 partition of idxpart for values from (10) to (100) partition by range (b);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart2
+Functions: (none)
+---
+SQL: create table idxpart21 partition of idxpart2 for values from (0) to (100);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart21
+Functions: (none)
+---
+SQL: create index idxpart_idx on only idxpart(a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relhassubclass from pg_class where relname = 'idxpart_idx';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: drop index idxpart_idx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, relkind, relhassubclass, inhparent::regclass from pg_class left join pg_index ix on (indexrelid = oid) left join pg_inherits on (ix.indexrelid = inhrelid) where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_index pg_inherits
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a int, b int, c text) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table idxpart1 partition of idxpart for values from (0) to (10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create index concurrently on idxpart (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE idxpart (col1 INT) PARTITION BY RANGE (col1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: CREATE INDEX ON idxpart (col1);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE idxpart_two (col2 INT);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart_two
+Functions: (none)
+---
+SQL: SELECT col2 FROM idxpart_two fk LEFT OUTER JOIN idxpart pk ON (col1 = col2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: idxpart_two idxpart
+Functions: (none)
+---
+SQL: DROP table idxpart, idxpart_two;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE idxpart (a INT, b TEXT, c INT) PARTITION BY RANGE(a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: CREATE TABLE idxpart1 PARTITION OF idxpart FOR VALUES FROM (MINVALUE) TO (MAXVALUE);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: CREATE INDEX partidx_abc_idx ON idxpart (a, b, c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO idxpart (a, b, c) SELECT i, i, i FROM generate_series(1, 50) i;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: ALTER TABLE idxpart ALTER COLUMN c TYPE numeric;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a int, b int, c text) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create index idxparti on idxpart (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxparti2 on idxpart (b, c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart1 (like idxpart);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart1 for values from (0) to (10);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxpart_c on only idxpart (c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxpart1_c on idxpart1 (c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart_c attach partition idxpart1_c for values from (10) to (20);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart_c attach partition idxpart1_c;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, relpartbound from pg_class where relname in ('idxpart_c', 'idxpart1_c') order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: alter table idxpart_c detach partition idxpart1_c;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a int, b int) partition by range (a, b);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table idxpart1 partition of idxpart for values from (0, 0) to (10, 10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create index on idxpart1 (a, b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart (a, b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, relkind, relhassubclass, inhparent::regclass from pg_class left join pg_index ix on (indexrelid = oid) left join pg_inherits on (ix.indexrelid = inhrelid) where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_index pg_inherits
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a int) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create index on idxpart (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart1 partition of idxpart for values from (0) to (10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: drop index idxpart1_a_idx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop index concurrently idxpart_a_idx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop index idxpart_a_idx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, relkind from pg_class where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: create index on idxpart (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table idxpart1;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, relkind from pg_class where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table idxpart_temp (a int) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: idxpart_temp
+Functions: (none)
+---
+SQL: create index on idxpart_temp(a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table idxpart1_temp partition of idxpart_temp for values from (0) to (10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: idxpart1_temp
+Functions: (none)
+---
+SQL: drop index concurrently idxpart_temp_a_idx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, relkind from pg_class where relname like 'idxpart_temp%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: drop table idxpart_temp;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a int, b int) partition by range (a, b);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table idxpart1 partition of idxpart for values from (0, 0) to (10, 10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create index idxpart_a_b_idx on only idxpart (a, b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxpart1_a_b_idx on idxpart1 (a, b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxpart1_tst1 on idxpart1 (b, a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxpart1_tst2 on idxpart1 using hash (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxpart1_tst3 on idxpart1 (a, b) where a > 10;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart attach partition idxpart1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart_a_b_idx attach partition idxpart1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart_a_b_idx attach partition idxpart_a_b_idx;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart_a_b_idx attach partition idxpart1_b_idx;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart_a_b_idx attach partition idxpart1_tst1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart_a_b_idx attach partition idxpart1_tst2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart_a_b_idx attach partition idxpart1_tst3;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart_a_b_idx attach partition idxpart1_a_b_idx;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart_a_b_idx attach partition idxpart1_a_b_idx;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxpart1_2_a_b on idxpart1 (a, b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart_a_b_idx attach partition idxpart1_2_a_b;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select indexrelid::regclass, indrelid::regclass from pg_index where indexrelid::regclass::text like 'idxpart%';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_index
+Functions: (none)
+---
+SQL: create table idxpart (a int, b int) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table idxpart1 (a int, b int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create index on idxpart1 using hash (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart1 (a) where b > 1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart1 ((a + 0));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart1 (a, a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart1 for values from (0) to (1000);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a int) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table idxpart1 partition of idxpart for values from (0) to (100);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create table idxpart2 partition of idxpart for values from (100) to (1000) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart2
+Functions: (none)
+---
+SQL: create table idxpart21 partition of idxpart2 for values from (100) to (200);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart21
+Functions: (none)
+---
+SQL: create table idxpart22 partition of idxpart2 for values from (200) to (300);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart22
+Functions: (none)
+---
+SQL: create index on idxpart22 (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on only idxpart2 (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select indexrelid::regclass, indrelid::regclass, inhparent::regclass from pg_index idx left join pg_inherits inh on (idx.indexrelid = inh.inhrelid) where indexrelid::regclass::text like 'idxpart%' order by indexrelid::regclass::text collate "C";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_index pg_inherits
+Functions: (none)
+---
+SQL: alter index idxpart2_a_idx attach partition idxpart22_a_idx;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select indexrelid::regclass, indrelid::regclass, inhparent::regclass from pg_index idx left join pg_inherits inh on (idx.indexrelid = inh.inhrelid) where indexrelid::regclass::text like 'idxpart%' order by indexrelid::regclass::text collate "C";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_index pg_inherits
+Functions: (none)
+---
+SQL: alter index idxpart2_a_idx attach partition idxpart22_a_idx;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart21 (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart2_a_idx attach partition idxpart21_a_idx;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a int, b int, c text, d bool) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create index idxparti on idxpart (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxparti2 on idxpart (b, c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart1 (like idxpart including indexes);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: select relname, relkind, inhparent::regclass from pg_class left join pg_index ix on (indexrelid = oid) left join pg_inherits on (ix.indexrelid = inhrelid) where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_index pg_inherits
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart1 for values from (0) to (10);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, relkind, inhparent::regclass from pg_class left join pg_index ix on (indexrelid = oid) left join pg_inherits on (ix.indexrelid = inhrelid) where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_index pg_inherits
+Functions: (none)
+---
+SQL: create index on idxpart1 ((a+b)) where d = true;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, relkind, inhparent::regclass from pg_class left join pg_index ix on (indexrelid = oid) left join pg_inherits on (ix.indexrelid = inhrelid) where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_index pg_inherits
+Functions: (none)
+---
+SQL: create index idxparti3 on idxpart ((a+b)) where d = true;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, relkind, inhparent::regclass from pg_class left join pg_index ix on (indexrelid = oid) left join pg_inherits on (ix.indexrelid = inhrelid) where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_index pg_inherits
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a int, b int) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table idxpart1 partition of idxpart for values from (1) to (1000) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create table idxpart11 partition of idxpart1 for values from (1) to (100);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart11
+Functions: (none)
+---
+SQL: create index on only idxpart1 (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on only idxpart (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, indisvalid from pg_class join pg_index on indexrelid = oid where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_index
+Functions: (none)
+---
+SQL: alter index idxpart_a_idx attach partition idxpart1_a_idx;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, indisvalid from pg_class join pg_index on indexrelid = oid where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_index
+Functions: (none)
+---
+SQL: create index on idxpart11 (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart1_a_idx attach partition idxpart11_a_idx;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, indisvalid from pg_class join pg_index on indexrelid = oid where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_index
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a int) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table idxpart1 (like idxpart);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create index on idxpart1 (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart2 (like idxpart);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart2
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart1 for values from (0000) to (1000);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart2 for values from (1000) to (2000);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart3 partition of idxpart for values from (2000) to (3000);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart3
+Functions: (none)
+---
+SQL: select relname, relkind from pg_class where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: alter table idxpart detach partition idxpart1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart detach partition idxpart2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart detach partition idxpart3;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop index idxpart1_a_idx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop index idxpart2_a_idx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop index idxpart3_a_idx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, relkind from pg_class where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: drop table idxpart, idxpart1, idxpart2, idxpart3;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, relkind from pg_class where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: create table idxpart (a int) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table idxpart1 (like idxpart);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create index on idxpart1 (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart2 (like idxpart);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart2
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart1 for values from (0000) to (1000);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart2 for values from (1000) to (2000);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart3 partition of idxpart for values from (2000) to (3000);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart3
+Functions: (none)
+---
+SQL: select relname, relkind from pg_class where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: alter table idxpart detach partition idxpart1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart detach partition idxpart2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart detach partition idxpart3;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop index idxpart_a_idx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, relkind from pg_class where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: drop table idxpart, idxpart1, idxpart2, idxpart3;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname, relkind from pg_class where relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: create table idxpart (a int, b int, c int) partition by range(a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create index on idxpart(c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart1 partition of idxpart for values from (0) to (250);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create table idxpart2 partition of idxpart for values from (250) to (500);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart2
+Functions: (none)
+---
+SQL: alter table idxpart detach partition idxpart2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart2 drop column c;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table idxpart, idxpart2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a int, b int) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table idxpart1 (like idxpart);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create index on idxpart1 ((a + b));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart ((a + b));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart2 (like idxpart);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart2
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart1 for values from (0000) to (1000);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart2 for values from (1000) to (2000);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart3 partition of idxpart for values from (2000) to (3000);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart3
+Functions: (none)
+---
+SQL: select relname as child, inhparent::regclass as parent, pg_get_indexdef as childdef from pg_class join pg_inherits on inhrelid = oid, lateral pg_get_indexdef(pg_class.oid) where relkind in ('i', 'I') and relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_inherits
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a text) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table idxpart1 (like idxpart);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create table idxpart2 (like idxpart);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart2
+Functions: (none)
+---
+SQL: create index on idxpart2 (a collate "POSIX");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart2 (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart2 (a collate "C");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart1 for values from ('aaa') to ('bbb');
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart2 for values from ('bbb') to ('ccc');
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart3 partition of idxpart for values from ('ccc') to ('ddd');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart3
+Functions: (none)
+---
+SQL: create index on idxpart (a collate "C");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart4 partition of idxpart for values from ('ddd') to ('eee');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart4
+Functions: (none)
+---
+SQL: select relname as child, inhparent::regclass as parent, pg_get_indexdef as childdef from pg_class left join pg_inherits on inhrelid = oid, lateral pg_get_indexdef(pg_class.oid) where relkind in ('i', 'I') and relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_inherits
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a text) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table idxpart1 (like idxpart);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create table idxpart2 (like idxpart);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart2
+Functions: (none)
+---
+SQL: create index on idxpart2 (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart1 for values from ('aaa') to ('bbb');
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart2 for values from ('bbb') to ('ccc');
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart3 partition of idxpart for values from ('ccc') to ('ddd');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart3
+Functions: (none)
+---
+SQL: create index on idxpart (a text_pattern_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart4 partition of idxpart for values from ('ddd') to ('eee');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart4
+Functions: (none)
+---
+SQL: select relname as child, inhparent::regclass as parent, pg_get_indexdef as childdef from pg_class left join pg_inherits on inhrelid = oid, lateral pg_get_indexdef(pg_class.oid) where relkind in ('i', 'I') and relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_inherits
+Functions: (none)
+---
+SQL: drop index idxpart_a_idx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on only idxpart (a text_pattern_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart_a_idx attach partition idxpart2_a_idx;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (col1 int, a int, col2 int, b int) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table idxpart1 (b int, col1 int, col2 int, col3 int, a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: alter table idxpart drop column col1, drop column col2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart1 drop column col1, drop column col2, drop column col3;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart1 for values from (0) to (1000);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxpart_1_idx on only idxpart (b, a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxpart1_1_idx on idxpart1 (b, a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxpart1_1b_idx on idxpart1 (b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxpart_2_idx on only idxpart ((b + a)) where a > 1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxpart1_2_idx on idxpart1 ((b + a)) where a > 1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxpart1_2b_idx on idxpart1 ((a + b)) where a > 1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxpart1_2c_idx on idxpart1 ((b + a)) where b > 1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart_1_idx attach partition idxpart1_1_idx;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index idxpart_2_idx attach partition idxpart1_2_idx;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname as child, inhparent::regclass as parent, pg_get_indexdef as childdef from pg_class left join pg_inherits on inhrelid = oid, lateral pg_get_indexdef(pg_class.oid) where relkind in ('i', 'I') and relname like 'idxpart%' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_inherits
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a int, b int, c text) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create index idxparti on idxpart (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index idxparti2 on idxpart (c, b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart1 (c text, a int, b int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart1 for values from (0) to (10);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart2 (c text, a int, b int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart2
+Functions: (none)
+---
+SQL: create index on idxpart2 (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart2 (c, b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart2 for values from (10) to (20);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select c.relname, pg_get_indexdef(indexrelid) from pg_class c join pg_index i on c.oid = i.indexrelid where indrelid::regclass::text like 'idxpart%' order by indexrelid::regclass::text collate "C";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_index
+Functions: pg_get_indexdef
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (col1 int, col2 int, a int, b int) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table idxpart1 (col2 int, b int, col1 int, a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create table idxpart2 (col1 int, col2 int, b int, a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart2
+Functions: (none)
+---
+SQL: alter table idxpart drop column col1, drop column col2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart1 drop column col1, drop column col2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart2 drop column col1, drop column col2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart2 (abs(b));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart2 for values from (0) to (1);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart (abs(b));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart ((b + 1));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart1 for values from (1) to (2);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select c.relname, pg_get_indexdef(indexrelid) from pg_class c join pg_index i on c.oid = i.indexrelid where indrelid::regclass::text like 'idxpart%' order by indexrelid::regclass::text collate "C";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_index
+Functions: pg_get_indexdef
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (col1 int, a int, col3 int, b int) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: alter table idxpart drop column col1, drop column col3;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart1 (col1 int, col2 int, col3 int, col4 int, b int, a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: alter table idxpart1 drop column col1, drop column col2, drop column col3, drop column col4;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart1 for values from (0) to (1000);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart2 (col1 int, col2 int, b int, a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart2
+Functions: (none)
+---
+SQL: create index on idxpart2 (a) where b > 1000;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart2 drop column col1, drop column col2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart2 for values from (1000) to (2000);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart (a) where b > 1000;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select c.relname, pg_get_indexdef(indexrelid) from pg_class c join pg_index i on c.oid = i.indexrelid where indrelid::regclass::text like 'idxpart%' order by indexrelid::regclass::text collate "C";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_index
+Functions: pg_get_indexdef
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart1 (drop_1 int, drop_2 int, col_keep int, drop_3 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: alter table idxpart1 drop column drop_1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart1 drop column drop_2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart1 drop column drop_3;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart1 (col_keep);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (col_keep int) partition by range (col_keep);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create index on idxpart (col_keep);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart1 for values from (0) to (1000);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select attrelid::regclass, attname, attnum from pg_attribute where attrelid::regclass::text like 'idxpart%' and attnum > 0 order by attrelid::regclass, attnum;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_attribute
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart(drop_1 int, drop_2 int, col_keep int, drop_3 int) partition by range (col_keep);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: alter table idxpart drop column drop_1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart drop column drop_2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart drop column drop_3;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart1 (col_keep int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1
+Functions: (none)
+---
+SQL: create index on idxpart1 (col_keep);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on idxpart (col_keep);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table idxpart attach partition idxpart1 for values from (0) to (1000);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select attrelid::regclass, attname, attnum from pg_attribute where attrelid::regclass::text like 'idxpart%' and attnum > 0 order by attrelid::regclass, attnum;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_attribute
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a int primary key, b int) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table failpart partition of idxpart (b primary key) for values from (0) to (100);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: failpart
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table idxpart (a int) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart
+Functions: (none)
+---
+SQL: create table idxpart1pk partition of idxpart (a primary key) for values from (0) to (100);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: idxpart1pk
+Functions: (none)
+---
+SQL: drop table idxpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

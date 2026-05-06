@@ -1,0 +1,2028 @@
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo1 SCROLL CURSOR FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo2 SCROLL CURSOR FOR SELECT * FROM tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo3 SCROLL CURSOR FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo4 SCROLL CURSOR FOR SELECT * FROM tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo5 SCROLL CURSOR FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo6 SCROLL CURSOR FOR SELECT * FROM tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo7 SCROLL CURSOR FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo8 SCROLL CURSOR FOR SELECT * FROM tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo9 SCROLL CURSOR FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo10 SCROLL CURSOR FOR SELECT * FROM tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo11 SCROLL CURSOR FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo12 SCROLL CURSOR FOR SELECT * FROM tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo13 SCROLL CURSOR FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo14 SCROLL CURSOR FOR SELECT * FROM tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo15 SCROLL CURSOR FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo16 SCROLL CURSOR FOR SELECT * FROM tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo17 SCROLL CURSOR FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo18 SCROLL CURSOR FOR SELECT * FROM tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo19 SCROLL CURSOR FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo20 SCROLL CURSOR FOR SELECT * FROM tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo21 SCROLL CURSOR FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo22 SCROLL CURSOR FOR SELECT * FROM tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo23 SCROLL CURSOR FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 1 in foo1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 2 in foo2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 3 in foo3;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 4 in foo4;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 5 in foo5;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 6 in foo6;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 7 in foo7;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 8 in foo8;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 9 in foo9;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 10 in foo10;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 11 in foo11;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 12 in foo12;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 13 in foo13;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 14 in foo14;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 15 in foo15;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 16 in foo16;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 17 in foo17;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 18 in foo18;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 19 in foo19;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 20 in foo20;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 21 in foo21;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 22 in foo22;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 23 in foo23;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 1 in foo23;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 2 in foo22;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 3 in foo21;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 4 in foo20;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 5 in foo19;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 6 in foo18;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 7 in foo17;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 8 in foo16;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 9 in foo15;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 10 in foo14;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 11 in foo13;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 12 in foo12;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 13 in foo11;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 14 in foo10;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 15 in foo9;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 16 in foo8;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 17 in foo7;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 18 in foo6;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 19 in foo5;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 20 in foo4;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 21 in foo3;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 22 in foo2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH backward 23 in foo1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CLOSE foo1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CLOSE foo2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CLOSE foo3;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CLOSE foo4;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CLOSE foo5;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CLOSE foo6;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CLOSE foo7;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CLOSE foo8;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CLOSE foo9;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CLOSE foo10;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CLOSE foo11;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CLOSE foo12;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name, statement, is_holdable, is_binary, is_scrollable FROM pg_cursors ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_cursors
+Functions: (none)
+---
+SQL: END;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name, statement, is_holdable, is_binary, is_scrollable FROM pg_cursors;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_cursors
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo24 NO SCROLL CURSOR FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 1 FROM foo24;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH BACKWARD 1 FROM foo24;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: END;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo24 NO SCROLL CURSOR FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 1 FROM foo24;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH ABSOLUTE 2 FROM foo24;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH ABSOLUTE 1 FROM foo24;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: END;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name, statement, is_holdable, is_binary, is_scrollable FROM pg_cursors;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_cursors
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo25 SCROLL CURSOR WITH HOLD FOR SELECT * FROM tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH FROM foo25;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH FROM foo25;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH FROM foo25;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH BACKWARD FROM foo25;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH ABSOLUTE -1 FROM foo25;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name, statement, is_holdable, is_binary, is_scrollable FROM pg_cursors;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_cursors
+Functions: (none)
+---
+SQL: CLOSE foo25;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo25ns NO SCROLL CURSOR WITH HOLD FOR SELECT * FROM tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH FROM foo25ns;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH FROM foo25ns;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH FROM foo25ns;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH ABSOLUTE 4 FROM foo25ns;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name, statement, is_holdable, is_binary, is_scrollable FROM pg_cursors;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_cursors
+Functions: (none)
+---
+SQL: CLOSE foo25ns;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo26 CURSOR WITH HOLD FOR SELECT * FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH FROM foo26;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION declares_cursor(text) RETURNS void AS 'DECLARE c CURSOR FOR SELECT stringu1 FROM tenk1 WHERE stringu1 LIKE $1;' LANGUAGE SQL;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT declares_cursor('AB%');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: declares_cursor
+---
+SQL: FETCH ALL FROM c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table tt1(f1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: tt1
+Functions: (none)
+---
+SQL: create function count_tt1_v() returns int8 as 'select count(*) from tt1' language sql volatile;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function count_tt1_s() returns int8 as 'select count(*) from tt1' language sql stable;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into tt1 values(1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tt1
+Functions: (none)
+---
+SQL: declare c1 cursor for select count_tt1_v(), count_tt1_s();
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into tt1 values(2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tt1
+Functions: (none)
+---
+SQL: fetch all from c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into tt1 values(1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tt1
+Functions: (none)
+---
+SQL: declare c2 cursor with hold for select count_tt1_v(), count_tt1_s();
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into tt1 values(2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tt1
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: delete from tt1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: tt1
+Functions: (none)
+---
+SQL: fetch all from c2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop function count_tt1_v();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop function count_tt1_s();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name, statement, is_holdable, is_binary, is_scrollable FROM pg_cursors;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_cursors
+Functions: (none)
+---
+SQL: DECLARE bc BINARY CURSOR FOR SELECT * FROM tenk1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name, statement, is_holdable, is_binary, is_scrollable FROM pg_cursors ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_cursors
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: PREPARE cprep AS SELECT name, statement, is_holdable, is_binary, is_scrollable FROM pg_cursors;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXECUTE cprep;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name FROM pg_cursors ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_cursors
+Functions: (none)
+---
+SQL: CLOSE ALL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name FROM pg_cursors ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_cursors
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo1 CURSOR WITH HOLD FOR SELECT 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE foo2 CURSOR WITHOUT HOLD FOR SELECT 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name FROM pg_cursors ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_cursors
+Functions: (none)
+---
+SQL: CLOSE ALL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name FROM pg_cursors ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_cursors
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE uctest(f1 int, f2 text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: uctest
+Functions: (none)
+---
+SQL: INSERT INTO uctest VALUES (1, 'one'), (2, 'two'), (3, 'three');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c1 CURSOR FOR SELECT * FROM uctest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 2 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM uctest WHERE CURRENT OF c1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: FETCH ALL FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: MOVE BACKWARD ALL IN c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH ALL FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c1 CURSOR FOR SELECT * FROM uctest FOR UPDATE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE uctest SET f1 = 8 WHERE CURRENT OF c1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c1 CURSOR FOR SELECT * FROM uctest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE uctest SET f1 = f1 + 10 WHERE CURRENT OF c1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: UPDATE uctest SET f1 = f1 + 10 WHERE CURRENT OF c1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: FETCH RELATIVE 0 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM uctest WHERE CURRENT OF c1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: DELETE FROM uctest WHERE CURRENT OF c1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: UPDATE uctest SET f1 = f1 + 10 WHERE CURRENT OF c1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: FETCH RELATIVE 0 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c1 CURSOR FOR SELECT * FROM uctest FOR UPDATE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE uctest SET f1 = f1 + 10 WHERE CURRENT OF c1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: UPDATE uctest SET f1 = f1 + 10 WHERE CURRENT OF c1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: DELETE FROM uctest WHERE CURRENT OF c1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: DELETE FROM uctest WHERE CURRENT OF c1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: UPDATE uctest SET f1 = f1 + 10 WHERE CURRENT OF c1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: FETCH RELATIVE 0 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c1 INSENSITIVE CURSOR FOR SELECT * FROM uctest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO uctest VALUES (10, 'ten');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: FETCH NEXT FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH NEXT FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH NEXT FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: DELETE FROM uctest WHERE f1 = 10;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE ucchild () inherits (uctest);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: ucchild
+Functions: (none)
+---
+SQL: INSERT INTO ucchild values(100, 'hundred');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ucchild
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c1 CURSOR FOR SELECT * FROM uctest FOR UPDATE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 1 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE uctest SET f1 = f1 + 10 WHERE CURRENT OF c1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: FETCH 1 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE uctest SET f1 = f1 + 10 WHERE CURRENT OF c1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: FETCH 1 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE uctest SET f1 = f1 + 10 WHERE CURRENT OF c1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: FETCH 1 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c1 CURSOR FOR SELECT * FROM uctest a, uctest b WHERE a.f1 = b.f1 + 5;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 1 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c1 CURSOR FOR SELECT * FROM uctest a, uctest b WHERE a.f1 = b.f1 + 5 FOR UPDATE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 1 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c1 CURSOR FOR SELECT * FROM uctest a, uctest b WHERE a.f1 = b.f1 + 5 FOR SHARE OF a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 1 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE uctest SET f1 = f1 + 10 WHERE CURRENT OF c1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: uctest
+Functions: (none)
+---
+SQL: SELECT * FROM uctest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: uctest
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE cx CURSOR WITH HOLD FOR SELECT * FROM uctest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c CURSOR FOR SELECT * FROM tenk2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c CURSOR FOR SELECT * FROM tenk2 FOR SHARE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c CURSOR FOR SELECT * FROM tenk1 JOIN tenk2 USING (unique1);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c CURSOR FOR SELECT f1,count(*) FROM uctest GROUP BY f1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c1 CURSOR FOR SELECT * FROM uctest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c1 CURSOR FOR SELECT MIN(f1) FROM uctest FOR UPDATE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP VIEW ucview AS SELECT * FROM uctest;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE RULE ucrule AS ON DELETE TO ucview DO INSTEAD DELETE FROM uctest WHERE f1 = OLD.f1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c1 CURSOR FOR SELECT * FROM ucview;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (costs off) DECLARE c1 CURSOR FOR SELECT stringu1 FROM onek WHERE stringu1 = 'DZAAAA';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c1 CURSOR FOR SELECT stringu1 FROM onek WHERE stringu1 = 'DZAAAA';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM onek WHERE CURRENT OF c1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: onek
+Functions: (none)
+---
+SQL: SELECT stringu1 FROM onek WHERE stringu1 = 'DZAAAA';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE current_check (currentid int, payload text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: current_check
+Functions: (none)
+---
+SQL: CREATE TABLE current_check_1 () INHERITS (current_check);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: current_check_1
+Functions: (none)
+---
+SQL: CREATE TABLE current_check_2 () INHERITS (current_check);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: current_check_2
+Functions: (none)
+---
+SQL: INSERT INTO current_check_1 SELECT i, 'p' || i FROM generate_series(1,9) i;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: current_check_1
+Functions: (none)
+---
+SQL: INSERT INTO current_check_2 SELECT i, 'P' || i FROM generate_series(10,19) i;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: current_check_2
+Functions: (none)
+---
+SQL: DECLARE c1 SCROLL CURSOR FOR SELECT * FROM current_check;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH ABSOLUTE 12 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH ABSOLUTE 8 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM current_check WHERE CURRENT OF c1 RETURNING *;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: current_check
+Functions: (none)
+---
+SQL: FETCH ABSOLUTE 13 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH ABSOLUTE 1 FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM current_check WHERE CURRENT OF c1 RETURNING *;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: current_check
+Functions: (none)
+---
+SQL: SELECT * FROM current_check;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: current_check
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE cursor (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cursor
+Functions: (none)
+---
+SQL: INSERT INTO cursor VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cursor
+Functions: (none)
+---
+SQL: DECLARE c1 NO SCROLL CURSOR FOR SELECT * FROM cursor FOR UPDATE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE cursor SET a = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: cursor
+Functions: (none)
+---
+SQL: FETCH ALL FROM c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE cursor;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create function nochange(int) returns int as 'select $1 limit 1' language sql stable;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: declare c cursor for select * from int8_tbl limit nochange(3);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: fetch all from c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: move backward all in c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: fetch all from c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) declare c1 cursor for select (select 42) as x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) declare c1 scroll cursor for select (select 42) as x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: declare c1 scroll cursor for select (select 42) as x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: fetch all in c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: fetch backward all in c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) declare c2 cursor for select generate_series(1,3) as g;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) declare c2 scroll cursor for select generate_series(1,3) as g;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: declare c2 scroll cursor for select generate_series(1,3) as g;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: fetch all in c2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: fetch backward all in c2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: set default_toast_compression = 'pglz';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table toasted_data (f1 int[]);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: toasted_data
+Functions: (none)
+---
+SQL: insert into toasted_data select array_agg(i) from generate_series(12345678, 12345678 + 1000) i;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasted_data
+Functions: array_agg
+---
+SQL: declare local_portal cursor for select * from toasted_data;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: fetch all in local_portal;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: declare held_portal cursor with hold for select * from toasted_data;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table toasted_data;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: fetch all in held_portal;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset default_toast_compression;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---

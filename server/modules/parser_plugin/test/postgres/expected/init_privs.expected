@@ -1,0 +1,24 @@
+SQL: SELECT count(*) > 0 FROM pg_init_privs;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_init_privs
+Functions: count
+---
+SQL: GRANT SELECT ON pg_proc TO CURRENT_USER;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT SELECT (prosrc) ON pg_proc TO CURRENT_USER;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT SELECT (rolname, rolsuper) ON pg_authid TO CURRENT_USER;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

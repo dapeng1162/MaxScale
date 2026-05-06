@@ -1,0 +1,1516 @@
+SQL: SET search_path = fast_default;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SCHEMA fast_default;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE m(id OID);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: m
+Functions: (none)
+---
+SQL: INSERT INTO m VALUES (NULL::OID);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: m
+Functions: (none)
+---
+SQL: CREATE FUNCTION set(tabname name) RETURNS VOID AS $$
+BEGIN
+  UPDATE m
+  SET id = (SELECT c.relfilenode
+            FROM pg_class AS c, pg_namespace AS s
+            WHERE c.relname = tabname
+                AND c.relnamespace = s.oid
+                AND s.nspname = 'fast_default');
+END;
+$$ LANGUAGE 'plpgsql';
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION comp() RETURNS TEXT AS $$
+BEGIN
+  RETURN (SELECT CASE
+               WHEN m.id = c.relfilenode THEN 'Unchanged'
+               ELSE 'Rewritten'
+               END
+           FROM m, pg_class AS c, pg_namespace AS s
+           WHERE c.relname = 't'
+               AND c.relnamespace = s.oid
+               AND s.nspname = 'fast_default');
+END;
+$$ LANGUAGE 'plpgsql';
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE has_volatile AS SELECT * FROM generate_series(1,10) id;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: has_volatile
+Functions: (none)
+---
+SQL: CREATE EVENT TRIGGER has_volatile_rewrite ON table_rewrite EXECUTE PROCEDURE log_rewrite();
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE has_volatile ADD col1 int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE has_volatile ADD col2 int DEFAULT 1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE has_volatile ADD col3 timestamptz DEFAULT current_timestamp;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE has_volatile ADD col4 int DEFAULT (random() * 10000)::int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE T(pk INT NOT NULL PRIMARY KEY, c_int INT DEFAULT 1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: SELECT set('t');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: set
+---
+SQL: INSERT INTO T VALUES (1), (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_bpchar BPCHAR(5) DEFAULT 'hello', ALTER COLUMN c_int SET DEFAULT 2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (3), (4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_text TEXT  DEFAULT 'world', ALTER COLUMN c_bpchar SET DEFAULT 'dog';
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (5), (6);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_date DATE DEFAULT '2016-06-02', ALTER COLUMN c_text SET DEFAULT 'cat';
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (7), (8);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_timestamp TIMESTAMP DEFAULT '2016-09-01 12:00:00', ADD COLUMN c_timestamp_null TIMESTAMP, ALTER COLUMN c_date SET DEFAULT '2010-01-01';
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (9), (10);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_array TEXT[] DEFAULT '{"This", "is", "the", "real", "world"}', ALTER COLUMN c_timestamp SET DEFAULT '1970-12-31 11:12:13', ALTER COLUMN c_timestamp_null SET DEFAULT '2016-09-29 12:00:00';
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (11), (12);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_small SMALLINT DEFAULT -5, ADD COLUMN c_small_null SMALLINT, ALTER COLUMN c_array SET DEFAULT '{"This", "is", "no", "fantasy"}';
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (13), (14);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_big BIGINT DEFAULT 180000000000018, ALTER COLUMN c_small SET DEFAULT 9, ALTER COLUMN c_small_null SET DEFAULT 13;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (15), (16);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_num NUMERIC DEFAULT 1.00000000001, ALTER COLUMN c_big SET DEFAULT -9999999999999999;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (17), (18);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_time TIME DEFAULT '12:00:00', ALTER COLUMN c_num SET DEFAULT 2.000000000000002;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (19), (20);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_interval INTERVAL DEFAULT '1 day', ALTER COLUMN c_time SET DEFAULT '23:59:59';
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (21), (22);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_hugetext TEXT DEFAULT repeat('abcdefg',1000), ALTER COLUMN c_interval SET DEFAULT '3 hours';
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (23), (24);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ALTER COLUMN c_interval DROP DEFAULT, ALTER COLUMN c_hugetext SET DEFAULT repeat('poiuyt', 1000);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (25), (26);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ALTER COLUMN c_bpchar    DROP DEFAULT, ALTER COLUMN c_date      DROP DEFAULT, ALTER COLUMN c_text      DROP DEFAULT, ALTER COLUMN c_timestamp DROP DEFAULT, ALTER COLUMN c_array     DROP DEFAULT, ALTER COLUMN c_small     DROP DEFAULT, ALTER COLUMN c_big       DROP DEFAULT, ALTER COLUMN c_num       DROP DEFAULT, ALTER COLUMN c_time      DROP DEFAULT, ALTER COLUMN c_hugetext  DROP DEFAULT;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (27), (28);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: SELECT pk, c_int, c_bpchar, c_text, c_date, c_timestamp, c_timestamp_null, c_array, c_small, c_small_null, c_big, c_num, c_time, c_interval, c_hugetext = repeat('abcdefg',1000) as c_hugetext_origdef, c_hugetext = repeat('poiuyt', 1000) as c_hugetext_newdef FROM T ORDER BY pk;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: repeat
+---
+SQL: SELECT comp();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: comp
+---
+SQL: DROP TABLE T;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE OR REPLACE FUNCTION foo(a INT) RETURNS TEXT AS $$
+DECLARE res TEXT := '';
+        i INT;
+BEGIN
+  i := 0;
+  WHILE (i < a) LOOP
+    res := res || chr(ascii('a') + i);
+    i := i + 1;
+  END LOOP;
+  RETURN res;
+END; $$ LANGUAGE PLPGSQL STABLE;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE T(pk INT NOT NULL PRIMARY KEY, c_int INT DEFAULT LENGTH(foo(6)));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: SELECT set('t');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: set
+---
+SQL: INSERT INTO T VALUES (1), (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_bpchar BPCHAR(5) DEFAULT foo(4), ALTER COLUMN c_int SET DEFAULT LENGTH(foo(8));
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (3), (4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_text TEXT  DEFAULT foo(6), ALTER COLUMN c_bpchar SET DEFAULT foo(3);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (5), (6);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_date DATE DEFAULT '2016-06-02'::DATE  + LENGTH(foo(10)), ALTER COLUMN c_text SET DEFAULT foo(12);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (7), (8);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_timestamp TIMESTAMP DEFAULT '2016-09-01'::DATE + LENGTH(foo(10)), ALTER COLUMN c_date SET DEFAULT '2010-01-01'::DATE - LENGTH(foo(4));
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (9), (10);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_array TEXT[] DEFAULT ('{"This", "is", "' || foo(4) || '","the", "real", "world"}')::TEXT[], ALTER COLUMN c_timestamp SET DEFAULT '1970-12-31'::DATE + LENGTH(foo(30));
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (11), (12);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ALTER COLUMN c_int DROP DEFAULT, ALTER COLUMN c_array SET DEFAULT ('{"This", "is", "' || foo(1) || '", "fantasy"}')::text[];
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (13), (14);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ALTER COLUMN c_bpchar    DROP DEFAULT, ALTER COLUMN c_date      DROP DEFAULT, ALTER COLUMN c_text      DROP DEFAULT, ALTER COLUMN c_timestamp DROP DEFAULT, ALTER COLUMN c_array     DROP DEFAULT;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (15), (16);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: SELECT * FROM T;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: T
+Functions: (none)
+---
+SQL: SELECT comp();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: comp
+---
+SQL: DROP TABLE T;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FUNCTION foo(INT);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE T(pk INT NOT NULL PRIMARY KEY);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: SELECT set('t');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: set
+---
+SQL: ALTER TABLE T ADD COLUMN c1 TIMESTAMP DEFAULT now();
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT comp();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: comp
+---
+SQL: ALTER TABLE T ADD COLUMN c2 TIMESTAMP DEFAULT clock_timestamp();
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT comp();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: comp
+---
+SQL: DROP TABLE T;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE T (pk INT NOT NULL PRIMARY KEY);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: SELECT set('t');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: set
+---
+SQL: INSERT INTO T SELECT * FROM generate_series(1, 10) a;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_bigint BIGINT NOT NULL DEFAULT -1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T SELECT b, b - 10 FROM generate_series(11, 20) a(b);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_text TEXT DEFAULT 'hello';
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T SELECT b, b - 10, (b + 10)::text FROM generate_series(21, 30) a(b);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: SELECT c_bigint, c_text FROM T WHERE c_bigint = -1 LIMIT 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: EXPLAIN (VERBOSE TRUE, COSTS FALSE) SELECT c_bigint, c_text FROM T WHERE c_bigint = -1 LIMIT 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT c_bigint, c_text FROM T WHERE c_text = 'hello' LIMIT 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: EXPLAIN (VERBOSE TRUE, COSTS FALSE) SELECT c_bigint, c_text FROM T WHERE c_text = 'hello' LIMIT 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT COALESCE(c_bigint, pk), COALESCE(c_text, pk::text) FROM T ORDER BY pk LIMIT 10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: SELECT SUM(c_bigint), MAX(c_text COLLATE "C" ), MIN(c_text COLLATE "C") FROM T;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: SUM MAX MIN
+---
+SQL: SELECT * FROM T ORDER BY c_bigint, c_text, pk LIMIT 10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: EXPLAIN (VERBOSE TRUE, COSTS FALSE) SELECT * FROM T ORDER BY c_bigint, c_text, pk LIMIT 10;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM T WHERE c_bigint > -1 ORDER BY c_bigint, c_text, pk LIMIT 10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: EXPLAIN (VERBOSE TRUE, COSTS FALSE) SELECT * FROM T WHERE c_bigint > -1 ORDER BY c_bigint, c_text, pk LIMIT 10;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM T WHERE pk BETWEEN 10 AND 20 RETURNING *;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: EXPLAIN (VERBOSE TRUE, COSTS FALSE) DELETE FROM T WHERE pk BETWEEN 10 AND 20 RETURNING *;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE T SET c_text = '"' || c_text || '"'  WHERE pk < 10;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: SELECT * FROM T WHERE c_text LIKE '"%"' ORDER BY PK;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: SELECT comp();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: comp
+---
+SQL: DROP TABLE T;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE T(pk INT NOT NULL PRIMARY KEY);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: SELECT set('t');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: set
+---
+SQL: INSERT INTO T VALUES (1), (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_int INT NOT NULL DEFAULT -1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (3), (4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ADD COLUMN c_text TEXT DEFAULT 'Hello';
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (5), (6);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: ALTER TABLE T ALTER COLUMN c_text SET DEFAULT 'world', ALTER COLUMN c_int  SET DEFAULT 1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO T VALUES (7), (8);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: T
+Functions: (none)
+---
+SQL: SELECT * FROM T ORDER BY pk;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: T
+Functions: (none)
+---
+SQL: CREATE INDEX i ON T(c_int, c_text);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT c_text FROM T WHERE c_int = -1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: SELECT comp();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: comp
+---
+SQL: CREATE TABLE t1 AS SELECT 1::int AS a , 2::int AS b FROM generate_series(1,20) q;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: t1
+Functions: (none)
+---
+SQL: ALTER TABLE t1 ADD COLUMN c text;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT a, stddev(cast((SELECT sum(1) FROM generate_series(1,20) x) AS float4)) OVER (PARTITION BY a,b,c ORDER BY b) AS z FROM t1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t1
+Functions: stddev
+---
+SQL: DROP TABLE T;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION test_trigger() RETURNS trigger LANGUAGE plpgsql AS $$
+
+begin
+    raise notice 'old tuple: %', to_json(OLD)::text;
+    if TG_OP = 'DELETE'
+    then
+       return OLD;
+    else
+       return NEW;
+    end if;
+end;
+
+$$;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: INSERT INTO t (a,b,c) VALUES (1,2,3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN x int NOT NULL DEFAULT 4;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN y int NOT NULL DEFAULT 5;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TRIGGER a BEFORE UPDATE ON t FOR EACH ROW EXECUTE PROCEDURE test_trigger();
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: UPDATE t SET y = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: DROP TABLE t;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: INSERT INTO t (a,b,c) VALUES (1,2,3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN x int NOT NULL DEFAULT 4;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN y int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TRIGGER a BEFORE UPDATE ON t FOR EACH ROW EXECUTE PROCEDURE test_trigger();
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: UPDATE t SET y = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: DROP TABLE t;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: INSERT INTO t (a,b,c) VALUES (1,2,3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN x int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN y int NOT NULL DEFAULT 5;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TRIGGER a BEFORE UPDATE ON t FOR EACH ROW EXECUTE PROCEDURE test_trigger();
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: UPDATE t SET y = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: DROP TABLE t;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: INSERT INTO t (a,b,c) VALUES (1,2,3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN x int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN y int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TRIGGER a BEFORE UPDATE ON t FOR EACH ROW EXECUTE PROCEDURE test_trigger();
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: UPDATE t SET y = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: DROP TABLE t;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: INSERT INTO t (a,b,c) VALUES (1,2,NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN x int NOT NULL DEFAULT 4;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN y int NOT NULL DEFAULT 5;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TRIGGER a BEFORE UPDATE ON t FOR EACH ROW EXECUTE PROCEDURE test_trigger();
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: UPDATE t SET y = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: DROP TABLE t;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: INSERT INTO t (a,b,c) VALUES (1,2,NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN x int NOT NULL DEFAULT 4;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN y int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TRIGGER a BEFORE UPDATE ON t FOR EACH ROW EXECUTE PROCEDURE test_trigger();
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: UPDATE t SET y = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: DROP TABLE t;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: INSERT INTO t (a,b,c) VALUES (1,2,NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN x int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN y int NOT NULL DEFAULT 5;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TRIGGER a BEFORE UPDATE ON t FOR EACH ROW EXECUTE PROCEDURE test_trigger();
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: UPDATE t SET y = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: DROP TABLE t;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE t (id serial PRIMARY KEY, a int, b int, c int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: INSERT INTO t (a,b,c) VALUES (1,2,NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN x int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN y int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TRIGGER a BEFORE UPDATE ON t FOR EACH ROW EXECUTE PROCEDURE test_trigger();
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: UPDATE t SET y = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: SELECT * FROM t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: DROP TABLE t;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE leader (a int PRIMARY KEY, b int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: leader
+Functions: (none)
+---
+SQL: CREATE TABLE follower (a int REFERENCES leader ON DELETE CASCADE, b int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: follower
+Functions: (none)
+---
+SQL: INSERT INTO leader VALUES (1, 1), (2, 2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: leader
+Functions: (none)
+---
+SQL: ALTER TABLE leader ADD c int;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE leader DROP c;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM leader;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: leader
+Functions: (none)
+---
+SQL: CREATE TABLE vtype( a integer);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: vtype
+Functions: (none)
+---
+SQL: INSERT INTO vtype VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vtype
+Functions: (none)
+---
+SQL: ALTER TABLE vtype ADD COLUMN b DOUBLE PRECISION DEFAULT 0.2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE vtype ADD COLUMN c BOOLEAN DEFAULT true;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM vtype;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: vtype
+Functions: (none)
+---
+SQL: ALTER TABLE vtype ALTER b TYPE text USING b::text, ALTER c TYPE text USING c::text;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM vtype;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: vtype
+Functions: (none)
+---
+SQL: CREATE TABLE vtype2 (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: vtype2
+Functions: (none)
+---
+SQL: INSERT INTO vtype2 VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vtype2
+Functions: (none)
+---
+SQL: ALTER TABLE vtype2 ADD COLUMN b varchar(10) DEFAULT 'xxx';
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE vtype2 ALTER COLUMN b SET DEFAULT 'yyy';
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO vtype2 VALUES (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vtype2
+Functions: (none)
+---
+SQL: ALTER TABLE vtype2 ALTER COLUMN b TYPE varchar(20) USING b::varchar(20);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM vtype2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: vtype2
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE t();
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: INSERT INTO t DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: ALTER TABLE t ADD COLUMN a int DEFAULT 1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX ON t(a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE t SET a = NULL;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: t
+Functions: (none)
+---
+SQL: SET LOCAL enable_seqscan = true;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM t WHERE a IS NULL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: SET LOCAL enable_seqscan = false;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM t WHERE a IS NULL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FOREIGN DATA WRAPPER dummy;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SERVER s0 FOREIGN DATA WRAPPER dummy;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FOREIGN TABLE ft1 (c1 integer NOT NULL) SERVER s0;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER FOREIGN TABLE ft1 ADD COLUMN c8 integer DEFAULT 0;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER FOREIGN TABLE ft1 ALTER COLUMN c8 TYPE char(10);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM pg_attribute WHERE attrelid = 'ft1'::regclass AND (attmissingval IS NOT NULL OR atthasmissing);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_attribute
+Functions: count
+---
+SQL: DROP FOREIGN TABLE ft1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP SERVER s0;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FOREIGN DATA WRAPPER dummy;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE vtype;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE vtype2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE follower;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE leader;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FUNCTION test_trigger();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE t1;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FUNCTION set(name);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FUNCTION comp();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE m;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE has_volatile;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP EVENT TRIGGER has_volatile_rewrite;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FUNCTION log_rewrite;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP SCHEMA fast_default;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: set search_path = public;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table has_fast_default(f1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: has_fast_default
+Functions: (none)
+---
+SQL: insert into has_fast_default values(1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: has_fast_default
+Functions: (none)
+---
+SQL: alter table has_fast_default add column f2 int default 42;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: table has_fast_default;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: has_fast_default
+Functions: (none)
+---

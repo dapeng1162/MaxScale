@@ -1,0 +1,1421 @@
+SQL: SELECT 1 AS one WHERE 1 IN (SELECT 1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 1 AS zero WHERE 1 NOT IN (SELECT 1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 1 AS zero WHERE 1 IN (SELECT 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM (SELECT 1 AS x) ss;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM ((SELECT 1 AS x)) ss;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: (SELECT 2) UNION SELECT 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: ((SELECT 2)) UNION SELECT 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ((SELECT 2) UNION SELECT 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT (((SELECT 2)) UNION SELECT 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT (SELECT ARRAY[1,2,3])[1];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ((SELECT ARRAY[1,2,3]))[2];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT (((SELECT ARRAY[1,2,3])))[3];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE SUBSELECT_TBL ( f1 integer, f2 integer, f3 float );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: INSERT INTO SUBSELECT_TBL VALUES (1, 2, 3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: INSERT INTO SUBSELECT_TBL VALUES (2, 3, 4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: INSERT INTO SUBSELECT_TBL VALUES (3, 4, 5);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: INSERT INTO SUBSELECT_TBL VALUES (1, 1, 1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: INSERT INTO SUBSELECT_TBL VALUES (2, 2, 2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: INSERT INTO SUBSELECT_TBL VALUES (3, 3, 3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: INSERT INTO SUBSELECT_TBL VALUES (6, 7, 8);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: INSERT INTO SUBSELECT_TBL VALUES (8, 9, NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: SELECT * FROM SUBSELECT_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: SELECT f1 AS "Constant Select" FROM SUBSELECT_TBL WHERE f1 IN (SELECT 1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: SELECT f1 AS "Uncorrelated Field" FROM SUBSELECT_TBL WHERE f1 IN (SELECT f2 FROM SUBSELECT_TBL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: SELECT f1 AS "Uncorrelated Field" FROM SUBSELECT_TBL WHERE f1 IN (SELECT f2 FROM SUBSELECT_TBL WHERE f2 IN (SELECT f1 FROM SUBSELECT_TBL));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: SELECT f1, f2 FROM SUBSELECT_TBL WHERE (f1, f2) NOT IN (SELECT f2, CAST(f3 AS int4) FROM SUBSELECT_TBL WHERE f3 IS NOT NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: SELECT f1 AS "Correlated Field", f2 AS "Second Field" FROM SUBSELECT_TBL upper WHERE f1 IN (SELECT f2 FROM SUBSELECT_TBL WHERE f1 = upper.f1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: SELECT f1 AS "Correlated Field", f3 AS "Second Field" FROM SUBSELECT_TBL upper WHERE f1 IN (SELECT f2 FROM SUBSELECT_TBL WHERE CAST(upper.f2 AS float) = f3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: SELECT f1 AS "Correlated Field", f3 AS "Second Field" FROM SUBSELECT_TBL upper WHERE f3 IN (SELECT upper.f1 + f2 FROM SUBSELECT_TBL WHERE f2 = CAST(f3 AS integer));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: SELECT f1 AS "Correlated Field" FROM SUBSELECT_TBL WHERE (f1, f2) IN (SELECT f2, CAST(f3 AS int4) FROM SUBSELECT_TBL WHERE f3 IS NOT NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: SELECT ss.f1 AS "Correlated Field", ss.f3 AS "Second Field" FROM SUBSELECT_TBL ss WHERE f1 NOT IN (SELECT f1+1 FROM INT4_TBL WHERE f1 != ss.f1 AND f1 < 2147483647);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: SUBSELECT_TBL
+Functions: (none)
+---
+SQL: select q1, float8(count(*)) / (select count(*) from int8_tbl) from int8_tbl group by q1 order by q1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int8_tbl
+Functions: float8 count
+---
+SQL: SELECT *, pg_typeof(f1) FROM (SELECT 'foo' AS f1 FROM generate_series(1,3)) ss ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_typeof
+---
+SQL: explain (verbose, costs off) select '42' union all select '43';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select '42' union all select 43;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select 1 = all (select (select 1));
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select 1 = all (select (select 1));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from int4_tbl o where exists (select 1 from int4_tbl i where i.f1=o.f1 limit null);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from int4_tbl o where not exists (select 1 from int4_tbl i where i.f1=o.f1 limit 1);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from int4_tbl o where exists (select 1 from int4_tbl i where i.f1=o.f1 limit 0);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) from (select 1 from tenk1 a where unique1 IN (select hundred from tenk1 b)) ss;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: select count(distinct ss.ten) from (select ten from tenk1 a where unique1 IN (select hundred from tenk1 b)) ss;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: select count(*) from (select 1 from tenk1 a where unique1 IN (select distinct hundred from tenk1 b)) ss;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: select count(distinct ss.ten) from (select ten from tenk1 a where unique1 IN (select distinct hundred from tenk1 b)) ss;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: CREATE TEMP TABLE foo (id integer);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: foo
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE bar (id1 integer, id2 integer);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: bar
+Functions: (none)
+---
+SQL: INSERT INTO foo VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: (none)
+---
+SQL: INSERT INTO bar VALUES (1, 1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bar
+Functions: (none)
+---
+SQL: INSERT INTO bar VALUES (2, 2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bar
+Functions: (none)
+---
+SQL: INSERT INTO bar VALUES (3, 1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bar
+Functions: (none)
+---
+SQL: SELECT * FROM foo WHERE id IN (SELECT id2 FROM (SELECT DISTINCT id1, id2 FROM bar) AS s);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: SELECT * FROM foo WHERE id IN (SELECT id2 FROM (SELECT id1,id2 FROM bar GROUP BY id1,id2) AS s);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: SELECT * FROM foo WHERE id IN (SELECT id2 FROM (SELECT id1, id2 FROM bar UNION SELECT id1, id2 FROM bar) AS s);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: SELECT * FROM foo WHERE id IN (SELECT id2 FROM (SELECT DISTINCT ON (id2) id1, id2 FROM bar) AS s);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: SELECT * FROM foo WHERE id IN (SELECT id2 FROM (SELECT id2 FROM bar GROUP BY id2) AS s);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: SELECT * FROM foo WHERE id IN (SELECT id2 FROM (SELECT id2 FROM bar UNION SELECT id2 FROM bar) AS s);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: CREATE TABLE orderstest ( approver_ref integer, po_ref integer, ordercanceled boolean );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: orderstest
+Functions: (none)
+---
+SQL: INSERT INTO orderstest VALUES (1, 1, false);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: orderstest
+Functions: (none)
+---
+SQL: INSERT INTO orderstest VALUES (66, 5, false);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: orderstest
+Functions: (none)
+---
+SQL: INSERT INTO orderstest VALUES (66, 6, false);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: orderstest
+Functions: (none)
+---
+SQL: INSERT INTO orderstest VALUES (66, 7, false);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: orderstest
+Functions: (none)
+---
+SQL: INSERT INTO orderstest VALUES (66, 1, true);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: orderstest
+Functions: (none)
+---
+SQL: INSERT INTO orderstest VALUES (66, 8, false);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: orderstest
+Functions: (none)
+---
+SQL: INSERT INTO orderstest VALUES (66, 1, false);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: orderstest
+Functions: (none)
+---
+SQL: INSERT INTO orderstest VALUES (77, 1, false);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: orderstest
+Functions: (none)
+---
+SQL: INSERT INTO orderstest VALUES (1, 1, false);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: orderstest
+Functions: (none)
+---
+SQL: INSERT INTO orderstest VALUES (66, 1, false);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: orderstest
+Functions: (none)
+---
+SQL: INSERT INTO orderstest VALUES (1, 1, false);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: orderstest
+Functions: (none)
+---
+SQL: CREATE VIEW orders_view AS SELECT *, (SELECT CASE WHEN ord.approver_ref=1 THEN '---' ELSE 'Approved' END) AS "Approved", (SELECT CASE WHEN ord.ordercanceled THEN 'Canceled' ELSE (SELECT CASE WHEN ord.po_ref=1 THEN (SELECT CASE WHEN ord.approver_ref=1 THEN '---' ELSE 'Approved' END) ELSE 'PO' END) END) AS "Status", (CASE WHEN ord.ordercanceled THEN 'Canceled' ELSE (CASE WHEN ord.po_ref=1 THEN (CASE WHEN ord.approver_ref=1 THEN '---' ELSE 'Approved' END) ELSE 'PO' END) END) AS "Status_OK" FROM orderstest ord;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM orders_view;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: orders_view
+Functions: (none)
+---
+SQL: DROP TABLE orderstest cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table parts ( partnum     text, cost        float8 );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: parts
+Functions: (none)
+---
+SQL: create temp table shipped ( ttype       char(2), ordnum      int4, partnum     text, value       float8 );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: shipped
+Functions: (none)
+---
+SQL: create temp view shipped_view as select * from shipped where ttype = 'wt';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule shipped_view_insert as on insert to shipped_view do instead insert into shipped values('wt', new.ordnum, new.partnum, new.value);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into parts (partnum, cost) values (1, 1234.56);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parts
+Functions: (none)
+---
+SQL: insert into shipped_view (ordnum, partnum, value) values (0, 1, (select cost from parts where partnum = '1'));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shipped_view
+Functions: (none)
+---
+SQL: select * from shipped_view;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: shipped_view
+Functions: (none)
+---
+SQL: create rule shipped_view_update as on update to shipped_view do instead update shipped set partnum = new.partnum, value = new.value where ttype = new.ttype and ordnum = new.ordnum;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: update shipped_view set value = 11 from int4_tbl a join int4_tbl b on (a.f1 = (select f1 from int4_tbl c where c.f1=b.f1)) where ordnum = a.f1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: shipped_view int4_tbl
+Functions: (none)
+---
+SQL: select * from shipped_view;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: shipped_view
+Functions: (none)
+---
+SQL: select f1, ss1 as relabel from (select *, (select sum(f1) from int4_tbl b where f1 >= a.f1) as ss1 from int4_tbl a) ss;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from ( select max(unique1) from tenk1 as a where exists (select 1 from tenk1 as b where b.thousand = a.unique2) ) ss;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from ( select min(unique1) from tenk1 as a where not exists (select 1 from tenk1 as b where b.unique2 = 10000) ) ss;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table numeric_table (num_col numeric);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: numeric_table
+Functions: (none)
+---
+SQL: insert into numeric_table values (1), (1.000000000000000000001), (2), (3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: numeric_table
+Functions: (none)
+---
+SQL: create temp table float_table (float_col float8);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: float_table
+Functions: (none)
+---
+SQL: insert into float_table values (1), (2), (3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: float_table
+Functions: (none)
+---
+SQL: select * from float_table where float_col in (select num_col from numeric_table);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: float_table
+Functions: (none)
+---
+SQL: select * from numeric_table where num_col in (select float_col from float_table);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: numeric_table
+Functions: (none)
+---
+SQL: create temp table ta (id int primary key, val int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: ta
+Functions: (none)
+---
+SQL: insert into ta values(1,1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ta
+Functions: (none)
+---
+SQL: insert into ta values(2,2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ta
+Functions: (none)
+---
+SQL: create temp table tb (id int primary key, aval int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: tb
+Functions: (none)
+---
+SQL: insert into tb values(1,1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tb
+Functions: (none)
+---
+SQL: insert into tb values(2,1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tb
+Functions: (none)
+---
+SQL: insert into tb values(3,2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tb
+Functions: (none)
+---
+SQL: insert into tb values(4,2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tb
+Functions: (none)
+---
+SQL: create temp table tc (id int primary key, aid int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: tc
+Functions: (none)
+---
+SQL: insert into tc values(1,1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tc
+Functions: (none)
+---
+SQL: insert into tc values(2,2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tc
+Functions: (none)
+---
+SQL: select ( select min(tb.id) from tb where tb.aval = (select ta.val from ta where ta.id = tc.aid) ) as min_tb_id from tc;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tc
+Functions: (none)
+---
+SQL: create temp table t1 (f1 numeric(14,0), f2 varchar(30));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: t1
+Functions: (none)
+---
+SQL: select * from (select distinct f1, f2, (select f2 from t1 x where x.f1 = up.f1) as fs from t1 up) ss group by f1,f2,fs;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table table_a(id integer);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: table_a
+Functions: (none)
+---
+SQL: insert into table_a values (42);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: table_a
+Functions: (none)
+---
+SQL: create temp view view_a as select * from table_a;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select view_a from view_a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: view_a
+Functions: (none)
+---
+SQL: select (select view_a) from view_a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: view_a
+Functions: (none)
+---
+SQL: select (select (select view_a)) from view_a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: view_a
+Functions: (none)
+---
+SQL: select (select (a.*)::text) from view_a a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: view_a
+Functions: (none)
+---
+SQL: select q from (select max(f1) from int4_tbl group by f1 order by f1) q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: with q as (select max(f1) from int4_tbl group by f1 order by f1) select q from q;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: q int4_tbl
+Functions: max
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: delete from road where exists ( select 1 from int4_tbl cross join ( select f1, array(select q1 from int8_tbl) as arr from text_tbl ) ss where road.name = ss.f1 );
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: road
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: select (select sq1) as qq1 from (select exists(select 1 from int4_tbl where f1 = q2) as sq1, 42 as dummy from int8_tbl) sq0 join int4_tbl i4 on dummy = i4.f1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int4_tbl
+Functions: (none)
+---
+SQL: create temp table upsert(key int4 primary key, val text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: upsert
+Functions: (none)
+---
+SQL: insert into upsert values(1, 'val') on conflict (key) do update set val = 'not seen';
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: upsert
+Functions: (none)
+---
+SQL: insert into upsert values(1, 'val') on conflict (key) do update set val = 'seen with subselect ' || (select f1 from int4_tbl where f1 != 0 limit 1)::text;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: upsert
+Functions: (none)
+---
+SQL: select * from upsert;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: upsert
+Functions: (none)
+---
+SQL: with aa as (select 'int4_tbl' u from int4_tbl limit 1) insert into upsert values (1, 'x'), (999, 'y') on conflict (key) do update set val = (select u from aa) returning *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: upsert
+Functions: (none)
+---
+SQL: create temp table outer_7597 (f1 int4, f2 int4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: outer_7597
+Functions: (none)
+---
+SQL: insert into outer_7597 values (0, 0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: outer_7597
+Functions: (none)
+---
+SQL: insert into outer_7597 values (1, 0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: outer_7597
+Functions: (none)
+---
+SQL: insert into outer_7597 values (0, null);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: outer_7597
+Functions: (none)
+---
+SQL: insert into outer_7597 values (1, null);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: outer_7597
+Functions: (none)
+---
+SQL: create temp table inner_7597(c1 int8, c2 int8);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: inner_7597
+Functions: (none)
+---
+SQL: insert into inner_7597 values(0, null);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inner_7597
+Functions: (none)
+---
+SQL: select * from outer_7597 where (f1, f2) not in (select * from inner_7597);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: outer_7597
+Functions: (none)
+---
+SQL: create temp table outer_text (f1 text, f2 text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: outer_text
+Functions: (none)
+---
+SQL: insert into outer_text values ('a', 'a');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: outer_text
+Functions: (none)
+---
+SQL: insert into outer_text values ('b', 'a');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: outer_text
+Functions: (none)
+---
+SQL: insert into outer_text values ('a', null);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: outer_text
+Functions: (none)
+---
+SQL: insert into outer_text values ('b', null);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: outer_text
+Functions: (none)
+---
+SQL: create temp table inner_text (c1 text, c2 text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: inner_text
+Functions: (none)
+---
+SQL: insert into inner_text values ('a', null);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inner_text
+Functions: (none)
+---
+SQL: insert into inner_text values ('123', '456');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inner_text
+Functions: (none)
+---
+SQL: select * from outer_text where (f1, f2) not in (select * from inner_text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: outer_text
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select 'foo'::text in (select 'bar'::name union all select 'bar'::name);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select 'foo'::text in (select 'bar'::name union all select 'bar'::name);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select row(row(row(1))) = any (select row(row(1)));
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select row(row(row(1))) = any (select row(row(1)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '1'::text in (select '1'::name union all select '1'::name);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from int8_tbl where q1 in (select c1 from inner_text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int8_tbl
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create function bogus_int8_text_eq(int8, text) returns boolean language sql as 'select $1::text = $2';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create operator = (procedure=bogus_int8_text_eq, leftarg=int8, rightarg=text);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from int8_tbl where q1 in (select c1 from inner_text);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from int8_tbl where q1 in (select c1 from inner_text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int8_tbl
+Functions: (none)
+---
+SQL: create or replace function bogus_int8_text_eq(int8, text) returns boolean language sql as 'select $1::text = $2 and $1::text = $2';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from int8_tbl where q1 in (select c1 from inner_text);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from int8_tbl where q1 in (select c1 from inner_text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int8_tbl
+Functions: (none)
+---
+SQL: create or replace function bogus_int8_text_eq(int8, text) returns boolean language sql as 'select $2 = $1::text';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from int8_tbl where q1 in (select c1 from inner_text);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from int8_tbl where q1 in (select c1 from inner_text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int8_tbl
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select count(*) from tenk1 t where (exists(select 1 from tenk1 k where k.unique1 = t.unique2) or ten < 0);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) from tenk1 t where (exists(select 1 from tenk1 k where k.unique1 = t.unique2) or ten < 0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: count
+---
+SQL: explain (costs off) select count(*) from tenk1 t where (exists(select 1 from tenk1 k where k.unique1 = t.unique2) or ten < 0) and thousand = 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) from tenk1 t where (exists(select 1 from tenk1 k where k.unique1 = t.unique2) or ten < 0) and thousand = 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: count
+---
+SQL: create temp table exists_tbl (c1 int, c2 int, c3 int) partition by list (c1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: exists_tbl
+Functions: (none)
+---
+SQL: create temp table exists_tbl_null partition of exists_tbl for values in (null);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: exists_tbl_null
+Functions: (none)
+---
+SQL: create temp table exists_tbl_def partition of exists_tbl default;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: exists_tbl_def
+Functions: (none)
+---
+SQL: insert into exists_tbl select x, x/2, x+1 from generate_series(0,10) x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: exists_tbl
+Functions: (none)
+---
+SQL: analyze exists_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from exists_tbl t1 where (exists(select 1 from exists_tbl t2 where t1.c1 = t2.c2) or c3 < 0);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from exists_tbl t1 where (exists(select 1 from exists_tbl t2 where t1.c1 = t2.c2) or c3 < 0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: exists_tbl
+Functions: (none)
+---
+SQL: select a.thousand from tenk1 a, tenk1 b where a.thousand = b.thousand and exists ( select 1 from tenk1 c where b.hundred = c.hundred and not exists ( select 1 from tenk1 d where a.thousand = d.thousand ) );
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select x, x from (select (select now()) as x from (values(1),(2)) v(y)) ss;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select x, x from (select (select random()) as x from (values(1),(2)) v(y)) ss;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select x, x from (select (select now() where y=y) as x from (values(1),(2)) v(y)) ss;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select x, x from (select (select random() where y=y) as x from (values(1),(2)) v(y)) ss;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select sum(ss.tst::int) from onek o cross join lateral ( select i.ten in (select f1 from int4_tbl where f1 <= o.hundred) as tst, random() as r from onek i where i.unique1 = o.unique1 ) ss where o.ten = 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select sum(ss.tst::int) from onek o cross join lateral ( select i.ten in (select f1 from int4_tbl where f1 <= o.hundred) as tst, random() as r from onek i where i.unique1 = o.unique1 ) ss where o.ten = 0;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: sum
+---
+SQL: explain (costs off) select count(*) from onek o cross join lateral ( select * from onek i1 where i1.unique1 = o.unique1 except select * from onek i2 where i2.unique1 = o.unique2 ) ss where o.ten = 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) from onek o cross join lateral ( select * from onek i1 where i1.unique1 = o.unique1 except select * from onek i2 where i2.unique1 = o.unique2 ) ss where o.ten = 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: count
+---
+SQL: explain (costs off) select sum(o.four), sum(ss.a) from onek o cross join lateral ( with recursive x(a) as (select o.four as a union select a + 1 from x where a < 10) select * from x ) ss where o.ten = 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select sum(o.four), sum(ss.a) from onek o cross join lateral ( with recursive x(a) as (select o.four as a union select a + 1 from x where a < 10) select * from x ) ss where o.ten = 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: sum
+---
+SQL: create temp table notinouter (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: notinouter
+Functions: (none)
+---
+SQL: create temp table notininner (b int not null);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: notininner
+Functions: (none)
+---
+SQL: insert into notinouter values (null), (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: notinouter
+Functions: (none)
+---
+SQL: select * from notinouter where a not in (select b from notininner);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: notinouter
+Functions: (none)
+---
+SQL: create temp table nocolumns();
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: nocolumns
+Functions: (none)
+---
+SQL: select exists(select * from nocolumns);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select val.x from generate_series(1,10) as s(i), lateral ( values ((select s.i + 1)), (s.i + 101) ) as val(x) where s.i < 10 and (select val.x) < 110;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select * from (values (3 not in (select * from (values (1), (2)) ss1)), (false) ) ss;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from (values (3 not in (select * from (values (1), (2)) ss1)), (false) ) ss;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select * from int4_tbl where (case when f1 in (select unique1 from tenk1 a) then f1 else null end) in (select ten from tenk1 b);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from int4_tbl where (case when f1 in (select unique1 from tenk1 a) then f1 else null end) in (select ten from tenk1 b);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int4_tbl
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select * from int4_tbl o where (f1, f1) in (select f1, generate_series(1,50) / 10 g from int4_tbl i group by f1);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from int4_tbl o where (f1, f1) in (select f1, generate_series(1,50) / 10 g from int4_tbl i group by f1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int4_tbl
+Functions: (none)
+---
+SQL: select (select q from (select 1,2,3 where f1 > 0 union all select 4,5,6.0 where f1 <= 0 ) q ) from int4_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int4_tbl
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select * from int4_tbl i4, lateral ( select i4.f1 > 1 as b, 1 as id from (select random() order by 1) as t1 union all select true as b, 2 as id ) as t2 where b and f1 >= 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from int4_tbl i4, lateral ( select i4.f1 > 1 as b, 1 as id from (select random() order by 1) as t1 union all select true as b, 2 as id ) as t2 where b and f1 >= 0;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int4_tbl
+Functions: (none)
+---
+SQL: create temp sequence ts1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from (select distinct ten from tenk1) ss where ten < 10 + nextval('ts1') order by 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: select nextval('ts1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: create function tattle(x int, y int) returns bool volatile language plpgsql as $$
+begin
+  raise notice 'x = %, y = %', x, y;
+  return x > y;
+end$$;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select * from (select 9 as x, unnest(array[1,2,3,11,12,13]) as u) ss where tattle(x, 8);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from (select 9 as x, unnest(array[1,2,3,11,12,13]) as u) ss where tattle(x, 8);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: tattle
+---
+SQL: alter function tattle(x int, y int) stable;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select * from (select 9 as x, unnest(array[1,2,3,11,12,13]) as u) ss where tattle(x, 8);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from (select 9 as x, unnest(array[1,2,3,11,12,13]) as u) ss where tattle(x, 8);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: tattle
+---
+SQL: explain (verbose, costs off) select * from (select 9 as x, unnest(array[1,2,3,11,12,13]) as u) ss where tattle(x, u);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from (select 9 as x, unnest(array[1,2,3,11,12,13]) as u) ss where tattle(x, u);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: tattle
+---
+SQL: drop function tattle(x int, y int);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table sq_limit (pk int primary key, c1 int, c2 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: sq_limit
+Functions: (none)
+---
+SQL: insert into sq_limit values (1, 1, 1), (2, 2, 2), (3, 3, 3), (4, 4, 4), (5, 1, 1), (6, 2, 2), (7, 3, 3), (8, 4, 4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: sq_limit
+Functions: (none)
+---
+SQL: create function explain_sq_limit() returns setof text language plpgsql as $$
+declare ln text;
+begin
+    for ln in
+        explain (analyze, summary off, timing off, costs off)
+        select * from (select pk,c2 from sq_limit order by c1,pk) as x limit 3
+    loop
+        ln := regexp_replace(ln, 'Memory: \S*',  'Memory: xxx');
+        return next ln;
+    end loop;
+end;
+$$;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from explain_sq_limit();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from (select pk,c2 from sq_limit order by c1,pk) as x limit 3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: drop function explain_sq_limit();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table sq_limit;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: declare c1 scroll cursor for select * from generate_series(1,4) i where i <> all (values (2),(3));
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: move forward all in c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: fetch backward all in c1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) with x as (select * from (select f1 from subselect_tbl) ss) select * from x where f1 = 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) with x as materialized (select * from (select f1 from subselect_tbl) ss) select * from x where f1 = 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) with x as (select * from (select f1, now() from subselect_tbl) ss) select * from x where f1 = 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) with x as (select * from (select f1, random() from subselect_tbl) ss) select * from x where f1 = 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) with x as (select * from (select f1 from subselect_tbl for update) ss) select * from x where f1 = 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) with x as (select * from (select f1, now() as n from subselect_tbl) ss) select * from x, x x2 where x.n = x2.n;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) with x as not materialized (select * from (select f1, now() as n from subselect_tbl) ss) select * from x, x x2 where x.n = x2.n;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) with recursive x(a) as ((values ('a'), ('b')) union all (with z as not materialized (select * from x) select z.a || z1.a as a from z cross join z as z1 where length(z.a || z1.a) < 5)) select * from x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: with recursive x(a) as ((values ('a'), ('b')) union all (with z as not materialized (select * from x) select z.a || z1.a as a from z cross join z as z1 where length(z.a || z1.a) < 5)) select * from x;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: x z
+Functions: length
+---
+SQL: explain (verbose, costs off) with recursive x(a) as ((values ('a'), ('b')) union all (with z as not materialized (select * from x) select z.a || z.a as a from z where length(z.a || z.a) < 5)) select * from x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: with recursive x(a) as ((values ('a'), ('b')) union all (with z as not materialized (select * from x) select z.a || z.a as a from z where length(z.a || z.a) < 5)) select * from x;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: x z
+Functions: length
+---
+SQL: explain (verbose, costs off) with x as (select * from int4_tbl) select * from (with y as (select * from x) select * from y) ss;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) with x as materialized (select * from int4_tbl) select * from (with y as (select * from x) select * from y) ss;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) with x as (select 1 as y) select * from (with x as (select 2 as y) select * from x) ss;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) with x as (select * from subselect_tbl) select * from x for update;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---

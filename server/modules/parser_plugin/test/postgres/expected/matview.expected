@@ -1,0 +1,990 @@
+SQL: CREATE TABLE mvtest_t (id int NOT NULL PRIMARY KEY, type text NOT NULL, amt numeric NOT NULL);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_t
+Functions: (none)
+---
+SQL: INSERT INTO mvtest_t VALUES (1, 'x', 2), (2, 'x', 3), (3, 'y', 5), (4, 'y', 7), (5, 'z', 11);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_t
+Functions: (none)
+---
+SQL: CREATE VIEW mvtest_tv AS SELECT type, sum(amt) AS totamt FROM mvtest_t GROUP BY type;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tv ORDER BY type;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tv
+Functions: (none)
+---
+SQL: EXPLAIN (costs off) CREATE MATERIALIZED VIEW mvtest_tm AS SELECT type, sum(amt) AS totamt FROM mvtest_t GROUP BY type WITH NO DATA;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_tm AS SELECT type, sum(amt) AS totamt FROM mvtest_t GROUP BY type WITH NO DATA;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_tm mvtest_t
+Functions: sum
+---
+SQL: SELECT relispopulated FROM pg_class WHERE oid = 'mvtest_tm'::regclass;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tm ORDER BY type;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tm
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW mvtest_tm;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT relispopulated FROM pg_class WHERE oid = 'mvtest_tm'::regclass;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX mvtest_tm_type ON mvtest_tm (type);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tm ORDER BY type;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tm
+Functions: (none)
+---
+SQL: EXPLAIN (costs off) CREATE MATERIALIZED VIEW mvtest_tvm AS SELECT * FROM mvtest_tv ORDER BY type;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_tvm AS SELECT * FROM mvtest_tv ORDER BY type;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_tvm mvtest_tv
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tvm;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tvm
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_tmm AS SELECT sum(totamt) AS grandtot FROM mvtest_tm;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_tmm mvtest_tm
+Functions: sum
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_tvmm AS SELECT sum(totamt) AS grandtot FROM mvtest_tvm;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_tvmm mvtest_tvm
+Functions: sum
+---
+SQL: CREATE UNIQUE INDEX mvtest_tvmm_expr ON mvtest_tvmm ((grandtot > 0));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX mvtest_tvmm_pred ON mvtest_tvmm (grandtot) WHERE grandtot < 0;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW mvtest_tvv AS SELECT sum(totamt) AS grandtot FROM mvtest_tv;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (costs off) CREATE MATERIALIZED VIEW mvtest_tvvm AS SELECT * FROM mvtest_tvv;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_tvvm AS SELECT * FROM mvtest_tvv;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_tvvm mvtest_tvv
+Functions: (none)
+---
+SQL: CREATE VIEW mvtest_tvvmv AS SELECT * FROM mvtest_tvvm;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_bb AS SELECT * FROM mvtest_tvvmv;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_bb mvtest_tvvmv
+Functions: (none)
+---
+SQL: CREATE INDEX mvtest_aa ON mvtest_bb (grandtot);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SCHEMA mvtest_mvschema;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER MATERIALIZED VIEW mvtest_tvm SET SCHEMA mvtest_mvschema;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET search_path = mvtest_mvschema, public;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO mvtest_t VALUES (6, 'z', 13);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_t
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tm ORDER BY type;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tm
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tvm ORDER BY type;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tvm
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW CONCURRENTLY mvtest_tm;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW mvtest_tvm;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tm ORDER BY type;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tm
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tvm ORDER BY type;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tvm
+Functions: (none)
+---
+SQL: RESET search_path;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (costs off) SELECT * FROM mvtest_tmm;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (costs off) SELECT * FROM mvtest_tvmm;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (costs off) SELECT * FROM mvtest_tvvm;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tmm;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tmm
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tvmm;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tvmm
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tvvm;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tvvm
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW mvtest_tmm;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW CONCURRENTLY mvtest_tvmm;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW mvtest_tvmm;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW mvtest_tvvm;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (costs off) SELECT * FROM mvtest_tmm;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (costs off) SELECT * FROM mvtest_tvmm;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (costs off) SELECT * FROM mvtest_tvvm;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tmm;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tmm
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tvmm;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tvmm
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tvvm;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tvvm
+Functions: (none)
+---
+SQL: DROP MATERIALIZED VIEW IF EXISTS no_such_mv;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW CONCURRENTLY mvtest_tvmm WITH NO DATA;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_tvvm FOR SHARE;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: mvtest_tvvm
+Functions: (none)
+---
+SQL: SELECT type, m.totamt AS mtot, v.totamt AS vtot FROM mvtest_tm m LEFT JOIN mvtest_tv v USING (type) ORDER BY type;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_tm mvtest_tv
+Functions: (none)
+---
+SQL: DROP TABLE mvtest_t;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE mvtest_t CASCADE;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW mvtest_vt1 AS SELECT 1 moo;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW mvtest_vt2 AS SELECT moo, 2*moo FROM mvtest_vt1 UNION ALL SELECT moo, 3*moo FROM mvtest_vt1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mv_test2 AS SELECT moo, 2*moo FROM mvtest_vt2 UNION ALL SELECT moo, 3*moo FROM mvtest_vt2;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mv_test2 mvtest_vt2
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mv_test3 AS SELECT * FROM mv_test2 WHERE moo = 12345;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mv_test3 mv_test2
+Functions: (none)
+---
+SQL: SELECT relispopulated FROM pg_class WHERE oid = 'mv_test3'::regclass;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: DROP VIEW mvtest_vt1 CASCADE;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE mvtest_foo(a, b) AS VALUES(1, 10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_foo
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_mv AS SELECT * FROM mvtest_foo;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_mv mvtest_foo
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX ON mvtest_mv(a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO mvtest_foo SELECT * FROM mvtest_foo;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_foo
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW mvtest_mv;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW CONCURRENTLY mvtest_mv;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE mvtest_foo CASCADE;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE mvtest_foo(a, b, c) AS VALUES(1, 2, 3);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_foo
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_mv AS SELECT * FROM mvtest_foo;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_mv mvtest_foo
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX ON mvtest_mv (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX ON mvtest_mv (b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX on mvtest_mv (c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO mvtest_foo VALUES(2, 3, 4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_foo
+Functions: (none)
+---
+SQL: INSERT INTO mvtest_foo VALUES(3, 4, 5);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_foo
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW mvtest_mv;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW CONCURRENTLY mvtest_mv;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE mvtest_foo CASCADE;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_mv1 AS SELECT 1 AS col1 WITH NO DATA;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_mv1
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_mv2 AS SELECT * FROM mvtest_mv1 WHERE col1 = (SELECT LEAST(col1) FROM mvtest_mv1) WITH NO DATA;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_mv2 mvtest_mv1
+Functions: (none)
+---
+SQL: DROP MATERIALIZED VIEW mvtest_mv1 CASCADE;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE mvtest_boxes (id serial primary key, b box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_boxes
+Functions: (none)
+---
+SQL: INSERT INTO mvtest_boxes (b) VALUES ('(32,32),(31,31)'), ('(2.0000004,2.0000004),(1,1)'), ('(1.9999996,1.9999996),(1,1)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_boxes
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_boxmv AS SELECT * FROM mvtest_boxes;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_boxmv mvtest_boxes
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX mvtest_boxmv_id ON mvtest_boxmv (id);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE mvtest_boxes SET b = '(2,2),(1,1)' WHERE id = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_boxes
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW CONCURRENTLY mvtest_boxmv;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_boxmv ORDER BY id;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_boxmv
+Functions: (none)
+---
+SQL: DROP TABLE mvtest_boxes CASCADE;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE mvtest_v (i int, j int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_v
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_mv_v (ii, jj) AS SELECT i, j FROM mvtest_v;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_mv_v mvtest_v
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_mv_v_2 (ii) AS SELECT i, j FROM mvtest_v;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_mv_v_2 mvtest_v
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_mv_v_3 (ii, jj) AS SELECT i, j FROM mvtest_v WITH NO DATA;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_mv_v_3 mvtest_v
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_mv_v_4 (ii) AS SELECT i, j FROM mvtest_v WITH NO DATA;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_mv_v_4 mvtest_v
+Functions: (none)
+---
+SQL: ALTER TABLE mvtest_v RENAME COLUMN i TO x;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO mvtest_v values (1, 2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_v
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX mvtest_mv_v_ii ON mvtest_mv_v (ii);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW mvtest_mv_v;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE mvtest_v SET j = 3 WHERE x = 1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_v
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW CONCURRENTLY mvtest_mv_v;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW mvtest_mv_v_2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW mvtest_mv_v_3;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW mvtest_mv_v_4;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_v;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_v
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_mv_v;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_mv_v
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_mv_v_2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_mv_v_2
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_mv_v_3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_mv_v_3
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_mv_v_4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_mv_v_4
+Functions: (none)
+---
+SQL: DROP TABLE mvtest_v CASCADE;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mv_unspecified_types AS SELECT 42 as i, 42.5 as num, 'foo' as u, 'foo'::unknown as u2, null as n;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mv_unspecified_types
+Functions: (none)
+---
+SQL: SELECT * FROM mv_unspecified_types;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mv_unspecified_types
+Functions: (none)
+---
+SQL: DROP MATERIALIZED VIEW mv_unspecified_types;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create materialized view mvtest_error as select 1/0 as x with no data;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_error
+Functions: (none)
+---
+SQL: drop materialized view mvtest_error;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE mvtest_v AS SELECT generate_series(1,10) AS a;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_v
+Functions: generate_series
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_mv_v AS SELECT a FROM mvtest_v WHERE a <= 5;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_mv_v mvtest_v
+Functions: (none)
+---
+SQL: DELETE FROM mvtest_v WHERE EXISTS ( SELECT * FROM mvtest_mv_v WHERE mvtest_mv_v.a = mvtest_v.a );
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_v
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_v;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_v
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest_mv_v;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest_mv_v
+Functions: (none)
+---
+SQL: DROP TABLE mvtest_v CASCADE;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE ROLE regress_user_mvtest;
+Operation: sql::OP_CREATE_ROLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET ROLE regress_user_mvtest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE mvtest_foo_data AS SELECT i, i+1 AS tid, md5(random()::text) AS mv, md5(random()::text) AS newdata, md5(random()::text) AS newdata2, md5(random()::text) AS diff FROM generate_series(1, 10) i;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_foo_data
+Functions: md5 random
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_mv_foo AS SELECT * FROM mvtest_foo_data;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_mv_foo mvtest_foo_data
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW mvtest_mv_foo AS SELECT * FROM mvtest_foo_data;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_mv_foo mvtest_foo_data
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW IF NOT EXISTS mvtest_mv_foo AS SELECT * FROM mvtest_foo_data;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mvtest_mv_foo mvtest_foo_data
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX ON mvtest_mv_foo (i);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET ROLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW mvtest_mv_foo;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW CONCURRENTLY mvtest_mv_foo;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP OWNED BY regress_user_mvtest CASCADE;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP ROLE regress_user_mvtest;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION mvtest_func() RETURNS void AS $$
+BEGIN
+  CREATE MATERIALIZED VIEW mvtest1 AS SELECT 1 AS x;
+  CREATE MATERIALIZED VIEW mvtest2 AS SELECT 1 AS x WITH NO DATA;
+END;
+$$ LANGUAGE plpgsql;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT mvtest_func();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: mvtest_func
+---
+SQL: SELECT * FROM mvtest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest1
+Functions: (none)
+---
+SQL: SELECT * FROM mvtest2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mvtest2
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SCHEMA matview_schema;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE USER regress_matview_user;
+Operation: sql::OP_CREATE_USER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER DEFAULT PRIVILEGES FOR ROLE regress_matview_user REVOKE INSERT ON TABLES FROM regress_matview_user;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT ALL ON SCHEMA matview_schema TO public;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET SESSION AUTHORIZATION regress_matview_user;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW matview_schema.mv_withdata1 (a) AS SELECT generate_series(1, 10) WITH DATA;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: matview_schema.mv_withdata1
+Functions: generate_series
+---
+SQL: EXPLAIN (ANALYZE, COSTS OFF, SUMMARY OFF, TIMING OFF) CREATE MATERIALIZED VIEW matview_schema.mv_withdata2 (a) AS SELECT generate_series(1, 10) WITH DATA;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW matview_schema.mv_withdata2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW matview_schema.mv_nodata1 (a) AS SELECT generate_series(1, 10) WITH NO DATA;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: matview_schema.mv_nodata1
+Functions: generate_series
+---
+SQL: EXPLAIN (ANALYZE, COSTS OFF, SUMMARY OFF, TIMING OFF) CREATE MATERIALIZED VIEW matview_schema.mv_nodata2 (a) AS SELECT generate_series(1, 10) WITH NO DATA;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW matview_schema.mv_nodata2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET SESSION AUTHORIZATION;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER DEFAULT PRIVILEGES FOR ROLE regress_matview_user GRANT INSERT ON TABLES TO regress_matview_user;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP SCHEMA matview_schema CASCADE;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP USER regress_matview_user;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW matview_ine_tab AS SELECT 1;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: matview_ine_tab
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW IF NOT EXISTS matview_ine_tab AS SELECT 1 / 0;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: matview_ine_tab
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW IF NOT EXISTS matview_ine_tab AS SELECT 1 / 0 WITH NO DATA;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: matview_ine_tab
+Functions: (none)
+---
+SQL: EXPLAIN (ANALYZE, COSTS OFF, SUMMARY OFF, TIMING OFF) CREATE MATERIALIZED VIEW IF NOT EXISTS matview_ine_tab AS SELECT 1 / 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (ANALYZE, COSTS OFF, SUMMARY OFF, TIMING OFF) CREATE MATERIALIZED VIEW IF NOT EXISTS matview_ine_tab AS SELECT 1 / 0 WITH NO DATA;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP MATERIALIZED VIEW matview_ine_tab;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

@@ -1,0 +1,370 @@
+SQL: SELECT DISTINCT two FROM onek ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: (none)
+---
+SQL: SELECT DISTINCT ten FROM onek ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: (none)
+---
+SQL: SELECT DISTINCT string4 FROM onek ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: (none)
+---
+SQL: SELECT DISTINCT two, string4, ten FROM onek ORDER BY two using <, string4 using <, ten using <;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: (none)
+---
+SQL: SELECT DISTINCT p.age FROM person* p ORDER BY age using >;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: person
+Functions: (none)
+---
+SQL: EXPLAIN (VERBOSE, COSTS OFF) SELECT count(*) FROM (SELECT DISTINCT two, four, two FROM tenk1) ss;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM (SELECT DISTINCT two, four, two FROM tenk1) ss;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: SET work_mem='64kB';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_hashagg=FALSE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET jit_above_cost=0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (costs off) SELECT DISTINCT g%1000 FROM generate_series(0,9999) g;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE distinct_group_1 AS SELECT DISTINCT g%1000 FROM generate_series(0,9999) g;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: distinct_group_1
+Functions: (none)
+---
+SQL: SET jit_above_cost TO DEFAULT;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE distinct_group_2 AS SELECT DISTINCT (g%1000)::text FROM generate_series(0,9999) g;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: distinct_group_2
+Functions: (none)
+---
+SQL: SET enable_hashagg=TRUE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_sort=FALSE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET jit_above_cost=0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (costs off) SELECT DISTINCT g%1000 FROM generate_series(0,9999) g;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE distinct_hash_1 AS SELECT DISTINCT g%1000 FROM generate_series(0,9999) g;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: distinct_hash_1
+Functions: (none)
+---
+SQL: SET jit_above_cost TO DEFAULT;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE distinct_hash_2 AS SELECT DISTINCT (g%1000)::text FROM generate_series(0,9999) g;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: distinct_hash_2
+Functions: (none)
+---
+SQL: SET enable_sort=TRUE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET work_mem TO DEFAULT;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: (SELECT * FROM distinct_hash_1 EXCEPT SELECT * FROM distinct_group_1) UNION ALL (SELECT * FROM distinct_group_1 EXCEPT SELECT * FROM distinct_hash_1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: distinct_hash_1 distinct_group_1
+Functions: (none)
+---
+SQL: (SELECT * FROM distinct_hash_1 EXCEPT SELECT * FROM distinct_group_1) UNION ALL (SELECT * FROM distinct_group_1 EXCEPT SELECT * FROM distinct_hash_1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: distinct_hash_1 distinct_group_1
+Functions: (none)
+---
+SQL: DROP TABLE distinct_hash_1;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE distinct_hash_2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE distinct_group_1;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE distinct_group_2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET parallel_tuple_cost=0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET parallel_setup_cost=0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET min_parallel_table_scan_size=0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET max_parallel_workers_per_gather=2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (costs off) SELECT DISTINCT four FROM tenk1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT DISTINCT four FROM tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: (none)
+---
+SQL: CREATE OR REPLACE FUNCTION distinct_func(a INT) RETURNS INT AS $$
+  BEGIN
+    RETURN a;
+  END;
+$$ LANGUAGE plpgsql PARALLEL UNSAFE;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT DISTINCT distinct_func(1) FROM tenk1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE OR REPLACE FUNCTION distinct_func(a INT) RETURNS INT AS $$
+  BEGIN
+    RETURN a;
+  END;
+$$ LANGUAGE plpgsql PARALLEL SAFE;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT DISTINCT distinct_func(1) FROM tenk1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET max_parallel_workers_per_gather;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET min_parallel_table_scan_size;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET parallel_setup_cost;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET parallel_tuple_cost;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE disttable (f1 integer);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: disttable
+Functions: (none)
+---
+SQL: INSERT INTO DISTTABLE VALUES(1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DISTTABLE
+Functions: (none)
+---
+SQL: INSERT INTO DISTTABLE VALUES(2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DISTTABLE
+Functions: (none)
+---
+SQL: INSERT INTO DISTTABLE VALUES(3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DISTTABLE
+Functions: (none)
+---
+SQL: INSERT INTO DISTTABLE VALUES(NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DISTTABLE
+Functions: (none)
+---
+SQL: SELECT f1, f1 IS DISTINCT FROM 2 as "not 2" FROM disttable;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: disttable
+Functions: (none)
+---
+SQL: SELECT f1, f1 IS DISTINCT FROM NULL as "not null" FROM disttable;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: disttable
+Functions: (none)
+---
+SQL: SELECT f1, f1 IS DISTINCT FROM f1 as "false" FROM disttable;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: disttable
+Functions: (none)
+---
+SQL: SELECT f1, f1 IS DISTINCT FROM f1+1 as "not null" FROM disttable;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: disttable
+Functions: (none)
+---
+SQL: SELECT 1 IS DISTINCT FROM 2 as "yes";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 2 IS DISTINCT FROM 2 as "no";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 2 IS DISTINCT FROM null as "yes";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT null IS DISTINCT FROM null as "no";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 1 IS NOT DISTINCT FROM 2 as "no";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 2 IS NOT DISTINCT FROM 2 as "yes";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 2 IS NOT DISTINCT FROM null as "no";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT null IS NOT DISTINCT FROM null as "yes";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---

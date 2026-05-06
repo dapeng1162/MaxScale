@@ -1,0 +1,204 @@
+SQL: SELECT 123abc;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 0x0o;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 1_2_3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 0.a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 0.0a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT .0a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 0.0e1a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 0.0e;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 0.0e+a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: PREPARE p1 AS SELECT $1a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE TEMP_FLOAT (f1 FLOAT8);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: TEMP_FLOAT
+Functions: (none)
+---
+SQL: INSERT INTO TEMP_FLOAT (f1) SELECT float8(f1) FROM INT4_TBL;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TEMP_FLOAT INT4_TBL
+Functions: float8
+---
+SQL: INSERT INTO TEMP_FLOAT (f1) SELECT float8(f1) FROM INT2_TBL;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TEMP_FLOAT INT2_TBL
+Functions: float8
+---
+SQL: SELECT f1 FROM TEMP_FLOAT ORDER BY f1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TEMP_FLOAT
+Functions: (none)
+---
+SQL: CREATE TABLE TEMP_INT4 (f1 INT4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: TEMP_INT4
+Functions: (none)
+---
+SQL: INSERT INTO TEMP_INT4 (f1) SELECT int4(f1) FROM FLOAT8_TBL WHERE (f1 > -2147483647) AND (f1 < 2147483647);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TEMP_INT4 FLOAT8_TBL
+Functions: int4
+---
+SQL: INSERT INTO TEMP_INT4 (f1) SELECT int4(f1) FROM INT2_TBL;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TEMP_INT4 INT2_TBL
+Functions: int4
+---
+SQL: SELECT f1 FROM TEMP_INT4 ORDER BY f1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TEMP_INT4
+Functions: (none)
+---
+SQL: CREATE TABLE TEMP_INT2 (f1 INT2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: TEMP_INT2
+Functions: (none)
+---
+SQL: INSERT INTO TEMP_INT2 (f1) SELECT int2(f1) FROM FLOAT8_TBL WHERE (f1 >= -32767) AND (f1 <= 32767);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TEMP_INT2 FLOAT8_TBL
+Functions: int2
+---
+SQL: INSERT INTO TEMP_INT2 (f1) SELECT int2(f1) FROM INT4_TBL WHERE (f1 >= -32767) AND (f1 <= 32767);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TEMP_INT2 INT4_TBL
+Functions: int2
+---
+SQL: SELECT f1 FROM TEMP_INT2 ORDER BY f1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TEMP_INT2
+Functions: (none)
+---
+SQL: CREATE TABLE TEMP_GROUP (f1 INT4, f2 INT4, f3 FLOAT8);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: TEMP_GROUP
+Functions: (none)
+---
+SQL: INSERT INTO TEMP_GROUP SELECT 1, (- i.f1), (- f.f1) FROM INT4_TBL i, FLOAT8_TBL f;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TEMP_GROUP INT4_TBL FLOAT8_TBL
+Functions: (none)
+---
+SQL: INSERT INTO TEMP_GROUP SELECT 2, i.f1, f.f1 FROM INT4_TBL i, FLOAT8_TBL f;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: TEMP_GROUP INT4_TBL FLOAT8_TBL
+Functions: (none)
+---
+SQL: SELECT DISTINCT f1 AS two FROM TEMP_GROUP ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TEMP_GROUP
+Functions: (none)
+---
+SQL: SELECT f1 AS two, max(f3) AS max_float, min(f3) as min_float FROM TEMP_GROUP GROUP BY f1 ORDER BY two, max_float, min_float;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TEMP_GROUP
+Functions: max min
+---
+SQL: SELECT f1 AS two, max(f3) AS max_float, min(f3) AS min_float FROM TEMP_GROUP GROUP BY two ORDER BY two, max_float, min_float;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TEMP_GROUP
+Functions: max min
+---
+SQL: SELECT f1 AS two, (max(f3) + 1) AS max_plus_1, (min(f3) - 1) AS min_minus_1 FROM TEMP_GROUP GROUP BY f1 ORDER BY two, min_minus_1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TEMP_GROUP
+Functions: max min
+---
+SQL: SELECT f1 AS two, max(f2) + min(f2) AS max_plus_min, min(f3) - 1 AS min_minus_1 FROM TEMP_GROUP GROUP BY f1 ORDER BY two, min_minus_1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TEMP_GROUP
+Functions: max min
+---
+SQL: DROP TABLE TEMP_INT2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE TEMP_INT4;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE TEMP_FLOAT;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE TEMP_GROUP;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

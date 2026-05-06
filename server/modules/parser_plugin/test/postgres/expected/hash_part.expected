@@ -1,0 +1,168 @@
+SQL: CREATE TABLE mchash (a int, b text, c jsonb) PARTITION BY HASH (a part_test_int4_ops, b part_test_text_ops);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mchash
+Functions: (none)
+---
+SQL: CREATE TABLE mchash1 PARTITION OF mchash FOR VALUES WITH (MODULUS 4, REMAINDER 0);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mchash1
+Functions: (none)
+---
+SQL: SELECT satisfies_hash_partition(0, 4, 0, NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('tenk1'::regclass, 4, 0, NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mchash1'::regclass, 4, 0, NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mchash'::regclass, 0, 0, NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mchash'::regclass, 1, -1, NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mchash'::regclass, 1, 1, NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mchash'::regclass, NULL, 0, NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mchash'::regclass, 4, NULL, NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mchash'::regclass, 4, 0, NULL::int, NULL::text, NULL::json);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mchash'::regclass, 3, 1, NULL::int);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mchash'::regclass, 2, 1, NULL::int, NULL::int);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mchash'::regclass, 4, 0, 0, ''::text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mchash'::regclass, 4, 0, 2, ''::text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mchash'::regclass, 2, 1, variadic array[1,2]::int[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: CREATE TABLE mcinthash (a int, b int, c jsonb) PARTITION BY HASH (a part_test_int4_ops, b part_test_int4_ops);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mcinthash
+Functions: (none)
+---
+SQL: SELECT satisfies_hash_partition('mcinthash'::regclass, 4, 0, variadic array[0, 0]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mcinthash'::regclass, 4, 0, variadic array[0, 1]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mcinthash'::regclass, 4, 0, variadic array[]::int[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: SELECT satisfies_hash_partition('mcinthash'::regclass, 4, 0, variadic array[now(), now()]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: create table text_hashp (a text) partition by hash (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: text_hashp
+Functions: (none)
+---
+SQL: create table text_hashp0 partition of text_hashp for values with (modulus 2, remainder 0);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: text_hashp0
+Functions: (none)
+---
+SQL: create table text_hashp1 partition of text_hashp for values with (modulus 2, remainder 1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: text_hashp1
+Functions: (none)
+---
+SQL: select satisfies_hash_partition('text_hashp'::regclass, 2, 0, 'xxx'::text) OR satisfies_hash_partition('text_hashp'::regclass, 2, 1, 'xxx'::text) AS satisfies;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: satisfies_hash_partition
+---
+SQL: DROP TABLE mchash;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE mcinthash;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE text_hashp;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

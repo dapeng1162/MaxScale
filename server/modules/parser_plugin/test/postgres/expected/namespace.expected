@@ -1,0 +1,72 @@
+SQL: CREATE SCHEMA test_ns_schema_1 CREATE UNIQUE INDEX abc_a_idx ON abc (a) CREATE VIEW abc_view AS SELECT a+1 AS a, b+1 AS b FROM abc CREATE TABLE abc ( a serial, b int UNIQUE );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT COUNT(*) FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = 'test_ns_schema_1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: COUNT
+---
+SQL: INSERT INTO test_ns_schema_1.abc DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_ns_schema_1.abc
+Functions: (none)
+---
+SQL: INSERT INTO test_ns_schema_1.abc DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_ns_schema_1.abc
+Functions: (none)
+---
+SQL: INSERT INTO test_ns_schema_1.abc DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_ns_schema_1.abc
+Functions: (none)
+---
+SQL: SELECT * FROM test_ns_schema_1.abc;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_ns_schema_1.abc
+Functions: (none)
+---
+SQL: SELECT * FROM test_ns_schema_1.abc_view;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_ns_schema_1.abc_view
+Functions: (none)
+---
+SQL: ALTER SCHEMA test_ns_schema_1 RENAME TO test_ns_schema_renamed;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT COUNT(*) FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = 'test_ns_schema_1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: COUNT
+---
+SQL: CREATE SCHEMA IF NOT EXISTS test_ns_schema_renamed;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP SCHEMA test_ns_schema_renamed CASCADE;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT COUNT(*) FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = 'test_ns_schema_renamed');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: COUNT
+---

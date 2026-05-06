@@ -1,0 +1,12 @@
+SQL: CREATE ROLE regress_role_super SUPERUSER;
+Operation: sql::OP_CREATE_ROLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE ROLE regress_role_admin CREATEDB CREATEROLE REPLICATION BYPASSRLS;
+Operation: sql::OP_CREATE_ROLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

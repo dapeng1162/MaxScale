@@ -1,0 +1,24 @@
+SQL: SELECT DISTINCT ON (string4) string4, two, ten FROM onek ORDER BY string4 using <, two using >, ten using <;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: (none)
+---
+SQL: SELECT DISTINCT ON (string4, ten) string4, two, ten FROM onek ORDER BY string4 using <, two using <, ten using <;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: (none)
+---
+SQL: SELECT DISTINCT ON (string4, ten) string4, ten, two FROM onek ORDER BY string4 using <, ten using >, two using <;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: (none)
+---
+SQL: select distinct on (1) floor(random()) as r, f1 from int4_tbl order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int4_tbl
+Functions: floor random
+---

@@ -1,0 +1,576 @@
+SQL: CREATE TABLE money_data (m money);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: money_data
+Functions: (none)
+---
+SQL: INSERT INTO money_data VALUES ('123');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT * FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m + '123' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m + '123.45' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m - '123.45' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m / '2'::money FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m * 2 FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT 2 * m FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m / 2 FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m * 2::int2 FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT 2::int2 * m FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m / 2::int2 FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m * 2::int8 FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT 2::int8 * m FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m / 2::int8 FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m * 2::float8 FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT 2::float8 * m FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m / 2::float8 FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m * 2::float4 FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT 2::float4 * m FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m / 2::float4 FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m = '$123.00' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m != '$124.00' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m <= '$123.00' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m >= '$123.00' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m < '$124.00' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m > '$122.00' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m = '$123.01' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m != '$123.00' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m <= '$122.99' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m >= '$123.01' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m > '$124.00' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT m < '$122.00' FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT cashlarger(m, '$124.00') FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: cashlarger
+---
+SQL: SELECT cashsmaller(m, '$124.00') FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: cashsmaller
+---
+SQL: SELECT cash_words(m) FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: cash_words
+---
+SQL: SELECT cash_words(m + '1.23') FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: cash_words
+---
+SQL: DELETE FROM money_data;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: money_data
+Functions: (none)
+---
+SQL: INSERT INTO money_data VALUES ('$123.45');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT * FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: DELETE FROM money_data;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: money_data
+Functions: (none)
+---
+SQL: INSERT INTO money_data VALUES ('$123.451');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT * FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: DELETE FROM money_data;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: money_data
+Functions: (none)
+---
+SQL: INSERT INTO money_data VALUES ('$123.454');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT * FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: DELETE FROM money_data;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: money_data
+Functions: (none)
+---
+SQL: INSERT INTO money_data VALUES ('$123.455');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT * FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: DELETE FROM money_data;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: money_data
+Functions: (none)
+---
+SQL: INSERT INTO money_data VALUES ('$123.456');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT * FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: DELETE FROM money_data;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: money_data
+Functions: (none)
+---
+SQL: INSERT INTO money_data VALUES ('$123.459');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT * FROM money_data;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: money_data
+Functions: (none)
+---
+SQL: SELECT '1234567890'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '12345678901234567'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '123456789012345678'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '9223372036854775807'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '-12345'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '-1234567890'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '-12345678901234567'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '-123456789012345678'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '-9223372036854775808'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '(1)'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '($123,456.78)'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '-92233720368547758.08'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '92233720368547758.07'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '-92233720368547758.09'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '92233720368547758.08'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '-92233720368547758.085'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '92233720368547758.075'::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '878.08'::money / 11::float8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '878.08'::money / 11::float4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '878.08'::money / 11::bigint;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '878.08'::money / 11::int;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '878.08'::money / 11::smallint;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '90000000000000099.00'::money / 10::bigint;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '90000000000000099.00'::money / 10::int;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '90000000000000099.00'::money / 10::smallint;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 1234567890::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 12345678901234567::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT (-12345)::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT (-1234567890)::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT (-12345678901234567)::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 1234567890::int4::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 12345678901234567::int8::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 12345678901234567::numeric::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT (-1234567890)::int4::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT (-12345678901234567)::int8::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT (-12345678901234567)::numeric::money;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '12345678901234567'::money::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '-12345678901234567'::money::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '92233720368547758.07'::money::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '-92233720368547758.08'::money::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---

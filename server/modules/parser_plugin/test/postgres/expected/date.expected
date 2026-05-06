@@ -1,0 +1,1578 @@
+SQL: CREATE TABLE DATE_TBL (f1 date);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('1957-04-09');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('1957-06-13');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('1996-02-28');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('1996-02-29');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('1996-03-01');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('1996-03-02');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('1997-02-28');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('1997-02-29');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('1997-03-01');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('1997-03-02');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('2000-04-01');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('2000-04-02');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('2000-04-03');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('2038-04-08');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('2039-04-09');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('2040-04-10');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO DATE_TBL VALUES ('2040-04-10 BC');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: SELECT f1 FROM DATE_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: SELECT f1 FROM DATE_TBL WHERE f1 < '2000-01-01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: SELECT f1 FROM DATE_TBL WHERE f1 BETWEEN '2000-01-01' AND '2001-01-01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: SET datestyle TO iso;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET datestyle TO ymd;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'January 8, 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-01-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-01-18';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1/8/1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1/18/1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '18/1/1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01/02/03';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '19990108';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '990108';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999.008';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'J2451187';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'January 8, 99 BC';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99-Jan-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-Jan-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08-Jan-99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08-Jan-1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'Jan-08-99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'Jan-08-1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99-08-Jan';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-08-Jan';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99 Jan 08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999 Jan 08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08 Jan 99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08 Jan 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'Jan 08 99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'Jan 08 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99 08 Jan';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999 08 Jan';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99-01-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-01-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08-01-99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08-01-1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01-08-99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01-08-1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99-08-01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-08-01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99 01 08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999 01 08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08 01 99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08 01 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01 08 99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01 08 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99 08 01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999 08 01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SET datestyle TO dmy;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'January 8, 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-01-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-01-18';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1/8/1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1/18/1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '18/1/1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01/02/03';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '19990108';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '990108';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999.008';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'J2451187';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'January 8, 99 BC';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99-Jan-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-Jan-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08-Jan-99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08-Jan-1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'Jan-08-99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'Jan-08-1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99-08-Jan';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-08-Jan';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99 Jan 08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999 Jan 08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08 Jan 99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08 Jan 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'Jan 08 99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'Jan 08 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99 08 Jan';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999 08 Jan';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99-01-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-01-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08-01-99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08-01-1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01-08-99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01-08-1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99-08-01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-08-01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99 01 08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999 01 08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08 01 99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08 01 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01 08 99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01 08 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99 08 01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999 08 01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SET datestyle TO mdy;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'January 8, 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-01-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-01-18';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1/8/1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1/18/1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '18/1/1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01/02/03';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '19990108';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '990108';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999.008';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'J2451187';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'January 8, 99 BC';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99-Jan-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-Jan-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08-Jan-99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08-Jan-1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'Jan-08-99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'Jan-08-1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99-08-Jan';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-08-Jan';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99 Jan 08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999 Jan 08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08 Jan 99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08 Jan 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'Jan 08 99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'Jan 08 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99 08 Jan';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999 08 Jan';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99-01-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-01-08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08-01-99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08-01-1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01-08-99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01-08-1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99-08-01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999-08-01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99 01 08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999 01 08';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08 01 99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '08 01 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01 08 99';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '01 08 1999';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '99 08 01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '1999 08 01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '4714-11-24 BC';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '4714-11-23 BC';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '5874897-12-31';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date '5874898-01-01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET datestyle;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT f1 - date '2000-01-01' AS "Days From 2K" FROM DATE_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: SELECT f1 - date 'epoch' AS "Days From Epoch" FROM DATE_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: DATE_TBL
+Functions: (none)
+---
+SQL: SELECT date 'yesterday' - date 'today' AS "One day";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'today' - date 'tomorrow' AS "One day";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'yesterday' - date 'tomorrow' AS "Two days";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'tomorrow' - date 'today' AS "One day";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'today' - date 'yesterday' AS "One day";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT date 'tomorrow' - date 'yesterday' AS "Two days";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT f1 as "date", date_part('year', f1) AS year, date_part('month', f1) AS month, date_part('day', f1) AS day, date_part('quarter', f1) AS quarter, date_part('decade', f1) AS decade, date_part('century', f1) AS century, date_part('millennium', f1) AS millennium, date_part('isoyear', f1) AS isoyear, date_part('week', f1) AS week, date_part('dow', f1) AS dow, date_part('isodow', f1) AS isodow, date_part('doy', f1) AS doy, date_part('julian', f1) AS julian, date_part('epoch', f1) AS epoch FROM date_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: date_tbl
+Functions: date_part
+---
+SQL: SELECT EXTRACT(EPOCH FROM DATE        '1970-01-01');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(CENTURY FROM DATE '0101-12-31 BC');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(CENTURY FROM DATE '0100-12-31 BC');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(CENTURY FROM DATE '0001-12-31 BC');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(CENTURY FROM DATE '0001-01-01');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(CENTURY FROM DATE '0001-01-01 AD');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(CENTURY FROM DATE '1900-12-31');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(CENTURY FROM DATE '1901-01-01');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(CENTURY FROM DATE '2000-12-31');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(CENTURY FROM DATE '2001-01-01');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(CENTURY FROM CURRENT_DATE)>=21 AS True;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MILLENNIUM FROM DATE '0001-12-31 BC');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MILLENNIUM FROM DATE '0001-01-01 AD');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MILLENNIUM FROM DATE '1000-12-31');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MILLENNIUM FROM DATE '1001-01-01');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MILLENNIUM FROM DATE '2000-12-31');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MILLENNIUM FROM DATE '2001-01-01');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MILLENNIUM FROM CURRENT_DATE);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DECADE FROM DATE '1994-12-25');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DECADE FROM DATE '0010-01-01');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DECADE FROM DATE '0009-12-31');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DECADE FROM DATE '0001-01-01 BC');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DECADE FROM DATE '0002-12-31 BC');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DECADE FROM DATE '0011-01-01 BC');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DECADE FROM DATE '0012-12-31 BC');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MICROSECONDS  FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MILLISECONDS  FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(SECOND        FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MINUTE        FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(HOUR          FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DAY           FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MONTH         FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(YEAR          FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(YEAR          FROM DATE '2020-08-11 BC');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DECADE        FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(CENTURY       FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MILLENNIUM    FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(ISOYEAR       FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(ISOYEAR       FROM DATE '2020-08-11 BC');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(QUARTER       FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(WEEK          FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DOW           FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DOW           FROM DATE '2020-08-16');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(ISODOW        FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(ISODOW        FROM DATE '2020-08-16');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DOY           FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(TIMEZONE      FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(TIMEZONE_M    FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(TIMEZONE_H    FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(EPOCH         FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(JULIAN        FROM DATE '2020-08-11');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT DATE_TRUNC('MILLENNIUM', TIMESTAMP '1970-03-20 04:30:00.00000');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: DATE_TRUNC
+---
+SQL: SELECT DATE_TRUNC('MILLENNIUM', DATE '1970-03-20');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: DATE_TRUNC
+---
+SQL: SELECT DATE_TRUNC('CENTURY', TIMESTAMP '1970-03-20 04:30:00.00000');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: DATE_TRUNC
+---
+SQL: SELECT DATE_TRUNC('CENTURY', DATE '1970-03-20');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: DATE_TRUNC
+---
+SQL: SELECT DATE_TRUNC('CENTURY', DATE '2004-08-10');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: DATE_TRUNC
+---
+SQL: SELECT DATE_TRUNC('CENTURY', DATE '0002-02-04');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: DATE_TRUNC
+---
+SQL: SELECT DATE_TRUNC('CENTURY', DATE '0055-08-10 BC');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: DATE_TRUNC
+---
+SQL: SELECT DATE_TRUNC('DECADE', DATE '1993-12-25');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: DATE_TRUNC
+---
+SQL: SELECT DATE_TRUNC('DECADE', DATE '0004-12-25');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: DATE_TRUNC
+---
+SQL: SELECT DATE_TRUNC('DECADE', DATE '0002-12-31 BC');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: DATE_TRUNC
+---
+SQL: select 'infinity'::date, '-infinity'::date;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select 'infinity'::date > 'today'::date as t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '-infinity'::date < 'today'::date as t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select isfinite('infinity'::date), isfinite('-infinity'::date), isfinite('today'::date);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: isfinite
+---
+SQL: SELECT EXTRACT(DAY FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DAY FROM DATE '-infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DAY           FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MONTH         FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(QUARTER       FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(WEEK          FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DOW           FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(ISODOW        FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DOY           FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(EPOCH FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(EPOCH FROM DATE '-infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(YEAR       FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(DECADE     FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(CENTURY    FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(MILLENNIUM FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(JULIAN     FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(ISOYEAR    FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: SELECT EXTRACT(EPOCH      FROM DATE 'infinity');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: EXTRACT
+---
+SQL: select make_date(2013, 7, 15);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: make_date
+---
+SQL: select make_date(-44, 3, 15);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: make_date
+---
+SQL: select make_time(8, 20, 0.0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: make_time
+---
+SQL: select make_date(0, 7, 15);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: make_date
+---
+SQL: select make_date(2013, 2, 30);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: make_date
+---
+SQL: select make_date(2013, 13, 1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: make_date
+---
+SQL: select make_date(2013, 11, -1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: make_date
+---
+SQL: select make_time(10, 55, 100.1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: make_time
+---
+SQL: select make_time(24, 0, 2.1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: make_time
+---

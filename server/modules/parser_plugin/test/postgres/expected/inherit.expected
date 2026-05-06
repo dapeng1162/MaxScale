@@ -1,0 +1,3462 @@
+SQL: CREATE TABLE a (aa TEXT);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: a
+Functions: (none)
+---
+SQL: CREATE TABLE b (bb TEXT) INHERITS (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: b
+Functions: (none)
+---
+SQL: CREATE TABLE c (cc TEXT) INHERITS (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: c
+Functions: (none)
+---
+SQL: CREATE TABLE d (dd TEXT) INHERITS (b,c,a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: d
+Functions: (none)
+---
+SQL: INSERT INTO a(aa) VALUES('aaa');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: a
+Functions: (none)
+---
+SQL: INSERT INTO a(aa) VALUES('aaaa');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: a
+Functions: (none)
+---
+SQL: INSERT INTO a(aa) VALUES('aaaaa');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: a
+Functions: (none)
+---
+SQL: INSERT INTO a(aa) VALUES('aaaaaa');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: a
+Functions: (none)
+---
+SQL: INSERT INTO a(aa) VALUES('aaaaaaa');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: a
+Functions: (none)
+---
+SQL: INSERT INTO a(aa) VALUES('aaaaaaaa');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: a
+Functions: (none)
+---
+SQL: INSERT INTO b(aa) VALUES('bbb');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: b
+Functions: (none)
+---
+SQL: INSERT INTO b(aa) VALUES('bbbb');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: b
+Functions: (none)
+---
+SQL: INSERT INTO b(aa) VALUES('bbbbb');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: b
+Functions: (none)
+---
+SQL: INSERT INTO b(aa) VALUES('bbbbbb');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: b
+Functions: (none)
+---
+SQL: INSERT INTO b(aa) VALUES('bbbbbbb');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: b
+Functions: (none)
+---
+SQL: INSERT INTO b(aa) VALUES('bbbbbbbb');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: b
+Functions: (none)
+---
+SQL: INSERT INTO c(aa) VALUES('ccc');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: c
+Functions: (none)
+---
+SQL: INSERT INTO c(aa) VALUES('cccc');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: c
+Functions: (none)
+---
+SQL: INSERT INTO c(aa) VALUES('ccccc');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: c
+Functions: (none)
+---
+SQL: INSERT INTO c(aa) VALUES('cccccc');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: c
+Functions: (none)
+---
+SQL: INSERT INTO c(aa) VALUES('ccccccc');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: c
+Functions: (none)
+---
+SQL: INSERT INTO c(aa) VALUES('cccccccc');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: c
+Functions: (none)
+---
+SQL: INSERT INTO d(aa) VALUES('ddd');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: d
+Functions: (none)
+---
+SQL: INSERT INTO d(aa) VALUES('dddd');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: d
+Functions: (none)
+---
+SQL: INSERT INTO d(aa) VALUES('ddddd');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: d
+Functions: (none)
+---
+SQL: INSERT INTO d(aa) VALUES('dddddd');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: d
+Functions: (none)
+---
+SQL: INSERT INTO d(aa) VALUES('ddddddd');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: d
+Functions: (none)
+---
+SQL: INSERT INTO d(aa) VALUES('dddddddd');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: d
+Functions: (none)
+---
+SQL: SELECT relname, a.* FROM a, pg_class where a.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: a pg_class
+Functions: (none)
+---
+SQL: SELECT relname, b.* FROM b, pg_class where b.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: b pg_class
+Functions: (none)
+---
+SQL: SELECT relname, c.* FROM c, pg_class where c.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: c pg_class
+Functions: (none)
+---
+SQL: SELECT relname, d.* FROM d, pg_class where d.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: d pg_class
+Functions: (none)
+---
+SQL: SELECT relname, a.* FROM ONLY a, pg_class where a.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: a pg_class
+Functions: (none)
+---
+SQL: SELECT relname, b.* FROM ONLY b, pg_class where b.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: b pg_class
+Functions: (none)
+---
+SQL: SELECT relname, c.* FROM ONLY c, pg_class where c.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: c pg_class
+Functions: (none)
+---
+SQL: SELECT relname, d.* FROM ONLY d, pg_class where d.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: d pg_class
+Functions: (none)
+---
+SQL: UPDATE a SET aa='zzzz' WHERE aa='aaaa';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: a
+Functions: (none)
+---
+SQL: UPDATE ONLY a SET aa='zzzzz' WHERE aa='aaaaa';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: a
+Functions: (none)
+---
+SQL: UPDATE b SET aa='zzz' WHERE aa='aaa';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: b
+Functions: (none)
+---
+SQL: UPDATE ONLY b SET aa='zzz' WHERE aa='aaa';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: b
+Functions: (none)
+---
+SQL: UPDATE a SET aa='zzzzzz' WHERE aa LIKE 'aaa%';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: a
+Functions: (none)
+---
+SQL: SELECT relname, a.* FROM a, pg_class where a.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: a pg_class
+Functions: (none)
+---
+SQL: SELECT relname, b.* FROM b, pg_class where b.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: b pg_class
+Functions: (none)
+---
+SQL: SELECT relname, c.* FROM c, pg_class where c.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: c pg_class
+Functions: (none)
+---
+SQL: SELECT relname, d.* FROM d, pg_class where d.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: d pg_class
+Functions: (none)
+---
+SQL: SELECT relname, a.* FROM ONLY a, pg_class where a.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: a pg_class
+Functions: (none)
+---
+SQL: SELECT relname, b.* FROM ONLY b, pg_class where b.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: b pg_class
+Functions: (none)
+---
+SQL: SELECT relname, c.* FROM ONLY c, pg_class where c.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: c pg_class
+Functions: (none)
+---
+SQL: SELECT relname, d.* FROM ONLY d, pg_class where d.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: d pg_class
+Functions: (none)
+---
+SQL: UPDATE b SET aa='new';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: b
+Functions: (none)
+---
+SQL: SELECT relname, a.* FROM a, pg_class where a.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: a pg_class
+Functions: (none)
+---
+SQL: SELECT relname, b.* FROM b, pg_class where b.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: b pg_class
+Functions: (none)
+---
+SQL: SELECT relname, c.* FROM c, pg_class where c.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: c pg_class
+Functions: (none)
+---
+SQL: SELECT relname, d.* FROM d, pg_class where d.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: d pg_class
+Functions: (none)
+---
+SQL: SELECT relname, a.* FROM ONLY a, pg_class where a.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: a pg_class
+Functions: (none)
+---
+SQL: SELECT relname, b.* FROM ONLY b, pg_class where b.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: b pg_class
+Functions: (none)
+---
+SQL: SELECT relname, c.* FROM ONLY c, pg_class where c.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: c pg_class
+Functions: (none)
+---
+SQL: SELECT relname, d.* FROM ONLY d, pg_class where d.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: d pg_class
+Functions: (none)
+---
+SQL: UPDATE a SET aa='new';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: a
+Functions: (none)
+---
+SQL: DELETE FROM ONLY c WHERE aa='new';
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: c
+Functions: (none)
+---
+SQL: SELECT relname, a.* FROM a, pg_class where a.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: a pg_class
+Functions: (none)
+---
+SQL: SELECT relname, b.* FROM b, pg_class where b.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: b pg_class
+Functions: (none)
+---
+SQL: SELECT relname, c.* FROM c, pg_class where c.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: c pg_class
+Functions: (none)
+---
+SQL: SELECT relname, d.* FROM d, pg_class where d.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: d pg_class
+Functions: (none)
+---
+SQL: SELECT relname, a.* FROM ONLY a, pg_class where a.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: a pg_class
+Functions: (none)
+---
+SQL: SELECT relname, b.* FROM ONLY b, pg_class where b.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: b pg_class
+Functions: (none)
+---
+SQL: SELECT relname, c.* FROM ONLY c, pg_class where c.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: c pg_class
+Functions: (none)
+---
+SQL: SELECT relname, d.* FROM ONLY d, pg_class where d.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: d pg_class
+Functions: (none)
+---
+SQL: DELETE FROM a;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: a
+Functions: (none)
+---
+SQL: SELECT relname, a.* FROM a, pg_class where a.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: a pg_class
+Functions: (none)
+---
+SQL: SELECT relname, b.* FROM b, pg_class where b.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: b pg_class
+Functions: (none)
+---
+SQL: SELECT relname, c.* FROM c, pg_class where c.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: c pg_class
+Functions: (none)
+---
+SQL: SELECT relname, d.* FROM d, pg_class where d.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: d pg_class
+Functions: (none)
+---
+SQL: SELECT relname, a.* FROM ONLY a, pg_class where a.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: a pg_class
+Functions: (none)
+---
+SQL: SELECT relname, b.* FROM ONLY b, pg_class where b.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: b pg_class
+Functions: (none)
+---
+SQL: SELECT relname, c.* FROM ONLY c, pg_class where c.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: c pg_class
+Functions: (none)
+---
+SQL: SELECT relname, d.* FROM ONLY d, pg_class where d.tableoid = pg_class.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: d pg_class
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE z (b TEXT, PRIMARY KEY(aa, b)) inherits (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: z
+Functions: (none)
+---
+SQL: INSERT INTO z VALUES (NULL, 'text');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: z
+Functions: (none)
+---
+SQL: create table some_tab (a int, b int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: some_tab
+Functions: (none)
+---
+SQL: create table some_tab_child () inherits (some_tab);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: some_tab_child
+Functions: (none)
+---
+SQL: insert into some_tab_child values(1,2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: some_tab_child
+Functions: (none)
+---
+SQL: explain (verbose, costs off) update some_tab set a = a + 1 where false;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: update some_tab set a = a + 1 where false;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: some_tab
+Functions: (none)
+---
+SQL: explain (verbose, costs off) update some_tab set a = a + 1 where false returning b, a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: update some_tab set a = a + 1 where false returning b, a;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: some_tab
+Functions: (none)
+---
+SQL: table some_tab;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: some_tab
+Functions: (none)
+---
+SQL: drop table some_tab cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table foo(f1 int, f2 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: foo
+Functions: (none)
+---
+SQL: create temp table foo2(f3 int) inherits (foo);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: foo2
+Functions: (none)
+---
+SQL: create temp table bar(f1 int, f2 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: bar
+Functions: (none)
+---
+SQL: create temp table bar2(f3 int) inherits (bar);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: bar2
+Functions: (none)
+---
+SQL: insert into foo values(1,1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: (none)
+---
+SQL: insert into foo values(3,3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: (none)
+---
+SQL: insert into foo2 values(2,2,2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: foo2
+Functions: (none)
+---
+SQL: insert into foo2 values(3,3,3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: foo2
+Functions: (none)
+---
+SQL: insert into bar values(1,1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bar
+Functions: (none)
+---
+SQL: insert into bar values(2,2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bar
+Functions: (none)
+---
+SQL: insert into bar values(3,3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bar
+Functions: (none)
+---
+SQL: insert into bar values(4,4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bar
+Functions: (none)
+---
+SQL: insert into bar2 values(1,1,1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bar2
+Functions: (none)
+---
+SQL: insert into bar2 values(2,2,2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bar2
+Functions: (none)
+---
+SQL: insert into bar2 values(3,3,3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bar2
+Functions: (none)
+---
+SQL: insert into bar2 values(4,4,4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bar2
+Functions: (none)
+---
+SQL: update bar set f2 = f2 + 100 where f1 in (select f1 from foo);
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: bar
+Functions: (none)
+---
+SQL: select tableoid::regclass::text as relname, bar.* from bar order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bar
+Functions: (none)
+---
+SQL: update bar set f2 = f2 + 100 from ( select f1 from foo union all select f1+3 from foo ) ss where bar.f1 = ss.f1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: bar
+Functions: (none)
+---
+SQL: select tableoid::regclass::text as relname, bar.* from bar order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bar
+Functions: (none)
+---
+SQL: create table some_tab (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: some_tab
+Functions: (none)
+---
+SQL: insert into some_tab values (0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: some_tab
+Functions: (none)
+---
+SQL: create table some_tab_child () inherits (some_tab);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: some_tab_child
+Functions: (none)
+---
+SQL: insert into some_tab_child values (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: some_tab_child
+Functions: (none)
+---
+SQL: create table parted_tab (a int, b char) partition by list (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_tab
+Functions: (none)
+---
+SQL: create table parted_tab_part1 partition of parted_tab for values in (1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_tab_part1
+Functions: (none)
+---
+SQL: create table parted_tab_part2 partition of parted_tab for values in (2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_tab_part2
+Functions: (none)
+---
+SQL: create table parted_tab_part3 partition of parted_tab for values in (3);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_tab_part3
+Functions: (none)
+---
+SQL: insert into parted_tab values (1, 'a'), (2, 'a'), (3, 'a');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_tab
+Functions: (none)
+---
+SQL: update parted_tab set b = 'b' from (select a from some_tab union all select a+1 from some_tab) ss (a) where parted_tab.a = ss.a;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_tab
+Functions: (none)
+---
+SQL: select tableoid::regclass::text as relname, parted_tab.* from parted_tab order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: parted_tab
+Functions: (none)
+---
+SQL: truncate parted_tab;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into parted_tab values (1, 'a'), (2, 'a'), (3, 'a');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_tab
+Functions: (none)
+---
+SQL: update parted_tab set b = 'b' from (select 0 from parted_tab union all select 1 from parted_tab) ss (a) where parted_tab.a = ss.a;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_tab
+Functions: (none)
+---
+SQL: select tableoid::regclass::text as relname, parted_tab.* from parted_tab order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: parted_tab
+Functions: (none)
+---
+SQL: explain update parted_tab set a = 2 where false;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table parted_tab;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table mlparted_tab (a int, b char, c text) partition by list (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mlparted_tab
+Functions: (none)
+---
+SQL: create table mlparted_tab_part1 partition of mlparted_tab for values in (1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mlparted_tab_part1
+Functions: (none)
+---
+SQL: create table mlparted_tab_part2 partition of mlparted_tab for values in (2) partition by list (b);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mlparted_tab_part2
+Functions: (none)
+---
+SQL: create table mlparted_tab_part3 partition of mlparted_tab for values in (3);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mlparted_tab_part3
+Functions: (none)
+---
+SQL: create table mlparted_tab_part2a partition of mlparted_tab_part2 for values in ('a');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mlparted_tab_part2a
+Functions: (none)
+---
+SQL: create table mlparted_tab_part2b partition of mlparted_tab_part2 for values in ('b');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mlparted_tab_part2b
+Functions: (none)
+---
+SQL: insert into mlparted_tab values (1, 'a'), (2, 'a'), (2, 'b'), (3, 'a');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: mlparted_tab
+Functions: (none)
+---
+SQL: update mlparted_tab mlp set c = 'xxx' from (select a from some_tab union all select a+1 from some_tab) ss (a) where (mlp.a = ss.a and mlp.b = 'b') or mlp.a = 3;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: mlparted_tab
+Functions: (none)
+---
+SQL: select tableoid::regclass::text as relname, mlparted_tab.* from mlparted_tab order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: mlparted_tab
+Functions: (none)
+---
+SQL: drop table mlparted_tab;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table some_tab cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE firstparent (tomorrow date default now()::date + 1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: firstparent
+Functions: (none)
+---
+SQL: CREATE TABLE secondparent (tomorrow date default  now() :: date  +  1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: secondparent
+Functions: (none)
+---
+SQL: CREATE TABLE jointchild () INHERITS (firstparent, secondparent);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: jointchild
+Functions: (none)
+---
+SQL: CREATE TABLE thirdparent (tomorrow date default now()::date - 1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: thirdparent
+Functions: (none)
+---
+SQL: CREATE TABLE otherchild () INHERITS (firstparent, thirdparent);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: otherchild
+Functions: (none)
+---
+SQL: CREATE TABLE otherchild (tomorrow date default now()) INHERITS (firstparent, thirdparent);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: otherchild
+Functions: (none)
+---
+SQL: DROP TABLE firstparent, secondparent, jointchild, thirdparent, otherchild;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into d values('test','one','two','three');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: d
+Functions: (none)
+---
+SQL: alter table a alter column aa type integer using bit_length(aa);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from d;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: d
+Functions: (none)
+---
+SQL: create temp table parent1(f1 int, f2 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: parent1
+Functions: (none)
+---
+SQL: create temp table parent2(f1 int, f3 bigint);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: parent2
+Functions: (none)
+---
+SQL: create temp table childtab(f4 int) inherits(parent1, parent2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: childtab
+Functions: (none)
+---
+SQL: alter table parent1 alter column f2 type bigint;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table p1(ff1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: p1
+Functions: (none)
+---
+SQL: alter table p1 add constraint p1chk check (ff1 > 0) no inherit;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table p1 add constraint p2chk check (ff1 > 10);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select pc.relname, pgc.conname, pgc.contype, pgc.conislocal, pgc.coninhcount, pgc.connoinherit from pg_class as pc inner join pg_constraint as pgc on (pgc.conrelid = pc.oid) where pc.relname = 'p1' order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_constraint
+Functions: (none)
+---
+SQL: create table c1 () inherits (p1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: c1
+Functions: (none)
+---
+SQL: create table c2 (constraint p2chk check (ff1 > 10) no inherit) inherits (p1);	--fails drop table p1 cascade;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: c2
+Functions: (none)
+---
+SQL: create table base (i integer);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: base
+Functions: (none)
+---
+SQL: create table derived () inherits (base);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: derived
+Functions: (none)
+---
+SQL: create table more_derived (like derived, b int) inherits (derived);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: more_derived
+Functions: (none)
+---
+SQL: insert into derived (i) values (0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: derived
+Functions: (none)
+---
+SQL: select derived::base from derived;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: derived
+Functions: (none)
+---
+SQL: select NULL::derived::base;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose on, costs off) select row(i, b)::more_derived::derived::base from more_derived;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose on, costs off) select (1, 2)::more_derived::derived::base;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table more_derived;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table derived;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table base;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table p1(ff1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: p1
+Functions: (none)
+---
+SQL: create table p2(f1 text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: p2
+Functions: (none)
+---
+SQL: create function p2text(p2) returns text as 'select $1.f1' language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table c1(f3 int) inherits(p1,p2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: c1
+Functions: (none)
+---
+SQL: insert into c1 values(123456789, 'hi', 42);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: c1
+Functions: (none)
+---
+SQL: select p2text(c1.*) from c1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: c1
+Functions: p2text
+---
+SQL: drop function p2text(p2);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table c1;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table p2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table p1;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE ac (aa TEXT);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ac
+Functions: (none)
+---
+SQL: alter table ac add constraint ac_check check (aa is not null);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE bc (bb TEXT) INHERITS (ac);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bc
+Functions: (none)
+---
+SQL: select pc.relname, pgc.conname, pgc.contype, pgc.conislocal, pgc.coninhcount, pg_get_expr(pgc.conbin, pc.oid) as consrc from pg_class as pc inner join pg_constraint as pgc on (pgc.conrelid = pc.oid) where pc.relname in ('ac', 'bc') order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_constraint
+Functions: pg_get_expr
+---
+SQL: insert into ac (aa) values (NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ac
+Functions: (none)
+---
+SQL: insert into bc (aa) values (NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bc
+Functions: (none)
+---
+SQL: alter table ac drop constraint ac_check;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select pc.relname, pgc.conname, pgc.contype, pgc.conislocal, pgc.coninhcount, pg_get_expr(pgc.conbin, pc.oid) as consrc from pg_class as pc inner join pg_constraint as pgc on (pgc.conrelid = pc.oid) where pc.relname in ('ac', 'bc') order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_constraint
+Functions: pg_get_expr
+---
+SQL: alter table ac add check (aa is not null);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select pc.relname, pgc.conname, pgc.contype, pgc.conislocal, pgc.coninhcount, pg_get_expr(pgc.conbin, pc.oid) as consrc from pg_class as pc inner join pg_constraint as pgc on (pgc.conrelid = pc.oid) where pc.relname in ('ac', 'bc') order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_constraint
+Functions: pg_get_expr
+---
+SQL: insert into ac (aa) values (NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ac
+Functions: (none)
+---
+SQL: insert into bc (aa) values (NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bc
+Functions: (none)
+---
+SQL: alter table ac drop constraint ac_aa_check;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select pc.relname, pgc.conname, pgc.contype, pgc.conislocal, pgc.coninhcount, pg_get_expr(pgc.conbin, pc.oid) as consrc from pg_class as pc inner join pg_constraint as pgc on (pgc.conrelid = pc.oid) where pc.relname in ('ac', 'bc') order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_constraint
+Functions: pg_get_expr
+---
+SQL: alter table ac add constraint ac_check check (aa is not null);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table bc no inherit ac;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select pc.relname, pgc.conname, pgc.contype, pgc.conislocal, pgc.coninhcount, pg_get_expr(pgc.conbin, pc.oid) as consrc from pg_class as pc inner join pg_constraint as pgc on (pgc.conrelid = pc.oid) where pc.relname in ('ac', 'bc') order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_constraint
+Functions: pg_get_expr
+---
+SQL: alter table bc drop constraint ac_check;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select pc.relname, pgc.conname, pgc.contype, pgc.conislocal, pgc.coninhcount, pg_get_expr(pgc.conbin, pc.oid) as consrc from pg_class as pc inner join pg_constraint as pgc on (pgc.conrelid = pc.oid) where pc.relname in ('ac', 'bc') order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_constraint
+Functions: pg_get_expr
+---
+SQL: alter table ac drop constraint ac_check;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select pc.relname, pgc.conname, pgc.contype, pgc.conislocal, pgc.coninhcount, pg_get_expr(pgc.conbin, pc.oid) as consrc from pg_class as pc inner join pg_constraint as pgc on (pgc.conrelid = pc.oid) where pc.relname in ('ac', 'bc') order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_constraint
+Functions: pg_get_expr
+---
+SQL: drop table bc;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table ac;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table ac (a int constraint check_a check (a <> 0));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ac
+Functions: (none)
+---
+SQL: create table bc (a int constraint check_a check (a <> 0), b int constraint check_b check (b <> 0)) inherits (ac);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bc
+Functions: (none)
+---
+SQL: select pc.relname, pgc.conname, pgc.contype, pgc.conislocal, pgc.coninhcount, pg_get_expr(pgc.conbin, pc.oid) as consrc from pg_class as pc inner join pg_constraint as pgc on (pgc.conrelid = pc.oid) where pc.relname in ('ac', 'bc') order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_constraint
+Functions: pg_get_expr
+---
+SQL: drop table bc;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table ac;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table ac (a int constraint check_a check (a <> 0));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ac
+Functions: (none)
+---
+SQL: create table bc (b int constraint check_b check (b <> 0));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bc
+Functions: (none)
+---
+SQL: create table cc (c int constraint check_c check (c <> 0)) inherits (ac, bc);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cc
+Functions: (none)
+---
+SQL: select pc.relname, pgc.conname, pgc.contype, pgc.conislocal, pgc.coninhcount, pg_get_expr(pgc.conbin, pc.oid) as consrc from pg_class as pc inner join pg_constraint as pgc on (pgc.conrelid = pc.oid) where pc.relname in ('ac', 'bc', 'cc') order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_constraint
+Functions: pg_get_expr
+---
+SQL: alter table cc no inherit bc;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select pc.relname, pgc.conname, pgc.contype, pgc.conislocal, pgc.coninhcount, pg_get_expr(pgc.conbin, pc.oid) as consrc from pg_class as pc inner join pg_constraint as pgc on (pgc.conrelid = pc.oid) where pc.relname in ('ac', 'bc', 'cc') order by 1,2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class pg_constraint
+Functions: pg_get_expr
+---
+SQL: drop table cc;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table bc;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table ac;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table p1(f1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: p1
+Functions: (none)
+---
+SQL: create table p2(f2 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: p2
+Functions: (none)
+---
+SQL: create table c1(f3 int) inherits(p1,p2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: c1
+Functions: (none)
+---
+SQL: insert into c1 values(1,-1,2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: c1
+Functions: (none)
+---
+SQL: alter table p2 add check (f2>0);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: delete from c1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: c1
+Functions: (none)
+---
+SQL: insert into c1 values(1,1,2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: c1
+Functions: (none)
+---
+SQL: alter table p2 add check (f2>0);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table c2(f3 int) inherits(p1,p2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: c2
+Functions: (none)
+---
+SQL: create table c3 (f4 int) inherits(c1,c2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: c3
+Functions: (none)
+---
+SQL: drop table p1 cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table p2 cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table pp1 (f1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: pp1
+Functions: (none)
+---
+SQL: create table cc1 (f2 text, f3 int) inherits (pp1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cc1
+Functions: (none)
+---
+SQL: alter table pp1 add column a1 int check (a1 > 0);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table cc2(f4 float) inherits(pp1,cc1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cc2
+Functions: (none)
+---
+SQL: alter table pp1 add column a2 int check (a2 > 0);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table pp1 cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE inht1 (a int, b int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inht1
+Functions: (none)
+---
+SQL: CREATE TABLE inhs1 (b int, c int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inhs1
+Functions: (none)
+---
+SQL: CREATE TABLE inhts (d int) INHERITS (inht1, inhs1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inhts
+Functions: (none)
+---
+SQL: ALTER TABLE inht1 RENAME a TO aa;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE inht1 RENAME b TO bb;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE inhts RENAME aa TO aaa;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE inhts RENAME d TO dd;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE inhts;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE inht2 (x int) INHERITS (inht1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inht2
+Functions: (none)
+---
+SQL: CREATE TABLE inht3 (y int) INHERITS (inht1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inht3
+Functions: (none)
+---
+SQL: CREATE TABLE inht4 (z int) INHERITS (inht2, inht3);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inht4
+Functions: (none)
+---
+SQL: ALTER TABLE inht1 RENAME aa TO aaa;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE inhts (d int) INHERITS (inht2, inhs1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inhts
+Functions: (none)
+---
+SQL: ALTER TABLE inht1 RENAME aaa TO aaaa;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE inht1 RENAME b TO bb;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: WITH RECURSIVE r AS ( SELECT 'inht1'::regclass AS inhrelid UNION ALL SELECT c.inhrelid FROM pg_inherits c, r WHERE r.inhrelid = c.inhparent ) SELECT a.attrelid::regclass, a.attname, a.attinhcount, e.expected FROM (SELECT inhrelid, count(*) AS expected FROM pg_inherits WHERE inhparent IN (SELECT inhrelid FROM r) GROUP BY inhrelid) e JOIN pg_attribute a ON e.inhrelid = a.attrelid WHERE NOT attislocal ORDER BY a.attrelid::regclass::name, a.attnum;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_attribute pg_inherits r
+Functions: (none)
+---
+SQL: DROP TABLE inht1, inhs1 CASCADE;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE test_constraints (id int, val1 varchar, val2 int, UNIQUE(val1, val2));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_constraints
+Functions: (none)
+---
+SQL: CREATE TABLE test_constraints_inh () INHERITS (test_constraints);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_constraints_inh
+Functions: (none)
+---
+SQL: ALTER TABLE ONLY test_constraints DROP CONSTRAINT test_constraints_val1_val2_key;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE test_constraints_inh;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE test_constraints;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE test_ex_constraints ( c circle, EXCLUDE USING gist (c WITH &&) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_ex_constraints
+Functions: (none)
+---
+SQL: CREATE TABLE test_ex_constraints_inh () INHERITS (test_ex_constraints);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_ex_constraints_inh
+Functions: (none)
+---
+SQL: ALTER TABLE test_ex_constraints DROP CONSTRAINT test_ex_constraints_c_excl;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE test_ex_constraints_inh;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE test_ex_constraints;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE test_primary_constraints(id int PRIMARY KEY);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_primary_constraints
+Functions: (none)
+---
+SQL: CREATE TABLE test_foreign_constraints(id1 int REFERENCES test_primary_constraints(id));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_foreign_constraints
+Functions: (none)
+---
+SQL: CREATE TABLE test_foreign_constraints_inh () INHERITS (test_foreign_constraints);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_foreign_constraints_inh
+Functions: (none)
+---
+SQL: ALTER TABLE test_foreign_constraints DROP CONSTRAINT test_foreign_constraints_id1_fkey;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE test_foreign_constraints_inh;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE test_foreign_constraints;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE test_primary_constraints;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table inh_fk_1 (a int primary key);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inh_fk_1
+Functions: (none)
+---
+SQL: insert into inh_fk_1 values (1), (2), (3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inh_fk_1
+Functions: (none)
+---
+SQL: create table inh_fk_2 (x int primary key, y int references inh_fk_1 on delete cascade);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inh_fk_2
+Functions: (none)
+---
+SQL: insert into inh_fk_2 values (11, 1), (22, 2), (33, 3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inh_fk_2
+Functions: (none)
+---
+SQL: create table inh_fk_2_child () inherits (inh_fk_2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inh_fk_2_child
+Functions: (none)
+---
+SQL: insert into inh_fk_2_child values (111, 1), (222, 2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inh_fk_2_child
+Functions: (none)
+---
+SQL: delete from inh_fk_1 where a = 1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: inh_fk_1
+Functions: (none)
+---
+SQL: select * from inh_fk_1 order by 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: inh_fk_1
+Functions: (none)
+---
+SQL: select * from inh_fk_2 order by 1, 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: inh_fk_2
+Functions: (none)
+---
+SQL: drop table inh_fk_1, inh_fk_2, inh_fk_2_child;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table p1(f1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: p1
+Functions: (none)
+---
+SQL: create table p1_c1() inherits(p1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: p1_c1
+Functions: (none)
+---
+SQL: alter table p1 add constraint inh_check_constraint1 check (f1 > 0);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table p1_c1 add constraint inh_check_constraint1 check (f1 > 0);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table p1_c1 add constraint inh_check_constraint2 check (f1 < 10);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table p1 add constraint inh_check_constraint2 check (f1 < 10);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select conrelid::regclass::text as relname, conname, conislocal, coninhcount from pg_constraint where conname like 'inh\_check\_constraint%' order by 1, 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_constraint
+Functions: (none)
+---
+SQL: drop table p1 cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table invalid_check_con(f1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: invalid_check_con
+Functions: (none)
+---
+SQL: create table invalid_check_con_child() inherits(invalid_check_con);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: invalid_check_con_child
+Functions: (none)
+---
+SQL: alter table invalid_check_con_child add constraint inh_check_constraint check(f1 > 0) not valid;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table invalid_check_con_child drop constraint inh_check_constraint;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into invalid_check_con values(0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: invalid_check_con
+Functions: (none)
+---
+SQL: alter table invalid_check_con_child add constraint inh_check_constraint check(f1 > 0);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table invalid_check_con add constraint inh_check_constraint check(f1 > 0) not valid;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select conrelid::regclass::text as relname, conname, convalidated, conislocal, coninhcount, connoinherit from pg_constraint where conname like 'inh\_check\_constraint%' order by 1, 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_constraint
+Functions: (none)
+---
+SQL: create temp table patest0 (id, x) as select x, x from generate_series(0,1000) x;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: patest0
+Functions: (none)
+---
+SQL: create temp table patest1() inherits (patest0);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: patest1
+Functions: (none)
+---
+SQL: insert into patest1 select x, x from generate_series(0,1000) x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: patest1
+Functions: (none)
+---
+SQL: create temp table patest2() inherits (patest0);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: patest2
+Functions: (none)
+---
+SQL: insert into patest2 select x, x from generate_series(0,1000) x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: patest2
+Functions: (none)
+---
+SQL: create index patest0i on patest0(id);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index patest1i on patest1(id);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index patest2i on patest2(id);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: analyze patest0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: analyze patest1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: analyze patest2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from patest0 join (select f1 from int4_tbl limit 1) ss on id = f1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from patest0 join (select f1 from int4_tbl limit 1) ss on id = f1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: patest0
+Functions: (none)
+---
+SQL: drop index patest2i;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from patest0 join (select f1 from int4_tbl limit 1) ss on id = f1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from patest0 join (select f1 from int4_tbl limit 1) ss on id = f1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: patest0
+Functions: (none)
+---
+SQL: drop table patest0 cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table matest0 (id serial primary key, name text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: matest0
+Functions: (none)
+---
+SQL: create table matest1 (id integer primary key) inherits (matest0);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: matest1
+Functions: (none)
+---
+SQL: create table matest2 (id integer primary key) inherits (matest0);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: matest2
+Functions: (none)
+---
+SQL: create table matest3 (id integer primary key) inherits (matest0);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: matest3
+Functions: (none)
+---
+SQL: create index matest0i on matest0 ((1-id));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index matest1i on matest1 ((1-id));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index matest3i on matest3 ((1-id));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into matest1 (name) values ('Test 1');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: matest1
+Functions: (none)
+---
+SQL: insert into matest1 (name) values ('Test 2');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: matest1
+Functions: (none)
+---
+SQL: insert into matest2 (name) values ('Test 3');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: matest2
+Functions: (none)
+---
+SQL: insert into matest2 (name) values ('Test 4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: matest2
+Functions: (none)
+---
+SQL: insert into matest3 (name) values ('Test 5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: matest3
+Functions: (none)
+---
+SQL: insert into matest3 (name) values ('Test 6');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: matest3
+Functions: (none)
+---
+SQL: set enable_indexscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select * from matest0 order by 1-id;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from matest0 order by 1-id;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: matest0
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select min(1-id) from matest0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select min(1-id) from matest0;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: matest0
+Functions: min
+---
+SQL: reset enable_indexscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_seqscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_parallel_append = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select * from matest0 order by 1-id;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from matest0 order by 1-id;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: matest0
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select min(1-id) from matest0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select min(1-id) from matest0;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: matest0
+Functions: min
+---
+SQL: reset enable_seqscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_parallel_append;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table matest0 cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table matest0 (a int, b int, c int, d int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: matest0
+Functions: (none)
+---
+SQL: create table matest1 () inherits(matest0);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: matest1
+Functions: (none)
+---
+SQL: create index matest0i on matest0 (b, c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index matest1i on matest1 (b, c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_nestloop = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select t1.* from matest0 t1, matest0 t2 where t1.b = t2.b and t2.c = t2.d order by t1.b limit 10;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_nestloop;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table matest0 cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_seqscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_indexscan = on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_bitmapscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) SELECT thousand, tenthous FROM tenk1 UNION ALL SELECT thousand, thousand FROM tenk1 ORDER BY thousand, tenthous;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) SELECT thousand, tenthous, thousand+tenthous AS x FROM tenk1 UNION ALL SELECT 42, 42, hundred FROM tenk1 ORDER BY thousand, tenthous;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) SELECT thousand, tenthous FROM tenk1 UNION ALL SELECT thousand, random()::integer FROM tenk1 ORDER BY thousand, tenthous;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) SELECT min(x) FROM (SELECT unique1 AS x FROM tenk1 a UNION ALL SELECT unique2 AS x FROM tenk1 b) s;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) SELECT min(y) FROM (SELECT unique1 AS x, unique1 AS y FROM tenk1 a UNION ALL SELECT unique2 AS x, unique2 AS y FROM tenk1 b) s;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) SELECT x, y FROM (SELECT thousand AS x, tenthous AS y FROM tenk1 a UNION ALL SELECT unique2 AS x, unique2 AS y FROM tenk1 b) s ORDER BY x, y;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) SELECT ARRAY(SELECT f.i FROM ( (SELECT d + g.i FROM generate_series(4, 30, 3) d ORDER BY 1) UNION ALL (SELECT d + g.i FROM generate_series(0, 30, 5) d ORDER BY 1) ) f(i) ORDER BY f.i LIMIT 10) FROM generate_series(1, 3) g(i);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ARRAY(SELECT f.i FROM ( (SELECT d + g.i FROM generate_series(4, 30, 3) d ORDER BY 1) UNION ALL (SELECT d + g.i FROM generate_series(0, 30, 5) d ORDER BY 1) ) f(i) ORDER BY f.i LIMIT 10) FROM generate_series(1, 3) g(i);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_seqscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_indexscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_bitmapscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table cnullparent (f1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cnullparent
+Functions: (none)
+---
+SQL: create table cnullchild (check (f1 = 1 or f1 = null)) inherits(cnullparent);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cnullchild
+Functions: (none)
+---
+SQL: insert into cnullchild values(1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cnullchild
+Functions: (none)
+---
+SQL: insert into cnullchild values(2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cnullchild
+Functions: (none)
+---
+SQL: insert into cnullchild values(null);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cnullchild
+Functions: (none)
+---
+SQL: select * from cnullparent;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cnullparent
+Functions: (none)
+---
+SQL: select * from cnullparent where f1 = 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cnullparent
+Functions: (none)
+---
+SQL: drop table cnullparent cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table inh_perm_parent (a1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: inh_perm_parent
+Functions: (none)
+---
+SQL: create temp table inh_temp_parent (a1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: inh_temp_parent
+Functions: (none)
+---
+SQL: create temp table inh_temp_child () inherits (inh_perm_parent);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: inh_temp_child
+Functions: (none)
+---
+SQL: create temp table inh_temp_child_2 () inherits (inh_temp_parent);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: inh_temp_child_2
+Functions: (none)
+---
+SQL: insert into inh_perm_parent values (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inh_perm_parent
+Functions: (none)
+---
+SQL: insert into inh_temp_parent values (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inh_temp_parent
+Functions: (none)
+---
+SQL: insert into inh_temp_child values (3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inh_temp_child
+Functions: (none)
+---
+SQL: insert into inh_temp_child_2 values (4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: inh_temp_child_2
+Functions: (none)
+---
+SQL: select tableoid::regclass, a1 from inh_perm_parent;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: inh_perm_parent
+Functions: (none)
+---
+SQL: select tableoid::regclass, a1 from inh_temp_parent;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: inh_temp_parent
+Functions: (none)
+---
+SQL: drop table inh_perm_parent cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table inh_temp_parent cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table list_parted ( a	varchar ) partition by list (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: list_parted
+Functions: (none)
+---
+SQL: create table part_ab_cd partition of list_parted for values in ('ab', 'cd');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_ab_cd
+Functions: (none)
+---
+SQL: create table part_ef_gh partition of list_parted for values in ('ef', 'gh');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_ef_gh
+Functions: (none)
+---
+SQL: create table part_null_xy partition of list_parted for values in (null, 'xy');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_null_xy
+Functions: (none)
+---
+SQL: explain (costs off) select * from list_parted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from list_parted where a is null;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from list_parted where a is not null;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from list_parted where a in ('ab', 'cd', 'ef');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from list_parted where a = 'ab' or a in (null, 'cd');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from list_parted where a = 'ab';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table range_list_parted ( a	int, b	char(2) ) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: range_list_parted
+Functions: (none)
+---
+SQL: create table part_1_10 partition of range_list_parted for values from (1) to (10) partition by list (b);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_1_10
+Functions: (none)
+---
+SQL: create table part_1_10_ab partition of part_1_10 for values in ('ab');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_1_10_ab
+Functions: (none)
+---
+SQL: create table part_1_10_cd partition of part_1_10 for values in ('cd');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_1_10_cd
+Functions: (none)
+---
+SQL: create table part_10_20 partition of range_list_parted for values from (10) to (20) partition by list (b);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_10_20
+Functions: (none)
+---
+SQL: create table part_10_20_ab partition of part_10_20 for values in ('ab');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_10_20_ab
+Functions: (none)
+---
+SQL: create table part_10_20_cd partition of part_10_20 for values in ('cd');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_10_20_cd
+Functions: (none)
+---
+SQL: create table part_21_30 partition of range_list_parted for values from (21) to (30) partition by list (b);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_21_30
+Functions: (none)
+---
+SQL: create table part_21_30_ab partition of part_21_30 for values in ('ab');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_21_30_ab
+Functions: (none)
+---
+SQL: create table part_21_30_cd partition of part_21_30 for values in ('cd');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_21_30_cd
+Functions: (none)
+---
+SQL: create table part_40_inf partition of range_list_parted for values from (40) to (maxvalue) partition by list (b);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_40_inf
+Functions: (none)
+---
+SQL: create table part_40_inf_ab partition of part_40_inf for values in ('ab');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_40_inf_ab
+Functions: (none)
+---
+SQL: create table part_40_inf_cd partition of part_40_inf for values in ('cd');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_40_inf_cd
+Functions: (none)
+---
+SQL: create table part_40_inf_null partition of part_40_inf for values in (null);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: part_40_inf_null
+Functions: (none)
+---
+SQL: explain (costs off) select * from range_list_parted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from range_list_parted where a = 5;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from range_list_parted where b = 'ab';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from range_list_parted where a between 3 and 23 and b in ('ab');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from range_list_parted where a is null;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from range_list_parted where b is null;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from range_list_parted where a is not null and a < 67;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from range_list_parted where a >= 30;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table list_parted;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table range_list_parted;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table mcrparted (a int, b int, c int) partition by range (a, abs(b), c);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mcrparted
+Functions: (none)
+---
+SQL: create table mcrparted_def partition of mcrparted default;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mcrparted_def
+Functions: (none)
+---
+SQL: create table mcrparted0 partition of mcrparted for values from (minvalue, minvalue, minvalue) to (1, 1, 1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mcrparted0
+Functions: (none)
+---
+SQL: create table mcrparted1 partition of mcrparted for values from (1, 1, 1) to (10, 5, 10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mcrparted1
+Functions: (none)
+---
+SQL: create table mcrparted2 partition of mcrparted for values from (10, 5, 10) to (10, 10, 10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mcrparted2
+Functions: (none)
+---
+SQL: create table mcrparted3 partition of mcrparted for values from (11, 1, 1) to (20, 10, 10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mcrparted3
+Functions: (none)
+---
+SQL: create table mcrparted4 partition of mcrparted for values from (20, 10, 10) to (20, 20, 20);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mcrparted4
+Functions: (none)
+---
+SQL: create table mcrparted5 partition of mcrparted for values from (20, 20, 20) to (maxvalue, maxvalue, maxvalue);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mcrparted5
+Functions: (none)
+---
+SQL: explain (costs off) select * from mcrparted where a = 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mcrparted where a = 10 and abs(b) < 5;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mcrparted where a = 10 and abs(b) = 5;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mcrparted where abs(b) = 5;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mcrparted where a > -1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mcrparted where a = 20 and abs(b) = 10 and c > 10;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mcrparted where a = 20 and c > 20;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table parted_minmax (a int, b varchar(16)) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_minmax
+Functions: (none)
+---
+SQL: create table parted_minmax1 partition of parted_minmax for values from (1) to (10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_minmax1
+Functions: (none)
+---
+SQL: create index parted_minmax1i on parted_minmax1 (a, b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into parted_minmax values (1,'12345');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_minmax
+Functions: (none)
+---
+SQL: explain (costs off) select min(a), max(a) from parted_minmax where b = '12345';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select min(a), max(a) from parted_minmax where b = '12345';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: parted_minmax
+Functions: min max
+---
+SQL: drop table parted_minmax;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index mcrparted_a_abs_c_idx on mcrparted (a, abs(b), c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mcrparted order by a, abs(b), c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table mcrparted_def;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mcrparted order by a, abs(b), c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mcrparted order by a desc, abs(b) desc, c desc;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table mcrparted5;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table mcrparted5 partition of mcrparted for values from (20, 20, 20) to (maxvalue, maxvalue, maxvalue) partition by list (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mcrparted5
+Functions: (none)
+---
+SQL: create table mcrparted5a partition of mcrparted5 for values in(20);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mcrparted5a
+Functions: (none)
+---
+SQL: create table mcrparted5_def partition of mcrparted5 default;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mcrparted5_def
+Functions: (none)
+---
+SQL: explain (costs off) select * from mcrparted order by a, abs(b), c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table mcrparted5_def;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select a, abs(b) from mcrparted order by a, abs(b), c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mcrparted where a < 20 order by a, abs(b), c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_bitmapscan to off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_sort to off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table mclparted (a int) partition by list(a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mclparted
+Functions: (none)
+---
+SQL: create table mclparted1 partition of mclparted for values in(1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mclparted1
+Functions: (none)
+---
+SQL: create table mclparted2 partition of mclparted for values in(2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mclparted2
+Functions: (none)
+---
+SQL: create index on mclparted (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mclparted order by a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table mclparted3_5 partition of mclparted for values in(3,5);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mclparted3_5
+Functions: (none)
+---
+SQL: create table mclparted4 partition of mclparted for values in(4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mclparted4
+Functions: (none)
+---
+SQL: explain (costs off) select * from mclparted order by a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mclparted where a in(3,4,5) order by a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table mclparted_null partition of mclparted for values in(null);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mclparted_null
+Functions: (none)
+---
+SQL: create table mclparted_def partition of mclparted default;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mclparted_def
+Functions: (none)
+---
+SQL: explain (costs off) select * from mclparted where a in(1,2,4) order by a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mclparted where a in(1,2,4) or a is null order by a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table mclparted_null;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table mclparted_0_null partition of mclparted for values in(0,null);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: mclparted_0_null
+Functions: (none)
+---
+SQL: explain (costs off) select * from mclparted where a in(1,2,4) or a is null order by a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mclparted where a in(0,1,2,4) order by a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mclparted where a in(1,2,4) order by a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mclparted where a in(1,2,4,100) order by a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table mclparted;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_sort;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_bitmapscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop index mcrparted_a_abs_c_idx;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on mcrparted1 (a, abs(b), c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on mcrparted2 (a, abs(b), c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on mcrparted3 (a, abs(b), c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on mcrparted4 (a, abs(b), c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mcrparted where a < 20 order by a, abs(b), c limit 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_bitmapscan = 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from mcrparted where a = 10 order by a, abs(b), c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_bitmapscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table mcrparted;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table bool_lp (b bool) partition by list(b);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bool_lp
+Functions: (none)
+---
+SQL: create table bool_lp_true partition of bool_lp for values in(true);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bool_lp_true
+Functions: (none)
+---
+SQL: create table bool_lp_false partition of bool_lp for values in(false);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bool_lp_false
+Functions: (none)
+---
+SQL: create index on bool_lp (b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from bool_lp order by b;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table bool_lp;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table bool_rp (b bool, a int) partition by range(b,a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bool_rp
+Functions: (none)
+---
+SQL: create table bool_rp_false_1k partition of bool_rp for values from (false,0) to (false,1000);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bool_rp_false_1k
+Functions: (none)
+---
+SQL: create table bool_rp_true_1k partition of bool_rp for values from (true,0) to (true,1000);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bool_rp_true_1k
+Functions: (none)
+---
+SQL: create table bool_rp_false_2k partition of bool_rp for values from (false,1000) to (false,2000);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bool_rp_false_2k
+Functions: (none)
+---
+SQL: create table bool_rp_true_2k partition of bool_rp for values from (true,1000) to (true,2000);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bool_rp_true_2k
+Functions: (none)
+---
+SQL: create index on bool_rp (b,a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from bool_rp where b = true order by b,a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from bool_rp where b = false order by b,a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from bool_rp where b = true order by a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from bool_rp where b = false order by a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table bool_rp;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table range_parted (a int, b int, c int) partition by range(a, b);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: range_parted
+Functions: (none)
+---
+SQL: create table range_parted1 partition of range_parted for values from (0,0) to (10,10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: range_parted1
+Functions: (none)
+---
+SQL: create table range_parted2 partition of range_parted for values from (10,10) to (20,20);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: range_parted2
+Functions: (none)
+---
+SQL: create index on range_parted (a,b,c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from range_parted order by a,b,c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from range_parted order by a desc,b desc,c desc;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table range_parted;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table permtest_parent (a int, b text, c text) partition by list (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: permtest_parent
+Functions: (none)
+---
+SQL: create table permtest_child (b text, c text, a int) partition by list (b);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: permtest_child
+Functions: (none)
+---
+SQL: create table permtest_grandchild (c text, b text, a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: permtest_grandchild
+Functions: (none)
+---
+SQL: alter table permtest_child attach partition permtest_grandchild for values in ('a');
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table permtest_parent attach partition permtest_child for values in (1);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on permtest_parent (left(c, 3));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into permtest_parent select 1, 'a', left(md5(i::text), 5) from generate_series(0, 100) i;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: permtest_parent
+Functions: left md5
+---
+SQL: analyze permtest_parent;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create role regress_no_child_access;
+Operation: sql::OP_CREATE_ROLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: revoke all on permtest_grandchild from regress_no_child_access;
+Operation: sql::OP_REVOKE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: grant select on permtest_parent to regress_no_child_access;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: set session authorization regress_no_child_access;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from permtest_parent p1 inner join permtest_parent p2 on p1.a = p2.a and p1.c ~ 'a1$';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from permtest_parent p1 inner join permtest_parent p2 on p1.a = p2.a and left(p1.c, 3) ~ 'a1$';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset session authorization;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: revoke all on permtest_parent from regress_no_child_access;
+Operation: sql::OP_REVOKE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: grant select(a,c) on permtest_parent to regress_no_child_access;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: set session authorization regress_no_child_access;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select p2.a, p1.c from permtest_parent p1 inner join permtest_parent p2 on p1.a = p2.a and p1.c ~ 'a1$';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select p2.a, p1.c from permtest_parent p1 inner join permtest_parent p2 on p1.a = p2.a and left(p1.c, 3) ~ 'a1$';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset session authorization;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: revoke all on permtest_parent from regress_no_child_access;
+Operation: sql::OP_REVOKE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop role regress_no_child_access;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table permtest_parent;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE errtst_parent ( partid int not null, shdata int not null, data int NOT NULL DEFAULT 0, CONSTRAINT shdata_small CHECK(shdata < 3) ) PARTITION BY RANGE (partid);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: CREATE TABLE errtst_child_fastdef ( partid int not null, shdata int not null, CONSTRAINT shdata_small CHECK(shdata < 3) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_child_fastdef
+Functions: (none)
+---
+SQL: CREATE TABLE errtst_child_plaindef ( partid int not null, shdata int not null, data int NOT NULL DEFAULT 0, CONSTRAINT shdata_small CHECK(shdata < 3), CHECK(data < 10) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_child_plaindef
+Functions: (none)
+---
+SQL: CREATE TABLE errtst_child_reorder ( data int NOT NULL DEFAULT 0, shdata int not null, partid int not null, CONSTRAINT shdata_small CHECK(shdata < 3), CHECK(data < 10) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_child_reorder
+Functions: (none)
+---
+SQL: ALTER TABLE errtst_child_fastdef ADD COLUMN data int NOT NULL DEFAULT 0;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE errtst_child_fastdef ADD CONSTRAINT errtest_child_fastdef_data_check CHECK (data < 10);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE errtst_parent ATTACH PARTITION errtst_child_fastdef FOR VALUES FROM (0) TO (10);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE errtst_parent ATTACH PARTITION errtst_child_plaindef FOR VALUES FROM (10) TO (20);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE errtst_parent ATTACH PARTITION errtst_child_reorder FOR VALUES FROM (20) TO (30);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO errtst_parent(partid, shdata, data) VALUES ( '0', '1', '5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: INSERT INTO errtst_parent(partid, shdata, data) VALUES ('10', '1', '5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: INSERT INTO errtst_parent(partid, shdata, data) VALUES ('20', '1', '5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: INSERT INTO errtst_parent(partid, shdata, data) VALUES ( '0', '1', '10');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: INSERT INTO errtst_parent(partid, shdata, data) VALUES ('10', '1', '10');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: INSERT INTO errtst_parent(partid, shdata, data) VALUES ('20', '1', '10');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: INSERT INTO errtst_parent(partid, shdata, data) VALUES ( '0', '1', NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: INSERT INTO errtst_parent(partid, shdata, data) VALUES ('10', '1', NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: INSERT INTO errtst_parent(partid, shdata, data) VALUES ('20', '1', NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: INSERT INTO errtst_parent(partid, shdata, data) VALUES ( '0', '5', '5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: INSERT INTO errtst_parent(partid, shdata, data) VALUES ('10', '5', '5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: INSERT INTO errtst_parent(partid, shdata, data) VALUES ('20', '5', '5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE errtst_parent SET data = data + 1 WHERE partid = 0;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: UPDATE errtst_parent SET data = data + 1 WHERE partid = 10;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: UPDATE errtst_parent SET data = data + 1 WHERE partid = 20;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE errtst_parent SET data = data + 10 WHERE partid = 0;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: UPDATE errtst_parent SET data = data + 10 WHERE partid = 10;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: UPDATE errtst_parent SET data = data + 10 WHERE partid = 20;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE errtst_child_fastdef SET partid = 1 WHERE partid = 0;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_child_fastdef
+Functions: (none)
+---
+SQL: UPDATE errtst_child_plaindef SET partid = 11 WHERE partid = 10;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_child_plaindef
+Functions: (none)
+---
+SQL: UPDATE errtst_child_reorder SET partid = 21 WHERE partid = 20;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_child_reorder
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE errtst_child_fastdef SET partid = partid + 10 WHERE partid = 0;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_child_fastdef
+Functions: (none)
+---
+SQL: UPDATE errtst_child_plaindef SET partid = partid + 10 WHERE partid = 10;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_child_plaindef
+Functions: (none)
+---
+SQL: UPDATE errtst_child_reorder SET partid = partid + 10 WHERE partid = 20;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_child_reorder
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE errtst_parent SET partid = 10, data = data + 1 WHERE partid = 0;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: UPDATE errtst_parent SET partid = 20, data = data + 1 WHERE partid = 10;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: UPDATE errtst_parent SET partid = 0, data = data + 1 WHERE partid = 20;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE errtst_parent SET partid = 10, data = data + 10 WHERE partid = 0;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: UPDATE errtst_parent SET partid = 20, data = data + 10 WHERE partid = 10;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: UPDATE errtst_parent SET partid = 0, data = data + 10 WHERE partid = 20;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: UPDATE errtst_parent SET partid = 30, data = data + 10 WHERE partid = 20;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: errtst_parent
+Functions: (none)
+---
+SQL: DROP TABLE errtst_parent;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

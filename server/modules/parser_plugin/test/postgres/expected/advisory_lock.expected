@@ -1,0 +1,222 @@
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_advisory_xact_lock(1), pg_advisory_xact_lock_shared(2), pg_advisory_xact_lock(1, 1), pg_advisory_xact_lock_shared(2, 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_xact_lock pg_advisory_xact_lock_shared
+---
+SQL: SELECT locktype, classid, objid, objsubid, mode, granted FROM pg_locks WHERE locktype = 'advisory' ORDER BY classid, objid, objsubid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: (none)
+---
+SQL: SELECT pg_advisory_unlock_all();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_unlock_all
+---
+SQL: SELECT count(*) FROM pg_locks WHERE locktype = 'advisory';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: count
+---
+SQL: SELECT pg_advisory_unlock(1), pg_advisory_unlock_shared(2), pg_advisory_unlock(1, 1), pg_advisory_unlock_shared(2, 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_unlock pg_advisory_unlock_shared
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM pg_locks WHERE locktype = 'advisory';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: count
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_advisory_xact_lock(1), pg_advisory_xact_lock_shared(2), pg_advisory_xact_lock(1, 1), pg_advisory_xact_lock_shared(2, 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_xact_lock pg_advisory_xact_lock_shared
+---
+SQL: SELECT locktype, classid, objid, objsubid, mode, granted FROM pg_locks WHERE locktype = 'advisory' ORDER BY classid, objid, objsubid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: (none)
+---
+SQL: SELECT pg_advisory_lock(1), pg_advisory_lock_shared(2), pg_advisory_lock(1, 1), pg_advisory_lock_shared(2, 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_lock pg_advisory_lock_shared
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT locktype, classid, objid, objsubid, mode, granted FROM pg_locks WHERE locktype = 'advisory' ORDER BY classid, objid, objsubid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: (none)
+---
+SQL: SELECT pg_advisory_unlock(1), pg_advisory_unlock(1), pg_advisory_unlock_shared(2), pg_advisory_unlock_shared(2), pg_advisory_unlock(1, 1), pg_advisory_unlock(1, 1), pg_advisory_unlock_shared(2, 2), pg_advisory_unlock_shared(2, 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_unlock pg_advisory_unlock_shared
+---
+SQL: SELECT count(*) FROM pg_locks WHERE locktype = 'advisory';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: count
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_advisory_lock(1), pg_advisory_lock_shared(2), pg_advisory_lock(1, 1), pg_advisory_lock_shared(2, 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_lock pg_advisory_lock_shared
+---
+SQL: SELECT locktype, classid, objid, objsubid, mode, granted FROM pg_locks WHERE locktype = 'advisory' ORDER BY classid, objid, objsubid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: (none)
+---
+SQL: SELECT pg_advisory_xact_lock(1), pg_advisory_xact_lock_shared(2), pg_advisory_xact_lock(1, 1), pg_advisory_xact_lock_shared(2, 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_xact_lock pg_advisory_xact_lock_shared
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT locktype, classid, objid, objsubid, mode, granted FROM pg_locks WHERE locktype = 'advisory' ORDER BY classid, objid, objsubid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: (none)
+---
+SQL: SELECT pg_advisory_unlock_all();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_unlock_all
+---
+SQL: SELECT count(*) FROM pg_locks WHERE locktype = 'advisory';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: count
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_advisory_xact_lock(1), pg_advisory_xact_lock(1), pg_advisory_xact_lock_shared(2), pg_advisory_xact_lock_shared(2), pg_advisory_xact_lock(1, 1), pg_advisory_xact_lock(1, 1), pg_advisory_xact_lock_shared(2, 2), pg_advisory_xact_lock_shared(2, 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_xact_lock pg_advisory_xact_lock_shared
+---
+SQL: SELECT locktype, classid, objid, objsubid, mode, granted FROM pg_locks WHERE locktype = 'advisory' ORDER BY classid, objid, objsubid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM pg_locks WHERE locktype = 'advisory';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: count
+---
+SQL: SELECT pg_advisory_lock(1), pg_advisory_lock(1), pg_advisory_lock_shared(2), pg_advisory_lock_shared(2), pg_advisory_lock(1, 1), pg_advisory_lock(1, 1), pg_advisory_lock_shared(2, 2), pg_advisory_lock_shared(2, 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_lock pg_advisory_lock_shared
+---
+SQL: SELECT locktype, classid, objid, objsubid, mode, granted FROM pg_locks WHERE locktype = 'advisory' ORDER BY classid, objid, objsubid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: (none)
+---
+SQL: SELECT pg_advisory_unlock(1), pg_advisory_unlock(1), pg_advisory_unlock_shared(2), pg_advisory_unlock_shared(2), pg_advisory_unlock(1, 1), pg_advisory_unlock(1, 1), pg_advisory_unlock_shared(2, 2), pg_advisory_unlock_shared(2, 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_unlock pg_advisory_unlock_shared
+---
+SQL: SELECT count(*) FROM pg_locks WHERE locktype = 'advisory';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: count
+---
+SQL: SELECT pg_advisory_lock(1), pg_advisory_lock(1), pg_advisory_lock_shared(2), pg_advisory_lock_shared(2), pg_advisory_lock(1, 1), pg_advisory_lock(1, 1), pg_advisory_lock_shared(2, 2), pg_advisory_lock_shared(2, 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_lock pg_advisory_lock_shared
+---
+SQL: SELECT locktype, classid, objid, objsubid, mode, granted FROM pg_locks WHERE locktype = 'advisory' ORDER BY classid, objid, objsubid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: (none)
+---
+SQL: SELECT pg_advisory_unlock_all();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_unlock_all
+---
+SQL: SELECT count(*) FROM pg_locks WHERE locktype = 'advisory';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_locks
+Functions: count
+---

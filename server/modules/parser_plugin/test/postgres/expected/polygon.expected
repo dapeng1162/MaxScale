@@ -1,0 +1,348 @@
+SQL: CREATE TABLE POLYGON_TBL(f1 polygon);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: POLYGON_TBL
+Functions: (none)
+---
+SQL: INSERT INTO POLYGON_TBL(f1) VALUES ('(2.0,0.0),(2.0,4.0),(0.0,0.0)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: POLYGON_TBL
+Functions: (none)
+---
+SQL: INSERT INTO POLYGON_TBL(f1) VALUES ('(3.0,1.0),(3.0,3.0),(1.0,0.0)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: POLYGON_TBL
+Functions: (none)
+---
+SQL: INSERT INTO POLYGON_TBL(f1) VALUES ('(1,2),(3,4),(5,6),(7,8)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: POLYGON_TBL
+Functions: (none)
+---
+SQL: INSERT INTO POLYGON_TBL(f1) VALUES ('(7,8),(5,6),(3,4),(1,2)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: POLYGON_TBL
+Functions: (none)
+---
+SQL: INSERT INTO POLYGON_TBL(f1) VALUES ('(1,2),(7,8),(5,6),(3,-4)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: POLYGON_TBL
+Functions: (none)
+---
+SQL: INSERT INTO POLYGON_TBL(f1) VALUES ('(0.0,0.0)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: POLYGON_TBL
+Functions: (none)
+---
+SQL: INSERT INTO POLYGON_TBL(f1) VALUES ('(0.0,1.0),(0.0,1.0)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: POLYGON_TBL
+Functions: (none)
+---
+SQL: INSERT INTO POLYGON_TBL(f1) VALUES ('0.0');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: POLYGON_TBL
+Functions: (none)
+---
+SQL: INSERT INTO POLYGON_TBL(f1) VALUES ('(0.0 0.0');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: POLYGON_TBL
+Functions: (none)
+---
+SQL: INSERT INTO POLYGON_TBL(f1) VALUES ('(0,1,2)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: POLYGON_TBL
+Functions: (none)
+---
+SQL: INSERT INTO POLYGON_TBL(f1) VALUES ('(0,1,2,3');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: POLYGON_TBL
+Functions: (none)
+---
+SQL: INSERT INTO POLYGON_TBL(f1) VALUES ('asdf');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: POLYGON_TBL
+Functions: (none)
+---
+SQL: SELECT * FROM POLYGON_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: POLYGON_TBL
+Functions: (none)
+---
+SQL: CREATE TABLE quad_poly_tbl (id int, p polygon);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: quad_poly_tbl
+Functions: (none)
+---
+SQL: INSERT INTO quad_poly_tbl SELECT (x - 1) * 100 + y, polygon(circle(point(x * 10, y * 10), 1 + (x + y) % 10)) FROM generate_series(1, 100) x, generate_series(1, 100) y;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: quad_poly_tbl
+Functions: polygon circle point
+---
+SQL: INSERT INTO quad_poly_tbl SELECT i, polygon '((200, 300),(210, 310),(230, 290))' FROM generate_series(10001, 11000) AS i;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: quad_poly_tbl
+Functions: (none)
+---
+SQL: INSERT INTO quad_poly_tbl VALUES (11001, NULL), (11002, NULL), (11003, NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: quad_poly_tbl
+Functions: (none)
+---
+SQL: CREATE INDEX quad_poly_tbl_idx ON quad_poly_tbl USING spgist(p);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_seqscan = ON;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_indexscan = OFF;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_bitmapscan = OFF;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE quad_poly_tbl_ord_seq2 AS SELECT rank() OVER (ORDER BY p <-> point '123,456') n, p <-> point '123,456' dist, id FROM quad_poly_tbl WHERE p <@ polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: quad_poly_tbl_ord_seq2 quad_poly_tbl
+Functions: rank
+---
+SQL: SET enable_seqscan = OFF;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_indexscan = OFF;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_bitmapscan = ON;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_poly_tbl WHERE p << polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_poly_tbl WHERE p << polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_poly_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_poly_tbl WHERE p &< polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_poly_tbl WHERE p &< polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_poly_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_poly_tbl WHERE p && polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_poly_tbl WHERE p && polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_poly_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_poly_tbl WHERE p &> polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_poly_tbl WHERE p &> polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_poly_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_poly_tbl WHERE p >> polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_poly_tbl WHERE p >> polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_poly_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_poly_tbl WHERE p <<| polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_poly_tbl WHERE p <<| polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_poly_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_poly_tbl WHERE p &<| polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_poly_tbl WHERE p &<| polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_poly_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_poly_tbl WHERE p |&> polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_poly_tbl WHERE p |&> polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_poly_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_poly_tbl WHERE p |>> polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_poly_tbl WHERE p |>> polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_poly_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_poly_tbl WHERE p <@ polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_poly_tbl WHERE p <@ polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_poly_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_poly_tbl WHERE p @> polygon '((340,550),(343,552),(341,553))';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_poly_tbl WHERE p @> polygon '((340,550),(343,552),(341,553))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_poly_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_poly_tbl WHERE p ~= polygon '((200, 300),(210, 310),(230, 290))';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_poly_tbl WHERE p ~= polygon '((200, 300),(210, 310),(230, 290))';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_poly_tbl
+Functions: count
+---
+SQL: SET enable_indexscan = ON;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_bitmapscan = OFF;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT rank() OVER (ORDER BY p <-> point '123,456') n, p <-> point '123,456' dist, id FROM quad_poly_tbl WHERE p <@ polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE quad_poly_tbl_ord_idx2 AS SELECT rank() OVER (ORDER BY p <-> point '123,456') n, p <-> point '123,456' dist, id FROM quad_poly_tbl WHERE p <@ polygon '((300,300),(400,600),(600,500),(700,200))';
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: quad_poly_tbl_ord_idx2 quad_poly_tbl
+Functions: rank
+---
+SQL: SELECT * FROM quad_poly_tbl_ord_seq2 seq FULL JOIN quad_poly_tbl_ord_idx2 idx ON seq.n = idx.n AND seq.id = idx.id AND (seq.dist = idx.dist OR seq.dist IS NULL AND idx.dist IS NULL) WHERE seq.id IS NULL OR idx.id IS NULL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_poly_tbl_ord_seq2 quad_poly_tbl_ord_idx2
+Functions: (none)
+---
+SQL: RESET enable_seqscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET enable_indexscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET enable_bitmapscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---

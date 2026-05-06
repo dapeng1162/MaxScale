@@ -1,0 +1,132 @@
+SQL: SET extra_float_digits = -1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE CIRCLE_TBL (f1 circle);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CIRCLE_TBL VALUES ('<(5,1),3>');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CIRCLE_TBL VALUES ('((1,2),100)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CIRCLE_TBL VALUES (' 1 , 3 , 5 ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CIRCLE_TBL VALUES (' ( ( 1 , 2 ) , 3 ) ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CIRCLE_TBL VALUES (' ( 100 , 200 ) , 10 ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CIRCLE_TBL VALUES (' < ( 100 , 1 ) , 115 > ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CIRCLE_TBL VALUES ('<(3,5),0>');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CIRCLE_TBL VALUES ('<(3,5),NaN>');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CIRCLE_TBL VALUES ('<(-100,0),-100>');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CIRCLE_TBL VALUES ('<(100,200),10');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CIRCLE_TBL VALUES ('<(100,200),10> x');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CIRCLE_TBL VALUES ('1abc,3,5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO CIRCLE_TBL VALUES ('(3,(1,2),3)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: SELECT * FROM CIRCLE_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CIRCLE_TBL
+Functions: (none)
+---
+SQL: SELECT center(f1) AS center FROM CIRCLE_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CIRCLE_TBL
+Functions: center
+---
+SQL: SELECT radius(f1) AS radius FROM CIRCLE_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CIRCLE_TBL
+Functions: radius
+---
+SQL: SELECT diameter(f1) AS diameter FROM CIRCLE_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CIRCLE_TBL
+Functions: diameter
+---
+SQL: SELECT f1 FROM CIRCLE_TBL WHERE radius(f1) < 5;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CIRCLE_TBL
+Functions: radius
+---
+SQL: SELECT f1 FROM CIRCLE_TBL WHERE diameter(f1) >= 10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CIRCLE_TBL
+Functions: diameter
+---
+SQL: SELECT c1.f1 AS one, c2.f1 AS two, (c1.f1 <-> c2.f1) AS distance FROM CIRCLE_TBL c1, CIRCLE_TBL c2 WHERE (c1.f1 < c2.f1) AND ((c1.f1 <-> c2.f1) > 0) ORDER BY distance, area(c1.f1), area(c2.f1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CIRCLE_TBL
+Functions: area
+---

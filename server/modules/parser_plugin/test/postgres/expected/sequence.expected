@@ -1,0 +1,1476 @@
+SQL: CREATE SEQUENCE sequence_testx INCREMENT BY 0;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_testx INCREMENT BY -1 MINVALUE 20;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_testx INCREMENT BY 1 MAXVALUE -20;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_testx INCREMENT BY -1 START 10;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_testx INCREMENT BY 1 START -10;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_testx CACHE 0;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_testx OWNED BY nobody;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_testx OWNED BY pg_class_oid_index.oid;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_testx OWNED BY pg_class.relname;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE sequence_test_table (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: sequence_test_table
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_testx OWNED BY sequence_test_table.b;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE sequence_test_table;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_test5 AS integer;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_test6 AS smallint;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_test7 AS bigint;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_test8 AS integer MAXVALUE 100000;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_test9 AS integer INCREMENT BY -1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_test10 AS integer MINVALUE -100000 START 1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_test11 AS smallint;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_test12 AS smallint INCREMENT -1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_test13 AS smallint MINVALUE -32768;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_test14 AS smallint MAXVALUE 32767 INCREMENT -1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_testx AS text;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_testx AS nosuchtype;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_testx AS smallint MAXVALUE 100000;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_testx AS smallint MINVALUE -100000;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER SEQUENCE sequence_test5 AS smallint;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER SEQUENCE sequence_test8 AS smallint MAXVALUE 20000;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER SEQUENCE sequence_test9 AS smallint;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER SEQUENCE sequence_test10 AS smallint MINVALUE -20000;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER SEQUENCE sequence_test11 AS int;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER SEQUENCE sequence_test12 AS int;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER SEQUENCE sequence_test13 AS int;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER SEQUENCE sequence_test14 AS int;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE serialTest1 (f1 text, f2 serial);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest1
+Functions: (none)
+---
+SQL: INSERT INTO serialTest1 VALUES ('foo');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest1
+Functions: (none)
+---
+SQL: INSERT INTO serialTest1 VALUES ('bar');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest1
+Functions: (none)
+---
+SQL: INSERT INTO serialTest1 VALUES ('force', 100);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest1
+Functions: (none)
+---
+SQL: INSERT INTO serialTest1 VALUES ('wrong', NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest1
+Functions: (none)
+---
+SQL: SELECT * FROM serialTest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: serialTest1
+Functions: (none)
+---
+SQL: SELECT pg_get_serial_sequence('serialTest1', 'f2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_serial_sequence
+---
+SQL: CREATE TABLE serialTest2 (f1 text, f2 serial, f3 smallserial, f4 serial2, f5 bigserial, f6 serial8);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest2
+Functions: (none)
+---
+SQL: INSERT INTO serialTest2 (f1) VALUES ('test_defaults');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest2
+Functions: (none)
+---
+SQL: INSERT INTO serialTest2 (f1, f2, f3, f4, f5, f6) VALUES ('test_max_vals', 2147483647, 32767, 32767, 9223372036854775807, 9223372036854775807), ('test_min_vals', -2147483648, -32768, -32768, -9223372036854775808, -9223372036854775808);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest2
+Functions: (none)
+---
+SQL: INSERT INTO serialTest2 (f1, f3) VALUES ('bogus', -32769);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest2
+Functions: (none)
+---
+SQL: INSERT INTO serialTest2 (f1, f4) VALUES ('bogus', -32769);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest2
+Functions: (none)
+---
+SQL: INSERT INTO serialTest2 (f1, f3) VALUES ('bogus', 32768);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest2
+Functions: (none)
+---
+SQL: INSERT INTO serialTest2 (f1, f4) VALUES ('bogus', 32768);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest2
+Functions: (none)
+---
+SQL: INSERT INTO serialTest2 (f1, f5) VALUES ('bogus', -9223372036854775809);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest2
+Functions: (none)
+---
+SQL: INSERT INTO serialTest2 (f1, f6) VALUES ('bogus', -9223372036854775809);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest2
+Functions: (none)
+---
+SQL: INSERT INTO serialTest2 (f1, f5) VALUES ('bogus', 9223372036854775808);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest2
+Functions: (none)
+---
+SQL: INSERT INTO serialTest2 (f1, f6) VALUES ('bogus', 9223372036854775808);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest2
+Functions: (none)
+---
+SQL: SELECT * FROM serialTest2 ORDER BY f2 ASC;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: serialTest2
+Functions: (none)
+---
+SQL: SELECT nextval('serialTest2_f2_seq');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('serialTest2_f3_seq');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('serialTest2_f4_seq');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('serialTest2_f5_seq');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('serialTest2_f6_seq');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: CREATE SEQUENCE sequence_test;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE IF NOT EXISTS sequence_test;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('sequence_test'::text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test'::regclass);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT currval('sequence_test'::text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: currval
+---
+SQL: SELECT currval('sequence_test'::regclass);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: currval
+---
+SQL: SELECT setval('sequence_test'::text, 32);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: setval
+---
+SQL: SELECT nextval('sequence_test'::regclass);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT setval('sequence_test'::text, 99, false);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: setval
+---
+SQL: SELECT nextval('sequence_test'::regclass);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT setval('sequence_test'::regclass, 32);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: setval
+---
+SQL: SELECT nextval('sequence_test'::text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT setval('sequence_test'::regclass, 99, false);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: setval
+---
+SQL: SELECT nextval('sequence_test'::text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: DISCARD SEQUENCES;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT currval('sequence_test'::regclass);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: currval
+---
+SQL: DROP SEQUENCE sequence_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE foo_seq;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE foo_seq RENAME TO foo_seq_new;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM foo_seq_new;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo_seq_new
+Functions: (none)
+---
+SQL: SELECT nextval('foo_seq_new');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('foo_seq_new');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT last_value, log_cnt IN (31, 32) AS log_cnt_ok, is_called FROM foo_seq_new;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo_seq_new
+Functions: (none)
+---
+SQL: DROP SEQUENCE foo_seq_new;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE serialtest1_f2_seq RENAME TO serialtest1_f2_foo;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO serialTest1 VALUES ('more');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: serialTest1
+Functions: (none)
+---
+SQL: SELECT * FROM serialTest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: serialTest1
+Functions: (none)
+---
+SQL: CREATE TEMP SEQUENCE myseq2;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP SEQUENCE myseq3;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE t1 ( f1 serial, f2 int DEFAULT nextval('myseq2'), f3 int DEFAULT nextval('myseq3'::text) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: t1
+Functions: (none)
+---
+SQL: DROP SEQUENCE t1_f1_seq;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP SEQUENCE myseq2;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP SEQUENCE myseq3;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE t1;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_test2 START WITH 32;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE sequence_test4 INCREMENT BY -1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test4');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: ALTER SEQUENCE sequence_test2 RESTART;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: ALTER SEQUENCE sequence_test2 RESTART WITH 24 INCREMENT BY 4 MAXVALUE 36 MINVALUE 5 CYCLE;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: ALTER SEQUENCE sequence_test2 RESTART WITH 24 NO CYCLE;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: ALTER SEQUENCE sequence_test2 RESTART WITH -24 START WITH -24 INCREMENT BY -4 MINVALUE -36 MAXVALUE -5 CYCLE;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: ALTER SEQUENCE sequence_test2 RESTART WITH -24 NO CYCLE;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('sequence_test2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: ALTER SEQUENCE IF EXISTS sequence_test2 RESTART WITH 32 START WITH 32 INCREMENT BY 4 MAXVALUE 36 MINVALUE 5 CYCLE;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT setval('sequence_test2', 5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: setval
+---
+SQL: CREATE SEQUENCE sequence_test3;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM information_schema.sequences WHERE sequence_name ~ ANY(ARRAY['sequence_test', 'serialtest']) ORDER BY sequence_name ASC;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: information_schema.sequences
+Functions: (none)
+---
+SQL: SELECT schemaname, sequencename, start_value, min_value, max_value, increment_by, cycle, cache_size, last_value FROM pg_sequences WHERE sequencename ~ ANY(ARRAY['sequence_test', 'serialtest']) ORDER BY sequencename ASC;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_sequences
+Functions: (none)
+---
+SQL: SELECT * FROM pg_sequence_parameters('sequence_test4'::regclass);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON SEQUENCE asdf IS 'won''t work';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON SEQUENCE sequence_test2 IS 'will work';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON SEQUENCE sequence_test2 IS NULL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE seq;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('seq');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT lastval();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: lastval
+---
+SQL: SELECT setval('seq', 99);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: setval
+---
+SQL: SELECT lastval();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: lastval
+---
+SQL: DISCARD SEQUENCES;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT lastval();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: lastval
+---
+SQL: CREATE SEQUENCE seq2;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('seq2');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT lastval();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: lastval
+---
+SQL: DROP SEQUENCE seq2;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT lastval();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: lastval
+---
+SQL: CREATE UNLOGGED SEQUENCE sequence_test_unlogged;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER SEQUENCE sequence_test_unlogged SET LOGGED;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER SEQUENCE sequence_test_unlogged SET UNLOGGED;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP SEQUENCE sequence_test_unlogged;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMPORARY SEQUENCE sequence_test_temp1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: START TRANSACTION READ ONLY;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_READ|sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('sequence_test_temp1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: START TRANSACTION READ ONLY;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_READ|sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT setval('sequence_test_temp1', 1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: setval
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE USER regress_seq_user;
+Operation: sql::OP_CREATE_USER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE seq3;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: REVOKE ALL ON seq3 FROM regress_seq_user;
+Operation: sql::OP_REVOKE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT SELECT ON seq3 TO regress_seq_user;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('seq3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE seq3;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: REVOKE ALL ON seq3 FROM regress_seq_user;
+Operation: sql::OP_REVOKE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT UPDATE ON seq3 TO regress_seq_user;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('seq3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE seq3;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: REVOKE ALL ON seq3 FROM regress_seq_user;
+Operation: sql::OP_REVOKE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT USAGE ON seq3 TO regress_seq_user;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('seq3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE seq3;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('seq3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: REVOKE ALL ON seq3 FROM regress_seq_user;
+Operation: sql::OP_REVOKE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT SELECT ON seq3 TO regress_seq_user;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT currval('seq3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: currval
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE seq3;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('seq3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: REVOKE ALL ON seq3 FROM regress_seq_user;
+Operation: sql::OP_REVOKE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT UPDATE ON seq3 TO regress_seq_user;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT currval('seq3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: currval
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE seq3;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('seq3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: REVOKE ALL ON seq3 FROM regress_seq_user;
+Operation: sql::OP_REVOKE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT USAGE ON seq3 TO regress_seq_user;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT currval('seq3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: currval
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE seq3;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('seq3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: REVOKE ALL ON seq3 FROM regress_seq_user;
+Operation: sql::OP_REVOKE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT SELECT ON seq3 TO regress_seq_user;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT lastval();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: lastval
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE seq3;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('seq3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: REVOKE ALL ON seq3 FROM regress_seq_user;
+Operation: sql::OP_REVOKE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT UPDATE ON seq3 TO regress_seq_user;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT lastval();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: lastval
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE seq3;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('seq3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: REVOKE ALL ON seq3 FROM regress_seq_user;
+Operation: sql::OP_REVOKE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT USAGE ON seq3 TO regress_seq_user;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT lastval();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: lastval
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE seq3;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: REVOKE ALL ON seq3 FROM regress_seq_user;
+Operation: sql::OP_REVOKE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT save;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT setval('seq3', 5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: setval
+---
+SQL: ROLLBACK TO save;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT UPDATE ON seq3 TO regress_seq_user;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT setval('seq3', 5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: setval
+---
+SQL: SELECT nextval('seq3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL SESSION AUTHORIZATION regress_seq_user;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER SEQUENCE sequence_test2 START WITH 1;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE serialTest1, serialTest2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM information_schema.sequences WHERE sequence_name IN ('sequence_test2', 'serialtest2_f2_seq', 'serialtest2_f3_seq', 'serialtest2_f4_seq', 'serialtest2_f5_seq', 'serialtest2_f6_seq') ORDER BY sequence_name ASC;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: information_schema.sequences
+Functions: (none)
+---
+SQL: DROP USER regress_seq_user;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP SEQUENCE seq;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE test_seq1 CACHE 10;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nextval('test_seq1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('test_seq1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: SELECT nextval('test_seq1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: nextval
+---
+SQL: DROP SEQUENCE test_seq1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

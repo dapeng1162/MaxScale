@@ -1,0 +1,2700 @@
+SQL: SELECT 'first line' ' - next line' ' - third line' AS "Three lines to one";
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'first line' ' - next line' ' - third line' AS "Illegal comment within continuation";
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET standard_conforming_strings TO on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'d\0061t\+000061' AS U&"d\0061t\+000061";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'d!0061t\+000061' UESCAPE '!' AS U&"d*0061t\+000061" UESCAPE '*';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'a\\b' AS "a\b";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&' \' UESCAPE '!' AS "tricky";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'tricky' AS U&"\" UESCAPE '!';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'wrong: \061';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'wrong: \+0061';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'wrong: +0061' UESCAPE +;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'wrong: +0061' UESCAPE '+';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'wrong: \db99';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'wrong: \db99xy';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'wrong: \db99\\';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'wrong: \db99\0061';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'wrong: \+00db99\+000061';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'wrong: \+2FFFFF';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'd\u0061t\U00000061' AS "data";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'a\\b' AS "a\b";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'wrong: \u061';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'wrong: \U0061';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'wrong: \udb99';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'wrong: \udb99xy';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'wrong: \udb99\\';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'wrong: \udb99\u0061';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'wrong: \U0000db99\U00000061';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'wrong: \U002FFFFF';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET standard_conforming_strings TO off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'d\0061t\+000061' AS U&"d\0061t\+000061";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'d!0061t\+000061' UESCAPE '!' AS U&"d*0061t\+000061" UESCAPE '*';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&' \' UESCAPE '!' AS "tricky";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'tricky' AS U&"\" UESCAPE '!';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'wrong: \061';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'wrong: \+0061';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT U&'wrong: +0061' UESCAPE '+';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET standard_conforming_strings;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET bytea_output TO hex;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'\\xDeAdBeEf'::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'\\x De Ad Be Ef '::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'\\xDeAdBeE'::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'\\xDeAdBeEx'::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'\\xDe00BeEf'::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'DeAdBeEf'::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'De\\000dBeEf'::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'De\123dBeEf'::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'De\\123dBeEf'::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'De\\678dBeEf'::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SET bytea_output TO escape;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'\\xDeAdBeEf'::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'\\x De Ad Be Ef '::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'\\xDe00BeEf'::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'DeAdBeEf'::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'De\\000dBeEf'::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT E'De\\123dBeEf'::bytea;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT CAST(f1 AS text) AS "text(char)" FROM CHAR_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: SELECT CAST(f1 AS text) AS "text(varchar)" FROM VARCHAR_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: VARCHAR_TBL
+Functions: (none)
+---
+SQL: SELECT CAST(name 'namefield' AS text) AS "text(name)";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT CAST(f1 AS char(10)) AS "char(text)" FROM TEXT_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TEXT_TBL
+Functions: (none)
+---
+SQL: SELECT CAST(f1 AS char(20)) AS "char(text)" FROM TEXT_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TEXT_TBL
+Functions: (none)
+---
+SQL: SELECT CAST(f1 AS char(10)) AS "char(varchar)" FROM VARCHAR_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: VARCHAR_TBL
+Functions: (none)
+---
+SQL: SELECT CAST(name 'namefield' AS char(10)) AS "char(name)";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT CAST(f1 AS varchar) AS "varchar(text)" FROM TEXT_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TEXT_TBL
+Functions: (none)
+---
+SQL: SELECT CAST(f1 AS varchar) AS "varchar(char)" FROM CHAR_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: CHAR_TBL
+Functions: (none)
+---
+SQL: SELECT CAST(name 'namefield' AS varchar) AS "varchar(name)";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT TRIM(BOTH FROM '  bunch o blanks  ') = 'bunch o blanks' AS "bunch o blanks";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: btrim
+---
+SQL: SELECT TRIM(LEADING FROM '  bunch o blanks  ') = 'bunch o blanks  ' AS "bunch o blanks  ";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ltrim
+---
+SQL: SELECT TRIM(TRAILING FROM '  bunch o blanks  ') = '  bunch o blanks' AS "  bunch o blanks";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rtrim
+---
+SQL: SELECT TRIM(BOTH 'x' FROM 'xxxxxsome Xsxxxxx') = 'some Xs' AS "some Xs";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: btrim
+---
+SQL: SELECT SUBSTRING('1234567890' FROM 3) = '34567890' AS "34567890";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('1234567890' FROM 4 FOR 3) = '456' AS "456";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('string' FROM 2 FOR 2147483646) AS "tring";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('string' FROM -10 FOR 2147483646) AS "string";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('string' FROM -10 FOR -2147483646) AS "error";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('abcdefg' SIMILAR 'a#"(b_d)#"%' ESCAPE '#') AS "bcd";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('abcdefg' FROM 'a#"(b_d)#"%' FOR '#') AS "bcd";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('abcdefg' SIMILAR '#"(b_d)#"%' ESCAPE '#') IS NULL AS "True";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT SUBSTRING('abcdefg' SIMILAR '%' ESCAPE NULL) IS NULL AS "True";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT SUBSTRING(NULL SIMILAR '%' ESCAPE '#') IS NULL AS "True";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT SUBSTRING('abcdefg' SIMILAR NULL ESCAPE '#') IS NULL AS "True";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT SUBSTRING('abcdefg' SIMILAR 'a#"%#"g' ESCAPE '#') AS "bcdef";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('abcdefg' SIMILAR 'a*#"%#"g*' ESCAPE '#') AS "abcdefg";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('abcdefg' SIMILAR 'a|b#"%#"g' ESCAPE '#') AS "bcdef";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('abcdefg' SIMILAR 'a#"%#"x|g' ESCAPE '#') AS "bcdef";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('abcdefg' SIMILAR 'a#"%|ab#"g' ESCAPE '#') AS "bcdef";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('abcdefg' SIMILAR 'a*#"%#"g*#"x' ESCAPE '#') AS "error";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('abcdefg' SIMILAR 'a#"%g' ESCAPE '#') AS "bcdefg";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('abcdefg' SIMILAR 'a%g' ESCAPE '#') AS "abcdefg";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('abcdefg' FROM 'c.e') AS "cde";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('abcdefg' FROM 'b(.*)f') AS "cde";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('foo' FROM 'foo(bar)?') IS NULL AS t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'abcdefg' SIMILAR TO '_bcd%' AS true;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: similar_to_escape
+---
+SQL: SELECT 'abcdefg' SIMILAR TO 'bcd%' AS false;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: similar_to_escape
+---
+SQL: SELECT 'abcdefg' SIMILAR TO '_bcd#%' ESCAPE '#' AS false;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: similar_to_escape
+---
+SQL: SELECT 'abcd%' SIMILAR TO '_bcd#%' ESCAPE '#' AS true;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: similar_to_escape
+---
+SQL: SELECT 'abcdefg' SIMILAR TO '_bcd\%' AS false;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: similar_to_escape
+---
+SQL: SELECT 'abcd\efg' SIMILAR TO '_bcd\%' ESCAPE '' AS true;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: similar_to_escape
+---
+SQL: SELECT 'abcdefg' SIMILAR TO '_bcd%' ESCAPE NULL AS null;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: similar_to_escape
+---
+SQL: SELECT 'abcdefg' SIMILAR TO '_bcd#%' ESCAPE '##' AS error;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: similar_to_escape
+---
+SQL: SELECT regexp_replace('1112223333', E'(\\d{3})(\\d{3})(\\d{4})', E'(\\1) \\2-\\3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('foobarrbazz', E'(.)\\1', E'X\\&Y', 'g');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('foobarrbazz', E'(.)\\1', E'X\\\\Y', 'g');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('foobarrbazz', E'(.)\\1', E'X\\Y\\1Z\\');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('AAA   BBB   CCC   ', E'\\s+', ' ', 'g');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('AAA', '^|$', 'Z', 'g');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('AAA aaa', 'A+', 'Z', 'gi');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('AAA aaa', 'A+', 'Z', 'z');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('A PostgreSQL function', 'A|e|i|o|u', 'X', 1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('A PostgreSQL function', 'A|e|i|o|u', 'X', 1, 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('A PostgreSQL function', 'a|e|i|o|u', 'X', 1, 0, 'i');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('A PostgreSQL function', 'a|e|i|o|u', 'X', 1, 1, 'i');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('A PostgreSQL function', 'a|e|i|o|u', 'X', 1, 2, 'i');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('A PostgreSQL function', 'a|e|i|o|u', 'X', 1, 3, 'i');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('A PostgreSQL function', 'a|e|i|o|u', 'X', 1, 9, 'i');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('A PostgreSQL function', 'A|e|i|o|u', 'X', 7, 0, 'i');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('A PostgreSQL function', 'a|e|i|o|u', 'X', 1, 1, 'g');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('A PostgreSQL function', 'a|e|i|o|u', 'X', 1, -1, 'i');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_replace('A PostgreSQL function', 'a|e|i|o|u', 'X', '1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_replace
+---
+SQL: SELECT regexp_count('123123123123123', '(12)3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_count
+---
+SQL: SELECT regexp_count('123123123123', '123', 1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_count
+---
+SQL: SELECT regexp_count('123123123123', '123', 3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_count
+---
+SQL: SELECT regexp_count('123123123123', '123', 33);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_count
+---
+SQL: SELECT regexp_count('ABCABCABCABC', 'Abc', 1, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_count
+---
+SQL: SELECT regexp_count('ABCABCABCABC', 'Abc', 1, 'i');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_count
+---
+SQL: SELECT regexp_count('123123123123', '123', -3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_count
+---
+SQL: SELECT regexp_like('Steven', '^Ste(v|ph)en$');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_like
+---
+SQL: SELECT regexp_like('a'||CHR(10)||'d', 'a.d', 'n');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_like CHR
+---
+SQL: SELECT regexp_like('a'||CHR(10)||'d', 'a.d', 's');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_like CHR
+---
+SQL: SELECT regexp_like('abc', ' a . c ', 'x');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_like
+---
+SQL: SELECT regexp_instr('abcdefghi', 'd.f');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('abcdefghi', 'd.q');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('abcabcabc', 'a.c');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('abcabcabc', 'a.c', 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('abcabcabc', 'a.c', 1, 3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('abcabcabc', 'a.c', 1, 4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('abcabcabc', 'A.C', 1, 2, 0, 'i');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('1234567890', '(123)(4(56)(78))', 1, 1, 0, 'i', 0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('1234567890', '(123)(4(56)(78))', 1, 1, 0, 'i', 1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('1234567890', '(123)(4(56)(78))', 1, 1, 0, 'i', 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('1234567890', '(123)(4(56)(78))', 1, 1, 0, 'i', 3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('1234567890', '(123)(4(56)(78))', 1, 1, 0, 'i', 4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('1234567890', '(123)(4(56)(78))', 1, 1, 0, 'i', 5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('1234567890', '(123)(4(56)(78))', 1, 1, 1, 'i', 0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('1234567890', '(123)(4(56)(78))', 1, 1, 1, 'i', 1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('1234567890', '(123)(4(56)(78))', 1, 1, 1, 'i', 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('1234567890', '(123)(4(56)(78))', 1, 1, 1, 'i', 3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('1234567890', '(123)(4(56)(78))', 1, 1, 1, 'i', 4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('1234567890', '(123)(4(56)(78))', 1, 1, 1, 'i', 5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('foo', 'foo(bar)?', 1, 1, 0, '', 1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('abcabcabc', 'a.c', 1, 0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('abcabcabc', 'a.c', 1, 1, -1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('abcabcabc', 'a.c', 1, 1, 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('abcabcabc', 'a.c', 1, 1, 0, 'g');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_instr('abcabcabc', 'a.c', 1, 1, 0, '', -1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_instr
+---
+SQL: SELECT regexp_substr('abcdefghi', 'd.f');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_substr
+---
+SQL: SELECT regexp_substr('abcdefghi', 'd.q') IS NULL AS t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT regexp_substr('abcabcabc', 'a.c');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_substr
+---
+SQL: SELECT regexp_substr('abcabcabc', 'a.c', 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_substr
+---
+SQL: SELECT regexp_substr('abcabcabc', 'a.c', 1, 3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_substr
+---
+SQL: SELECT regexp_substr('abcabcabc', 'a.c', 1, 4) IS NULL AS t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT regexp_substr('abcabcabc', 'A.C', 1, 2, 'i');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_substr
+---
+SQL: SELECT regexp_substr('1234567890', '(123)(4(56)(78))', 1, 1, 'i', 0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_substr
+---
+SQL: SELECT regexp_substr('1234567890', '(123)(4(56)(78))', 1, 1, 'i', 1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_substr
+---
+SQL: SELECT regexp_substr('1234567890', '(123)(4(56)(78))', 1, 1, 'i', 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_substr
+---
+SQL: SELECT regexp_substr('1234567890', '(123)(4(56)(78))', 1, 1, 'i', 3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_substr
+---
+SQL: SELECT regexp_substr('1234567890', '(123)(4(56)(78))', 1, 1, 'i', 4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_substr
+---
+SQL: SELECT regexp_substr('1234567890', '(123)(4(56)(78))', 1, 1, 'i', 5) IS NULL AS t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT regexp_substr('foo', 'foo(bar)?', 1, 1, '', 1) IS NULL AS t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT regexp_substr('abcabcabc', 'a.c', 1, 0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_substr
+---
+SQL: SELECT regexp_substr('abcabcabc', 'a.c', 1, 1, 'g');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_substr
+---
+SQL: SELECT regexp_substr('abcabcabc', 'a.c', 1, 1, '', -1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_substr
+---
+SQL: SELECT regexp_matches('foobarbequebaz', $re$(bar)(beque)$re$);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches
+---
+SQL: SELECT regexp_matches('foObARbEqUEbAz', $re$(bar)(beque)$re$, 'i');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches
+---
+SQL: SELECT regexp_matches('foobarbequebazilbarfbonk', $re$(b[^b]+)(b[^b]+)$re$, 'g');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches
+---
+SQL: SELECT regexp_matches('foobarbequebaz', $re$(bar)(.*)(beque)$re$);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches
+---
+SQL: SELECT regexp_matches('foobarbequebaz', $re$(bar)(.+)(beque)$re$);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches
+---
+SQL: SELECT regexp_matches('foobarbequebaz', $re$(bar)(.+)?(beque)$re$);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches
+---
+SQL: SELECT regexp_matches('foobarbequebaz', $re$barbeque$re$);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches
+---
+SQL: SELECT regexp_matches('foo' || chr(10) || 'bar' || chr(10) || 'bequq' || chr(10) || 'baz', '^', 'mg');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches chr
+---
+SQL: SELECT regexp_matches('foo' || chr(10) || 'bar' || chr(10) || 'bequq' || chr(10) || 'baz', '$', 'mg');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches chr
+---
+SQL: SELECT regexp_matches('1' || chr(10) || '2' || chr(10) || '3' || chr(10) || '4' || chr(10), '^.?', 'mg');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches chr
+---
+SQL: SELECT regexp_matches(chr(10) || '1' || chr(10) || '2' || chr(10) || '3' || chr(10) || '4' || chr(10), '.?$', 'mg');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches chr
+---
+SQL: SELECT regexp_matches(chr(10) || '1' || chr(10) || '2' || chr(10) || '3' || chr(10) || '4', '.?$', 'mg');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches chr
+---
+SQL: SELECT regexp_matches('foobarbequebaz', $re$(bar)(beque)$re$, 'gz');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches
+---
+SQL: SELECT regexp_matches('foobarbequebaz', $re$(barbeque$re$);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches
+---
+SQL: SELECT regexp_matches('foobarbequebaz', $re$(bar)(beque){2,1}$re$);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_matches
+---
+SQL: SELECT foo, length(foo) FROM regexp_split_to_table('the quick brown fox jumps over the lazy dog', $re$\s+$re$) AS foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: length
+---
+SQL: SELECT regexp_split_to_array('the quick brown fox jumps over the lazy dog', $re$\s+$re$);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_split_to_array
+---
+SQL: SELECT foo, length(foo) FROM regexp_split_to_table('the quick brown fox jumps over the lazy dog', $re$\s*$re$) AS foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: length
+---
+SQL: SELECT regexp_split_to_array('the quick brown fox jumps over the lazy dog', $re$\s*$re$);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_split_to_array
+---
+SQL: SELECT foo, length(foo) FROM regexp_split_to_table('the quick brown fox jumps over the lazy dog', '') AS foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: length
+---
+SQL: SELECT regexp_split_to_array('the quick brown fox jumps over the lazy dog', '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_split_to_array
+---
+SQL: SELECT foo, length(foo) FROM regexp_split_to_table('thE QUick bROWn FOx jUMPs ovEr The lazy dOG', 'e', 'i') AS foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: length
+---
+SQL: SELECT regexp_split_to_array('thE QUick bROWn FOx jUMPs ovEr The lazy dOG', 'e', 'i');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_split_to_array
+---
+SQL: SELECT foo, length(foo) FROM regexp_split_to_table('the quick brown fox jumps over the lazy dog', 'nomatch') AS foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: length
+---
+SQL: SELECT regexp_split_to_array('the quick brown fox jumps over the lazy dog', 'nomatch');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_split_to_array
+---
+SQL: SELECT regexp_split_to_array('123456','1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_split_to_array
+---
+SQL: SELECT regexp_split_to_array('123456','6');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_split_to_array
+---
+SQL: SELECT regexp_split_to_array('123456','.');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_split_to_array
+---
+SQL: SELECT regexp_split_to_array('123456','');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_split_to_array
+---
+SQL: SELECT regexp_split_to_array('123456','(?:)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_split_to_array
+---
+SQL: SELECT regexp_split_to_array('1','');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_split_to_array
+---
+SQL: SELECT regexp_split_to_array('thE QUick bROWn FOx jUMPs ovEr The lazy dOG', 'e', 'iz');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_split_to_array
+---
+SQL: SELECT foo, length(foo) FROM regexp_split_to_table('thE QUick bROWn FOx jUMPs ovEr The lazy dOG', 'e', 'g') AS foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: length
+---
+SQL: SELECT regexp_split_to_array('thE QUick bROWn FOx jUMPs ovEr The lazy dOG', 'e', 'g');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regexp_split_to_array
+---
+SQL: SELECT POSITION('4' IN '1234567890') = '4' AS "4";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: POSITION
+---
+SQL: SELECT POSITION('5' IN '1234567890') = '5' AS "5";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: POSITION
+---
+SQL: SELECT OVERLAY('abcdef' PLACING '45' FROM 4) AS "abc45f";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: OVERLAY
+---
+SQL: SELECT OVERLAY('yabadoo' PLACING 'daba' FROM 5) AS "yabadaba";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: OVERLAY
+---
+SQL: SELECT OVERLAY('yabadoo' PLACING 'daba' FROM 5 FOR 0) AS "yabadabadoo";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: OVERLAY
+---
+SQL: SELECT OVERLAY('babosa' PLACING 'ubb' FROM 2 FOR 4) AS "bubba";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: OVERLAY
+---
+SQL: SELECT 'hawkeye' LIKE 'h%' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'hawkeye' NOT LIKE 'h%' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'hawkeye' LIKE 'H%' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'hawkeye' NOT LIKE 'H%' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'hawkeye' LIKE 'indio%' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'hawkeye' NOT LIKE 'indio%' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'hawkeye' LIKE 'h%eye' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'hawkeye' NOT LIKE 'h%eye' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'indio' LIKE '_ndio' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'indio' NOT LIKE '_ndio' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'indio' LIKE 'in__o' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'indio' NOT LIKE 'in__o' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'indio' LIKE 'in_o' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'indio' NOT LIKE 'in_o' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'abc'::name LIKE '_b_' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'abc'::name NOT LIKE '_b_' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'abc'::bytea LIKE '_b_'::bytea AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'abc'::bytea NOT LIKE '_b_'::bytea AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'hawkeye' LIKE 'h%' ESCAPE '#' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'hawkeye' NOT LIKE 'h%' ESCAPE '#' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'indio' LIKE 'ind_o' ESCAPE '$' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'indio' NOT LIKE 'ind_o' ESCAPE '$' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'h%' LIKE 'h#%' ESCAPE '#' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'h%' NOT LIKE 'h#%' ESCAPE '#' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'h%wkeye' LIKE 'h#%' ESCAPE '#' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'h%wkeye' NOT LIKE 'h#%' ESCAPE '#' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'h%wkeye' LIKE 'h#%%' ESCAPE '#' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'h%wkeye' NOT LIKE 'h#%%' ESCAPE '#' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'h%awkeye' LIKE 'h#%a%k%e' ESCAPE '#' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'h%awkeye' NOT LIKE 'h#%a%k%e' ESCAPE '#' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'indio' LIKE '_ndio' ESCAPE '$' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'indio' NOT LIKE '_ndio' ESCAPE '$' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'i_dio' LIKE 'i$_d_o' ESCAPE '$' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'i_dio' NOT LIKE 'i$_d_o' ESCAPE '$' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'i_dio' LIKE 'i$_nd_o' ESCAPE '$' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'i_dio' NOT LIKE 'i$_nd_o' ESCAPE '$' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'i_dio' LIKE 'i$_d%o' ESCAPE '$' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'i_dio' NOT LIKE 'i$_d%o' ESCAPE '$' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'a_c'::bytea LIKE 'a$__'::bytea ESCAPE '$'::bytea AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'a_c'::bytea NOT LIKE 'a$__'::bytea ESCAPE '$'::bytea AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'maca' LIKE 'm%aca' ESCAPE '%' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'maca' NOT LIKE 'm%aca' ESCAPE '%' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'ma%a' LIKE 'm%a%%a' ESCAPE '%' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'ma%a' NOT LIKE 'm%a%%a' ESCAPE '%' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'bear' LIKE 'b_ear' ESCAPE '_' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'bear' NOT LIKE 'b_ear' ESCAPE '_' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'be_r' LIKE 'b_e__r' ESCAPE '_' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'be_r' NOT LIKE 'b_e__r' ESCAPE '_' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'be_r' LIKE '__e__r' ESCAPE '_' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'be_r' NOT LIKE '__e__r' ESCAPE '_' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: like_escape
+---
+SQL: SELECT 'hawkeye' ILIKE 'h%' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'hawkeye' NOT ILIKE 'h%' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'hawkeye' ILIKE 'H%' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'hawkeye' NOT ILIKE 'H%' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'hawkeye' ILIKE 'H%Eye' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'hawkeye' NOT ILIKE 'H%Eye' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'Hawkeye' ILIKE 'h%' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'Hawkeye' NOT ILIKE 'h%' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'ABC'::name ILIKE '_b_' AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'ABC'::name NOT ILIKE '_b_' AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'foo' LIKE '_%' as t, 'f' LIKE '_%' as t, '' LIKE '_%' as f;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'foo' LIKE '%_' as t, 'f' LIKE '%_' as t, '' LIKE '%_' as f;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'foo' LIKE '__%' as t, 'foo' LIKE '___%' as t, 'foo' LIKE '____%' as f;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'foo' LIKE '%__' as t, 'foo' LIKE '%___' as t, 'foo' LIKE '%____' as f;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'jack' LIKE '%____%' AS t;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE texttest (a text PRIMARY KEY, b int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: texttest
+Functions: (none)
+---
+SQL: SELECT * FROM texttest WHERE a LIKE '%1%';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: texttest
+Functions: (none)
+---
+SQL: CREATE TABLE byteatest (a bytea PRIMARY KEY, b int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: byteatest
+Functions: (none)
+---
+SQL: SELECT * FROM byteatest WHERE a LIKE '%1%';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: byteatest
+Functions: (none)
+---
+SQL: DROP TABLE texttest, byteatest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'unknown' || ' and unknown' AS "Concat unknown types";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT text 'text' || ' and unknown' AS "Concat text to unknown type";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT char(20) 'characters' || ' and text' AS "Concat char to unknown type";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT text 'text' || char(20) ' and characters' AS "Concat text to char";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT text 'text' || varchar ' and varchar' AS "Concat text to varchar";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE toasttest(f1 text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: insert into toasttest values(repeat('1234567890',10000));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: insert into toasttest values(repeat('1234567890',10000));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: alter table toasttest alter column f1 set storage external;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into toasttest values(repeat('1234567890',10000));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: insert into toasttest values(repeat('1234567890',10000));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: SELECT substr(f1, -1, 5) from toasttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: toasttest
+Functions: substr
+---
+SQL: SELECT substr(f1, 5, -1) from toasttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: toasttest
+Functions: substr
+---
+SQL: SELECT substr(f1, 99995) from toasttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: toasttest
+Functions: substr
+---
+SQL: SELECT substr(f1, 99995, 10) from toasttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: toasttest
+Functions: substr
+---
+SQL: TRUNCATE TABLE toasttest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO toasttest values (repeat('1234567890',300));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: INSERT INTO toasttest values (repeat('1234567890',300));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: INSERT INTO toasttest values (repeat('1234567890',300));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: INSERT INTO toasttest values (repeat('1234567890',300));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: SELECT pg_relation_size(reltoastrelid) = 0 AS is_empty FROM pg_class where relname = 'toasttest';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: pg_relation_size
+---
+SQL: TRUNCATE TABLE toasttest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE toasttest set (toast_tuple_target = 4080);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO toasttest values (repeat('1234567890',300));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: INSERT INTO toasttest values (repeat('1234567890',300));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: INSERT INTO toasttest values (repeat('1234567890',300));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: INSERT INTO toasttest values (repeat('1234567890',300));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: SELECT pg_relation_size(reltoastrelid) = 0 AS is_empty FROM pg_class where relname = 'toasttest';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: pg_relation_size
+---
+SQL: DROP TABLE toasttest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE toasttest(f1 bytea);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: insert into toasttest values(decode(repeat('1234567890',10000),'escape'));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: insert into toasttest values(decode(repeat('1234567890',10000),'escape'));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: alter table toasttest alter column f1 set storage external;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into toasttest values(decode(repeat('1234567890',10000),'escape'));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: insert into toasttest values(decode(repeat('1234567890',10000),'escape'));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: SELECT substr(f1, -1, 5) from toasttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: toasttest
+Functions: substr
+---
+SQL: SELECT substr(f1, 5, -1) from toasttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: toasttest
+Functions: substr
+---
+SQL: SELECT substr(f1, 99995) from toasttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: toasttest
+Functions: substr
+---
+SQL: SELECT substr(f1, 99995, 10) from toasttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: toasttest
+Functions: substr
+---
+SQL: DROP TABLE toasttest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE toasttest (c char(4096));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: INSERT INTO toasttest VALUES('x');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: toasttest
+Functions: (none)
+---
+SQL: SELECT length(c), c::text FROM toasttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: toasttest
+Functions: length
+---
+SQL: SELECT c FROM toasttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: toasttest
+Functions: (none)
+---
+SQL: DROP TABLE toasttest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT length('abcdef') AS "length_6";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: length
+---
+SQL: SELECT strpos('abcdef', 'cd') AS "pos_3";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: strpos
+---
+SQL: SELECT strpos('abcdef', 'xy') AS "pos_0";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: strpos
+---
+SQL: SELECT strpos('abcdef', '') AS "pos_1";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: strpos
+---
+SQL: SELECT strpos('', 'xy') AS "pos_0";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: strpos
+---
+SQL: SELECT strpos('', '') AS "pos_1";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: strpos
+---
+SQL: SELECT replace('abcdef', 'de', '45') AS "abc45f";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: replace
+---
+SQL: SELECT replace('yabadabadoo', 'ba', '123') AS "ya123da123doo";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: replace
+---
+SQL: SELECT replace('yabadoo', 'bad', '') AS "yaoo";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: replace
+---
+SQL: select split_part('','@',1) AS "empty string";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('','@',-1) AS "empty string";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('joeuser@mydatabase','',1) AS "joeuser@mydatabase";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('joeuser@mydatabase','',2) AS "empty string";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('joeuser@mydatabase','',-1) AS "joeuser@mydatabase";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('joeuser@mydatabase','',-2) AS "empty string";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('joeuser@mydatabase','@',0) AS "an error";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('joeuser@mydatabase','@@',1) AS "joeuser@mydatabase";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('joeuser@mydatabase','@@',2) AS "empty string";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('joeuser@mydatabase','@',1) AS "joeuser";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('joeuser@mydatabase','@',2) AS "mydatabase";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('joeuser@mydatabase','@',3) AS "empty string";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('@joeuser@mydatabase@','@',2) AS "joeuser";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('joeuser@mydatabase','@',-1) AS "mydatabase";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('joeuser@mydatabase','@',-2) AS "joeuser";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('joeuser@mydatabase','@',-3) AS "empty string";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select split_part('@joeuser@mydatabase@','@',-2) AS "mydatabase";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: split_part
+---
+SQL: select to_hex(256*256*256 - 1) AS "ffffff";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_hex
+---
+SQL: select to_hex(256::bigint*256::bigint*256::bigint*256::bigint - 1) AS "ffffffff";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_hex
+---
+SQL: select md5('') = 'd41d8cd98f00b204e9800998ecf8427e' AS "TRUE";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: md5
+---
+SQL: select md5('a') = '0cc175b9c0f1b6a831c399e269772661' AS "TRUE";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: md5
+---
+SQL: select md5('abc') = '900150983cd24fb0d6963f7d28e17f72' AS "TRUE";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: md5
+---
+SQL: select md5('message digest') = 'f96b697d7cb7938d525a2f31aaf161d0' AS "TRUE";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: md5
+---
+SQL: select md5('abcdefghijklmnopqrstuvwxyz') = 'c3fcd3d76192e4007dfb496cca67e13b' AS "TRUE";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: md5
+---
+SQL: select md5('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789') = 'd174ab98d277d9f5a5611c2c9f419d9f' AS "TRUE";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: md5
+---
+SQL: select md5('12345678901234567890123456789012345678901234567890123456789012345678901234567890') = '57edf4a22be3c955ac49da2e2107b67a' AS "TRUE";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: md5
+---
+SQL: select md5(''::bytea) = 'd41d8cd98f00b204e9800998ecf8427e' AS "TRUE";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: md5
+---
+SQL: select md5('a'::bytea) = '0cc175b9c0f1b6a831c399e269772661' AS "TRUE";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: md5
+---
+SQL: select md5('abc'::bytea) = '900150983cd24fb0d6963f7d28e17f72' AS "TRUE";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: md5
+---
+SQL: select md5('message digest'::bytea) = 'f96b697d7cb7938d525a2f31aaf161d0' AS "TRUE";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: md5
+---
+SQL: select md5('abcdefghijklmnopqrstuvwxyz'::bytea) = 'c3fcd3d76192e4007dfb496cca67e13b' AS "TRUE";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: md5
+---
+SQL: select md5('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'::bytea) = 'd174ab98d277d9f5a5611c2c9f419d9f' AS "TRUE";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: md5
+---
+SQL: select md5('12345678901234567890123456789012345678901234567890123456789012345678901234567890'::bytea) = '57edf4a22be3c955ac49da2e2107b67a' AS "TRUE";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: md5
+---
+SQL: SET bytea_output TO hex;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT sha224('');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sha224
+---
+SQL: SELECT sha224('The quick brown fox jumps over the lazy dog.');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sha224
+---
+SQL: SELECT sha256('');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sha256
+---
+SQL: SELECT sha256('The quick brown fox jumps over the lazy dog.');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sha256
+---
+SQL: SELECT sha384('');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sha384
+---
+SQL: SELECT sha384('The quick brown fox jumps over the lazy dog.');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sha384
+---
+SQL: SELECT sha512('');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sha512
+---
+SQL: SELECT sha512('The quick brown fox jumps over the lazy dog.');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sha512
+---
+SQL: SELECT encode('\x1234567890abcdef00', 'hex');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: encode
+---
+SQL: SELECT decode('1234567890abcdef00', 'hex');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: decode
+---
+SQL: SELECT encode(('\x' || repeat('1234567890abcdef0001', 7))::bytea, 'base64');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: encode repeat
+---
+SQL: SELECT decode(encode(('\x' || repeat('1234567890abcdef0001', 7))::bytea, 'base64'), 'base64');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: decode encode repeat
+---
+SQL: SELECT encode('\x1234567890abcdef00', 'escape');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: encode
+---
+SQL: SELECT decode(encode('\x1234567890abcdef00', 'escape'), 'escape');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: decode encode
+---
+SQL: SELECT get_bit('\x1234567890abcdef00'::bytea, 43);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: get_bit
+---
+SQL: SELECT set_bit('\x1234567890abcdef00'::bytea, 43, 0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: set_bit
+---
+SQL: SELECT get_byte('\x1234567890abcdef00'::bytea, 3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: get_byte
+---
+SQL: SELECT set_byte('\x1234567890abcdef00'::bytea, 7, 11);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: set_byte
+---
+SQL: set escape_string_warning = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set standard_conforming_strings = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: show escape_string_warning;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: show standard_conforming_strings;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set escape_string_warning = on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set standard_conforming_strings = on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: show escape_string_warning;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: show standard_conforming_strings;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select 'a\bcd' as f1, 'a\b''cd' as f2, 'a\b''''cd' as f3, 'abcd\'   as f4, 'ab\''cd' as f5, '\\' as f6;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: set standard_conforming_strings = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select 'a\\bcd' as f1, 'a\\b\'cd' as f2, 'a\\b\'''cd' as f3, 'abcd\\'   as f4, 'ab\\\'cd' as f5, '\\\\' as f6;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set escape_string_warning = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set standard_conforming_strings = on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select 'a\bcd' as f1, 'a\b''cd' as f2, 'a\b''''cd' as f3, 'abcd\'   as f4, 'ab\''cd' as f5, '\\' as f6;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: set standard_conforming_strings = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select 'a\\bcd' as f1, 'a\\b\'cd' as f2, 'a\\b\'''cd' as f3, 'abcd\\'   as f4, 'ab\\\'cd' as f5, '\\\\' as f6;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset standard_conforming_strings;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET bytea_output TO escape;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT initcap('hi THOMAS');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: initcap
+---
+SQL: SELECT lpad('hi', 5, 'xy');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: lpad
+---
+SQL: SELECT lpad('hi', 5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: lpad
+---
+SQL: SELECT lpad('hi', -5, 'xy');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: lpad
+---
+SQL: SELECT lpad('hello', 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: lpad
+---
+SQL: SELECT lpad('hi', 5, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: lpad
+---
+SQL: SELECT rpad('hi', 5, 'xy');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rpad
+---
+SQL: SELECT rpad('hi', 5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rpad
+---
+SQL: SELECT rpad('hi', -5, 'xy');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rpad
+---
+SQL: SELECT rpad('hello', 2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rpad
+---
+SQL: SELECT rpad('hi', 5, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rpad
+---
+SQL: SELECT ltrim('zzzytrim', 'xyz');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ltrim
+---
+SQL: SELECT translate('', '14', 'ax');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: translate
+---
+SQL: SELECT translate('12345', '14', 'ax');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: translate
+---
+SQL: SELECT ascii('x');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ascii
+---
+SQL: SELECT ascii('');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ascii
+---
+SQL: SELECT chr(65);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: chr
+---
+SQL: SELECT chr(0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: chr
+---
+SQL: SELECT repeat('Pg', 4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: repeat
+---
+SQL: SELECT repeat('Pg', -4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: repeat
+---
+SQL: SELECT SUBSTRING('1234567890'::bytea FROM 3) "34567890";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('1234567890'::bytea FROM 4 FOR 3) AS "456";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('string'::bytea FROM 2 FOR 2147483646) AS "tring";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('string'::bytea FROM -10 FOR 2147483646) AS "string";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT SUBSTRING('string'::bytea FROM -10 FOR -2147483646) AS "error";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: SUBSTRING
+---
+SQL: SELECT trim(E'\\000'::bytea from E'\\000Tom\\000'::bytea);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: btrim
+---
+SQL: SELECT trim(leading E'\\000'::bytea from E'\\000Tom\\000'::bytea);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ltrim
+---
+SQL: SELECT trim(trailing E'\\000'::bytea from E'\\000Tom\\000'::bytea);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rtrim
+---
+SQL: SELECT btrim(E'\\000trim\\000'::bytea, E'\\000'::bytea);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: btrim
+---
+SQL: SELECT btrim(''::bytea, E'\\000'::bytea);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: btrim
+---
+SQL: SELECT btrim(E'\\000trim\\000'::bytea, ''::bytea);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: btrim
+---
+SQL: SELECT encode(overlay(E'Th\\000omas'::bytea placing E'Th\\001omas'::bytea from 2),'escape');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: encode overlay
+---
+SQL: SELECT encode(overlay(E'Th\\000omas'::bytea placing E'\\002\\003'::bytea from 8),'escape');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: encode overlay
+---
+SQL: SELECT encode(overlay(E'Th\\000omas'::bytea placing E'\\002\\003'::bytea from 5 for 3),'escape');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: encode overlay
+---
+SQL: SELECT bit_count('\x1234567890'::bytea);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: bit_count
+---
+SQL: SELECT unistr('\0064at\+0000610');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: unistr
+---
+SQL: SELECT unistr('d\u0061t\U000000610');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: unistr
+---
+SQL: SELECT unistr('a\\b');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: unistr
+---
+SQL: SELECT unistr('wrong: \db99\0061');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: unistr
+---
+SQL: SELECT unistr('wrong: \+00db99\+000061');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: unistr
+---
+SQL: SELECT unistr('wrong: \+2FFFFF');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: unistr
+---
+SQL: SELECT unistr('wrong: \udb99\u0061');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: unistr
+---
+SQL: SELECT unistr('wrong: \U0000db99\U00000061');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: unistr
+---
+SQL: SELECT unistr('wrong: \U002FFFFF');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: unistr
+---
+SQL: SELECT unistr('wrong: \xyz');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: unistr
+---

@@ -1,0 +1,744 @@
+SQL: CREATE SCHEMA collate_tests;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET search_path = collate_tests;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE collate_test1 ( a int, b text COLLATE "C" NOT NULL );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test1
+Functions: (none)
+---
+SQL: CREATE TABLE collate_test_fail ( a int COLLATE "C", b text );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test_fail
+Functions: (none)
+---
+SQL: CREATE TABLE collate_test_like ( LIKE collate_test1 );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test_like
+Functions: (none)
+---
+SQL: CREATE TABLE collate_test2 ( a int, b text COLLATE "POSIX" );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test2
+Functions: (none)
+---
+SQL: INSERT INTO collate_test1 VALUES (1, 'abc'), (2, 'Abc'), (3, 'bbc'), (4, 'ABD');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test1
+Functions: (none)
+---
+SQL: INSERT INTO collate_test2 SELECT * FROM collate_test1;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test2 collate_test1
+Functions: (none)
+---
+SQL: SELECT * FROM collate_test1 WHERE b COLLATE "C" >= 'abc';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: (none)
+---
+SQL: SELECT * FROM collate_test1 WHERE b >= 'abc' COLLATE "C";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: (none)
+---
+SQL: SELECT * FROM collate_test1 WHERE b COLLATE "C" >= 'abc' COLLATE "C";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: (none)
+---
+SQL: CREATE DOMAIN testdomain_p AS text COLLATE "POSIX";
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE collate_test4 ( a int, b testdomain_p );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test4
+Functions: (none)
+---
+SQL: INSERT INTO collate_test4 SELECT * FROM collate_test1;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test4 collate_test1
+Functions: (none)
+---
+SQL: SELECT a, b FROM collate_test4 ORDER BY b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test4
+Functions: (none)
+---
+SQL: CREATE TABLE collate_test5 ( a int, b testdomain_p COLLATE "C" );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test5
+Functions: (none)
+---
+SQL: INSERT INTO collate_test5 SELECT * FROM collate_test1;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test5 collate_test1
+Functions: (none)
+---
+SQL: SELECT a, b FROM collate_test5 ORDER BY b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test5
+Functions: (none)
+---
+SQL: SELECT a, b FROM collate_test1 ORDER BY b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: (none)
+---
+SQL: SELECT a, b FROM collate_test2 ORDER BY b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: (none)
+---
+SQL: SELECT a, b FROM collate_test1 ORDER BY b COLLATE "C";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: (none)
+---
+SQL: SELECT * FROM collate_test1 ORDER BY b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: (none)
+---
+SQL: SELECT * FROM collate_test2 ORDER BY b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: (none)
+---
+SQL: SELECT 'bbc' COLLATE "C" > 'Abc' COLLATE "C" AS "true";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'bbc' COLLATE "POSIX" < 'Abc' COLLATE "POSIX" AS "false";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE collate_test10 ( a int, x text COLLATE "C", y text COLLATE "POSIX" );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test10
+Functions: (none)
+---
+SQL: INSERT INTO collate_test10 VALUES (1, 'hij', 'hij'), (2, 'HIJ', 'HIJ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test10
+Functions: (none)
+---
+SQL: SELECT a, lower(x), lower(y), upper(x), upper(y), initcap(x), initcap(y) FROM collate_test10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test10
+Functions: lower upper initcap
+---
+SQL: SELECT a, lower(x COLLATE "C"), lower(y COLLATE "C") FROM collate_test10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test10
+Functions: lower
+---
+SQL: SELECT a, x, y FROM collate_test10 ORDER BY lower(y), a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test10
+Functions: lower
+---
+SQL: CREATE VIEW collview1 AS SELECT * FROM collate_test1 WHERE b COLLATE "C" >= 'bbc';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW collview2 AS SELECT a, b FROM collate_test1 ORDER BY b COLLATE "C";
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW collview3 AS SELECT a, lower((x || x) COLLATE "POSIX") FROM collate_test10;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT table_name, view_definition FROM information_schema.views WHERE table_name LIKE 'collview%' ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: information_schema.views
+Functions: (none)
+---
+SQL: SELECT a, coalesce(b, 'foo') FROM collate_test1 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: (none)
+---
+SQL: SELECT a, coalesce(b, 'foo') FROM collate_test2 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: (none)
+---
+SQL: SELECT a, lower(coalesce(x, 'foo')), lower(coalesce(y, 'foo')) FROM collate_test10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test10
+Functions: lower
+---
+SQL: SELECT a, b, greatest(b, 'CCC') FROM collate_test1 ORDER BY 3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: (none)
+---
+SQL: SELECT a, b, greatest(b, 'CCC') FROM collate_test2 ORDER BY 3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: (none)
+---
+SQL: SELECT a, x, y, lower(greatest(x, 'foo')), lower(greatest(y, 'foo')) FROM collate_test10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test10
+Functions: lower
+---
+SQL: SELECT a, nullif(b, 'abc') FROM collate_test1 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: (none)
+---
+SQL: SELECT a, nullif(b, 'abc') FROM collate_test2 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: (none)
+---
+SQL: SELECT a, lower(nullif(x, 'foo')), lower(nullif(y, 'foo')) FROM collate_test10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test10
+Functions: lower
+---
+SQL: SELECT a, CASE b WHEN 'abc' THEN 'abcd' ELSE b END FROM collate_test1 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: (none)
+---
+SQL: SELECT a, CASE b WHEN 'abc' THEN 'abcd' ELSE b END FROM collate_test2 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: (none)
+---
+SQL: CREATE DOMAIN testdomain AS text;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT a, b::testdomain FROM collate_test1 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: (none)
+---
+SQL: SELECT a, b::testdomain FROM collate_test2 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: (none)
+---
+SQL: SELECT a, b::testdomain_p FROM collate_test2 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: (none)
+---
+SQL: SELECT a, lower(x::testdomain), lower(y::testdomain) FROM collate_test10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test10
+Functions: lower
+---
+SQL: SELECT min(b), max(b) FROM collate_test1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: min max
+---
+SQL: SELECT min(b), max(b) FROM collate_test2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: min max
+---
+SQL: SELECT array_agg(b ORDER BY b) FROM collate_test1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: array_agg
+---
+SQL: SELECT array_agg(b ORDER BY b) FROM collate_test2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: array_agg
+---
+SQL: SELECT array_agg(x COLLATE "C" ORDER BY y COLLATE "POSIX") FROM collate_test10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test10
+Functions: array_agg
+---
+SQL: SELECT array_agg(a ORDER BY x COLLATE "C", y COLLATE "POSIX") FROM collate_test10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test10
+Functions: array_agg
+---
+SQL: SELECT a, b FROM collate_test1 UNION ALL SELECT a, b FROM collate_test1 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: (none)
+---
+SQL: SELECT a, b FROM collate_test2 UNION SELECT a, b FROM collate_test2 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: (none)
+---
+SQL: SELECT a, b FROM collate_test2 WHERE a < 4 INTERSECT SELECT a, b FROM collate_test2 WHERE a > 1 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: (none)
+---
+SQL: SELECT a, b FROM collate_test2 EXCEPT SELECT a, b FROM collate_test2 WHERE a < 2 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: (none)
+---
+SQL: SELECT a, b FROM collate_test1 UNION ALL SELECT a, b FROM collate_test2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1 collate_test2
+Functions: (none)
+---
+SQL: SELECT a, b COLLATE "C" FROM collate_test1 UNION SELECT a, b FROM collate_test2 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1 collate_test2
+Functions: (none)
+---
+SQL: select x || y from collate_test10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test10
+Functions: (none)
+---
+SQL: select x, y from collate_test10 order by x || y;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test10
+Functions: (none)
+---
+SQL: WITH RECURSIVE foo(x) AS (SELECT x FROM (VALUES('a' COLLATE "C"),('b')) t(x) UNION ALL SELECT (x || 'c') COLLATE "POSIX" FROM foo WHERE length(x) < 10) SELECT * FROM foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: length
+---
+SQL: SELECT a, b, a < b as lt FROM (VALUES ('a', 'B'), ('A', 'b' COLLATE "C")) v(a,b);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM collate_test10 WHERE (x, y) NOT IN (SELECT y, x FROM collate_test10);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test10
+Functions: (none)
+---
+SQL: SELECT * FROM collate_test10 WHERE (x COLLATE "POSIX", y COLLATE "C") NOT IN (SELECT y, x FROM collate_test10);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test10
+Functions: (none)
+---
+SQL: SELECT * FROM collate_test10 WHERE (x, y) NOT IN (SELECT y COLLATE "C", x COLLATE "POSIX" FROM collate_test10);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test10
+Functions: (none)
+---
+SQL: SELECT CAST('42' AS text COLLATE "C");
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT a, CAST(b AS varchar) FROM collate_test1 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: (none)
+---
+SQL: SELECT a, CAST(b AS varchar) FROM collate_test2 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: (none)
+---
+SQL: CREATE FUNCTION vc (text) RETURNS text LANGUAGE sql AS 'select $1::varchar';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT a, b FROM collate_test1 ORDER BY a, vc(b);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: vc
+---
+SQL: SELECT * FROM unnest((SELECT array_agg(b ORDER BY b) FROM collate_test1)) ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM unnest((SELECT array_agg(b ORDER BY b) FROM collate_test2)) ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION dup (anyelement) RETURNS anyelement AS 'select $1' LANGUAGE sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT a, dup(b) FROM collate_test1 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test1
+Functions: dup
+---
+SQL: SELECT a, dup(b) FROM collate_test2 ORDER BY 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: collate_test2
+Functions: dup
+---
+SQL: CREATE INDEX collate_test1_idx1 ON collate_test1 (b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX collate_test1_idx2 ON collate_test1 (b COLLATE "POSIX");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX collate_test1_idx3 ON collate_test1 ((b COLLATE "POSIX"));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX collate_test1_idx4 ON collate_test1 (((b||'foo') COLLATE "POSIX"));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT relname, pg_get_indexdef(oid) FROM pg_class WHERE relname LIKE 'collate_test%_idx%' ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: pg_get_indexdef
+---
+SQL: SET enable_seqscan TO 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_hashjoin TO 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_nestloop TO 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE collate_test20 (f1 text COLLATE "C" PRIMARY KEY);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test20
+Functions: (none)
+---
+SQL: INSERT INTO collate_test20 VALUES ('foo'), ('bar');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test20
+Functions: (none)
+---
+SQL: CREATE TABLE collate_test21 (f2 text COLLATE "POSIX" REFERENCES collate_test20);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test21
+Functions: (none)
+---
+SQL: INSERT INTO collate_test21 VALUES ('foo'), ('bar');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test21
+Functions: (none)
+---
+SQL: CREATE TABLE collate_test22 (f2 text COLLATE "POSIX");
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test22
+Functions: (none)
+---
+SQL: INSERT INTO collate_test22 VALUES ('foo'), ('bar'), ('baz');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test22
+Functions: (none)
+---
+SQL: DELETE FROM collate_test22 WHERE f2 = 'baz';
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test22
+Functions: (none)
+---
+SQL: ALTER TABLE collate_test22 ADD FOREIGN KEY (f2) REFERENCES collate_test20;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET enable_seqscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET enable_hashjoin;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET enable_nestloop;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT * FROM collate_test10 ORDER BY x, y;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT * FROM collate_test10 ORDER BY x DESC, y COLLATE "C" ASC NULLS FIRST;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE COLLATION mycoll1 FROM "C";
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE COLLATION mycoll2 ( LC_COLLATE = "POSIX", LC_CTYPE = "POSIX" );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE COLLATION mycoll3 FROM "default";
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP COLLATION mycoll1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE collate_test23 (f1 text collate mycoll2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: collate_test23
+Functions: (none)
+---
+SQL: CREATE COLLATION case_coll ("Lc_Collate" = "POSIX", "Lc_Ctype" = "POSIX");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE vctable (f1 varchar(25));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: vctable
+Functions: (none)
+---
+SQL: INSERT INTO vctable VALUES ('foo' COLLATE "C");
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vctable
+Functions: (none)
+---
+SQL: SELECT collation for ('foo');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_collation_for
+---
+SQL: SELECT collation for ('foo'::text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_collation_for
+---
+SQL: SELECT collation for ((SELECT a FROM collate_test1 LIMIT 1));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_collation_for
+---
+SQL: SELECT collation for ((SELECT b FROM collate_test1 LIMIT 1));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_collation_for
+---
+SQL: CREATE VIEW collate_on_int AS SELECT c1+1 AS c1p FROM (SELECT ('4' COLLATE "C")::INT AS c1) ss;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE COLLATION coll_dup_chk (LC_COLLATE = "POSIX", LC_COLLATE = "NONSENSE", LC_CTYPE = "POSIX");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE COLLATION coll_dup_chk (LC_CTYPE = "POSIX", LC_CTYPE = "NONSENSE", LC_COLLATE = "POSIX");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE COLLATION coll_dup_chk (PROVIDER = icu, PROVIDER = NONSENSE, LC_COLLATE = "POSIX", LC_CTYPE = "POSIX");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE COLLATION case_sensitive (LOCALE = '', LOCALE = "NONSENSE");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE COLLATION coll_dup_chk (DETERMINISTIC = TRUE, DETERMINISTIC = NONSENSE, LOCALE = '');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE COLLATION coll_dup_chk (VERSION = '1', VERSION = "NONSENSE", LOCALE = '');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE COLLATION coll_dup_chk (LC_COLLATE = "POSIX", LC_CTYPE = "POSIX", LOCALE = '');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE COLLATION coll_dup_chk (LC_COLLATE = "POSIX", LOCALE = '');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE COLLATION coll_dup_chk (LC_CTYPE = "POSIX", LOCALE = '');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE COLLATION coll_dup_chk (FROM = "C", VERSION = "1");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP SCHEMA collate_tests CASCADE;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

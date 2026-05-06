@@ -1,0 +1,341 @@
+SQL: create table copydml_test (id serial, t text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: copydml_test
+Functions: (none)
+---
+SQL: insert into copydml_test (t) values ('a');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: copydml_test
+Functions: (none)
+---
+SQL: insert into copydml_test (t) values ('b');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: copydml_test
+Functions: (none)
+---
+SQL: insert into copydml_test (t) values ('c');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: copydml_test
+Functions: (none)
+---
+SQL: insert into copydml_test (t) values ('d');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: copydml_test
+Functions: (none)
+---
+SQL: insert into copydml_test (t) values ('e');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: copydml_test
+Functions: (none)
+---
+SQL: copy (insert into copydml_test (t) values ('f') returning id) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (update copydml_test set t = 'g' where t = 'f' returning id) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (delete from copydml_test where t = 'g' returning id) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (update copydml_test set t = 'g') to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (delete from copydml_test) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule qqq as on insert to copydml_test do instead nothing;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (insert into copydml_test default values) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop rule qqq on copydml_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule qqq as on insert to copydml_test do also delete from copydml_test;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (insert into copydml_test default values) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop rule qqq on copydml_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule qqq as on insert to copydml_test do instead (delete from copydml_test; delete from copydml_test);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (insert into copydml_test default values) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop rule qqq on copydml_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule qqq as on insert to copydml_test where new.t <> 'f' do instead delete from copydml_test;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (insert into copydml_test default values) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop rule qqq on copydml_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule qqq as on update to copydml_test do instead nothing;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (update copydml_test set t = 'f') to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop rule qqq on copydml_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule qqq as on update to copydml_test do also delete from copydml_test;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (update copydml_test set t = 'f') to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop rule qqq on copydml_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule qqq as on update to copydml_test do instead (delete from copydml_test; delete from copydml_test);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (update copydml_test set t = 'f') to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop rule qqq on copydml_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule qqq as on update to copydml_test where new.t <> 'f' do instead delete from copydml_test;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (update copydml_test set t = 'f') to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop rule qqq on copydml_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule qqq as on delete to copydml_test do instead nothing;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (delete from copydml_test) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop rule qqq on copydml_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule qqq as on delete to copydml_test do also insert into copydml_test default values;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (delete from copydml_test) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop rule qqq on copydml_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule qqq as on delete to copydml_test do instead (insert into copydml_test default values; insert into copydml_test default values);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (delete from copydml_test) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop rule qqq on copydml_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule qqq as on delete to copydml_test where old.t <> 'f' do instead insert into copydml_test default values;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (delete from copydml_test) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop rule qqq on copydml_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function qqq_trig() returns trigger as $$
+begin
+if tg_op in ('INSERT', 'UPDATE') then
+    raise notice '% % %', tg_when, tg_op, new.id;
+    return new;
+else
+    raise notice '% % %', tg_when, tg_op, old.id;
+    return old;
+end if;
+end
+$$ language plpgsql;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create trigger qqqbef before insert or update or delete on copydml_test for each row execute procedure qqq_trig();
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create trigger qqqaf after insert or update or delete on copydml_test for each row execute procedure qqq_trig();
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (insert into copydml_test (t) values ('f') returning id) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (update copydml_test set t = 'g' where t = 'f' returning id) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy (delete from copydml_test where t = 'g' returning id) to stdout;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table copydml_test;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop function qqq_trig();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

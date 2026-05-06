@@ -1,0 +1,756 @@
+SQL: CREATE TABLE tbl_include_reg (c1 int, c2 int, c3 int, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_include_reg
+Functions: (none)
+---
+SQL: INSERT INTO tbl_include_reg SELECT x, 2*x, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_include_reg
+Functions: box
+---
+SQL: CREATE INDEX tbl_include_reg_idx ON tbl_include_reg (c1, c2) INCLUDE (c3, c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX ON tbl_include_reg (c1, c2) INCLUDE (c1, c3);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_get_indexdef(i.indexrelid) FROM pg_index i JOIN pg_class c ON i.indexrelid = c.oid WHERE i.indrelid = 'tbl_include_reg'::regclass ORDER BY c.relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_index pg_class
+Functions: pg_get_indexdef
+---
+SQL: CREATE TABLE tbl_include_unique1 (c1 int, c2 int, c3 int, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_include_unique1
+Functions: (none)
+---
+SQL: INSERT INTO tbl_include_unique1 SELECT x, 2*x, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_include_unique1
+Functions: box
+---
+SQL: CREATE UNIQUE INDEX tbl_include_unique1_idx_unique ON tbl_include_unique1 using btree (c1, c2) INCLUDE (c3, c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE tbl_include_unique1 add UNIQUE USING INDEX tbl_include_unique1_idx_unique;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE tbl_include_unique1 add UNIQUE (c1, c2) INCLUDE (c3, c4);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_get_indexdef(i.indexrelid) FROM pg_index i JOIN pg_class c ON i.indexrelid = c.oid WHERE i.indrelid = 'tbl_include_unique1'::regclass ORDER BY c.relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_index pg_class
+Functions: pg_get_indexdef
+---
+SQL: CREATE TABLE tbl_include_unique2 (c1 int, c2 int, c3 int, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_include_unique2
+Functions: (none)
+---
+SQL: INSERT INTO tbl_include_unique2 SELECT 1, 2, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_include_unique2
+Functions: box
+---
+SQL: CREATE UNIQUE INDEX tbl_include_unique2_idx_unique ON tbl_include_unique2 using btree (c1, c2) INCLUDE (c3, c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE tbl_include_unique2 add UNIQUE (c1, c2) INCLUDE (c3, c4);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl_include_pk (c1 int, c2 int, c3 int, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_include_pk
+Functions: (none)
+---
+SQL: INSERT INTO tbl_include_pk SELECT 1, 2*x, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_include_pk
+Functions: box
+---
+SQL: ALTER TABLE tbl_include_pk add PRIMARY KEY (c1, c2) INCLUDE (c3, c4);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_get_indexdef(i.indexrelid) FROM pg_index i JOIN pg_class c ON i.indexrelid = c.oid WHERE i.indrelid = 'tbl_include_pk'::regclass ORDER BY c.relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_index pg_class
+Functions: pg_get_indexdef
+---
+SQL: CREATE TABLE tbl_include_box (c1 int, c2 int, c3 int, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_include_box
+Functions: (none)
+---
+SQL: INSERT INTO tbl_include_box SELECT 1, 2*x, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_include_box
+Functions: box
+---
+SQL: CREATE UNIQUE INDEX tbl_include_box_idx_unique ON tbl_include_box using btree (c1, c2) INCLUDE (c3, c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE tbl_include_box add PRIMARY KEY USING INDEX tbl_include_box_idx_unique;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_get_indexdef(i.indexrelid) FROM pg_index i JOIN pg_class c ON i.indexrelid = c.oid WHERE i.indrelid = 'tbl_include_box'::regclass ORDER BY c.relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_index pg_class
+Functions: pg_get_indexdef
+---
+SQL: CREATE TABLE tbl_include_box_pk (c1 int, c2 int, c3 int, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_include_box_pk
+Functions: (none)
+---
+SQL: INSERT INTO tbl_include_box_pk SELECT 1, 2, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_include_box_pk
+Functions: box
+---
+SQL: ALTER TABLE tbl_include_box_pk add PRIMARY KEY (c1, c2) INCLUDE (c3, c4);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, CONSTRAINT covering UNIQUE(c1,c2) INCLUDE(c3,c4));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: SELECT indexrelid::regclass, indnatts, indnkeyatts, indisunique, indisprimary, indkey, indclass FROM pg_index WHERE indrelid = 'tbl'::regclass::oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_index
+Functions: (none)
+---
+SQL: SELECT pg_get_constraintdef(oid), conname, conkey FROM pg_constraint WHERE conrelid = 'tbl'::regclass::oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_constraint
+Functions: pg_get_constraintdef
+---
+SQL: INSERT INTO tbl SELECT 1, 2, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: box
+---
+SQL: DROP TABLE tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, CONSTRAINT covering PRIMARY KEY(c1,c2) INCLUDE(c3,c4));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: SELECT indexrelid::regclass, indnatts, indnkeyatts, indisunique, indisprimary, indkey, indclass FROM pg_index WHERE indrelid = 'tbl'::regclass::oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_index
+Functions: (none)
+---
+SQL: SELECT pg_get_constraintdef(oid), conname, conkey FROM pg_constraint WHERE conrelid = 'tbl'::regclass::oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_constraint
+Functions: pg_get_constraintdef
+---
+SQL: INSERT INTO tbl SELECT 1, 2, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: box
+---
+SQL: INSERT INTO tbl SELECT 1, NULL, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: box
+---
+SQL: INSERT INTO tbl SELECT x, 2*x, NULL, NULL FROM generate_series(1,300) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: explain (costs off) select * from tbl where (c1,c2,c3) < (2,5,1);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from tbl where (c1,c2,c3) < (2,5,1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tbl
+Functions: (none)
+---
+SQL: SET enable_seqscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from tbl where (c1,c2,c3) < (262,1,1) limit 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from tbl where (c1,c2,c3) < (262,1,1) limit 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tbl
+Functions: (none)
+---
+SQL: DROP TABLE tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET enable_seqscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, UNIQUE(c1,c2) INCLUDE(c3,c4));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: SELECT indexrelid::regclass, indnatts, indnkeyatts, indisunique, indisprimary, indkey, indclass FROM pg_index WHERE indrelid = 'tbl'::regclass::oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_index
+Functions: (none)
+---
+SQL: SELECT pg_get_constraintdef(oid), conname, conkey FROM pg_constraint WHERE conrelid = 'tbl'::regclass::oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_constraint
+Functions: pg_get_constraintdef
+---
+SQL: INSERT INTO tbl SELECT 1, 2, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: box
+---
+SQL: DROP TABLE tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, PRIMARY KEY(c1,c2) INCLUDE(c3,c4));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: SELECT indexrelid::regclass, indnatts, indnkeyatts, indisunique, indisprimary, indkey, indclass FROM pg_index WHERE indrelid = 'tbl'::regclass::oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_index
+Functions: (none)
+---
+SQL: SELECT pg_get_constraintdef(oid), conname, conkey FROM pg_constraint WHERE conrelid = 'tbl'::regclass::oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_constraint
+Functions: pg_get_constraintdef
+---
+SQL: INSERT INTO tbl SELECT 1, 2, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: box
+---
+SQL: INSERT INTO tbl SELECT 1, NULL, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: box
+---
+SQL: INSERT INTO tbl SELECT x, 2*x, NULL, NULL FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: DROP TABLE tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, EXCLUDE USING btree (c1 WITH =) INCLUDE(c3,c4));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: SELECT indexrelid::regclass, indnatts, indnkeyatts, indisunique, indisprimary, indkey, indclass FROM pg_index WHERE indrelid = 'tbl'::regclass::oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_index
+Functions: (none)
+---
+SQL: SELECT pg_get_constraintdef(oid), conname, conkey FROM pg_constraint WHERE conrelid = 'tbl'::regclass::oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_constraint
+Functions: pg_get_constraintdef
+---
+SQL: INSERT INTO tbl SELECT 1, 2, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: box
+---
+SQL: INSERT INTO tbl SELECT x, 2*x, NULL, NULL FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: DROP TABLE tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX tbl_idx ON tbl using btree(c1, c2, c3, c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: ALTER TABLE tbl DROP COLUMN c3;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: DROP TABLE tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX tbl_idx ON tbl using btree(c1, c2) INCLUDE(c3,c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: ALTER TABLE tbl DROP COLUMN c3;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: DROP TABLE tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, UNIQUE(c1, c2) INCLUDE(c3,c4));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: ALTER TABLE tbl DROP COLUMN c3;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: ALTER TABLE tbl DROP COLUMN c1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: DROP TABLE tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl (c1 int, c2 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: CREATE INDEX tbl_idx ON tbl (c1, (c1+0)) INCLUDE (c2);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX tbl_idx ALTER COLUMN 1 SET STATISTICS 1000;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX tbl_idx ALTER COLUMN 2 SET STATISTICS 1000;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX tbl_idx ALTER COLUMN 3 SET STATISTICS 1000;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX tbl_idx ALTER COLUMN 4 SET STATISTICS 1000;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, UNIQUE(c1, c2) INCLUDE(c3,c4));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: INSERT INTO tbl SELECT x, 2*x, 3*x, box('4,4,4,4') FROM generate_series(1,1000) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: box
+---
+SQL: CREATE UNIQUE INDEX CONCURRENTLY on tbl (c1, c2) INCLUDE (c3, c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: DROP TABLE tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, UNIQUE(c1, c2) INCLUDE(c3,c4));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: ALTER TABLE tbl DROP COLUMN c3;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: REINDEX INDEX tbl_c1_c2_c3_c4_key;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: ALTER TABLE tbl DROP COLUMN c1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: DROP TABLE tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl (c1 int,c2 int, c3 box, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: CREATE INDEX on tbl USING brin(c1, c2) INCLUDE (c3, c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX on tbl USING gist(c3) INCLUDE (c1, c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX on tbl USING spgist(c3) INCLUDE (c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX on tbl USING gin(c1, c2) INCLUDE (c3, c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX on tbl USING hash(c1, c2) INCLUDE (c3, c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX on tbl USING rtree(c3) INCLUDE (c1, c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX on tbl USING btree(c1, c2) INCLUDE (c3, c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl (c1 int, c2 int, c3 int, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: INSERT INTO tbl SELECT x, 2*x, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: box
+---
+SQL: CREATE UNIQUE INDEX tbl_idx_unique ON tbl using btree(c1, c2) INCLUDE (c3,c4);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE tbl SET c1 = 100 WHERE c1 = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: UPDATE tbl SET c1 = 1 WHERE c1 = 3;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: UPDATE tbl SET c2 = 2 WHERE c1 = 1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: UPDATE tbl SET c3 = 1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: DELETE FROM tbl WHERE c1 = 5 OR c3 = 12;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: DROP TABLE tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box, UNIQUE(c1, c2) INCLUDE(c3,c4));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: (none)
+---
+SQL: INSERT INTO tbl SELECT x, 2*x, 3*x, box('4,4,4,4') FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl
+Functions: box
+---
+SQL: ALTER TABLE tbl ALTER c1 TYPE bigint;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE tbl ALTER c3 TYPE bigint;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

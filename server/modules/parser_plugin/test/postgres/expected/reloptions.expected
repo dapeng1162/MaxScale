@@ -1,0 +1,18 @@
+SQL: CREATE TABLE reloptions_test(i INT) WITH (FiLLFaCToR=30, autovacuum_enabled = false, autovacuum_analyze_scale_factor = 0.2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: reloptions_test
+Functions: (none)
+---
+SQL: SELECT reloptions FROM pg_class WHERE oid = 'reloptions_test'::regclass;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: SELECT reloptions FROM pg_class WHERE oid = 'reloptions_test_idx'::regclass;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---

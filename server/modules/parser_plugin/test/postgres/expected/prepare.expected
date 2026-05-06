@@ -1,0 +1,192 @@
+SQL: SELECT name, statement, parameter_types FROM pg_prepared_statements;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_statements
+Functions: (none)
+---
+SQL: PREPARE q1 AS SELECT 1 AS a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXECUTE q1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name, statement, parameter_types FROM pg_prepared_statements;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_statements
+Functions: (none)
+---
+SQL: PREPARE q1 AS SELECT 2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DEALLOCATE q1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: PREPARE q1 AS SELECT 2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXECUTE q1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: PREPARE q2 AS SELECT 2 AS b;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name, statement, parameter_types FROM pg_prepared_statements;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_statements
+Functions: (none)
+---
+SQL: DEALLOCATE PREPARE q1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name, statement, parameter_types FROM pg_prepared_statements;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_statements
+Functions: (none)
+---
+SQL: DEALLOCATE PREPARE q2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name, statement, parameter_types FROM pg_prepared_statements;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_statements
+Functions: (none)
+---
+SQL: PREPARE q2(text) AS SELECT datname, datistemplate, datallowconn FROM pg_database WHERE datname = $1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXECUTE q2('postgres');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: PREPARE q3(text, int, float, boolean, smallint) AS SELECT * FROM tenk1 WHERE string4 = $1 AND (four = $2 OR ten = $3::bigint OR true = $4 OR odd = $5::int) ORDER BY unique1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXECUTE q3('AAAAxx', 5::smallint, 10.5::float, false, 4::bigint);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXECUTE q3('bool');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXECUTE q3('bytea', 5::smallint, 10.5::float, false, 4::bigint, true);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXECUTE q3(5::smallint, 10.5::float, false, 4::bigint, 'bytea');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: PREPARE q4(nonexistenttype) AS SELECT $1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: PREPARE q5(int, text) AS SELECT * FROM tenk1 WHERE unique1 = $1 OR stringu1 = $2 ORDER BY unique1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMPORARY TABLE q5_prep_results AS EXECUTE q5(200, 'DTAAAA');
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: q5_prep_results
+Functions: (none)
+---
+SQL: SELECT * FROM q5_prep_results;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: q5_prep_results
+Functions: (none)
+---
+SQL: CREATE TEMPORARY TABLE q5_prep_nodata AS EXECUTE q5(200, 'DTAAAA') WITH NO DATA;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: q5_prep_nodata
+Functions: (none)
+---
+SQL: SELECT * FROM q5_prep_nodata;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: q5_prep_nodata
+Functions: (none)
+---
+SQL: PREPARE q6 AS SELECT * FROM tenk1 WHERE unique1 = $1 AND stringu1 = $2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: PREPARE q7(unknown) AS SELECT * FROM road WHERE thepath = $1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name, statement, parameter_types FROM pg_prepared_statements ORDER BY name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_statements
+Functions: (none)
+---
+SQL: DEALLOCATE ALL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name, statement, parameter_types FROM pg_prepared_statements ORDER BY name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_statements
+Functions: (none)
+---

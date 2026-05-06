@@ -1,0 +1,159 @@
+SQL: CREATE TABLE ttable1 OF nothing;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ttable1
+Functions: (none)
+---
+SQL: CREATE TYPE person_type AS (id int, name text);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE persons OF person_type;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: persons
+Functions: (none)
+---
+SQL: CREATE TABLE IF NOT EXISTS persons OF person_type;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: persons
+Functions: (none)
+---
+SQL: SELECT * FROM persons;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: persons
+Functions: (none)
+---
+SQL: CREATE FUNCTION get_all_persons() RETURNS SETOF person_type LANGUAGE SQL AS $$
+    SELECT * FROM persons;
+$$;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM get_all_persons();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE persons ADD COLUMN comment text;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE persons DROP COLUMN name;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE persons RENAME COLUMN id TO num;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE persons ALTER COLUMN name TYPE varchar;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE stuff (id int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: stuff
+Functions: (none)
+---
+SQL: ALTER TABLE persons INHERIT stuff;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE persons2 OF person_type ( id WITH OPTIONS PRIMARY KEY, UNIQUE (name) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: persons2
+Functions: (none)
+---
+SQL: CREATE TABLE persons3 OF person_type ( PRIMARY KEY (id), name WITH OPTIONS DEFAULT '' );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: persons3
+Functions: (none)
+---
+SQL: DROP TYPE person_type RESTRICT;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TYPE person_type CASCADE;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE persons5 OF stuff;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: persons5
+Functions: (none)
+---
+SQL: DROP TABLE stuff;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TYPE person_type AS (id int, name text);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE persons OF person_type;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: persons
+Functions: (none)
+---
+SQL: INSERT INTO persons VALUES (1, 'test');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: persons
+Functions: (none)
+---
+SQL: CREATE FUNCTION namelen(person_type) RETURNS int LANGUAGE SQL AS $$ SELECT length($1.name) $$;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT id, namelen(persons) FROM persons;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: persons
+Functions: namelen
+---
+SQL: CREATE TABLE persons2 OF person_type ( id WITH OPTIONS PRIMARY KEY, UNIQUE (name) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: persons2
+Functions: (none)
+---
+SQL: CREATE TABLE persons3 OF person_type ( PRIMARY KEY (id), name NOT NULL DEFAULT '' );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: persons3
+Functions: (none)
+---

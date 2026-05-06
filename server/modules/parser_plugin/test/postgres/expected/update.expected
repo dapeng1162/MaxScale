@@ -1,0 +1,108 @@
+SQL: CREATE TABLE update_test ( a   INT DEFAULT 10, b   INT, c   TEXT );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: update_test
+Functions: (none)
+---
+SQL: CREATE TABLE upsert_test ( a   INT PRIMARY KEY, b   TEXT );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: upsert_test
+Functions: (none)
+---
+SQL: INSERT INTO update_test VALUES (5, 10, 'foo');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: update_test
+Functions: (none)
+---
+SQL: INSERT INTO update_test(b, a) VALUES (15, 10);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: update_test
+Functions: (none)
+---
+SQL: SELECT * FROM update_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: update_test
+Functions: (none)
+---
+SQL: UPDATE update_test SET a = DEFAULT, b = DEFAULT;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: update_test
+Functions: (none)
+---
+SQL: SELECT * FROM update_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: update_test
+Functions: (none)
+---
+SQL: UPDATE update_test AS t SET b = 10 WHERE t.a = 10;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: update_test
+Functions: (none)
+---
+SQL: SELECT * FROM update_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: update_test
+Functions: (none)
+---
+SQL: UPDATE update_test t SET b = t.b + 10 WHERE t.a = 10;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: update_test
+Functions: (none)
+---
+SQL: SELECT * FROM update_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: update_test
+Functions: (none)
+---
+SQL: UPDATE update_test SET a=v.i FROM (VALUES(100, 20)) AS v(i, j) WHERE update_test.b = v.j;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: update_test
+Functions: (none)
+---
+SQL: SELECT * FROM update_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: update_test
+Functions: (none)
+---
+SQL: SELECT * FROM update_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: update_test
+Functions: (none)
+---
+SQL: UPDATE update_test SET (c,b,a) = ('bugle', b+11, DEFAULT) WHERE c = 'foo';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: update_test
+Functions: (none)
+---
+SQL: SELECT * FROM update_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: update_test
+Functions: (none)
+---
+SQL: UPDATE update_test SET (c,b) = ('car', a+b), a = a + 1 WHERE a = 10;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: update_test
+Functions: (none)
+---
+SQL: SELECT * FROM update_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: update_test
+Functions: (none)
+---

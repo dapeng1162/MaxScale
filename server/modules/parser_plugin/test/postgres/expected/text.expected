@@ -1,0 +1,438 @@
+SQL: SELECT text 'this is a text string' = text 'this is a text string' AS true;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT text 'this is a text string' = text 'this is a text strin' AS false;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM TEXT_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: TEXT_TBL
+Functions: (none)
+---
+SQL: select length(42);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: length
+---
+SQL: select 'four: '::text || 2+2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select 'four: ' || 2+2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select 3 || 4.0;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select concat('one');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: concat
+---
+SQL: select concat(1,2,3,'hello',true, false, to_date('20100309','YYYYMMDD'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: concat to_date
+---
+SQL: select concat_ws('#','one');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: concat_ws
+---
+SQL: select concat_ws('#',1,2,3,'hello',true, false, to_date('20100309','YYYYMMDD'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: concat_ws to_date
+---
+SQL: select concat_ws(',',10,20,null,30);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: concat_ws
+---
+SQL: select concat_ws('',10,20,null,30);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: concat_ws
+---
+SQL: select concat_ws(NULL,10,20,null,30) is null;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select reverse('abcde');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: reverse
+---
+SQL: select i, left('ahoj', i), right('ahoj', i) from generate_series(-5, 5) t(i) order by i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: left right
+---
+SQL: select quote_literal('');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: quote_literal
+---
+SQL: select quote_literal('abc''');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: quote_literal
+---
+SQL: select quote_literal(e'\\');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: quote_literal
+---
+SQL: select concat(variadic array[1,2,3]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: concat
+---
+SQL: select concat_ws(',', variadic array[1,2,3]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: concat_ws
+---
+SQL: select concat_ws(',', variadic NULL::int[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: concat_ws
+---
+SQL: select concat(variadic NULL::int[]) is NULL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select concat(variadic '{}'::int[]) = '';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: concat
+---
+SQL: select concat_ws(',', variadic 10);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: concat_ws
+---
+SQL: select format(NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('Hello %s', 'World');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('Hello %%');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('Hello %%%%');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('Hello %s %s', 'World');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('Hello %s');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('Hello %x', 20);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('INSERT INTO %I VALUES(%L,%L)', 'mytab', 10, 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%s%s%s','Hello', NULL,'World');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('INSERT INTO %I VALUES(%L,%L)', 'mytab', 10, NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('INSERT INTO %I VALUES(%L,%L)', 'mytab', NULL, 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('INSERT INTO %I VALUES(%L,%L)', NULL, 10, 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%1$s %3$s', 1, 2, 3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%1$s %12$s', 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%1$s %4$s', 1, 2, 3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%1$s %13$s', 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%0$s', 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%*0$s', 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%1$', 1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%1$1', 1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('Hello %s %1$s %s', 'World', 'Hello again');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('Hello %s %s, %2$s %2$s', 'World', 'Hello again');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%s, %s', variadic array['Hello','World']);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%s, %s', variadic array[1, 2]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%s, %s', variadic array[true, false]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%s, %s', variadic array[true, false]::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%2$s, %1$s', variadic array['first', 'second']);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('%2$s, %1$s', variadic array[1, 2]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('Hello', variadic NULL::int[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format(string_agg('%s',','), variadic array_agg(i)) from generate_series(1,200) g(i);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format string_agg array_agg
+---
+SQL: select format('>>%10s<<', 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%10s<<', NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%10s<<', '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%-10s<<', '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%-10s<<', 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%-10s<<', NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%1$10s<<', 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%1$-10I<<', 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%2$*1$L<<', 10, 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%2$*1$L<<', 10, NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%2$*1$L<<', -10, NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%*s<<', 10, 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%*1$s<<', 10, 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%-s<<', 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%10L<<', NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%2$*1$L<<', NULL, 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---
+SQL: select format('>>%2$*1$L<<', 0, 'Hello');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: format
+---

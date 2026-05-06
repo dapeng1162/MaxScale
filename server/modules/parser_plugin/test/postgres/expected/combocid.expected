@@ -1,0 +1,372 @@
+SQL: CREATE TEMP TABLE combocidtest (foobar int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest VALUES (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: SELECT ctid,cmin,* FROM combocidtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: combocidtest
+Functions: (none)
+---
+SQL: SAVEPOINT s1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE combocidtest SET foobar = foobar + 10;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: SELECT ctid,cmin,* FROM combocidtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: combocidtest
+Functions: (none)
+---
+SQL: ROLLBACK TO s1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid,cmin,* FROM combocidtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: combocidtest
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid,cmin,* FROM combocidtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: combocidtest
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest VALUES (333);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: DECLARE c CURSOR FOR SELECT ctid,cmin,* FROM combocidtest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM combocidtest;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: FETCH ALL FROM c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid,cmin,* FROM combocidtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: combocidtest
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest SELECT 1 LIMIT 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: INSERT INTO combocidtest VALUES (444);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: SELECT ctid,cmin,* FROM combocidtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: combocidtest
+Functions: (none)
+---
+SQL: SAVEPOINT s1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid,cmin,* FROM combocidtest FOR UPDATE;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: SELECT ctid,cmin,* FROM combocidtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: combocidtest
+Functions: (none)
+---
+SQL: UPDATE combocidtest SET foobar = foobar + 10;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: combocidtest
+Functions: (none)
+---
+SQL: SELECT ctid,cmin,* FROM combocidtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: combocidtest
+Functions: (none)
+---
+SQL: ROLLBACK TO s1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid,cmin,* FROM combocidtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: combocidtest
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid,cmin,* FROM combocidtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: combocidtest
+Functions: (none)
+---
+SQL: CREATE TABLE IF NOT EXISTS testcase( id int PRIMARY KEY, balance numeric );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testcase
+Functions: (none)
+---
+SQL: INSERT INTO testcase VALUES (1, 0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: testcase
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM testcase WHERE testcase.id = 1 FOR UPDATE;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: testcase
+Functions: (none)
+---
+SQL: UPDATE testcase SET balance = balance + 400 WHERE id=1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: testcase
+Functions: (none)
+---
+SQL: SAVEPOINT subxact;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE testcase SET balance = balance - 100 WHERE id=1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: testcase
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT subxact;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM testcase WHERE id = 1 FOR UPDATE;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: testcase
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE testcase;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

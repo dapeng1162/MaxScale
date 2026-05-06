@@ -1,0 +1,60 @@
+SQL: CREATE TABLE delete_test ( id SERIAL PRIMARY KEY, a INT, b text );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: delete_test
+Functions: (none)
+---
+SQL: INSERT INTO delete_test (a) VALUES (10);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: delete_test
+Functions: (none)
+---
+SQL: INSERT INTO delete_test (a, b) VALUES (50, repeat('x', 10000));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: delete_test
+Functions: (none)
+---
+SQL: INSERT INTO delete_test (a) VALUES (100);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: delete_test
+Functions: (none)
+---
+SQL: DELETE FROM delete_test AS dt WHERE dt.a > 75;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: delete_test
+Functions: (none)
+---
+SQL: DELETE FROM delete_test dt WHERE delete_test.a > 25;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: delete_test
+Functions: (none)
+---
+SQL: SELECT id, a, char_length(b) FROM delete_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: delete_test
+Functions: char_length
+---
+SQL: DELETE FROM delete_test WHERE a > 25;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: delete_test
+Functions: (none)
+---
+SQL: SELECT id, a, char_length(b) FROM delete_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: delete_test
+Functions: char_length
+---
+SQL: DROP TABLE delete_test;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

@@ -1,0 +1,300 @@
+SQL: CREATE TABLE tbl_gist (c1 int, c2 int, c3 int, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: (none)
+---
+SQL: INSERT INTO tbl_gist SELECT x, 2*x, 3*x, box(point(x,x+1),point(2*x,2*x+1)) FROM generate_series(1,8000) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: box point
+---
+SQL: CREATE INDEX tbl_gist_idx ON tbl_gist using gist (c4) INCLUDE (c1,c2,c3);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_get_indexdef(i.indexrelid) FROM pg_index i JOIN pg_class c ON i.indexrelid = c.oid WHERE i.indrelid = 'tbl_gist'::regclass ORDER BY c.relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_index pg_class
+Functions: pg_get_indexdef
+---
+SQL: SELECT * FROM tbl_gist where c4 <@ box(point(1,1),point(10,10));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tbl_gist
+Functions: box point
+---
+SQL: SET enable_bitmapscan TO off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN  (costs off) SELECT * FROM tbl_gist where c4 <@ box(point(1,1),point(10,10));
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_bitmapscan TO default;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE tbl_gist;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl_gist (c1 int, c2 int, c3 int, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: (none)
+---
+SQL: CREATE INDEX tbl_gist_idx ON tbl_gist using gist (c4) INCLUDE (c1,c2,c3);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO tbl_gist SELECT x, 2*x, 3*x, box(point(x,x+1),point(2*x,2*x+1)) FROM generate_series(1,8000) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: box point
+---
+SQL: SELECT pg_get_indexdef(i.indexrelid) FROM pg_index i JOIN pg_class c ON i.indexrelid = c.oid WHERE i.indrelid = 'tbl_gist'::regclass ORDER BY c.relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_index pg_class
+Functions: pg_get_indexdef
+---
+SQL: SELECT * FROM tbl_gist where c4 <@ box(point(1,1),point(10,10));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tbl_gist
+Functions: box point
+---
+SQL: SET enable_bitmapscan TO off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN  (costs off) SELECT * FROM tbl_gist where c4 <@ box(point(1,1),point(10,10));
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_bitmapscan TO default;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE tbl_gist;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl_gist (c1 int, c2 int, c3 int, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: (none)
+---
+SQL: INSERT INTO tbl_gist SELECT x, 2*x, 3*x, box(point(x,x+1),point(2*x,2*x+1)) FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: box point
+---
+SQL: CREATE INDEX CONCURRENTLY tbl_gist_idx ON tbl_gist using gist (c4) INCLUDE (c1,c2,c3);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl_gist' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: DROP TABLE tbl_gist;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl_gist (c1 int, c2 int, c3 int, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: (none)
+---
+SQL: INSERT INTO tbl_gist SELECT x, 2*x, 3*x, box(point(x,x+1),point(2*x,2*x+1)) FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: box point
+---
+SQL: CREATE INDEX tbl_gist_idx ON tbl_gist using gist (c4) INCLUDE (c1,c3);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl_gist' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: REINDEX INDEX tbl_gist_idx;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl_gist' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: ALTER TABLE tbl_gist DROP COLUMN c1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT indexdef FROM pg_indexes WHERE tablename = 'tbl_gist' ORDER BY indexname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_indexes
+Functions: (none)
+---
+SQL: DROP TABLE tbl_gist;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl_gist (c1 int, c2 int, c3 int, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: (none)
+---
+SQL: INSERT INTO tbl_gist SELECT x, 2*x, 3*x, box(point(x,x+1),point(2*x,2*x+1)) FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: box point
+---
+SQL: CREATE INDEX tbl_gist_idx ON tbl_gist using gist (c4) INCLUDE (c1,c3);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE tbl_gist SET c1 = 100 WHERE c1 = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: (none)
+---
+SQL: UPDATE tbl_gist SET c1 = 1 WHERE c1 = 3;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: (none)
+---
+SQL: DELETE FROM tbl_gist WHERE c1 = 5 OR c3 = 12;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: (none)
+---
+SQL: DROP TABLE tbl_gist;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl_gist (c1 int, c2 int, c3 int, c4 box);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: (none)
+---
+SQL: INSERT INTO tbl_gist SELECT x, 2*x, 3*x, box(point(x,x+1),point(2*x,2*x+1)) FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: box point
+---
+SQL: CREATE INDEX tbl_gist_idx ON tbl_gist using gist (c4) INCLUDE (c1,c3);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE tbl_gist ALTER c1 TYPE bigint;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE tbl_gist ALTER c3 TYPE bigint;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE tbl_gist;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tbl_gist (c1 int, c2 int, c3 int, c4 box, EXCLUDE USING gist (c4 WITH &&) INCLUDE (c1, c2, c3));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: (none)
+---
+SQL: INSERT INTO tbl_gist SELECT x, 2*x, 3*x, box(point(x,x+1),point(2*x,2*x+1)) FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: box point
+---
+SQL: INSERT INTO tbl_gist SELECT x, 2*x, 3*x, box(point(3*x,2*x),point(3*x+1,2*x+1)) FROM generate_series(1,10) AS x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tbl_gist
+Functions: box point
+---
+SQL: EXPLAIN  (costs off) SELECT * FROM tbl_gist where c4 <@ box(point(1,1),point(10,10));
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE tbl_gist;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

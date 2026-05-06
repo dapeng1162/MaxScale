@@ -1,0 +1,132 @@
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: set parallel_setup_cost=0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set parallel_tuple_cost=0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set min_parallel_table_scan_size=0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set max_parallel_workers_per_gather=4;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) create table parallel_write as select length(stringu1) from tenk1 group by length(stringu1);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table parallel_write as select length(stringu1) from tenk1 group by length(stringu1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parallel_write tenk1
+Functions: length
+---
+SQL: drop table parallel_write;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select length(stringu1) into parallel_write from tenk1 group by length(stringu1);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select length(stringu1) into parallel_write from tenk1 group by length(stringu1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: length
+---
+SQL: drop table parallel_write;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) create materialized view parallel_mat_view as select length(stringu1) from tenk1 group by length(stringu1);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create materialized view parallel_mat_view as select length(stringu1) from tenk1 group by length(stringu1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parallel_mat_view tenk1
+Functions: length
+---
+SQL: create unique index on parallel_mat_view(length);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: refresh materialized view parallel_mat_view;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: refresh materialized view concurrently parallel_mat_view;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop materialized view parallel_mat_view;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: prepare prep_stmt as select length(stringu1) from tenk1 group by length(stringu1);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) create table parallel_write as execute prep_stmt;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table parallel_write as execute prep_stmt;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parallel_write
+Functions: (none)
+---
+SQL: drop table parallel_write;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---

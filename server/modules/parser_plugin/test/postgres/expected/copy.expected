@@ -1,0 +1,377 @@
+SQL: create temp table copytest ( style	text, test 	text, filler	int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: copytest
+Functions: (none)
+---
+SQL: insert into copytest values('DOS',E'abc\r\ndef',1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: copytest
+Functions: (none)
+---
+SQL: insert into copytest values('Unix',E'abc\ndef',2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: copytest
+Functions: (none)
+---
+SQL: insert into copytest values('Mac',E'abc\rdef',3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: copytest
+Functions: (none)
+---
+SQL: insert into copytest values(E'esc\\ape',E'a\\r\\\r\\\n\\nb',4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: copytest
+Functions: (none)
+---
+SQL: copy copytest to :'filename' csv;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table copytest2 (like copytest);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: copytest2
+Functions: (none)
+---
+SQL: copy copytest2 from :'filename' csv;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from copytest except select * from copytest2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: copytest copytest2
+Functions: (none)
+---
+SQL: truncate copytest2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy copytest to :'filename' csv quote '''' escape E'\\';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy copytest2 from :'filename' csv quote '''' escape E'\\';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from copytest except select * from copytest2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: copytest copytest2
+Functions: (none)
+---
+SQL: create temp table copytest3 ( c1 int, "col with , comma" text, "col with "" quote"  int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: copytest3
+Functions: (none)
+---
+SQL: copy copytest3 to stdout csv header;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table copytest4 ( c1 int, "colname with tab: 	" text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: copytest4
+Functions: (none)
+---
+SQL: copy copytest4 to stdout (header);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table parted_copytest ( a int, b int, c text ) partition by list (b);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_copytest
+Functions: (none)
+---
+SQL: create table parted_copytest_a1 (c text, b int, a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_copytest_a1
+Functions: (none)
+---
+SQL: create table parted_copytest_a2 (a int, c text, b int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_copytest_a2
+Functions: (none)
+---
+SQL: alter table parted_copytest attach partition parted_copytest_a1 for values in(1);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table parted_copytest attach partition parted_copytest_a2 for values in(2);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into parted_copytest select x,1,'One' from generate_series(1,1000) x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_copytest
+Functions: (none)
+---
+SQL: insert into parted_copytest select x,2,'Two' from generate_series(1001,1010) x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_copytest
+Functions: (none)
+---
+SQL: insert into parted_copytest select x,1,'One' from generate_series(1011,1020) x;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_copytest
+Functions: (none)
+---
+SQL: copy (select * from parted_copytest order by a) to :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: truncate parted_copytest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy parted_copytest from :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: truncate parted_copytest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy parted_copytest from :'filename' (freeze);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: select tableoid::regclass,count(*),sum(a) from parted_copytest group by tableoid order by tableoid::regclass::name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: parted_copytest
+Functions: count sum
+---
+SQL: truncate parted_copytest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create function part_ins_func() returns trigger language plpgsql as $$
+begin
+  return new;
+end;
+$$;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create trigger part_ins_trig before insert on parted_copytest_a2 for each row execute procedure part_ins_func();
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy parted_copytest from :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select tableoid::regclass,count(*),sum(a) from parted_copytest group by tableoid order by tableoid::regclass::name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: parted_copytest
+Functions: count sum
+---
+SQL: truncate table parted_copytest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create index on parted_copytest (b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop trigger part_ins_trig on parted_copytest_a2;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from parted_copytest where b = 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: parted_copytest
+Functions: (none)
+---
+SQL: select * from parted_copytest where b = 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: parted_copytest
+Functions: (none)
+---
+SQL: drop table parted_copytest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table tab_progress_reporting ( name text, age int4, location point, salary int4, manager name );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tab_progress_reporting
+Functions: (none)
+---
+SQL: create function notice_after_tab_progress_reporting() returns trigger AS $$
+declare report record;
+begin
+  -- The fields ignored here are the ones that may not remain
+  -- consistent across multiple runs.  The sizes reported may differ
+  -- across platforms, so just check if these are strictly positive.
+  with progress_data as (
+    select
+       relid::regclass::text as relname,
+       command,
+       type,
+       bytes_processed > 0 as has_bytes_processed,
+       bytes_total > 0 as has_bytes_total,
+       tuples_processed,
+       tuples_excluded
+      from pg_stat_progress_copy
+      where pid = pg_backend_pid())
+  select into report (to_jsonb(r)) as value
+    from progress_data r;
+
+  raise info 'progress: %', report.value::text;
+  return new;
+end;
+$$ language plpgsql;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create trigger check_after_tab_progress_reporting after insert on tab_progress_reporting for each statement execute function notice_after_tab_progress_reporting();
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: truncate tab_progress_reporting;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: copy tab_progress_reporting from :'filename' where (salary < 2000);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop trigger check_after_tab_progress_reporting on tab_progress_reporting;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop function notice_after_tab_progress_reporting();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table tab_progress_reporting;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table header_copytest ( a int, b int, c text );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: header_copytest
+Functions: (none)
+---
+SQL: alter table header_copytest drop column c;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table header_copytest add column c text;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: copy header_copytest to stdout with (header match);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table header_copytest drop column b;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table header_copytest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

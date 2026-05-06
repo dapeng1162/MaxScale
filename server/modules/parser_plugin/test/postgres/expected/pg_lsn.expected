@@ -1,0 +1,174 @@
+SQL: CREATE TABLE PG_LSN_TBL (f1 pg_lsn);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: PG_LSN_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PG_LSN_TBL VALUES ('0/0');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PG_LSN_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PG_LSN_TBL VALUES ('FFFFFFFF/FFFFFFFF');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PG_LSN_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PG_LSN_TBL VALUES ('G/0');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PG_LSN_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PG_LSN_TBL VALUES ('-1/0');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PG_LSN_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PG_LSN_TBL VALUES (' 0/12345678');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PG_LSN_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PG_LSN_TBL VALUES ('ABCD/');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PG_LSN_TBL
+Functions: (none)
+---
+SQL: INSERT INTO PG_LSN_TBL VALUES ('/ABCD');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: PG_LSN_TBL
+Functions: (none)
+---
+SQL: SELECT MIN(f1), MAX(f1) FROM PG_LSN_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: PG_LSN_TBL
+Functions: MIN MAX
+---
+SQL: DROP TABLE PG_LSN_TBL;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0/16AE7F8' = '0/16AE7F8'::pg_lsn;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0/16AE7F8'::pg_lsn != '0/16AE7F7';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0/16AE7F7' < '0/16AE7F8'::pg_lsn;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0/16AE7F8' > pg_lsn '0/16AE7F7';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0/16AE7F7'::pg_lsn - '0/16AE7F8'::pg_lsn;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0/16AE7F8'::pg_lsn - '0/16AE7F7'::pg_lsn;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0/16AE7F7'::pg_lsn + 16::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 16::numeric + '0/16AE7F7'::pg_lsn;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0/16AE7F7'::pg_lsn - 16::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'FFFFFFFF/FFFFFFFE'::pg_lsn + 1::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'FFFFFFFF/FFFFFFFE'::pg_lsn + 2::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0/1'::pg_lsn - 1::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0/1'::pg_lsn - 2::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0/0'::pg_lsn + ('FFFFFFFF/FFFFFFFF'::pg_lsn - '0/0'::pg_lsn);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'FFFFFFFF/FFFFFFFF'::pg_lsn - ('FFFFFFFF/FFFFFFFF'::pg_lsn - '0/0'::pg_lsn);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0/16AE7F7'::pg_lsn + 'NaN'::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '0/16AE7F7'::pg_lsn - 'NaN'::numeric;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT DISTINCT (i || '/' || j)::pg_lsn f FROM generate_series(1, 10) i, generate_series(1, 10) j, generate_series(1, 5) k WHERE i <= 10 AND j > 0 AND j <= 10 ORDER BY f;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT DISTINCT (i || '/' || j)::pg_lsn f FROM generate_series(1, 10) i, generate_series(1, 10) j, generate_series(1, 5) k WHERE i <= 10 AND j > 0 AND j <= 10 ORDER BY f;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---

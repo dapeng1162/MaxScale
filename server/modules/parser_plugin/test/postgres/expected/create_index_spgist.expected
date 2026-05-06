@@ -1,0 +1,1212 @@
+SQL: CREATE TABLE quad_point_tbl AS SELECT point(unique1,unique2) AS p FROM tenk1;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: quad_point_tbl tenk1
+Functions: point
+---
+SQL: INSERT INTO quad_point_tbl SELECT '(333.0,400.0)'::point FROM generate_series(1,1000);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: quad_point_tbl
+Functions: (none)
+---
+SQL: INSERT INTO quad_point_tbl VALUES (NULL), (NULL), (NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: quad_point_tbl
+Functions: (none)
+---
+SQL: CREATE INDEX sp_quad_ind ON quad_point_tbl USING spgist (p);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE kd_point_tbl AS SELECT * FROM quad_point_tbl;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: kd_point_tbl quad_point_tbl
+Functions: (none)
+---
+SQL: CREATE INDEX sp_kd_ind ON kd_point_tbl USING spgist (p kd_point_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE radix_text_tbl AS SELECT name AS t FROM road WHERE name !~ '^[0-9]';
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: radix_text_tbl road
+Functions: (none)
+---
+SQL: INSERT INTO radix_text_tbl SELECT 'P0123456789abcdef' FROM generate_series(1,1000);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: radix_text_tbl
+Functions: (none)
+---
+SQL: INSERT INTO radix_text_tbl VALUES ('P0123456789abcde');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: radix_text_tbl
+Functions: (none)
+---
+SQL: INSERT INTO radix_text_tbl VALUES ('P0123456789abcdefF');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: radix_text_tbl
+Functions: (none)
+---
+SQL: CREATE INDEX sp_radix_ind ON radix_text_tbl USING spgist (t);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_seqscan = ON;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_indexscan = OFF;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_bitmapscan = OFF;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p IS NULL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p IS NOT NULL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM quad_point_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p <@ box '(200,200,1000,1000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE box '(200,200,1000,1000)' @> p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p << '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p >> '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p <<| '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p |>> '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p ~= '(4585, 365)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: CREATE TEMP TABLE quad_point_tbl_ord_seq1 AS SELECT row_number() OVER (ORDER BY p <-> '0,0') n, p <-> '0,0' dist, p FROM quad_point_tbl;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: quad_point_tbl_ord_seq1 quad_point_tbl
+Functions: row_number
+---
+SQL: CREATE TEMP TABLE quad_point_tbl_ord_seq2 AS SELECT row_number() OVER (ORDER BY p <-> '0,0') n, p <-> '0,0' dist, p FROM quad_point_tbl WHERE p <@ box '(200,200,1000,1000)';
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: quad_point_tbl_ord_seq2 quad_point_tbl
+Functions: row_number
+---
+SQL: CREATE TEMP TABLE quad_point_tbl_ord_seq3 AS SELECT row_number() OVER (ORDER BY p <-> '333,400') n, p <-> '333,400' dist, p FROM quad_point_tbl WHERE p IS NOT NULL;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: quad_point_tbl_ord_seq3 quad_point_tbl
+Functions: row_number
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcdef';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcde';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcdefF';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t <    'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ~<~  'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t <=   'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ~<=~ 'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t =    'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t =    'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t >=   'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ~>=~ 'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t >    'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ~>~  'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ^@  'Worth';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: SET enable_seqscan = OFF;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_indexscan = ON;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_bitmapscan = OFF;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p IS NULL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p IS NULL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p IS NOT NULL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p IS NOT NULL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p <@ box '(200,200,1000,1000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p <@ box '(200,200,1000,1000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE box '(200,200,1000,1000)' @> p;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE box '(200,200,1000,1000)' @> p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p << '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p << '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p >> '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p >> '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p <<| '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p <<| '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p |>> '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p |>> '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p ~= '(4585, 365)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p ~= '(4585, 365)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT row_number() OVER (ORDER BY p <-> '0,0') n, p <-> '0,0' dist, p FROM quad_point_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE quad_point_tbl_ord_idx1 AS SELECT row_number() OVER (ORDER BY p <-> '0,0') n, p <-> '0,0' dist, p FROM quad_point_tbl;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: quad_point_tbl_ord_idx1 quad_point_tbl
+Functions: row_number
+---
+SQL: SELECT * FROM quad_point_tbl_ord_seq1 seq FULL JOIN quad_point_tbl_ord_idx1 idx ON seq.n = idx.n WHERE seq.dist IS DISTINCT FROM idx.dist;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl_ord_seq1 quad_point_tbl_ord_idx1
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT row_number() OVER (ORDER BY p <-> '0,0') n, p <-> '0,0' dist, p FROM quad_point_tbl WHERE p <@ box '(200,200,1000,1000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE quad_point_tbl_ord_idx2 AS SELECT row_number() OVER (ORDER BY p <-> '0,0') n, p <-> '0,0' dist, p FROM quad_point_tbl WHERE p <@ box '(200,200,1000,1000)';
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: quad_point_tbl_ord_idx2 quad_point_tbl
+Functions: row_number
+---
+SQL: SELECT * FROM quad_point_tbl_ord_seq2 seq FULL JOIN quad_point_tbl_ord_idx2 idx ON seq.n = idx.n WHERE seq.dist IS DISTINCT FROM idx.dist;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl_ord_seq2 quad_point_tbl_ord_idx2
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT row_number() OVER (ORDER BY p <-> '333,400') n, p <-> '333,400' dist, p FROM quad_point_tbl WHERE p IS NOT NULL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE quad_point_tbl_ord_idx3 AS SELECT row_number() OVER (ORDER BY p <-> '333,400') n, p <-> '333,400' dist, p FROM quad_point_tbl WHERE p IS NOT NULL;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: quad_point_tbl_ord_idx3 quad_point_tbl
+Functions: row_number
+---
+SQL: SELECT * FROM quad_point_tbl_ord_seq3 seq FULL JOIN quad_point_tbl_ord_idx3 idx ON seq.n = idx.n WHERE seq.dist IS DISTINCT FROM idx.dist;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl_ord_seq3 quad_point_tbl_ord_idx3
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM kd_point_tbl WHERE p <@ box '(200,200,1000,1000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM kd_point_tbl WHERE p <@ box '(200,200,1000,1000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: kd_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM kd_point_tbl WHERE box '(200,200,1000,1000)' @> p;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM kd_point_tbl WHERE box '(200,200,1000,1000)' @> p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: kd_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM kd_point_tbl WHERE p << '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM kd_point_tbl WHERE p << '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: kd_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM kd_point_tbl WHERE p >> '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM kd_point_tbl WHERE p >> '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: kd_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM kd_point_tbl WHERE p <<| '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM kd_point_tbl WHERE p <<| '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: kd_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM kd_point_tbl WHERE p |>> '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM kd_point_tbl WHERE p |>> '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: kd_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM kd_point_tbl WHERE p ~= '(4585, 365)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM kd_point_tbl WHERE p ~= '(4585, 365)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: kd_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT row_number() OVER (ORDER BY p <-> '0,0') n, p <-> '0,0' dist, p FROM kd_point_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE kd_point_tbl_ord_idx1 AS SELECT row_number() OVER (ORDER BY p <-> '0,0') n, p <-> '0,0' dist, p FROM kd_point_tbl;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: kd_point_tbl_ord_idx1 kd_point_tbl
+Functions: row_number
+---
+SQL: SELECT * FROM quad_point_tbl_ord_seq1 seq FULL JOIN kd_point_tbl_ord_idx1 idx ON seq.n = idx.n WHERE seq.dist IS DISTINCT FROM idx.dist;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl_ord_seq1 kd_point_tbl_ord_idx1
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT row_number() OVER (ORDER BY p <-> '0,0') n, p <-> '0,0' dist, p FROM kd_point_tbl WHERE p <@ box '(200,200,1000,1000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE kd_point_tbl_ord_idx2 AS SELECT row_number() OVER (ORDER BY p <-> '0,0') n, p <-> '0,0' dist, p FROM kd_point_tbl WHERE p <@ box '(200,200,1000,1000)';
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: kd_point_tbl_ord_idx2 kd_point_tbl
+Functions: row_number
+---
+SQL: SELECT * FROM quad_point_tbl_ord_seq2 seq FULL JOIN kd_point_tbl_ord_idx2 idx ON seq.n = idx.n WHERE seq.dist IS DISTINCT FROM idx.dist;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl_ord_seq2 kd_point_tbl_ord_idx2
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT row_number() OVER (ORDER BY p <-> '333,400') n, p <-> '333,400' dist, p FROM kd_point_tbl WHERE p IS NOT NULL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE kd_point_tbl_ord_idx3 AS SELECT row_number() OVER (ORDER BY p <-> '333,400') n, p <-> '333,400' dist, p FROM kd_point_tbl WHERE p IS NOT NULL;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: kd_point_tbl_ord_idx3 kd_point_tbl
+Functions: row_number
+---
+SQL: SELECT * FROM quad_point_tbl_ord_seq3 seq FULL JOIN kd_point_tbl_ord_idx3 idx ON seq.n = idx.n WHERE seq.dist IS DISTINCT FROM idx.dist;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl_ord_seq3 kd_point_tbl_ord_idx3
+Functions: (none)
+---
+SQL: SET extra_float_digits = 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX ON quad_point_tbl_ord_seq1 USING spgist(p) INCLUDE(dist);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT p, dist FROM quad_point_tbl_ord_seq1 ORDER BY p <-> '0,0' LIMIT 10;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT p, dist FROM quad_point_tbl_ord_seq1 ORDER BY p <-> '0,0' LIMIT 10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl_ord_seq1
+Functions: (none)
+---
+SQL: RESET extra_float_digits;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT (SELECT p FROM kd_point_tbl ORDER BY p <-> pt, p <-> '0,0' LIMIT 1) FROM (VALUES (point '1,2'), (NULL), ('1234,5678')) pts(pt);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcdef';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcdef';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcde';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcde';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcdefF';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcdefF';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t <    'Aztec                         Ct  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t <    'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t ~<~  'Aztec                         Ct  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ~<~  'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t <=   'Aztec                         Ct  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t <=   'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t ~<=~ 'Aztec                         Ct  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ~<=~ 'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t =    'Aztec                         Ct  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t =    'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t =    'Worth                         St  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t =    'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t >=   'Worth                         St  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t >=   'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t ~>=~ 'Worth                         St  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ~>=~ 'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t >    'Worth                         St  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t >    'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t ~>~  'Worth                         St  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ~>~  'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t ^@	 'Worth';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ^@	 'Worth';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE starts_with(t, 'Worth');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE starts_with(t, 'Worth');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count starts_with
+---
+SQL: SET enable_seqscan = OFF;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_indexscan = OFF;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_bitmapscan = ON;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p IS NULL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p IS NULL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p IS NOT NULL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p IS NOT NULL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p <@ box '(200,200,1000,1000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p <@ box '(200,200,1000,1000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE box '(200,200,1000,1000)' @> p;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE box '(200,200,1000,1000)' @> p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p << '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p << '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p >> '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p >> '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p <<| '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p <<| '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p |>> '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p |>> '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM quad_point_tbl WHERE p ~= '(4585, 365)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM quad_point_tbl WHERE p ~= '(4585, 365)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: quad_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM kd_point_tbl WHERE p <@ box '(200,200,1000,1000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM kd_point_tbl WHERE p <@ box '(200,200,1000,1000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: kd_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM kd_point_tbl WHERE box '(200,200,1000,1000)' @> p;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM kd_point_tbl WHERE box '(200,200,1000,1000)' @> p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: kd_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM kd_point_tbl WHERE p << '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM kd_point_tbl WHERE p << '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: kd_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM kd_point_tbl WHERE p >> '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM kd_point_tbl WHERE p >> '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: kd_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM kd_point_tbl WHERE p <<| '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM kd_point_tbl WHERE p <<| '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: kd_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM kd_point_tbl WHERE p |>> '(5000, 4000)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM kd_point_tbl WHERE p |>> '(5000, 4000)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: kd_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM kd_point_tbl WHERE p ~= '(4585, 365)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM kd_point_tbl WHERE p ~= '(4585, 365)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: kd_point_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcdef';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcdef';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcde';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcde';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcdefF';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t = 'P0123456789abcdefF';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t <    'Aztec                         Ct  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t <    'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t ~<~  'Aztec                         Ct  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ~<~  'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t <=   'Aztec                         Ct  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t <=   'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t ~<=~ 'Aztec                         Ct  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ~<=~ 'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t =    'Aztec                         Ct  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t =    'Aztec                         Ct  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t =    'Worth                         St  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t =    'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t >=   'Worth                         St  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t >=   'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t ~>=~ 'Worth                         St  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ~>=~ 'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t >    'Worth                         St  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t >    'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t ~>~  'Worth                         St  ';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ~>~  'Worth                         St  ';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE t ^@	 'Worth';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE t ^@	 'Worth';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count
+---
+SQL: EXPLAIN (COSTS OFF) SELECT count(*) FROM radix_text_tbl WHERE starts_with(t, 'Worth');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM radix_text_tbl WHERE starts_with(t, 'Worth');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: radix_text_tbl
+Functions: count starts_with
+---
+SQL: RESET enable_seqscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET enable_indexscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET enable_bitmapscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---

@@ -1,0 +1,150 @@
+SQL: CREATE TABLE LINE_TBL (s line);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('{0,-1,5}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('{1,0,5}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('{0,3,0}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES (' (0,0), (6,6)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('10,-10 ,-5,-4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('[-1e6,2e2,3e5, -4e1]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('{3,NaN,5}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('{NaN,NaN,NaN}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('[(1,3),(2,3)]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES (line(point '(3,1)', point '(3,2)'));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('{}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('{0');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('{0,0}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('{0,0,1');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('{0,0,1}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('{0,0,1} x');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('(3asdf,2 ,3,4r2)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('[1,2,3, 4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('[(,2),(3,4)]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('[(1,2),(3,4)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES ('[(1,2),(1,2)]');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: INSERT INTO LINE_TBL VALUES (line(point '(1,0)', point '(1,0)'));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: select * from LINE_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: LINE_TBL
+Functions: (none)
+---
+SQL: select '{nan, 1, nan}'::line = '{nan, 1, nan}'::line as true, '{nan, 1, nan}'::line = '{nan, 2, nan}'::line as false;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---

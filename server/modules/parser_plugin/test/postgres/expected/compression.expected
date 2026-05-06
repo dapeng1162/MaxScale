@@ -1,0 +1,498 @@
+SQL: SET default_toast_compression = 'pglz';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE cmdata(f1 text COMPRESSION pglz);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cmdata
+Functions: (none)
+---
+SQL: CREATE INDEX idx ON cmdata(f1);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO cmdata VALUES(repeat('1234567890', 1000));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cmdata
+Functions: (none)
+---
+SQL: CREATE TABLE cmdata1(f1 TEXT COMPRESSION lz4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cmdata1
+Functions: (none)
+---
+SQL: INSERT INTO cmdata1 VALUES(repeat('1234567890', 1004));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cmdata1
+Functions: (none)
+---
+SQL: SELECT pg_column_compression(f1) FROM cmdata;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata
+Functions: pg_column_compression
+---
+SQL: SELECT pg_column_compression(f1) FROM cmdata1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata1
+Functions: pg_column_compression
+---
+SQL: SELECT SUBSTR(f1, 200, 5) FROM cmdata;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata
+Functions: SUBSTR
+---
+SQL: SELECT SUBSTR(f1, 2000, 50) FROM cmdata1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata1
+Functions: SUBSTR
+---
+SQL: SELECT * INTO cmmove1 FROM cmdata;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata
+Functions: (none)
+---
+SQL: SELECT pg_column_compression(f1) FROM cmmove1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmmove1
+Functions: pg_column_compression
+---
+SQL: CREATE TABLE cmmove3(f1 text COMPRESSION pglz);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cmmove3
+Functions: (none)
+---
+SQL: INSERT INTO cmmove3 SELECT * FROM cmdata;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cmmove3 cmdata
+Functions: (none)
+---
+SQL: INSERT INTO cmmove3 SELECT * FROM cmdata1;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cmmove3 cmdata1
+Functions: (none)
+---
+SQL: SELECT pg_column_compression(f1) FROM cmmove3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmmove3
+Functions: pg_column_compression
+---
+SQL: CREATE TABLE cmdata2 (LIKE cmdata1 INCLUDING COMPRESSION);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cmdata2
+Functions: (none)
+---
+SQL: DROP TABLE cmdata2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE cmdata2 (f1 int COMPRESSION pglz);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cmdata2
+Functions: (none)
+---
+SQL: CREATE TABLE cmmove2(f1 text COMPRESSION pglz);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cmmove2
+Functions: (none)
+---
+SQL: INSERT INTO cmmove2 VALUES (repeat('1234567890', 1004));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cmmove2
+Functions: (none)
+---
+SQL: SELECT pg_column_compression(f1) FROM cmmove2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmmove2
+Functions: pg_column_compression
+---
+SQL: UPDATE cmmove2 SET f1 = cmdata1.f1 FROM cmdata1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: cmmove2 cmdata1
+Functions: (none)
+---
+SQL: SELECT pg_column_compression(f1) FROM cmmove2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmmove2
+Functions: pg_column_compression
+---
+SQL: CREATE OR REPLACE FUNCTION large_val() RETURNS TEXT LANGUAGE SQL AS 'select array_agg(md5(g::text))::text from generate_series(1, 256) g';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE cmdata2 (f1 text COMPRESSION pglz);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cmdata2
+Functions: (none)
+---
+SQL: INSERT INTO cmdata2 SELECT large_val() || repeat('a', 4000);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cmdata2
+Functions: large_val repeat
+---
+SQL: SELECT pg_column_compression(f1) FROM cmdata2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata2
+Functions: pg_column_compression
+---
+SQL: INSERT INTO cmdata1 SELECT large_val() || repeat('a', 4000);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cmdata1
+Functions: large_val repeat
+---
+SQL: SELECT pg_column_compression(f1) FROM cmdata1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata1
+Functions: pg_column_compression
+---
+SQL: SELECT SUBSTR(f1, 200, 5) FROM cmdata1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata1
+Functions: SUBSTR
+---
+SQL: SELECT SUBSTR(f1, 200, 5) FROM cmdata2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata2
+Functions: SUBSTR
+---
+SQL: DROP TABLE cmdata2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE cmdata2 (f1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cmdata2
+Functions: (none)
+---
+SQL: ALTER TABLE cmdata2 ALTER COLUMN f1 TYPE varchar;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE cmdata2 ALTER COLUMN f1 TYPE int USING f1::integer;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE cmdata2 ALTER COLUMN f1 TYPE varchar;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE cmdata2 ALTER COLUMN f1 SET COMPRESSION pglz;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE cmdata2 ALTER COLUMN f1 SET STORAGE plain;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO cmdata2 VALUES (repeat('123456789', 800));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cmdata2
+Functions: (none)
+---
+SQL: SELECT pg_column_compression(f1) FROM cmdata2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata2
+Functions: pg_column_compression
+---
+SQL: CREATE MATERIALIZED VIEW compressmv(x) AS SELECT * FROM cmdata1;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: compressmv cmdata1
+Functions: (none)
+---
+SQL: SELECT pg_column_compression(f1) FROM cmdata1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata1
+Functions: pg_column_compression
+---
+SQL: SELECT pg_column_compression(x) FROM compressmv;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: compressmv
+Functions: pg_column_compression
+---
+SQL: CREATE TABLE cmpart(f1 text COMPRESSION lz4) PARTITION BY HASH(f1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cmpart
+Functions: (none)
+---
+SQL: CREATE TABLE cmpart1 PARTITION OF cmpart FOR VALUES WITH (MODULUS 2, REMAINDER 0);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cmpart1
+Functions: (none)
+---
+SQL: CREATE TABLE cmpart2(f1 text COMPRESSION pglz);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cmpart2
+Functions: (none)
+---
+SQL: ALTER TABLE cmpart ATTACH PARTITION cmpart2 FOR VALUES WITH (MODULUS 2, REMAINDER 1);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO cmpart VALUES (repeat('123456789', 1004));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cmpart
+Functions: (none)
+---
+SQL: INSERT INTO cmpart VALUES (repeat('123456789', 4004));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cmpart
+Functions: (none)
+---
+SQL: SELECT pg_column_compression(f1) FROM cmpart1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmpart1
+Functions: pg_column_compression
+---
+SQL: SELECT pg_column_compression(f1) FROM cmpart2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmpart2
+Functions: pg_column_compression
+---
+SQL: CREATE TABLE cminh() INHERITS(cmdata, cmdata1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cminh
+Functions: (none)
+---
+SQL: CREATE TABLE cminh(f1 TEXT COMPRESSION lz4) INHERITS(cmdata);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cminh
+Functions: (none)
+---
+SQL: SET default_toast_compression = '';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET default_toast_compression = 'I do not exist compression';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET default_toast_compression = 'lz4';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET default_toast_compression = 'pglz';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE cmdata ALTER COLUMN f1 SET COMPRESSION lz4;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO cmdata VALUES (repeat('123456789', 4004));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cmdata
+Functions: (none)
+---
+SQL: SELECT pg_column_compression(f1) FROM cmdata;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata
+Functions: pg_column_compression
+---
+SQL: ALTER TABLE cmdata2 ALTER COLUMN f1 SET COMPRESSION default;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER MATERIALIZED VIEW compressmv ALTER COLUMN x SET COMPRESSION lz4;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE cmpart1 ALTER COLUMN f1 SET COMPRESSION pglz;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE cmpart2 ALTER COLUMN f1 SET COMPRESSION lz4;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO cmpart VALUES (repeat('123456789', 1004));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cmpart
+Functions: (none)
+---
+SQL: INSERT INTO cmpart VALUES (repeat('123456789', 4004));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cmpart
+Functions: (none)
+---
+SQL: SELECT pg_column_compression(f1) FROM cmpart1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmpart1
+Functions: pg_column_compression
+---
+SQL: SELECT pg_column_compression(f1) FROM cmpart2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmpart2
+Functions: pg_column_compression
+---
+SQL: SELECT pg_column_compression(f1) FROM cmdata;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata
+Functions: pg_column_compression
+---
+SQL: VACUUM FULL cmdata;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_column_compression(f1) FROM cmdata;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata
+Functions: pg_column_compression
+---
+SQL: DROP TABLE cmdata2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE cmdata2 (f1 TEXT COMPRESSION pglz, f2 TEXT COMPRESSION lz4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cmdata2
+Functions: (none)
+---
+SQL: CREATE UNIQUE INDEX idx1 ON cmdata2 ((f1 || f2));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO cmdata2 VALUES((SELECT array_agg(md5(g::TEXT))::TEXT FROM generate_series(1, 50) g), VERSION());
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cmdata2
+Functions: (none)
+---
+SQL: SELECT length(f1) FROM cmdata;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata
+Functions: length
+---
+SQL: SELECT length(f1) FROM cmdata1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmdata1
+Functions: length
+---
+SQL: SELECT length(f1) FROM cmmove1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmmove1
+Functions: length
+---
+SQL: SELECT length(f1) FROM cmmove2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmmove2
+Functions: length
+---
+SQL: SELECT length(f1) FROM cmmove3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cmmove3
+Functions: length
+---
+SQL: CREATE TABLE badcompresstbl (a text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: badcompresstbl
+Functions: (none)
+---
+SQL: DROP TABLE badcompresstbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

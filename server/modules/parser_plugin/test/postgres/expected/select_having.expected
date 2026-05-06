@@ -1,0 +1,132 @@
+SQL: CREATE TABLE test_having (a int, b int, c char(8), d char);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_having
+Functions: (none)
+---
+SQL: INSERT INTO test_having VALUES (0, 1, 'XXXX', 'A');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_having
+Functions: (none)
+---
+SQL: INSERT INTO test_having VALUES (1, 2, 'AAAA', 'b');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_having
+Functions: (none)
+---
+SQL: INSERT INTO test_having VALUES (2, 2, 'AAAA', 'c');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_having
+Functions: (none)
+---
+SQL: INSERT INTO test_having VALUES (3, 3, 'BBBB', 'D');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_having
+Functions: (none)
+---
+SQL: INSERT INTO test_having VALUES (4, 3, 'BBBB', 'e');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_having
+Functions: (none)
+---
+SQL: INSERT INTO test_having VALUES (5, 3, 'bbbb', 'F');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_having
+Functions: (none)
+---
+SQL: INSERT INTO test_having VALUES (6, 4, 'cccc', 'g');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_having
+Functions: (none)
+---
+SQL: INSERT INTO test_having VALUES (7, 4, 'cccc', 'h');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_having
+Functions: (none)
+---
+SQL: INSERT INTO test_having VALUES (8, 4, 'CCCC', 'I');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_having
+Functions: (none)
+---
+SQL: INSERT INTO test_having VALUES (9, 4, 'CCCC', 'j');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_having
+Functions: (none)
+---
+SQL: SELECT b, c FROM test_having GROUP BY b, c HAVING count(*) = 1 ORDER BY b, c;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_having
+Functions: count
+---
+SQL: SELECT b, c FROM test_having GROUP BY b, c HAVING b = 3 ORDER BY b, c;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_having
+Functions: (none)
+---
+SQL: SELECT lower(c), count(c) FROM test_having GROUP BY lower(c) HAVING count(*) > 2 OR min(a) = max(a) ORDER BY lower(c);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_having
+Functions: lower count min max
+---
+SQL: SELECT c, max(a) FROM test_having GROUP BY c HAVING count(*) > 2 OR min(a) = max(a) ORDER BY c;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_having
+Functions: max count min
+---
+SQL: SELECT min(a), max(a) FROM test_having HAVING min(a) = max(a);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_having
+Functions: min max
+---
+SQL: SELECT min(a), max(a) FROM test_having HAVING min(a) < max(a);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_having
+Functions: min max
+---
+SQL: SELECT 1 AS one FROM test_having HAVING a > 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_having
+Functions: (none)
+---
+SQL: SELECT 1 AS one FROM test_having HAVING 1 > 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_having
+Functions: (none)
+---
+SQL: SELECT 1 AS one FROM test_having HAVING 1 < 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_having
+Functions: (none)
+---
+SQL: SELECT 1 AS one FROM test_having WHERE 1/a = 1 HAVING 1 < 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_having
+Functions: (none)
+---
+SQL: DROP TABLE test_having;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

@@ -1,0 +1,504 @@
+SQL: SELECT num_nonnulls(NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nonnulls
+---
+SQL: SELECT num_nonnulls('1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nonnulls
+---
+SQL: SELECT num_nonnulls(NULL::text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nonnulls
+---
+SQL: SELECT num_nonnulls(NULL::text, NULL::int);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nonnulls
+---
+SQL: SELECT num_nonnulls(1, 2, NULL::text, NULL::point, '', int8 '9', 1.0 / NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nonnulls
+---
+SQL: SELECT num_nonnulls(VARIADIC '{1,2,NULL,3}'::int[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nonnulls
+---
+SQL: SELECT num_nonnulls(VARIADIC '{"1","2","3","4"}'::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nonnulls
+---
+SQL: SELECT num_nonnulls(VARIADIC ARRAY(SELECT CASE WHEN i <> 40 THEN i END FROM generate_series(1, 100) i));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nonnulls
+---
+SQL: SELECT num_nulls(NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nulls
+---
+SQL: SELECT num_nulls('1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nulls
+---
+SQL: SELECT num_nulls(NULL::text);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nulls
+---
+SQL: SELECT num_nulls(NULL::text, NULL::int);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nulls
+---
+SQL: SELECT num_nulls(1, 2, NULL::text, NULL::point, '', int8 '9', 1.0 / NULL);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nulls
+---
+SQL: SELECT num_nulls(VARIADIC '{1,2,NULL,3}'::int[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nulls
+---
+SQL: SELECT num_nulls(VARIADIC '{"1","2","3","4"}'::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nulls
+---
+SQL: SELECT num_nulls(VARIADIC ARRAY(SELECT CASE WHEN i <> 40 THEN i END FROM generate_series(1, 100) i));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nulls
+---
+SQL: SELECT num_nonnulls(VARIADIC NULL::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nonnulls
+---
+SQL: SELECT num_nonnulls(VARIADIC '{}'::int[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nonnulls
+---
+SQL: SELECT num_nulls(VARIADIC NULL::text[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nulls
+---
+SQL: SELECT num_nulls(VARIADIC '{}'::int[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nulls
+---
+SQL: SELECT num_nonnulls();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nonnulls
+---
+SQL: SELECT num_nulls();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: num_nulls
+---
+SQL: SELECT test_canonicalize_path('/');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('/./abc/def/');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('/./../abc/def');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('/./../../abc/def/');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('/abc/.././def/ghi');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('/abc/./../def/ghi//');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('/abc/def/../..');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('/abc/def/../../..');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('/abc/def/../../../../ghi/jkl');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('.');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('./');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('./abc/..');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('abc/../');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('abc/../def');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('..');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('../abc/def');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('../abc/..');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('../abc/../def');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('../abc/../../def/ghi');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('./abc/./def/.');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('./abc/././def/.');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT test_canonicalize_path('./abc/./def/.././ghi/../../../jkl/mno');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_canonicalize_path
+---
+SQL: SELECT pg_log_backend_memory_contexts(pg_backend_pid());
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_log_backend_memory_contexts pg_backend_pid
+---
+SQL: SELECT pg_log_backend_memory_contexts(pid) FROM pg_stat_activity WHERE backend_type = 'checkpointer';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_stat_activity
+Functions: pg_log_backend_memory_contexts
+---
+SQL: CREATE ROLE regress_log_memory;
+Operation: sql::OP_CREATE_ROLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT has_function_privilege('regress_log_memory', 'pg_log_backend_memory_contexts(integer)', 'EXECUTE');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: has_function_privilege
+---
+SQL: GRANT EXECUTE ON FUNCTION pg_log_backend_memory_contexts(integer) TO regress_log_memory;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT has_function_privilege('regress_log_memory', 'pg_log_backend_memory_contexts(integer)', 'EXECUTE');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: has_function_privilege
+---
+SQL: SET ROLE regress_log_memory;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_log_backend_memory_contexts(pg_backend_pid());
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_log_backend_memory_contexts pg_backend_pid
+---
+SQL: RESET ROLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: REVOKE EXECUTE ON FUNCTION pg_log_backend_memory_contexts(integer) FROM regress_log_memory;
+Operation: sql::OP_REVOKE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP ROLE regress_log_memory;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select setting as segsize from pg_settings where name = 'wal_segment_size' 
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_settings
+Functions: (none)
+---
+SQL: select count(*) > 0 as ok from pg_ls_waldir();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: select count(*) > 0 as ok from (select pg_ls_waldir()) ss;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: select * from pg_ls_waldir() limit 0;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) > 0 as ok from (select * from pg_ls_waldir() limit 1) ss;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: select (w).size = :segsize as ok from (select pg_ls_waldir() w) ss where length((w).name) = 24 limit 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) >= 0 as ok from pg_ls_archive_statusdir();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: select * from (select pg_ls_dir('.') a) a where a = 'base' limit 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select pg_ls_dir('does not exist', true, false);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_ls_dir
+---
+SQL: select count(*) = 1 as dot_found from pg_ls_dir('.', false, true) as ls where ls = '.';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: select count(*) = 1 as dot_found from pg_ls_dir('.', false, false) as ls where ls = '.';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: select * from (select (pg_timezone_names()).name) ptn where name='UTC' limit 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) > 0 from (select pg_tablespace_databases(oid) as pts from pg_tablespace where spcname = 'pg_default') pts join pg_database db on pts.pts = db.oid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_database
+Functions: count
+---
+SQL: CREATE ROLE regress_slot_dir_funcs;
+Operation: sql::OP_CREATE_ROLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT has_function_privilege('regress_slot_dir_funcs', 'pg_ls_logicalsnapdir()', 'EXECUTE');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: has_function_privilege
+---
+SQL: SELECT has_function_privilege('regress_slot_dir_funcs', 'pg_ls_logicalmapdir()', 'EXECUTE');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: has_function_privilege
+---
+SQL: SELECT has_function_privilege('regress_slot_dir_funcs', 'pg_ls_replslotdir(text)', 'EXECUTE');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: has_function_privilege
+---
+SQL: GRANT pg_monitor TO regress_slot_dir_funcs;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT has_function_privilege('regress_slot_dir_funcs', 'pg_ls_logicalsnapdir()', 'EXECUTE');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: has_function_privilege
+---
+SQL: SELECT has_function_privilege('regress_slot_dir_funcs', 'pg_ls_logicalmapdir()', 'EXECUTE');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: has_function_privilege
+---
+SQL: SELECT has_function_privilege('regress_slot_dir_funcs', 'pg_ls_replslotdir(text)', 'EXECUTE');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: has_function_privilege
+---
+SQL: DROP ROLE regress_slot_dir_funcs;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION my_int_eq(int, int) RETURNS bool LANGUAGE internal STRICT IMMUTABLE PARALLEL SAFE AS $$int4eq$$;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT * FROM tenk1 a JOIN tenk1 b ON a.unique1 = b.unique1 WHERE my_int_eq(a.unique2, 42);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER FUNCTION my_int_eq(int, int) SUPPORT test_support_func;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT * FROM tenk1 a JOIN tenk1 b ON a.unique1 = b.unique1 WHERE my_int_eq(a.unique2, 42);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION my_gen_series(int, int) RETURNS SETOF integer LANGUAGE internal STRICT IMMUTABLE PARALLEL SAFE AS $$generate_series_int4$$ SUPPORT test_support_func;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT * FROM tenk1 a JOIN my_gen_series(1,1000) g ON a.unique1 = g;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT * FROM tenk1 a JOIN my_gen_series(1,10) g ON a.unique1 = g;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---

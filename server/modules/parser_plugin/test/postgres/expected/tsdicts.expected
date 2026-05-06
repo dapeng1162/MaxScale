@@ -1,0 +1,720 @@
+SQL: CREATE TEXT SEARCH DICTIONARY ispell ( Template=ispell, DictFile=ispell_sample, AffFile=ispell_sample );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ts_lexize('ispell', 'skies');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('ispell', 'bookings');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('ispell', 'booking');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('ispell', 'foot');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('ispell', 'foots');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('ispell', 'rebookings');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('ispell', 'rebooking');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('ispell', 'rebook');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('ispell', 'unbookings');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('ispell', 'unbooking');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('ispell', 'unbook');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('ispell', 'footklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('ispell', 'footballklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('ispell', 'ballyklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('ispell', 'footballyklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: CREATE TEXT SEARCH DICTIONARY hunspell ( Template=ispell, DictFile=ispell_sample, AffFile=hunspell_sample );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ts_lexize('hunspell', 'skies');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell', 'bookings');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell', 'booking');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell', 'foot');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell', 'foots');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell', 'rebookings');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell', 'rebooking');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell', 'rebook');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell', 'unbookings');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell', 'unbooking');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell', 'unbook');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell', 'footklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell', 'footballklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell', 'ballyklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell', 'footballyklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: CREATE TEXT SEARCH DICTIONARY hunspell_long ( Template=ispell, DictFile=hunspell_sample_long, AffFile=hunspell_sample_long );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ts_lexize('hunspell_long', 'skies');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'bookings');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'booking');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'foot');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'foots');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'rebookings');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'rebooking');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'rebook');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'unbookings');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'unbooking');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'unbook');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'booked');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'footklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'footballklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'ballyklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'ballsklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'footballyklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_long', 'ex-machina');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: CREATE TEXT SEARCH DICTIONARY hunspell_num ( Template=ispell, DictFile=hunspell_sample_num, AffFile=hunspell_sample_num );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ts_lexize('hunspell_num', 'skies');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'sk');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'bookings');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'booking');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'foot');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'foots');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'rebookings');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'rebooking');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'rebook');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'unbookings');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'unbooking');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'unbook');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'booked');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'footklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'footballklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'ballyklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('hunspell_num', 'footballyklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: CREATE TEXT SEARCH DICTIONARY hunspell_err ( Template=ispell, DictFile=ispell_sample, AffFile=hunspell_sample_long );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEXT SEARCH DICTIONARY hunspell_err ( Template=ispell, DictFile=ispell_sample, AffFile=hunspell_sample_num );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEXT SEARCH DICTIONARY hunspell_invalid_1 ( Template=ispell, DictFile=hunspell_sample_long, AffFile=ispell_sample );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEXT SEARCH DICTIONARY hunspell_invalid_2 ( Template=ispell, DictFile=hunspell_sample_long, AffFile=hunspell_sample_num );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEXT SEARCH DICTIONARY hunspell_invalid_3 ( Template=ispell, DictFile=hunspell_sample_num, AffFile=ispell_sample );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEXT SEARCH DICTIONARY hunspell_err ( Template=ispell, DictFile=hunspell_sample_num, AffFile=hunspell_sample_long );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEXT SEARCH DICTIONARY synonym ( Template=synonym, Synonyms=synonym_sample );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ts_lexize('synonym', 'PoStGrEs');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('synonym', 'Gogle');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT ts_lexize('synonym', 'indices');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT dictinitoption FROM pg_ts_dict WHERE dictname = 'synonym';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_ts_dict
+Functions: (none)
+---
+SQL: ALTER TEXT SEARCH DICTIONARY synonym (CaseSensitive = 1);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ts_lexize('synonym', 'PoStGrEs');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT dictinitoption FROM pg_ts_dict WHERE dictname = 'synonym';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_ts_dict
+Functions: (none)
+---
+SQL: ALTER TEXT SEARCH DICTIONARY synonym (CaseSensitive = off);
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ts_lexize('synonym', 'PoStGrEs');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: SELECT dictinitoption FROM pg_ts_dict WHERE dictname = 'synonym';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_ts_dict
+Functions: (none)
+---
+SQL: CREATE TEXT SEARCH DICTIONARY thesaurus ( Template=thesaurus, DictFile=thesaurus_sample, Dictionary=english_stem );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ts_lexize('thesaurus', 'one');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: ts_lexize
+---
+SQL: CREATE TEXT SEARCH CONFIGURATION ispell_tst ( COPY=english );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TEXT SEARCH CONFIGURATION ispell_tst ALTER MAPPING FOR word, numword, asciiword, hword, numhword, asciihword, hword_part, hword_numpart, hword_asciipart WITH ispell, english_stem;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT to_tsvector('ispell_tst', 'Booking the skies after rebookings for footballklubber from a foot');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: SELECT to_tsquery('ispell_tst', 'footballklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsquery
+---
+SQL: SELECT to_tsquery('ispell_tst', 'footballyklubber:b & rebookings:A & sky');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsquery
+---
+SQL: CREATE TEXT SEARCH CONFIGURATION hunspell_tst ( COPY=ispell_tst );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TEXT SEARCH CONFIGURATION hunspell_tst ALTER MAPPING REPLACE ispell WITH hunspell;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT to_tsvector('hunspell_tst', 'Booking the skies after rebookings for footballklubber from a foot');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: SELECT to_tsquery('hunspell_tst', 'footballklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsquery
+---
+SQL: SELECT to_tsquery('hunspell_tst', 'footballyklubber:b & rebookings:A & sky');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsquery
+---
+SQL: SELECT to_tsquery('hunspell_tst', 'footballyklubber:b <-> sky');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsquery
+---
+SQL: SELECT phraseto_tsquery('hunspell_tst', 'footballyklubber sky');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: phraseto_tsquery
+---
+SQL: ALTER TEXT SEARCH CONFIGURATION hunspell_tst ALTER MAPPING REPLACE hunspell WITH hunspell_long;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT to_tsvector('hunspell_tst', 'Booking the skies after rebookings for footballklubber from a foot');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: SELECT to_tsquery('hunspell_tst', 'footballklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsquery
+---
+SQL: SELECT to_tsquery('hunspell_tst', 'footballyklubber:b & rebookings:A & sky');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsquery
+---
+SQL: ALTER TEXT SEARCH CONFIGURATION hunspell_tst ALTER MAPPING REPLACE hunspell_long WITH hunspell_num;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT to_tsvector('hunspell_tst', 'Booking the skies after rebookings for footballklubber from a foot');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: SELECT to_tsquery('hunspell_tst', 'footballklubber');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsquery
+---
+SQL: SELECT to_tsquery('hunspell_tst', 'footballyklubber:b & rebookings:A & sky');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsquery
+---
+SQL: CREATE TEXT SEARCH CONFIGURATION synonym_tst ( COPY=english );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TEXT SEARCH CONFIGURATION synonym_tst ALTER MAPPING FOR asciiword, hword_asciipart, asciihword WITH synonym, english_stem;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT to_tsvector('synonym_tst', 'Postgresql is often called as postgres or pgsql and pronounced as postgre');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: SELECT to_tsvector('synonym_tst', 'Most common mistake is to write Gogle instead of Google');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: SELECT to_tsvector('synonym_tst', 'Indexes or indices - Which is right plural form of index?');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: SELECT to_tsquery('synonym_tst', 'Index & indices');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsquery
+---
+SQL: CREATE TEXT SEARCH CONFIGURATION thesaurus_tst ( COPY=synonym_tst );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TEXT SEARCH CONFIGURATION thesaurus_tst ALTER MAPPING FOR asciiword, hword_asciipart, asciihword WITH synonym, thesaurus, english_stem;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT to_tsvector('thesaurus_tst', 'one postgres one two one two three one');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: SELECT to_tsvector('thesaurus_tst', 'Supernovae star is very new star and usually called supernovae (abbreviation SN)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: SELECT to_tsvector('thesaurus_tst', 'Booking tickets is looking like a booking a tickets');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_tsvector
+---
+SQL: CREATE TEXT SEARCH DICTIONARY tsdict_case ( Template = ispell, "DictFile" = ispell_sample, "AffFile" = ispell_sample );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

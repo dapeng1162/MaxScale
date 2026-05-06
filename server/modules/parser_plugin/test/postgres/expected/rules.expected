@@ -1,0 +1,3558 @@
+SQL: create table rtest_t1 (a int4, b int4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t1
+Functions: (none)
+---
+SQL: create table rtest_t2 (a int4, b int4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t2
+Functions: (none)
+---
+SQL: create table rtest_t3 (a int4, b int4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t3
+Functions: (none)
+---
+SQL: create view rtest_v1 as select * from rtest_t1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_v1_ins as on insert to rtest_v1 do instead insert into rtest_t1 values (new.a, new.b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_v1_upd as on update to rtest_v1 do instead update rtest_t1 set a = new.a, b = new.b where a = old.a;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_v1_del as on delete to rtest_v1 do instead delete from rtest_t1 where a = old.a;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON RULE rtest_v1_bad ON rtest_v1 IS 'bad rule';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON RULE rtest_v1_del ON rtest_v1 IS 'delete rule';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMENT ON RULE rtest_v1_del ON rtest_v1 IS NULL;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table rtest_system (sysname text, sysdesc text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_system
+Functions: (none)
+---
+SQL: create table rtest_interface (sysname text, ifname text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_interface
+Functions: (none)
+---
+SQL: create table rtest_person (pname text, pdesc text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_person
+Functions: (none)
+---
+SQL: create table rtest_admin (pname text, sysname text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_admin
+Functions: (none)
+---
+SQL: create rule rtest_pers_upd as on update to rtest_person do also update rtest_admin set pname = new.pname where pname = old.pname;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_pers_del as on delete to rtest_person do also delete from rtest_admin where pname = old.pname;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table rtest_emp (ename char(20), salary money);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_emp
+Functions: (none)
+---
+SQL: create table rtest_emplog (ename char(20), who name, action char(10), newsal money, oldsal money);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_emplog
+Functions: (none)
+---
+SQL: create table rtest_empmass (ename char(20), salary money);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_empmass
+Functions: (none)
+---
+SQL: create rule rtest_emp_ins as on insert to rtest_emp do insert into rtest_emplog values (new.ename, current_user, 'hired', new.salary, '0.00');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_emp_upd as on update to rtest_emp where new.salary != old.salary do insert into rtest_emplog values (new.ename, current_user, 'honored', new.salary, old.salary);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_emp_del as on delete to rtest_emp do insert into rtest_emplog values (old.ename, current_user, 'fired', '0.00', old.salary);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table rtest_t4 (a int4, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: create table rtest_t5 (a int4, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t5
+Functions: (none)
+---
+SQL: create table rtest_t6 (a int4, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t6
+Functions: (none)
+---
+SQL: create table rtest_t7 (a int4, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t7
+Functions: (none)
+---
+SQL: create table rtest_t8 (a int4, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t8
+Functions: (none)
+---
+SQL: create table rtest_t9 (a int4, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t9
+Functions: (none)
+---
+SQL: create rule rtest_t4_ins1 as on insert to rtest_t4 where new.a >= 10 and new.a < 20 do instead insert into rtest_t5 values (new.a, new.b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_t4_ins2 as on insert to rtest_t4 where new.a >= 20 and new.a < 30 do insert into rtest_t6 values (new.a, new.b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_t5_ins as on insert to rtest_t5 where new.a > 15 do insert into rtest_t7 values (new.a, new.b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_t6_ins as on insert to rtest_t6 where new.a > 25 do instead insert into rtest_t8 values (new.a, new.b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table rtest_order1 (a int4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_order1
+Functions: (none)
+---
+SQL: create table rtest_order2 (a int4, b int4, c text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_order2
+Functions: (none)
+---
+SQL: create sequence rtest_seq;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_order_r3 as on insert to rtest_order1 do instead insert into rtest_order2 values (new.a, nextval('rtest_seq'), 'rule 3 - this should run 3rd');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_order_r4 as on insert to rtest_order1 where a < 100 do instead insert into rtest_order2 values (new.a, nextval('rtest_seq'), 'rule 4 - this should run 4th');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_order_r2 as on insert to rtest_order1 do insert into rtest_order2 values (new.a, nextval('rtest_seq'), 'rule 2 - this should run 2nd');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_order_r1 as on insert to rtest_order1 do instead insert into rtest_order2 values (new.a, nextval('rtest_seq'), 'rule 1 - this should run 1st');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table rtest_nothn1 (a int4, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: create table rtest_nothn2 (a int4, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn2
+Functions: (none)
+---
+SQL: create table rtest_nothn3 (a int4, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn3
+Functions: (none)
+---
+SQL: create table rtest_nothn4 (a int4, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: create rule rtest_nothn_r1 as on insert to rtest_nothn1 where new.a >= 10 and new.a < 20 do instead nothing;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_nothn_r2 as on insert to rtest_nothn1 where new.a >= 30 and new.a < 40 do instead nothing;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_nothn_r3 as on insert to rtest_nothn2 where new.a >= 100 do instead insert into rtest_nothn3 values (new.a, new.b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rtest_nothn_r4 as on insert to rtest_nothn2 do instead nothing;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into rtest_t2 values (1, 21);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t2
+Functions: (none)
+---
+SQL: insert into rtest_t2 values (2, 22);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t2
+Functions: (none)
+---
+SQL: insert into rtest_t2 values (3, 23);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t2
+Functions: (none)
+---
+SQL: insert into rtest_t3 values (1, 31);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t3
+Functions: (none)
+---
+SQL: insert into rtest_t3 values (2, 32);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t3
+Functions: (none)
+---
+SQL: insert into rtest_t3 values (3, 33);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t3
+Functions: (none)
+---
+SQL: insert into rtest_t3 values (4, 34);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t3
+Functions: (none)
+---
+SQL: insert into rtest_t3 values (5, 35);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t3
+Functions: (none)
+---
+SQL: insert into rtest_v1 values (1, 11);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: insert into rtest_v1 values (2, 12);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: delete from rtest_v1 where a = 1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: insert into rtest_v1 values (1, 11);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: delete from rtest_v1 where b = 12;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: insert into rtest_v1 values (2, 12);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: insert into rtest_v1 values (2, 13);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: ** Remember the delete rule on rtest_v1: It says ** DO INSTEAD DELETE FROM rtest_t1 WHERE a = old.a ** So this time both rows with a = 2 must get deleted 
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: delete from rtest_v1 where b = 12;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: delete from rtest_v1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: insert into rtest_v1 select * from rtest_t2;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1 rtest_t2
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: delete from rtest_v1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: insert into rtest_v1 (b, a) select b, a from rtest_t2;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1 rtest_t2
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: insert into rtest_v1 (a) select a from rtest_t3;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1 rtest_t3
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: select * from rtest_v1 where b isnull;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: update rtest_t1 set a = a + 10 where b isnull;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t1
+Functions: (none)
+---
+SQL: delete from rtest_v1 where b isnull;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: update rtest_v1 set b = 42 where a = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: update rtest_v1 set b = 99 where b = 42;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: update rtest_v1 set b = 88 where b < 50;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: delete from rtest_v1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: insert into rtest_v1 select rtest_t2.a, rtest_t3.b from rtest_t2, rtest_t3 where rtest_t2.a = rtest_t3.a;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1 rtest_t2 rtest_t3
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: update rtest_v1 set b = rtest_t2.b from rtest_t2 where rtest_v1.a = rtest_t2.a;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1 rtest_t2
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: insert into rtest_v1 select * from rtest_t3;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1 rtest_t3
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: update rtest_t1 set a = a + 10 where b > 30;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t1
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: update rtest_v1 set a = rtest_t3.a + 20 from rtest_t3 where rtest_v1.b = rtest_t3.b;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_v1 rtest_t3
+Functions: (none)
+---
+SQL: select * from rtest_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_v1
+Functions: (none)
+---
+SQL: insert into rtest_system values ('orion', 'Linux Jan Wieck');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_system
+Functions: (none)
+---
+SQL: insert into rtest_system values ('notjw', 'WinNT Jan Wieck (notebook)');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_system
+Functions: (none)
+---
+SQL: insert into rtest_system values ('neptun', 'Fileserver');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_system
+Functions: (none)
+---
+SQL: insert into rtest_interface values ('orion', 'eth0');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_interface
+Functions: (none)
+---
+SQL: insert into rtest_interface values ('orion', 'eth1');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_interface
+Functions: (none)
+---
+SQL: insert into rtest_interface values ('notjw', 'eth0');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_interface
+Functions: (none)
+---
+SQL: insert into rtest_interface values ('neptun', 'eth0');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_interface
+Functions: (none)
+---
+SQL: insert into rtest_person values ('jw', 'Jan Wieck');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_person
+Functions: (none)
+---
+SQL: insert into rtest_person values ('bm', 'Bruce Momjian');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_person
+Functions: (none)
+---
+SQL: insert into rtest_admin values ('jw', 'orion');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_admin
+Functions: (none)
+---
+SQL: insert into rtest_admin values ('jw', 'notjw');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_admin
+Functions: (none)
+---
+SQL: insert into rtest_admin values ('bm', 'neptun');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_admin
+Functions: (none)
+---
+SQL: update rtest_system set sysname = 'pluto' where sysname = 'neptun';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_system
+Functions: (none)
+---
+SQL: select * from rtest_interface;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_interface
+Functions: (none)
+---
+SQL: select * from rtest_admin;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_admin
+Functions: (none)
+---
+SQL: update rtest_person set pname = 'jwieck' where pdesc = 'Jan Wieck';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_person
+Functions: (none)
+---
+SQL: select * from rtest_admin order by pname, sysname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_admin
+Functions: (none)
+---
+SQL: delete from rtest_system where sysname = 'orion';
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_system
+Functions: (none)
+---
+SQL: select * from rtest_interface;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_interface
+Functions: (none)
+---
+SQL: select * from rtest_admin;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_admin
+Functions: (none)
+---
+SQL: insert into rtest_emp values ('wiecc', '5000.00');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_emp
+Functions: (none)
+---
+SQL: insert into rtest_emp values ('gates', '80000.00');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_emp
+Functions: (none)
+---
+SQL: update rtest_emp set ename = 'wiecx' where ename = 'wiecc';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_emp
+Functions: (none)
+---
+SQL: update rtest_emp set ename = 'wieck', salary = '6000.00' where ename = 'wiecx';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_emp
+Functions: (none)
+---
+SQL: update rtest_emp set salary = '7000.00' where ename = 'wieck';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_emp
+Functions: (none)
+---
+SQL: delete from rtest_emp where ename = 'gates';
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_emp
+Functions: (none)
+---
+SQL: select ename, who = current_user as "matches user", action, newsal, oldsal from rtest_emplog order by ename, action, newsal;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_emplog
+Functions: (none)
+---
+SQL: insert into rtest_empmass values ('meyer', '4000.00');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_empmass
+Functions: (none)
+---
+SQL: insert into rtest_empmass values ('maier', '5000.00');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_empmass
+Functions: (none)
+---
+SQL: insert into rtest_empmass values ('mayr', '6000.00');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_empmass
+Functions: (none)
+---
+SQL: insert into rtest_emp select * from rtest_empmass;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_emp rtest_empmass
+Functions: (none)
+---
+SQL: select ename, who = current_user as "matches user", action, newsal, oldsal from rtest_emplog order by ename, action, newsal;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_emplog
+Functions: (none)
+---
+SQL: update rtest_empmass set salary = salary + '1000.00';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_empmass
+Functions: (none)
+---
+SQL: update rtest_emp set salary = rtest_empmass.salary from rtest_empmass where rtest_emp.ename = rtest_empmass.ename;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_emp rtest_empmass
+Functions: (none)
+---
+SQL: select ename, who = current_user as "matches user", action, newsal, oldsal from rtest_emplog order by ename, action, newsal;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_emplog
+Functions: (none)
+---
+SQL: delete from rtest_emp using rtest_empmass where rtest_emp.ename = rtest_empmass.ename;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_emp rtest_empmass
+Functions: (none)
+---
+SQL: select ename, who = current_user as "matches user", action, newsal, oldsal from rtest_emplog order by ename, action, newsal;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_emplog
+Functions: (none)
+---
+SQL: insert into rtest_t4 values (1, 'Record should go to rtest_t4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: insert into rtest_t4 values (2, 'Record should go to rtest_t4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: insert into rtest_t4 values (10, 'Record should go to rtest_t5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: insert into rtest_t4 values (15, 'Record should go to rtest_t5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: insert into rtest_t4 values (19, 'Record should go to rtest_t5 and t7');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: insert into rtest_t4 values (20, 'Record should go to rtest_t4 and t6');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: insert into rtest_t4 values (26, 'Record should go to rtest_t4 and t8');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: insert into rtest_t4 values (28, 'Record should go to rtest_t4 and t8');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: insert into rtest_t4 values (30, 'Record should go to rtest_t4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: insert into rtest_t4 values (40, 'Record should go to rtest_t4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: select * from rtest_t4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: select * from rtest_t5;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t5
+Functions: (none)
+---
+SQL: select * from rtest_t6;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t6
+Functions: (none)
+---
+SQL: select * from rtest_t7;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t7
+Functions: (none)
+---
+SQL: select * from rtest_t8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t8
+Functions: (none)
+---
+SQL: delete from rtest_t4;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: delete from rtest_t5;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t5
+Functions: (none)
+---
+SQL: delete from rtest_t6;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t6
+Functions: (none)
+---
+SQL: delete from rtest_t7;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t7
+Functions: (none)
+---
+SQL: delete from rtest_t8;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t8
+Functions: (none)
+---
+SQL: insert into rtest_t9 values (1, 'Record should go to rtest_t4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t9
+Functions: (none)
+---
+SQL: insert into rtest_t9 values (2, 'Record should go to rtest_t4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t9
+Functions: (none)
+---
+SQL: insert into rtest_t9 values (10, 'Record should go to rtest_t5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t9
+Functions: (none)
+---
+SQL: insert into rtest_t9 values (15, 'Record should go to rtest_t5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t9
+Functions: (none)
+---
+SQL: insert into rtest_t9 values (19, 'Record should go to rtest_t5 and t7');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t9
+Functions: (none)
+---
+SQL: insert into rtest_t9 values (20, 'Record should go to rtest_t4 and t6');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t9
+Functions: (none)
+---
+SQL: insert into rtest_t9 values (26, 'Record should go to rtest_t4 and t8');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t9
+Functions: (none)
+---
+SQL: insert into rtest_t9 values (28, 'Record should go to rtest_t4 and t8');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t9
+Functions: (none)
+---
+SQL: insert into rtest_t9 values (30, 'Record should go to rtest_t4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t9
+Functions: (none)
+---
+SQL: insert into rtest_t9 values (40, 'Record should go to rtest_t4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t9
+Functions: (none)
+---
+SQL: insert into rtest_t4 select * from rtest_t9 where a < 20;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4 rtest_t9
+Functions: (none)
+---
+SQL: select * from rtest_t4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: select * from rtest_t5;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t5
+Functions: (none)
+---
+SQL: select * from rtest_t6;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t6
+Functions: (none)
+---
+SQL: select * from rtest_t7;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t7
+Functions: (none)
+---
+SQL: select * from rtest_t8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t8
+Functions: (none)
+---
+SQL: insert into rtest_t4 select * from rtest_t9 where b ~ 'and t8';
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4 rtest_t9
+Functions: (none)
+---
+SQL: select * from rtest_t4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: select * from rtest_t5;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t5
+Functions: (none)
+---
+SQL: select * from rtest_t6;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t6
+Functions: (none)
+---
+SQL: select * from rtest_t7;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t7
+Functions: (none)
+---
+SQL: select * from rtest_t8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t8
+Functions: (none)
+---
+SQL: insert into rtest_t4 select a + 1, b from rtest_t9 where a in (20, 30, 40);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_t4 rtest_t9
+Functions: (none)
+---
+SQL: select * from rtest_t4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t4
+Functions: (none)
+---
+SQL: select * from rtest_t5;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t5
+Functions: (none)
+---
+SQL: select * from rtest_t6;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t6
+Functions: (none)
+---
+SQL: select * from rtest_t7;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t7
+Functions: (none)
+---
+SQL: select * from rtest_t8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_t8
+Functions: (none)
+---
+SQL: insert into rtest_order1 values (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_order1
+Functions: (none)
+---
+SQL: select * from rtest_order2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_order2
+Functions: (none)
+---
+SQL: insert into rtest_nothn1 values (1, 'want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: insert into rtest_nothn1 values (2, 'want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: insert into rtest_nothn1 values (10, 'don''t want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: insert into rtest_nothn1 values (19, 'don''t want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: insert into rtest_nothn1 values (20, 'want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: insert into rtest_nothn1 values (29, 'want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: insert into rtest_nothn1 values (30, 'don''t want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: insert into rtest_nothn1 values (39, 'don''t want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: insert into rtest_nothn1 values (40, 'want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: insert into rtest_nothn1 values (50, 'want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: insert into rtest_nothn1 values (60, 'want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: select * from rtest_nothn1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: insert into rtest_nothn2 values (10, 'too small');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn2
+Functions: (none)
+---
+SQL: insert into rtest_nothn2 values (50, 'too small');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn2
+Functions: (none)
+---
+SQL: insert into rtest_nothn2 values (100, 'OK');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn2
+Functions: (none)
+---
+SQL: insert into rtest_nothn2 values (200, 'OK');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn2
+Functions: (none)
+---
+SQL: select * from rtest_nothn2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_nothn2
+Functions: (none)
+---
+SQL: select * from rtest_nothn3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_nothn3
+Functions: (none)
+---
+SQL: delete from rtest_nothn1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: delete from rtest_nothn2;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn2
+Functions: (none)
+---
+SQL: delete from rtest_nothn3;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn3
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (1, 'want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (2, 'want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (10, 'don''t want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (19, 'don''t want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (20, 'want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (29, 'want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (30, 'don''t want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (39, 'don''t want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (40, 'want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (50, 'want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (60, 'want this');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn1 select * from rtest_nothn4;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn1 rtest_nothn4
+Functions: (none)
+---
+SQL: select * from rtest_nothn1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_nothn1
+Functions: (none)
+---
+SQL: delete from rtest_nothn4;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (10, 'too small');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (50, 'too small');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (100, 'OK');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn4 values (200, 'OK');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn4
+Functions: (none)
+---
+SQL: insert into rtest_nothn2 select * from rtest_nothn4;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_nothn2 rtest_nothn4
+Functions: (none)
+---
+SQL: select * from rtest_nothn2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_nothn2
+Functions: (none)
+---
+SQL: select * from rtest_nothn3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_nothn3
+Functions: (none)
+---
+SQL: create table rtest_view1 (a int4, b text, v bool);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view1
+Functions: (none)
+---
+SQL: create table rtest_view2 (a int4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view2
+Functions: (none)
+---
+SQL: create table rtest_view3 (a int4, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view3
+Functions: (none)
+---
+SQL: create table rtest_view4 (a int4, b text, c int4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view4
+Functions: (none)
+---
+SQL: create view rtest_vview1 as select a, b from rtest_view1 X where 0 < (select count(*) from rtest_view2 Y where Y.a = X.a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create view rtest_vview2 as select a, b from rtest_view1 where v;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create view rtest_vview3 as select a, b from rtest_vview2 X where 0 < (select count(*) from rtest_view2 Y where Y.a = X.a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create view rtest_vview4 as select X.a, X.b, count(Y.a) as refcount from rtest_view1 X, rtest_view2 Y where X.a = Y.a group by X.a, X.b;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function rtest_viewfunc1(int4) returns int4 as 'select count(*)::int4 from rtest_view2 where a = $1' language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create view rtest_vview5 as select a, b, rtest_viewfunc1(a) as refcount from rtest_view1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into rtest_view1 values (1, 'item 1', 't');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view1
+Functions: (none)
+---
+SQL: insert into rtest_view1 values (2, 'item 2', 't');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view1
+Functions: (none)
+---
+SQL: insert into rtest_view1 values (3, 'item 3', 't');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view1
+Functions: (none)
+---
+SQL: insert into rtest_view1 values (4, 'item 4', 'f');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view1
+Functions: (none)
+---
+SQL: insert into rtest_view1 values (5, 'item 5', 't');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view1
+Functions: (none)
+---
+SQL: insert into rtest_view1 values (6, 'item 6', 'f');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view1
+Functions: (none)
+---
+SQL: insert into rtest_view1 values (7, 'item 7', 't');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view1
+Functions: (none)
+---
+SQL: insert into rtest_view1 values (8, 'item 8', 't');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view1
+Functions: (none)
+---
+SQL: insert into rtest_view2 values (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view2
+Functions: (none)
+---
+SQL: insert into rtest_view2 values (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view2
+Functions: (none)
+---
+SQL: insert into rtest_view2 values (4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view2
+Functions: (none)
+---
+SQL: insert into rtest_view2 values (5);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view2
+Functions: (none)
+---
+SQL: insert into rtest_view2 values (7);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view2
+Functions: (none)
+---
+SQL: insert into rtest_view2 values (7);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view2
+Functions: (none)
+---
+SQL: insert into rtest_view2 values (7);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view2
+Functions: (none)
+---
+SQL: insert into rtest_view2 values (7);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view2
+Functions: (none)
+---
+SQL: select * from rtest_vview1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_vview1
+Functions: (none)
+---
+SQL: select * from rtest_vview2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_vview2
+Functions: (none)
+---
+SQL: select * from rtest_vview3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_vview3
+Functions: (none)
+---
+SQL: select * from rtest_vview4 order by a, b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_vview4
+Functions: (none)
+---
+SQL: select * from rtest_vview5;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_vview5
+Functions: (none)
+---
+SQL: insert into rtest_view3 select * from rtest_vview1 where a < 7;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view3 rtest_vview1
+Functions: (none)
+---
+SQL: select * from rtest_view3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_view3
+Functions: (none)
+---
+SQL: delete from rtest_view3;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view3
+Functions: (none)
+---
+SQL: insert into rtest_view3 select * from rtest_vview2 where a != 5 and b !~ '2';
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view3 rtest_vview2
+Functions: (none)
+---
+SQL: select * from rtest_view3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_view3
+Functions: (none)
+---
+SQL: delete from rtest_view3;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view3
+Functions: (none)
+---
+SQL: insert into rtest_view3 select * from rtest_vview3;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view3 rtest_vview3
+Functions: (none)
+---
+SQL: select * from rtest_view3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_view3
+Functions: (none)
+---
+SQL: delete from rtest_view3;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view3
+Functions: (none)
+---
+SQL: insert into rtest_view4 select * from rtest_vview4 where 3 > refcount;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view4 rtest_vview4
+Functions: (none)
+---
+SQL: select * from rtest_view4 order by a, b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_view4
+Functions: (none)
+---
+SQL: delete from rtest_view4;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view4
+Functions: (none)
+---
+SQL: insert into rtest_view4 select * from rtest_vview5 where a > 2 and refcount = 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view4 rtest_vview5
+Functions: (none)
+---
+SQL: select * from rtest_view4;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_view4
+Functions: (none)
+---
+SQL: delete from rtest_view4;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_view4
+Functions: (none)
+---
+SQL: create table rtest_comp ( part	text, unit	char(4), size	float );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_comp
+Functions: (none)
+---
+SQL: create table rtest_unitfact ( unit	char(4), factor	float );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_unitfact
+Functions: (none)
+---
+SQL: create view rtest_vcomp as select X.part, (X.size * Y.factor) as size_in_cm from rtest_comp X, rtest_unitfact Y where X.unit = Y.unit;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into rtest_unitfact values ('m', 100.0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_unitfact
+Functions: (none)
+---
+SQL: insert into rtest_unitfact values ('cm', 1.0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_unitfact
+Functions: (none)
+---
+SQL: insert into rtest_unitfact values ('inch', 2.54);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_unitfact
+Functions: (none)
+---
+SQL: insert into rtest_comp values ('p1', 'm', 5.0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_comp
+Functions: (none)
+---
+SQL: insert into rtest_comp values ('p2', 'm', 3.0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_comp
+Functions: (none)
+---
+SQL: insert into rtest_comp values ('p3', 'cm', 5.0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_comp
+Functions: (none)
+---
+SQL: insert into rtest_comp values ('p4', 'cm', 15.0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_comp
+Functions: (none)
+---
+SQL: insert into rtest_comp values ('p5', 'inch', 7.0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_comp
+Functions: (none)
+---
+SQL: insert into rtest_comp values ('p6', 'inch', 4.4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rtest_comp
+Functions: (none)
+---
+SQL: select * from rtest_vcomp order by part;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_vcomp
+Functions: (none)
+---
+SQL: select * from rtest_vcomp where size_in_cm > 10.0 order by size_in_cm using >;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rtest_vcomp
+Functions: (none)
+---
+SQL: CREATE TABLE shoe_data ( shoename   char(10), sh_avail   integer, slcolor    char(10), slminlen   float, slmaxlen   float, slunit     char(8) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: shoe_data
+Functions: (none)
+---
+SQL: CREATE TABLE shoelace_data ( sl_name    char(10), sl_avail   integer, sl_color   char(10), sl_len     float, sl_unit    char(8) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_data
+Functions: (none)
+---
+SQL: CREATE TABLE unit ( un_name    char(8), un_fact    float );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: unit
+Functions: (none)
+---
+SQL: CREATE VIEW shoe AS SELECT sh.shoename, sh.sh_avail, sh.slcolor, sh.slminlen, sh.slminlen * un.un_fact AS slminlen_cm, sh.slmaxlen, sh.slmaxlen * un.un_fact AS slmaxlen_cm, sh.slunit FROM shoe_data sh, unit un WHERE sh.slunit = un.un_name;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW shoelace AS SELECT s.sl_name, s.sl_avail, s.sl_color, s.sl_len, s.sl_unit, s.sl_len * u.un_fact AS sl_len_cm FROM shoelace_data s, unit u WHERE s.sl_unit = u.un_name;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW shoe_ready AS SELECT rsh.shoename, rsh.sh_avail, rsl.sl_name, rsl.sl_avail, int4smaller(rsh.sh_avail, rsl.sl_avail) AS total_avail FROM shoe rsh, shoelace rsl WHERE rsl.sl_color = rsh.slcolor AND rsl.sl_len_cm >= rsh.slminlen_cm AND rsl.sl_len_cm <= rsh.slmaxlen_cm;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO unit VALUES ('cm', 1.0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: unit
+Functions: (none)
+---
+SQL: INSERT INTO unit VALUES ('m', 100.0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: unit
+Functions: (none)
+---
+SQL: INSERT INTO unit VALUES ('inch', 2.54);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: unit
+Functions: (none)
+---
+SQL: INSERT INTO shoe_data VALUES ('sh1', 2, 'black', 70.0, 90.0, 'cm');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoe_data
+Functions: (none)
+---
+SQL: INSERT INTO shoe_data VALUES ('sh2', 0, 'black', 30.0, 40.0, 'inch');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoe_data
+Functions: (none)
+---
+SQL: INSERT INTO shoe_data VALUES ('sh3', 4, 'brown', 50.0, 65.0, 'cm');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoe_data
+Functions: (none)
+---
+SQL: INSERT INTO shoe_data VALUES ('sh4', 3, 'brown', 40.0, 50.0, 'inch');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoe_data
+Functions: (none)
+---
+SQL: INSERT INTO shoelace_data VALUES ('sl1', 5, 'black', 80.0, 'cm');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_data
+Functions: (none)
+---
+SQL: INSERT INTO shoelace_data VALUES ('sl2', 6, 'black', 100.0, 'cm');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_data
+Functions: (none)
+---
+SQL: INSERT INTO shoelace_data VALUES ('sl3', 0, 'black', 35.0 , 'inch');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_data
+Functions: (none)
+---
+SQL: INSERT INTO shoelace_data VALUES ('sl4', 8, 'black', 40.0 , 'inch');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_data
+Functions: (none)
+---
+SQL: INSERT INTO shoelace_data VALUES ('sl5', 4, 'brown', 1.0 , 'm');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_data
+Functions: (none)
+---
+SQL: INSERT INTO shoelace_data VALUES ('sl6', 0, 'brown', 0.9 , 'm');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_data
+Functions: (none)
+---
+SQL: INSERT INTO shoelace_data VALUES ('sl7', 7, 'brown', 60 , 'cm');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_data
+Functions: (none)
+---
+SQL: INSERT INTO shoelace_data VALUES ('sl8', 1, 'brown', 40 , 'inch');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_data
+Functions: (none)
+---
+SQL: SELECT * FROM shoelace ORDER BY sl_name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: shoelace
+Functions: (none)
+---
+SQL: SELECT * FROM shoe_ready WHERE total_avail >= 2 ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: shoe_ready
+Functions: (none)
+---
+SQL: CREATE TABLE shoelace_log ( sl_name    char(10), sl_avail   integer, log_who    name, log_when   timestamp );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_log
+Functions: (none)
+---
+SQL: CREATE RULE log_shoelace AS ON UPDATE TO shoelace_data WHERE NEW.sl_avail != OLD.sl_avail DO INSERT INTO shoelace_log VALUES ( NEW.sl_name, NEW.sl_avail, 'Al Bundy', 'epoch' );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE shoelace_data SET sl_avail = 6 WHERE  sl_name = 'sl7';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_data
+Functions: (none)
+---
+SQL: SELECT * FROM shoelace_log;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: shoelace_log
+Functions: (none)
+---
+SQL: CREATE RULE shoelace_ins AS ON INSERT TO shoelace DO INSTEAD INSERT INTO shoelace_data VALUES ( NEW.sl_name, NEW.sl_avail, NEW.sl_color, NEW.sl_len, NEW.sl_unit);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE RULE shoelace_upd AS ON UPDATE TO shoelace DO INSTEAD UPDATE shoelace_data SET sl_name = NEW.sl_name, sl_avail = NEW.sl_avail, sl_color = NEW.sl_color, sl_len = NEW.sl_len, sl_unit = NEW.sl_unit WHERE sl_name = OLD.sl_name;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE RULE shoelace_del AS ON DELETE TO shoelace DO INSTEAD DELETE FROM shoelace_data WHERE sl_name = OLD.sl_name;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE shoelace_arrive ( arr_name    char(10), arr_quant   integer );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_arrive
+Functions: (none)
+---
+SQL: CREATE TABLE shoelace_ok ( ok_name     char(10), ok_quant    integer );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_ok
+Functions: (none)
+---
+SQL: CREATE RULE shoelace_ok_ins AS ON INSERT TO shoelace_ok DO INSTEAD UPDATE shoelace SET sl_avail = sl_avail + NEW.ok_quant WHERE sl_name = NEW.ok_name;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO shoelace_arrive VALUES ('sl3', 10);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_arrive
+Functions: (none)
+---
+SQL: INSERT INTO shoelace_arrive VALUES ('sl6', 20);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_arrive
+Functions: (none)
+---
+SQL: INSERT INTO shoelace_arrive VALUES ('sl8', 20);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_arrive
+Functions: (none)
+---
+SQL: SELECT * FROM shoelace ORDER BY sl_name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: shoelace
+Functions: (none)
+---
+SQL: insert into shoelace_ok select * from shoelace_arrive;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace_ok shoelace_arrive
+Functions: (none)
+---
+SQL: SELECT * FROM shoelace ORDER BY sl_name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: shoelace
+Functions: (none)
+---
+SQL: SELECT * FROM shoelace_log ORDER BY sl_name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: shoelace_log
+Functions: (none)
+---
+SQL: CREATE VIEW shoelace_obsolete AS SELECT * FROM shoelace WHERE NOT EXISTS (SELECT shoename FROM shoe WHERE slcolor = sl_color);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW shoelace_candelete AS SELECT * FROM shoelace_obsolete WHERE sl_avail = 0;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into shoelace values ('sl9', 0, 'pink', 35.0, 'inch', 0.0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace
+Functions: (none)
+---
+SQL: insert into shoelace values ('sl10', 1000, 'magenta', 40.0, 'inch', 0.0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace
+Functions: (none)
+---
+SQL: insert into shoelace values ('sl10', 1000, 'magenta', 40.0, 'inch', 0.0) on conflict do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace
+Functions: (none)
+---
+SQL: SELECT * FROM shoelace_obsolete ORDER BY sl_len_cm;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: shoelace_obsolete
+Functions: (none)
+---
+SQL: SELECT * FROM shoelace_candelete;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: shoelace_candelete
+Functions: (none)
+---
+SQL: DELETE FROM shoelace WHERE EXISTS (SELECT * FROM shoelace_candelete WHERE sl_name = shoelace.sl_name);
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace
+Functions: (none)
+---
+SQL: SELECT * FROM shoelace ORDER BY sl_name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: shoelace
+Functions: (none)
+---
+SQL: SELECT * FROM shoe ORDER BY shoename;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: shoe
+Functions: (none)
+---
+SQL: SELECT count(*) FROM shoe;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: shoe
+Functions: count
+---
+SQL: create table rules_foo (f1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_foo
+Functions: (none)
+---
+SQL: create table rules_foo2 (f1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_foo2
+Functions: (none)
+---
+SQL: create rule rules_foorule as on insert to rules_foo where f1 < 100 do instead nothing;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into rules_foo values(1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rules_foo
+Functions: (none)
+---
+SQL: insert into rules_foo values(1001);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rules_foo
+Functions: (none)
+---
+SQL: select * from rules_foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rules_foo
+Functions: (none)
+---
+SQL: drop rule rules_foorule on rules_foo;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rules_foorule as on insert to rules_foo where f1 < 100 do instead insert into rules_foo2 values (f1);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule rules_foorule as on insert to rules_foo where f1 < 100 do instead insert into rules_foo2 values (new.f1);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into rules_foo values(2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rules_foo
+Functions: (none)
+---
+SQL: insert into rules_foo values(100);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rules_foo
+Functions: (none)
+---
+SQL: select * from rules_foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rules_foo
+Functions: (none)
+---
+SQL: select * from rules_foo2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rules_foo2
+Functions: (none)
+---
+SQL: drop rule rules_foorule on rules_foo;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table rules_foo;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table rules_foo2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table pparent (pid int, txt text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: pparent
+Functions: (none)
+---
+SQL: insert into pparent values (1,'parent1');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: pparent
+Functions: (none)
+---
+SQL: insert into pparent values (2,'parent2');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: pparent
+Functions: (none)
+---
+SQL: create table cchild (pid int, descrip text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cchild
+Functions: (none)
+---
+SQL: insert into cchild values (1,'descrip1');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cchild
+Functions: (none)
+---
+SQL: create view vview as select pparent.pid, txt, descrip from pparent left join cchild using (pid);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from vview;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: vview
+Functions: (none)
+---
+SQL: update vview set descrip='test1' where pid=1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: vview
+Functions: (none)
+---
+SQL: select * from vview;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: vview
+Functions: (none)
+---
+SQL: update vview set descrip='test2' where pid=2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: vview
+Functions: (none)
+---
+SQL: select * from vview;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: vview
+Functions: (none)
+---
+SQL: update vview set descrip='test3' where pid=3;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: vview
+Functions: (none)
+---
+SQL: select * from vview;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: vview
+Functions: (none)
+---
+SQL: select * from cchild;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cchild
+Functions: (none)
+---
+SQL: drop rule rrule on vview;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop view vview;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table pparent;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table cchild;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT viewname, definition FROM pg_views WHERE schemaname = 'pg_catalog' ORDER BY viewname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_views
+Functions: (none)
+---
+SQL: SELECT tablename, rulename, definition FROM pg_rules WHERE schemaname = 'pg_catalog' ORDER BY tablename, rulename;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_rules
+Functions: (none)
+---
+SQL: CREATE TABLE ruletest_tbl (a int, b int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ruletest_tbl
+Functions: (none)
+---
+SQL: CREATE TABLE ruletest_tbl2 (a int, b int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ruletest_tbl2
+Functions: (none)
+---
+SQL: CREATE OR REPLACE RULE myrule AS ON INSERT TO ruletest_tbl DO INSTEAD INSERT INTO ruletest_tbl2 VALUES (10, 10);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO ruletest_tbl VALUES (99, 99);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ruletest_tbl
+Functions: (none)
+---
+SQL: CREATE OR REPLACE RULE myrule AS ON INSERT TO ruletest_tbl DO INSTEAD INSERT INTO ruletest_tbl2 VALUES (1000, 1000);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO ruletest_tbl VALUES (99, 99);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ruletest_tbl
+Functions: (none)
+---
+SQL: SELECT * FROM ruletest_tbl2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: ruletest_tbl2
+Functions: (none)
+---
+SQL: create table rule_and_refint_t1 ( id1a integer, id1b integer, primary key (id1a, id1b) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t1
+Functions: (none)
+---
+SQL: create table rule_and_refint_t2 ( id2a integer, id2c integer, primary key (id2a, id2c) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t2
+Functions: (none)
+---
+SQL: create table rule_and_refint_t3 ( id3a integer, id3b integer, id3c integer, data text, primary key (id3a, id3b, id3c), foreign key (id3a, id3b) references rule_and_refint_t1 (id1a, id1b), foreign key (id3a, id3c) references rule_and_refint_t2 (id2a, id2c) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t3
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t1 values (1, 11);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t1
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t1 values (1, 12);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t1
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t1 values (2, 21);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t1
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t1 values (2, 22);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t1
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t2 values (1, 11);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t2
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t2 values (1, 12);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t2
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t2 values (2, 21);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t2
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t2 values (2, 22);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t2
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t3 values (1, 11, 11, 'row1');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t3
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t3 values (1, 11, 12, 'row2');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t3
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t3 values (1, 12, 11, 'row3');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t3
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t3 values (1, 12, 12, 'row4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t3
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t3 values (1, 11, 13, 'row5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t3
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t3 values (1, 13, 11, 'row6');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t3
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t3 values (1, 13, 11, 'row6') on conflict do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t3
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t3 values (1, 13, 11, 'row6') on conflict (id3a, id3b, id3c) do update set id3b = excluded.id3b;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t3
+Functions: (none)
+---
+SQL: insert into shoelace values ('sl9', 0, 'pink', 35.0, 'inch', 0.0) on conflict (sl_name) do update set sl_avail = excluded.sl_avail;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: shoelace
+Functions: (none)
+---
+SQL: create rule rule_and_refint_t3_ins as on insert to rule_and_refint_t3 where (exists (select 1 from rule_and_refint_t3 where (((rule_and_refint_t3.id3a = new.id3a) and (rule_and_refint_t3.id3b = new.id3b)) and (rule_and_refint_t3.id3c = new.id3c)))) do instead update rule_and_refint_t3 set data = new.data where (((rule_and_refint_t3.id3a = new.id3a) and (rule_and_refint_t3.id3b = new.id3b)) and (rule_and_refint_t3.id3c = new.id3c));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t3 values (1, 11, 13, 'row7');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t3
+Functions: (none)
+---
+SQL: insert into rule_and_refint_t3 values (1, 13, 11, 'row8');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_and_refint_t3
+Functions: (none)
+---
+SQL: create view rules_fooview as select 'rules_foo'::text;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop rule "_RETURN" on rules_fooview;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop view rules_fooview;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table rules_fooview (x int, y text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_fooview
+Functions: (none)
+---
+SQL: select xmin, * from rules_fooview;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rules_fooview
+Functions: (none)
+---
+SQL: create rule "_RETURN" as on select to rules_fooview do instead select 1 as x, 'aaa'::text as y;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from rules_fooview;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rules_fooview
+Functions: (none)
+---
+SQL: select reltoastrelid, relkind, relfrozenxid from pg_class where oid = 'rules_fooview'::regclass;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: drop view rules_fooview;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table rules_fooview (x int, y text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_fooview
+Functions: (none)
+---
+SQL: create table rules_fooview_child () inherits (rules_fooview);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_fooview_child
+Functions: (none)
+---
+SQL: create rule "_RETURN" as on select to rules_fooview do instead select 1 as x, 'aaa'::text as y;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule "_RETURN" as on select to rules_fooview_child do instead select 1 as x, 'aaa'::text as y;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table rules_fooview cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table rules_fooview (x int, y text) partition by list (x);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_fooview
+Functions: (none)
+---
+SQL: create rule "_RETURN" as on select to rules_fooview do instead select 1 as x, 'aaa'::text as y;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table rules_fooview_part partition of rules_fooview for values in (1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_fooview_part
+Functions: (none)
+---
+SQL: create rule "_RETURN" as on select to rules_fooview_part do instead select 1 as x, 'aaa'::text as y;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table rules_fooview;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table id (id serial primary key, name text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: id
+Functions: (none)
+---
+SQL: create table test_1 (id integer primary key) inherits (id);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_1
+Functions: (none)
+---
+SQL: create table test_2 (id integer primary key) inherits (id);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_2
+Functions: (none)
+---
+SQL: create table test_3 (id integer primary key) inherits (id);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_3
+Functions: (none)
+---
+SQL: insert into test_1 (name) values ('Test 1');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_1
+Functions: (none)
+---
+SQL: insert into test_1 (name) values ('Test 2');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_1
+Functions: (none)
+---
+SQL: insert into test_2 (name) values ('Test 3');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_2
+Functions: (none)
+---
+SQL: insert into test_2 (name) values ('Test 4');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_2
+Functions: (none)
+---
+SQL: insert into test_3 (name) values ('Test 5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_3
+Functions: (none)
+---
+SQL: insert into test_3 (name) values ('Test 6');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_3
+Functions: (none)
+---
+SQL: create view id_ordered as select * from id order by id;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule update_id_ordered as on update to id_ordered do instead update id set name = new.name where id = old.id;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from id_ordered;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: id_ordered
+Functions: (none)
+---
+SQL: update id_ordered set name = 'update 2' where id = 2;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: id_ordered
+Functions: (none)
+---
+SQL: update id_ordered set name = 'update 4' where id = 4;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: id_ordered
+Functions: (none)
+---
+SQL: update id_ordered set name = 'update 5' where id = 5;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: id_ordered
+Functions: (none)
+---
+SQL: select * from id_ordered;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: id_ordered
+Functions: (none)
+---
+SQL: drop table id cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table t1 (a integer primary key);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: t1
+Functions: (none)
+---
+SQL: create temp table t1_1 (check (a >= 0 and a < 10)) inherits (t1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: t1_1
+Functions: (none)
+---
+SQL: create temp table t1_2 (check (a >= 10 and a < 20)) inherits (t1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: t1_2
+Functions: (none)
+---
+SQL: create rule t1_ins_1 as on insert to t1 where new.a >= 0 and new.a < 10 do instead insert into t1_1 values (new.a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule t1_ins_2 as on insert to t1 where new.a >= 10 and new.a < 20 do instead insert into t1_2 values (new.a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule t1_upd_1 as on update to t1 where old.a >= 0 and old.a < 10 do instead update t1_1 set a = new.a where a = old.a;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule t1_upd_2 as on update to t1 where old.a >= 10 and old.a < 20 do instead update t1_2 set a = new.a where a = old.a;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: set constraint_exclusion = on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into t1 select * from generate_series(5,19,1) g;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t1
+Functions: (none)
+---
+SQL: update t1 set a = 4 where a = 5;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: t1
+Functions: (none)
+---
+SQL: select * from only t1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t1
+Functions: (none)
+---
+SQL: select * from only t1_1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t1_1
+Functions: (none)
+---
+SQL: select * from only t1_2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t1_2
+Functions: (none)
+---
+SQL: reset constraint_exclusion;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table rules_base(f1 int, f2 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_base
+Functions: (none)
+---
+SQL: insert into rules_base values(1,2), (11,12);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rules_base
+Functions: (none)
+---
+SQL: create rule r1 as on update to rules_base do instead select * from rules_base where f1 = 1 for update;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: update rules_base set f2 = f2 + 1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_base
+Functions: (none)
+---
+SQL: create or replace rule r1 as on update to rules_base do instead select * from rules_base where f1 = 11 for update of rules_base;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: update rules_base set f2 = f2 + 1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_base
+Functions: (none)
+---
+SQL: drop table rules_base;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select pg_get_viewdef('shoe'::regclass) as unpretty;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_viewdef
+---
+SQL: select pg_get_viewdef('shoe'::regclass,true) as pretty;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_viewdef
+---
+SQL: select pg_get_viewdef('shoe'::regclass,0) as prettier;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_viewdef
+---
+SQL: create table rules_src(f1 int, f2 int default 0);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_src
+Functions: (none)
+---
+SQL: create table rules_log(f1 int, f2 int, tag text, id serial);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_log
+Functions: (none)
+---
+SQL: insert into rules_src values(1,2), (11,12);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rules_src
+Functions: (none)
+---
+SQL: create rule r1 as on update to rules_src do also insert into rules_log values(old.*, 'old', default), (new.*, 'new', default);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: update rules_src set f2 = f2 + 1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_src
+Functions: (none)
+---
+SQL: update rules_src set f2 = f2 * 10;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_src
+Functions: (none)
+---
+SQL: select * from rules_src;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rules_src
+Functions: (none)
+---
+SQL: select * from rules_log;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rules_log
+Functions: (none)
+---
+SQL: create rule r2 as on update to rules_src do also values(old.*, 'old'), (new.*, 'new');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: update rules_src set f2 = f2 / 10;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_src
+Functions: (none)
+---
+SQL: create rule r3 as on insert to rules_src do also insert into rules_log values(null, null, '-', default), (new.*, 'new', default);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into rules_src values(22,23), (33,default);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rules_src
+Functions: (none)
+---
+SQL: select * from rules_src;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rules_src
+Functions: (none)
+---
+SQL: select * from rules_log;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rules_log
+Functions: (none)
+---
+SQL: create rule r4 as on delete to rules_src do notify rules_src_deletion;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule r5 as on insert to rules_src do instead insert into rules_log AS trgt SELECT NEW.* RETURNING trgt.f1, trgt.f2;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create rule r6 as on update to rules_src do instead UPDATE rules_log AS trgt SET tag = 'updated' WHERE trgt.f1 = new.f1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table rule_t1(f1 int, f2 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rule_t1
+Functions: (none)
+---
+SQL: create table rule_dest(f1 int, f2 int[], tag text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rule_dest
+Functions: (none)
+---
+SQL: create rule rr as on update to rule_t1 do instead UPDATE rule_dest trgt SET (f2[1], f1, tag) = (SELECT new.f2, new.f1, 'updated'::varchar) WHERE trgt.f1 = new.f1 RETURNING new.*;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table rule_t1, rule_dest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE rule_t1 (a INT);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rule_t1
+Functions: (none)
+---
+SQL: CREATE VIEW rule_v1 AS SELECT * FROM rule_t1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE RULE InsertRule AS ON INSERT TO rule_v1 DO INSTEAD INSERT INTO rule_t1 VALUES(new.a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER RULE InsertRule ON rule_v1 RENAME to NewInsertRule;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO rule_v1 VALUES(1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: rule_v1
+Functions: (none)
+---
+SQL: SELECT * FROM rule_v1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: rule_v1
+Functions: (none)
+---
+SQL: ALTER RULE NewInsertRule ON rule_v1 RENAME TO "_RETURN";
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER RULE "_RETURN" ON rule_v1 RENAME TO abc;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP VIEW rule_v1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE rule_t1;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create view rule_v1 as values(1,2);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table rule_v1 rename column column2 to q2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop view rule_v1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create view rule_v1(x) as values(1,2);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop view rule_v1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create view rule_v1(x) as select * from (values(1,2)) v;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop view rule_v1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create view rule_v1(x) as select * from (values(1,2)) v(q,w);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop view rule_v1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE hats ( hat_name    char(10) primary key, hat_color   char(10) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: hats
+Functions: (none)
+---
+SQL: CREATE TABLE hat_data ( hat_name    char(10), hat_color   char(10) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: hat_data
+Functions: (none)
+---
+SQL: create unique index hat_data_unique_idx on hat_data (hat_name COLLATE "C" bpchar_pattern_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE RULE hat_nosert AS ON INSERT TO hats DO INSTEAD INSERT INTO hat_data VALUES ( NEW.hat_name, NEW.hat_color) ON CONFLICT (hat_name COLLATE "C" bpchar_pattern_ops) WHERE hat_color = 'green' DO NOTHING RETURNING *;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT definition FROM pg_rules WHERE tablename = 'hats' ORDER BY rulename;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_rules
+Functions: (none)
+---
+SQL: INSERT INTO hats VALUES ('h7', 'black') RETURNING *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hats
+Functions: (none)
+---
+SQL: INSERT INTO hats VALUES ('h7', 'black') RETURNING *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hats
+Functions: (none)
+---
+SQL: SELECT tablename, rulename, definition FROM pg_rules WHERE tablename = 'hats';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_rules
+Functions: (none)
+---
+SQL: DROP RULE hat_nosert ON hats;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE RULE hat_nosert_all AS ON INSERT TO hats DO INSTEAD INSERT INTO hat_data VALUES ( NEW.hat_name, NEW.hat_color) ON CONFLICT DO NOTHING RETURNING *;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT definition FROM pg_rules WHERE tablename = 'hats' ORDER BY rulename;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_rules
+Functions: (none)
+---
+SQL: DROP RULE hat_nosert_all ON hats;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO hats VALUES ('h7', 'black') RETURNING *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hats
+Functions: (none)
+---
+SQL: CREATE RULE hat_upsert AS ON INSERT TO hats DO INSTEAD INSERT INTO hat_data VALUES ( NEW.hat_name, NEW.hat_color) ON CONFLICT (hat_name) DO UPDATE SET hat_name = hat_data.hat_name, hat_color = excluded.hat_color WHERE excluded.hat_color <>  'forbidden' AND hat_data.* != excluded.* RETURNING *;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT definition FROM pg_rules WHERE tablename = 'hats' ORDER BY rulename;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_rules
+Functions: (none)
+---
+SQL: INSERT INTO hats VALUES ('h8', 'black') RETURNING *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hats
+Functions: (none)
+---
+SQL: SELECT * FROM hat_data WHERE hat_name = 'h8';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hat_data
+Functions: (none)
+---
+SQL: INSERT INTO hats VALUES ('h8', 'white') RETURNING *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hats
+Functions: (none)
+---
+SQL: SELECT * FROM hat_data WHERE hat_name = 'h8';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hat_data
+Functions: (none)
+---
+SQL: INSERT INTO hats VALUES ('h8', 'forbidden') RETURNING *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hats
+Functions: (none)
+---
+SQL: SELECT * FROM hat_data WHERE hat_name = 'h8';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hat_data
+Functions: (none)
+---
+SQL: SELECT tablename, rulename, definition FROM pg_rules WHERE tablename = 'hats';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_rules
+Functions: (none)
+---
+SQL: explain (costs off) INSERT INTO hats VALUES ('h8', 'forbidden') RETURNING *;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: WITH data(hat_name, hat_color) AS MATERIALIZED ( VALUES ('h8', 'green'), ('h9', 'blue'), ('h7', 'forbidden') ) INSERT INTO hats SELECT * FROM data RETURNING *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hats data
+Functions: (none)
+---
+SQL: EXPLAIN (costs off) WITH data(hat_name, hat_color) AS MATERIALIZED ( VALUES ('h8', 'green'), ('h9', 'blue'), ('h7', 'forbidden') ) INSERT INTO hats SELECT * FROM data RETURNING *;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM hat_data WHERE hat_name IN ('h8', 'h9', 'h7') ORDER BY hat_name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hat_data
+Functions: (none)
+---
+SQL: DROP RULE hat_upsert ON hats;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table hats;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table hat_data;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION func_with_set_params() RETURNS integer AS 'select 1;' LANGUAGE SQL SET search_path TO PG_CATALOG SET extra_float_digits TO 2 SET work_mem TO '4MB' SET datestyle to iso, mdy SET local_preload_libraries TO "Mixed/Case", 'c:/''a"/path', '', '0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789' IMMUTABLE STRICT;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_get_functiondef('func_with_set_params()'::regprocedure);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_functiondef
+---
+SQL: SELECT pg_get_constraintdef(0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_constraintdef
+---
+SQL: SELECT pg_get_functiondef(0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_functiondef
+---
+SQL: SELECT pg_get_indexdef(0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_indexdef
+---
+SQL: SELECT pg_get_ruledef(0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_ruledef
+---
+SQL: SELECT pg_get_statisticsobjdef(0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_statisticsobjdef
+---
+SQL: SELECT pg_get_triggerdef(0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_triggerdef
+---
+SQL: SELECT pg_get_viewdef(0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_viewdef
+---
+SQL: SELECT pg_get_function_arguments(0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_function_arguments
+---
+SQL: SELECT pg_get_function_identity_arguments(0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_function_identity_arguments
+---
+SQL: SELECT pg_get_function_result(0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_function_result
+---
+SQL: SELECT pg_get_function_arg_default(0, 0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_function_arg_default
+---
+SQL: SELECT pg_get_function_arg_default('pg_class'::regclass, 0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_function_arg_default
+---
+SQL: SELECT pg_get_partkeydef(0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_partkeydef
+---
+SQL: CREATE TABLE rules_parted_table (a int) PARTITION BY LIST (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_parted_table
+Functions: (none)
+---
+SQL: CREATE TABLE rules_parted_table_1 PARTITION OF rules_parted_table FOR VALUES IN (1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rules_parted_table_1
+Functions: (none)
+---
+SQL: CREATE RULE rules_parted_table_insert AS ON INSERT to rules_parted_table DO INSTEAD INSERT INTO rules_parted_table_1 VALUES (NEW.*);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER RULE rules_parted_table_insert ON rules_parted_table RENAME TO rules_parted_table_insert_redirect;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE rules_parted_table;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE rule_merge1 (a int, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rule_merge1
+Functions: (none)
+---
+SQL: CREATE TABLE rule_merge2 (a int, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: rule_merge2
+Functions: (none)
+---
+SQL: CREATE RULE rule1 AS ON INSERT TO rule_merge1 DO INSTEAD INSERT INTO rule_merge2 VALUES (NEW.*);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE RULE rule2 AS ON UPDATE TO rule_merge1 DO INSTEAD UPDATE rule_merge2 SET a = NEW.a, b = NEW.b WHERE a = OLD.a;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE RULE rule3 AS ON DELETE TO rule_merge1 DO INSTEAD DELETE FROM rule_merge2 WHERE a = OLD.a;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: MERGE INTO rule_merge1 t USING (SELECT 1 AS a) s ON t.a = s.a WHEN MATCHED AND t.a < 2 THEN UPDATE SET b = b || ' updated by merge' WHEN MATCHED AND t.a > 2 THEN DELETE WHEN NOT MATCHED THEN INSERT VALUES (s.a, '');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: MERGE INTO rule_merge2 t USING (SELECT 1 AS a) s ON t.a = s.a WHEN MATCHED AND t.a < 2 THEN UPDATE SET b = b || ' updated by merge' WHEN MATCHED AND t.a > 2 THEN DELETE WHEN NOT MATCHED THEN INSERT VALUES (s.a, '');
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE ruletest1 (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ruletest1
+Functions: (none)
+---
+SQL: CREATE TABLE ruletest2 (b int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ruletest2
+Functions: (none)
+---
+SQL: CREATE RULE rule1 AS ON INSERT TO ruletest1 DO INSTEAD INSERT INTO ruletest2 VALUES (NEW.*);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO ruletest1 VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ruletest1
+Functions: (none)
+---
+SQL: ALTER TABLE ruletest1 DISABLE RULE rule1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO ruletest1 VALUES (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ruletest1
+Functions: (none)
+---
+SQL: ALTER TABLE ruletest1 ENABLE RULE rule1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET session_replication_role = replica;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO ruletest1 VALUES (3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ruletest1
+Functions: (none)
+---
+SQL: ALTER TABLE ruletest1 ENABLE REPLICA RULE rule1;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO ruletest1 VALUES (4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ruletest1
+Functions: (none)
+---
+SQL: RESET session_replication_role;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO ruletest1 VALUES (5);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ruletest1
+Functions: (none)
+---
+SQL: SELECT * FROM ruletest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: ruletest1
+Functions: (none)
+---
+SQL: SELECT * FROM ruletest2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: ruletest2
+Functions: (none)
+---
+SQL: DROP TABLE ruletest1;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE ruletest2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE USER regress_rule_user1;
+Operation: sql::OP_CREATE_USER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE ruletest_t1 (x int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ruletest_t1
+Functions: (none)
+---
+SQL: CREATE TABLE ruletest_t2 (x int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ruletest_t2
+Functions: (none)
+---
+SQL: CREATE VIEW ruletest_v1 WITH (security_invoker=true) AS SELECT * FROM ruletest_t1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT INSERT ON ruletest_v1 TO regress_rule_user1;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE RULE rule1 AS ON INSERT TO ruletest_v1 DO INSTEAD INSERT INTO ruletest_t2 VALUES (NEW.*);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET SESSION AUTHORIZATION regress_rule_user1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO ruletest_v1 VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ruletest_v1
+Functions: (none)
+---
+SQL: RESET SESSION AUTHORIZATION;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM ruletest_t1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: ruletest_t1
+Functions: (none)
+---
+SQL: SELECT * FROM ruletest_t2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: ruletest_t2
+Functions: (none)
+---
+SQL: DROP VIEW ruletest_v1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE ruletest_t2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE ruletest_t1;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP USER regress_rule_user1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

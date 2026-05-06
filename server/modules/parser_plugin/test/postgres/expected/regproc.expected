@@ -1,0 +1,486 @@
+SQL: CREATE ROLE regress_regrole_test;
+Operation: sql::OP_CREATE_ROLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT regoper('||/');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regoper
+---
+SQL: SELECT regoperator('+(int4,int4)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regoperator
+---
+SQL: SELECT regproc('now');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regproc
+---
+SQL: SELECT regprocedure('abs(numeric)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regprocedure
+---
+SQL: SELECT regclass('pg_class');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regclass
+---
+SQL: SELECT regtype('int4');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regtype
+---
+SQL: SELECT regcollation('"POSIX"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regcollation
+---
+SQL: SELECT to_regoper('||/');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regoper
+---
+SQL: SELECT to_regoperator('+(int4,int4)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regoperator
+---
+SQL: SELECT to_regproc('now');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regproc
+---
+SQL: SELECT to_regprocedure('abs(numeric)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regprocedure
+---
+SQL: SELECT to_regclass('pg_class');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regclass
+---
+SQL: SELECT to_regtype('int4');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regtype
+---
+SQL: SELECT to_regcollation('"POSIX"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regcollation
+---
+SQL: SELECT regoper('pg_catalog.||/');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regoper
+---
+SQL: SELECT regoperator('pg_catalog.+(int4,int4)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regoperator
+---
+SQL: SELECT regproc('pg_catalog.now');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regproc
+---
+SQL: SELECT regprocedure('pg_catalog.abs(numeric)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regprocedure
+---
+SQL: SELECT regclass('pg_catalog.pg_class');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regclass
+---
+SQL: SELECT regtype('pg_catalog.int4');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regtype
+---
+SQL: SELECT regcollation('pg_catalog."POSIX"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regcollation
+---
+SQL: SELECT to_regoper('pg_catalog.||/');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regoper
+---
+SQL: SELECT to_regproc('pg_catalog.now');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regproc
+---
+SQL: SELECT to_regprocedure('pg_catalog.abs(numeric)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regprocedure
+---
+SQL: SELECT to_regclass('pg_catalog.pg_class');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regclass
+---
+SQL: SELECT to_regtype('pg_catalog.int4');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regtype
+---
+SQL: SELECT to_regcollation('pg_catalog."POSIX"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regcollation
+---
+SQL: SELECT regrole('regress_regrole_test');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regrole
+---
+SQL: SELECT regrole('"regress_regrole_test"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regrole
+---
+SQL: SELECT regnamespace('pg_catalog');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regnamespace
+---
+SQL: SELECT regnamespace('"pg_catalog"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regnamespace
+---
+SQL: SELECT to_regrole('regress_regrole_test');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regrole
+---
+SQL: SELECT to_regrole('"regress_regrole_test"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regrole
+---
+SQL: SELECT to_regnamespace('pg_catalog');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regnamespace
+---
+SQL: SELECT to_regnamespace('"pg_catalog"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regnamespace
+---
+SQL: DROP ROLE regress_regrole_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT regoper('||//');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regoper
+---
+SQL: SELECT regoperator('++(int4,int4)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regoperator
+---
+SQL: SELECT regproc('know');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regproc
+---
+SQL: SELECT regprocedure('absinthe(numeric)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regprocedure
+---
+SQL: SELECT regclass('pg_classes');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regclass
+---
+SQL: SELECT regtype('int3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regtype
+---
+SQL: SELECT regoper('ng_catalog.||/');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regoper
+---
+SQL: SELECT regoperator('ng_catalog.+(int4,int4)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regoperator
+---
+SQL: SELECT regproc('ng_catalog.now');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regproc
+---
+SQL: SELECT regprocedure('ng_catalog.abs(numeric)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regprocedure
+---
+SQL: SELECT regclass('ng_catalog.pg_class');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regclass
+---
+SQL: SELECT regtype('ng_catalog.int4');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regtype
+---
+SQL: SELECT regcollation('ng_catalog."POSIX"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regcollation
+---
+SQL: SELECT regrole('regress_regrole_test');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regrole
+---
+SQL: SELECT regrole('"regress_regrole_test"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regrole
+---
+SQL: SELECT regrole('Nonexistent');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regrole
+---
+SQL: SELECT regrole('"Nonexistent"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regrole
+---
+SQL: SELECT regrole('foo.bar');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regrole
+---
+SQL: SELECT regnamespace('Nonexistent');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regnamespace
+---
+SQL: SELECT regnamespace('"Nonexistent"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regnamespace
+---
+SQL: SELECT regnamespace('foo.bar');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: regnamespace
+---
+SQL: SELECT to_regoper('||//');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regoper
+---
+SQL: SELECT to_regoperator('++(int4,int4)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regoperator
+---
+SQL: SELECT to_regproc('know');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regproc
+---
+SQL: SELECT to_regprocedure('absinthe(numeric)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regprocedure
+---
+SQL: SELECT to_regclass('pg_classes');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regclass
+---
+SQL: SELECT to_regtype('int3');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regtype
+---
+SQL: SELECT to_regcollation('notacollation');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regcollation
+---
+SQL: SELECT to_regoper('ng_catalog.||/');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regoper
+---
+SQL: SELECT to_regoperator('ng_catalog.+(int4,int4)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regoperator
+---
+SQL: SELECT to_regproc('ng_catalog.now');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regproc
+---
+SQL: SELECT to_regprocedure('ng_catalog.abs(numeric)');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regprocedure
+---
+SQL: SELECT to_regclass('ng_catalog.pg_class');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regclass
+---
+SQL: SELECT to_regtype('ng_catalog.int4');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regtype
+---
+SQL: SELECT to_regcollation('ng_catalog."POSIX"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regcollation
+---
+SQL: SELECT to_regrole('regress_regrole_test');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regrole
+---
+SQL: SELECT to_regrole('"regress_regrole_test"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regrole
+---
+SQL: SELECT to_regrole('foo.bar');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regrole
+---
+SQL: SELECT to_regrole('Nonexistent');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regrole
+---
+SQL: SELECT to_regrole('"Nonexistent"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regrole
+---
+SQL: SELECT to_regrole('foo.bar');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regrole
+---
+SQL: SELECT to_regnamespace('Nonexistent');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regnamespace
+---
+SQL: SELECT to_regnamespace('"Nonexistent"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regnamespace
+---
+SQL: SELECT to_regnamespace('foo.bar');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: to_regnamespace
+---

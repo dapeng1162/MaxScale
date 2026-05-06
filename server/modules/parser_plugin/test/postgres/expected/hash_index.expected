@@ -1,0 +1,432 @@
+SQL: CREATE TABLE hash_i4_heap ( seqno 		int4, random 		int4 );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_i4_heap
+Functions: (none)
+---
+SQL: CREATE TABLE hash_name_heap ( seqno 		int4, random 		name );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_name_heap
+Functions: (none)
+---
+SQL: CREATE TABLE hash_txt_heap ( seqno 		int4, random 		text );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_txt_heap
+Functions: (none)
+---
+SQL: CREATE TABLE hash_f8_heap ( seqno		int4, random 		float8 );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_f8_heap
+Functions: (none)
+---
+SQL: COPY hash_i4_heap FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COPY hash_name_heap FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COPY hash_txt_heap FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COPY hash_f8_heap FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE hash_i4_heap;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE hash_name_heap;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE hash_txt_heap;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE hash_f8_heap;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX hash_i4_index ON hash_i4_heap USING hash (random int4_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX hash_name_index ON hash_name_heap USING hash (random name_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX hash_txt_index ON hash_txt_heap USING hash (random text_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX hash_f8_index ON hash_f8_heap USING hash (random float8_ops) WITH (fillfactor=60);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index hash_f8_index_1 on hash_f8_heap(abs(random));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index hash_f8_index_2 on hash_f8_heap((seqno + 1), random);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index hash_f8_index_3 on hash_f8_heap(random) where seqno > 1000;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM hash_i4_heap WHERE hash_i4_heap.random = 843938989;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_i4_heap
+Functions: (none)
+---
+SQL: SELECT * FROM hash_i4_heap WHERE hash_i4_heap.random = 66766766;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_i4_heap
+Functions: (none)
+---
+SQL: SELECT * FROM hash_name_heap WHERE hash_name_heap.random = '1505703298'::name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_name_heap
+Functions: (none)
+---
+SQL: SELECT * FROM hash_name_heap WHERE hash_name_heap.random = '7777777'::name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_name_heap
+Functions: (none)
+---
+SQL: SELECT * FROM hash_txt_heap WHERE hash_txt_heap.random = '1351610853'::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_txt_heap
+Functions: (none)
+---
+SQL: SELECT * FROM hash_txt_heap WHERE hash_txt_heap.random = '111111112222222233333333'::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_txt_heap
+Functions: (none)
+---
+SQL: SELECT * FROM hash_f8_heap WHERE hash_f8_heap.random = '444705537'::float8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_f8_heap
+Functions: (none)
+---
+SQL: SELECT * FROM hash_f8_heap WHERE hash_f8_heap.random = '88888888'::float8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_f8_heap
+Functions: (none)
+---
+SQL: UPDATE hash_i4_heap SET random = 1 WHERE hash_i4_heap.seqno = 1492;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_i4_heap
+Functions: (none)
+---
+SQL: SELECT h.seqno AS i1492, h.random AS i1 FROM hash_i4_heap h WHERE h.random = 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_i4_heap
+Functions: (none)
+---
+SQL: UPDATE hash_i4_heap SET seqno = 20000 WHERE hash_i4_heap.random = 1492795354;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_i4_heap
+Functions: (none)
+---
+SQL: SELECT h.seqno AS i20000 FROM hash_i4_heap h WHERE h.random = 1492795354;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_i4_heap
+Functions: (none)
+---
+SQL: UPDATE hash_name_heap SET random = '0123456789abcdef'::name WHERE hash_name_heap.seqno = 6543;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_name_heap
+Functions: (none)
+---
+SQL: SELECT h.seqno AS i6543, h.random AS c0_to_f FROM hash_name_heap h WHERE h.random = '0123456789abcdef'::name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_name_heap
+Functions: (none)
+---
+SQL: UPDATE hash_name_heap SET seqno = 20000 WHERE hash_name_heap.random = '76652222'::name;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_name_heap
+Functions: (none)
+---
+SQL: SELECT h.seqno AS emptyset FROM hash_name_heap h WHERE h.random = '76652222'::name;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_name_heap
+Functions: (none)
+---
+SQL: UPDATE hash_txt_heap SET random = '0123456789abcdefghijklmnop'::text WHERE hash_txt_heap.seqno = 4002;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_txt_heap
+Functions: (none)
+---
+SQL: SELECT h.seqno AS i4002, h.random AS c0_to_p FROM hash_txt_heap h WHERE h.random = '0123456789abcdefghijklmnop'::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_txt_heap
+Functions: (none)
+---
+SQL: UPDATE hash_txt_heap SET seqno = 20000 WHERE hash_txt_heap.random = '959363399'::text;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_txt_heap
+Functions: (none)
+---
+SQL: SELECT h.seqno AS t20000 FROM hash_txt_heap h WHERE h.random = '959363399'::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_txt_heap
+Functions: (none)
+---
+SQL: UPDATE hash_f8_heap SET random = '-1234.1234'::float8 WHERE hash_f8_heap.seqno = 8906;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_f8_heap
+Functions: (none)
+---
+SQL: SELECT h.seqno AS i8096, h.random AS f1234_1234 FROM hash_f8_heap h WHERE h.random = '-1234.1234'::float8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_f8_heap
+Functions: (none)
+---
+SQL: UPDATE hash_f8_heap SET seqno = 20000 WHERE hash_f8_heap.random = '488912369'::float8;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_f8_heap
+Functions: (none)
+---
+SQL: SELECT h.seqno AS f20000 FROM hash_f8_heap h WHERE h.random = '488912369'::float8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: hash_f8_heap
+Functions: (none)
+---
+SQL: CREATE TABLE hash_split_heap (keycol INT);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_split_heap
+Functions: (none)
+---
+SQL: INSERT INTO hash_split_heap SELECT 1 FROM generate_series(1, 500) a;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hash_split_heap
+Functions: (none)
+---
+SQL: CREATE INDEX hash_split_index on hash_split_heap USING HASH (keycol);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO hash_split_heap SELECT 1 FROM generate_series(1, 5000) a;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hash_split_heap
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_seqscan = OFF;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_bitmapscan = OFF;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c CURSOR FOR SELECT * from hash_split_heap WHERE keycol = 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: MOVE FORWARD ALL FROM c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: MOVE BACKWARD 10000 FROM c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: MOVE BACKWARD ALL FROM c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CLOSE c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: END;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM hash_split_heap WHERE keycol = 1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_split_heap
+Functions: (none)
+---
+SQL: INSERT INTO hash_split_heap SELECT a/2 FROM generate_series(1, 25000) a;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hash_split_heap
+Functions: (none)
+---
+SQL: VACUUM hash_split_heap;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER INDEX hash_split_index SET (fillfactor = 10);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: REINDEX INDEX hash_split_index;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE hash_split_heap;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE hash_temp_heap (x int, y int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: hash_temp_heap
+Functions: (none)
+---
+SQL: INSERT INTO hash_temp_heap VALUES (1,1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hash_temp_heap
+Functions: (none)
+---
+SQL: CREATE INDEX hash_idx ON hash_temp_heap USING hash (x);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE hash_temp_heap CASCADE;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE hash_heap_float4 (x float4, y int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: hash_heap_float4
+Functions: (none)
+---
+SQL: INSERT INTO hash_heap_float4 VALUES (1.1,1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: hash_heap_float4
+Functions: (none)
+---
+SQL: CREATE INDEX hash_idx ON hash_heap_float4 USING hash (x);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE hash_heap_float4 CASCADE;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX hash_f8_index2 ON hash_f8_heap USING hash (random float8_ops) WITH (fillfactor=9);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX hash_f8_index2 ON hash_f8_heap USING hash (random float8_ops) WITH (fillfactor=101);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

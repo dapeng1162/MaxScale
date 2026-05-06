@@ -1,0 +1,264 @@
+SQL: CREATE TABLE test_missing_target (a int, b int, c char(8), d char);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: INSERT INTO test_missing_target VALUES (0, 1, 'XXXX', 'A');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: INSERT INTO test_missing_target VALUES (1, 2, 'ABAB', 'b');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: INSERT INTO test_missing_target VALUES (2, 2, 'ABAB', 'c');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: INSERT INTO test_missing_target VALUES (3, 3, 'BBBB', 'D');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: INSERT INTO test_missing_target VALUES (4, 3, 'BBBB', 'e');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: INSERT INTO test_missing_target VALUES (5, 3, 'bbbb', 'F');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: INSERT INTO test_missing_target VALUES (6, 4, 'cccc', 'g');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: INSERT INTO test_missing_target VALUES (7, 4, 'cccc', 'h');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: INSERT INTO test_missing_target VALUES (8, 4, 'CCCC', 'I');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: INSERT INTO test_missing_target VALUES (9, 4, 'CCCC', 'j');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: SELECT c, count(*) FROM test_missing_target GROUP BY test_missing_target.c ORDER BY c;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT count(*) FROM test_missing_target GROUP BY test_missing_target.c ORDER BY c;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT count(*) FROM test_missing_target GROUP BY a ORDER BY b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT count(*) FROM test_missing_target GROUP BY b ORDER BY b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT test_missing_target.b, count(*) FROM test_missing_target GROUP BY b ORDER BY b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT c FROM test_missing_target ORDER BY a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: SELECT count(*) FROM test_missing_target GROUP BY b ORDER BY b desc;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT count(*) FROM test_missing_target ORDER BY 1 desc;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT c, count(*) FROM test_missing_target GROUP BY 1 ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT c, count(*) FROM test_missing_target GROUP BY 3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT count(*) FROM test_missing_target x, test_missing_target y WHERE x.a = y.a GROUP BY b ORDER BY b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT a, a FROM test_missing_target ORDER BY a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: SELECT a/2, a/2 FROM test_missing_target ORDER BY a/2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: SELECT a/2, a/2 FROM test_missing_target GROUP BY a/2 ORDER BY a/2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: (none)
+---
+SQL: SELECT x.b, count(*) FROM test_missing_target x, test_missing_target y WHERE x.a = y.a GROUP BY x.b ORDER BY x.b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT count(*) FROM test_missing_target x, test_missing_target y WHERE x.a = y.a GROUP BY x.b ORDER BY x.b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: CREATE TABLE test_missing_target2 AS SELECT count(*) FROM test_missing_target x, test_missing_target y WHERE x.a = y.a GROUP BY x.b ORDER BY x.b;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_missing_target2 test_missing_target
+Functions: count
+---
+SQL: SELECT * FROM test_missing_target2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target2
+Functions: (none)
+---
+SQL: SELECT a%2, count(b) FROM test_missing_target GROUP BY test_missing_target.a%2 ORDER BY test_missing_target.a%2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT count(c) FROM test_missing_target GROUP BY lower(test_missing_target.c) ORDER BY lower(test_missing_target.c);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count lower
+---
+SQL: SELECT count(a) FROM test_missing_target GROUP BY a ORDER BY b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT count(b) FROM test_missing_target GROUP BY b/2 ORDER BY b/2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT lower(test_missing_target.c), count(c) FROM test_missing_target GROUP BY lower(c) ORDER BY lower(c);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: lower count
+---
+SQL: SELECT a FROM test_missing_target ORDER BY upper(d);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: upper
+---
+SQL: SELECT count(b) FROM test_missing_target GROUP BY (b + 1) / 2 ORDER BY (b + 1) / 2 desc;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT count(x.a) FROM test_missing_target x, test_missing_target y WHERE x.a = y.a GROUP BY b/2 ORDER BY b/2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT x.b/2, count(x.b) FROM test_missing_target x, test_missing_target y WHERE x.a = y.a GROUP BY x.b/2 ORDER BY x.b/2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: SELECT count(b) FROM test_missing_target x, test_missing_target y WHERE x.a = y.a GROUP BY x.b/2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target
+Functions: count
+---
+SQL: CREATE TABLE test_missing_target3 AS SELECT count(x.b) FROM test_missing_target x, test_missing_target y WHERE x.a = y.a GROUP BY x.b/2 ORDER BY x.b/2;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_missing_target3 test_missing_target
+Functions: count
+---
+SQL: SELECT * FROM test_missing_target3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_missing_target3
+Functions: (none)
+---
+SQL: DROP TABLE test_missing_target;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE test_missing_target2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE test_missing_target3;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

@@ -1,0 +1,249 @@
+SQL: SELECT name 'name string' = name 'name string' AS "True";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT name 'name string' = name 'name string ' AS "False";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE NAME_TBL(f1 name);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO NAME_TBL(f1) VALUES ('1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890ABCDEFGHIJKLMNOPQR');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO NAME_TBL(f1) VALUES ('1234567890abcdefghijklmnopqrstuvwxyz1234567890abcdefghijklmnopqr');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO NAME_TBL(f1) VALUES ('asdfghjkl;');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO NAME_TBL(f1) VALUES ('343f%2a');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO NAME_TBL(f1) VALUES ('d34aaasdf');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO NAME_TBL(f1) VALUES ('');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: INSERT INTO NAME_TBL(f1) VALUES ('1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: SELECT * FROM NAME_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: SELECT c.f1 FROM NAME_TBL c WHERE c.f1 <> '1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890ABCDEFGHIJKLMNOPQR';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: SELECT c.f1 FROM NAME_TBL c WHERE c.f1 = '1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890ABCDEFGHIJKLMNOPQR';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: SELECT c.f1 FROM NAME_TBL c WHERE c.f1 < '1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890ABCDEFGHIJKLMNOPQR';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: SELECT c.f1 FROM NAME_TBL c WHERE c.f1 <= '1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890ABCDEFGHIJKLMNOPQR';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: SELECT c.f1 FROM NAME_TBL c WHERE c.f1 > '1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890ABCDEFGHIJKLMNOPQR';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: SELECT c.f1 FROM NAME_TBL c WHERE c.f1 >= '1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890ABCDEFGHIJKLMNOPQR';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: SELECT c.f1 FROM NAME_TBL c WHERE c.f1 ~ '.*';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: SELECT c.f1 FROM NAME_TBL c WHERE c.f1 !~ '.*';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: SELECT c.f1 FROM NAME_TBL c WHERE c.f1 ~ '[0-9]';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: SELECT c.f1 FROM NAME_TBL c WHERE c.f1 ~ '.*asdf.*';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: NAME_TBL
+Functions: (none)
+---
+SQL: DROP TABLE NAME_TBL;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DO $$
+DECLARE r text[];
+BEGIN
+  r := parse_ident('Schemax.Tabley');
+  RAISE NOTICE '%', format('%I.%I', r[1], r[2]);
+  r := parse_ident('"SchemaX"."TableY"');
+  RAISE NOTICE '%', format('%I.%I', r[1], r[2]);
+END;
+$$;
+
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT parse_ident('foo.boo');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident
+---
+SQL: SELECT parse_ident('foo.boo[]');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident
+---
+SQL: SELECT parse_ident('foo.boo[]', strict => false);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident
+---
+SQL: SELECT parse_ident(' ');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident
+---
+SQL: SELECT parse_ident(' .aaa');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident
+---
+SQL: SELECT parse_ident(' aaa . ');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident
+---
+SQL: SELECT parse_ident('aaa.a%b');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident
+---
+SQL: SELECT parse_ident(E'X\rXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident
+---
+SQL: SELECT length(a[1]), length(a[2]) from parse_ident('"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx".yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy') as a ;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: length
+---
+SQL: SELECT parse_ident(' first . "  second  " ."   third   ". "  ' || repeat('x',66) || '"');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident repeat
+---
+SQL: SELECT parse_ident(' first . "  second  " ."   third   ". "  ' || repeat('x',66) || '"')::name[];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident repeat
+---
+SQL: SELECT parse_ident(E'"c".X XXXX\002XXXXXX');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident
+---
+SQL: SELECT parse_ident('1020');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident
+---
+SQL: SELECT parse_ident('10.20');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident
+---
+SQL: SELECT parse_ident('.');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident
+---
+SQL: SELECT parse_ident('.1020');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident
+---
+SQL: SELECT parse_ident('xxx.1020');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: parse_ident
+---

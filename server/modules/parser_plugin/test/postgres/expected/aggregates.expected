@@ -1,0 +1,2563 @@
+SQL: SET extra_float_digits = 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE aggtest ( a 			int2, b			float4 );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: aggtest
+Functions: (none)
+---
+SQL: COPY aggtest FROM :'filename';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE aggtest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT avg(four) AS avg_1 FROM onek;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: avg
+---
+SQL: SELECT avg(a) AS avg_32 FROM aggtest WHERE a < 100;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: avg
+---
+SQL: SELECT avg(b)::numeric(10,3) AS avg_107_943 FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: avg
+---
+SQL: SELECT avg(gpa) AS avg_3_4 FROM ONLY student;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: student
+Functions: avg
+---
+SQL: SELECT sum(four) AS sum_1500 FROM onek;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: sum
+---
+SQL: SELECT sum(a) AS sum_198 FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: sum
+---
+SQL: SELECT sum(b) AS avg_431_773 FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: sum
+---
+SQL: SELECT sum(gpa) AS avg_6_8 FROM ONLY student;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: student
+Functions: sum
+---
+SQL: SELECT max(four) AS max_3 FROM onek;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: max
+---
+SQL: SELECT max(a) AS max_100 FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: max
+---
+SQL: SELECT max(aggtest.b) AS max_324_78 FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: max
+---
+SQL: SELECT max(student.gpa) AS max_3_7 FROM student;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: student
+Functions: max
+---
+SQL: SELECT stddev_pop(b) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: stddev_pop
+---
+SQL: SELECT stddev_samp(b) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: stddev_samp
+---
+SQL: SELECT var_pop(b) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: var_pop
+---
+SQL: SELECT var_samp(b) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: var_samp
+---
+SQL: SELECT stddev_pop(b::numeric) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: stddev_pop
+---
+SQL: SELECT stddev_samp(b::numeric) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: stddev_samp
+---
+SQL: SELECT var_pop(b::numeric) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: var_pop
+---
+SQL: SELECT var_samp(b::numeric) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: var_samp
+---
+SQL: SELECT var_pop(1.0::float8), var_samp(2.0::float8);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: var_pop var_samp
+---
+SQL: SELECT stddev_pop(3.0::float8), stddev_samp(4.0::float8);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stddev_pop stddev_samp
+---
+SQL: SELECT var_pop('inf'::float8), var_samp('inf'::float8);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: var_pop var_samp
+---
+SQL: SELECT stddev_pop('inf'::float8), stddev_samp('inf'::float8);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stddev_pop stddev_samp
+---
+SQL: SELECT var_pop('nan'::float8), var_samp('nan'::float8);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: var_pop var_samp
+---
+SQL: SELECT stddev_pop('nan'::float8), stddev_samp('nan'::float8);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stddev_pop stddev_samp
+---
+SQL: SELECT var_pop(1.0::float4), var_samp(2.0::float4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: var_pop var_samp
+---
+SQL: SELECT stddev_pop(3.0::float4), stddev_samp(4.0::float4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stddev_pop stddev_samp
+---
+SQL: SELECT var_pop('inf'::float4), var_samp('inf'::float4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: var_pop var_samp
+---
+SQL: SELECT stddev_pop('inf'::float4), stddev_samp('inf'::float4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stddev_pop stddev_samp
+---
+SQL: SELECT var_pop('nan'::float4), var_samp('nan'::float4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: var_pop var_samp
+---
+SQL: SELECT stddev_pop('nan'::float4), stddev_samp('nan'::float4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stddev_pop stddev_samp
+---
+SQL: SELECT var_pop(1.0::numeric), var_samp(2.0::numeric);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: var_pop var_samp
+---
+SQL: SELECT stddev_pop(3.0::numeric), stddev_samp(4.0::numeric);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stddev_pop stddev_samp
+---
+SQL: SELECT var_pop('inf'::numeric), var_samp('inf'::numeric);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: var_pop var_samp
+---
+SQL: SELECT stddev_pop('inf'::numeric), stddev_samp('inf'::numeric);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stddev_pop stddev_samp
+---
+SQL: SELECT var_pop('nan'::numeric), var_samp('nan'::numeric);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: var_pop var_samp
+---
+SQL: SELECT stddev_pop('nan'::numeric), stddev_samp('nan'::numeric);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: stddev_pop stddev_samp
+---
+SQL: select sum(null::int4) from generate_series(1,3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum
+---
+SQL: select sum(null::int8) from generate_series(1,3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum
+---
+SQL: select sum(null::numeric) from generate_series(1,3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum
+---
+SQL: select sum(null::float8) from generate_series(1,3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum
+---
+SQL: select avg(null::int4) from generate_series(1,3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: avg
+---
+SQL: select avg(null::int8) from generate_series(1,3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: avg
+---
+SQL: select avg(null::numeric) from generate_series(1,3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: avg
+---
+SQL: select avg(null::float8) from generate_series(1,3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: avg
+---
+SQL: select sum('NaN'::numeric) from generate_series(1,3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum
+---
+SQL: select avg('NaN'::numeric) from generate_series(1,3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: avg
+---
+SQL: SELECT sum(x::float8), avg(x::float8), var_pop(x::float8) FROM (VALUES ('1'), ('infinity')) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum avg var_pop
+---
+SQL: SELECT sum(x::float8), avg(x::float8), var_pop(x::float8) FROM (VALUES ('infinity'), ('1')) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum avg var_pop
+---
+SQL: SELECT sum(x::float8), avg(x::float8), var_pop(x::float8) FROM (VALUES ('infinity'), ('infinity')) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum avg var_pop
+---
+SQL: SELECT sum(x::float8), avg(x::float8), var_pop(x::float8) FROM (VALUES ('-infinity'), ('infinity')) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum avg var_pop
+---
+SQL: SELECT sum(x::float8), avg(x::float8), var_pop(x::float8) FROM (VALUES ('-infinity'), ('-infinity')) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum avg var_pop
+---
+SQL: SELECT sum(x::numeric), avg(x::numeric), var_pop(x::numeric) FROM (VALUES ('1'), ('infinity')) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum avg var_pop
+---
+SQL: SELECT sum(x::numeric), avg(x::numeric), var_pop(x::numeric) FROM (VALUES ('infinity'), ('1')) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum avg var_pop
+---
+SQL: SELECT sum(x::numeric), avg(x::numeric), var_pop(x::numeric) FROM (VALUES ('infinity'), ('infinity')) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum avg var_pop
+---
+SQL: SELECT sum(x::numeric), avg(x::numeric), var_pop(x::numeric) FROM (VALUES ('-infinity'), ('infinity')) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum avg var_pop
+---
+SQL: SELECT sum(x::numeric), avg(x::numeric), var_pop(x::numeric) FROM (VALUES ('-infinity'), ('-infinity')) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: sum avg var_pop
+---
+SQL: SELECT avg(x::float8), var_pop(x::float8) FROM (VALUES (100000003), (100000004), (100000006), (100000007)) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: avg var_pop
+---
+SQL: SELECT avg(x::float8), var_pop(x::float8) FROM (VALUES (7000000000005), (7000000000007)) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: avg var_pop
+---
+SQL: SELECT regr_count(b, a) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: regr_count
+---
+SQL: SELECT regr_sxx(b, a) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: regr_sxx
+---
+SQL: SELECT regr_syy(b, a) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: regr_syy
+---
+SQL: SELECT regr_sxy(b, a) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: regr_sxy
+---
+SQL: SELECT regr_avgx(b, a), regr_avgy(b, a) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: regr_avgx regr_avgy
+---
+SQL: SELECT regr_r2(b, a) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: regr_r2
+---
+SQL: SELECT regr_slope(b, a), regr_intercept(b, a) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: regr_slope regr_intercept
+---
+SQL: SELECT covar_pop(b, a), covar_samp(b, a) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: covar_pop covar_samp
+---
+SQL: SELECT corr(b, a) FROM aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: corr
+---
+SQL: SELECT covar_pop(1::float8,2::float8), covar_samp(3::float8,4::float8);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: covar_pop covar_samp
+---
+SQL: SELECT covar_pop(1::float8,'inf'::float8), covar_samp(3::float8,'inf'::float8);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: covar_pop covar_samp
+---
+SQL: SELECT covar_pop(1::float8,'nan'::float8), covar_samp(3::float8,'nan'::float8);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: covar_pop covar_samp
+---
+SQL: CREATE TABLE regr_test (x float8, y float8);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: regr_test
+Functions: (none)
+---
+SQL: INSERT INTO regr_test VALUES (10,150),(20,250),(30,350),(80,540),(100,200);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: regr_test
+Functions: (none)
+---
+SQL: SELECT count(*), sum(x), regr_sxx(y,x), sum(y),regr_syy(y,x), regr_sxy(y,x) FROM regr_test WHERE x IN (10,20,30,80);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: regr_test
+Functions: count sum regr_sxx regr_syy regr_sxy
+---
+SQL: SELECT count(*), sum(x), regr_sxx(y,x), sum(y),regr_syy(y,x), regr_sxy(y,x) FROM regr_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: regr_test
+Functions: count sum regr_sxx regr_syy regr_sxy
+---
+SQL: SELECT float8_accum('{4,140,2900}'::float8[], 100);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: float8_accum
+---
+SQL: SELECT float8_regr_accum('{4,140,2900,1290,83075,15050}'::float8[], 200, 100);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: float8_regr_accum
+---
+SQL: SELECT count(*), sum(x), regr_sxx(y,x), sum(y),regr_syy(y,x), regr_sxy(y,x) FROM regr_test WHERE x IN (10,20,30);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: regr_test
+Functions: count sum regr_sxx regr_syy regr_sxy
+---
+SQL: SELECT count(*), sum(x), regr_sxx(y,x), sum(y),regr_syy(y,x), regr_sxy(y,x) FROM regr_test WHERE x IN (80,100);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: regr_test
+Functions: count sum regr_sxx regr_syy regr_sxy
+---
+SQL: SELECT float8_combine('{3,60,200}'::float8[], '{0,0,0}'::float8[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: float8_combine
+---
+SQL: SELECT float8_combine('{0,0,0}'::float8[], '{2,180,200}'::float8[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: float8_combine
+---
+SQL: SELECT float8_combine('{3,60,200}'::float8[], '{2,180,200}'::float8[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: float8_combine
+---
+SQL: SELECT float8_regr_combine('{3,60,200,750,20000,2000}'::float8[], '{0,0,0,0,0,0}'::float8[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: float8_regr_combine
+---
+SQL: SELECT float8_regr_combine('{0,0,0,0,0,0}'::float8[], '{2,180,200,740,57800,-3400}'::float8[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: float8_regr_combine
+---
+SQL: SELECT float8_regr_combine('{3,60,200,750,20000,2000}'::float8[], '{2,180,200,740,57800,-3400}'::float8[]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: float8_regr_combine
+---
+SQL: DROP TABLE regr_test;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(four) AS cnt_1000 FROM onek;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: count
+---
+SQL: SELECT count(DISTINCT four) AS cnt_4 FROM onek;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: count
+---
+SQL: select ten, count(*), sum(four) from onek group by ten order by ten;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: count sum
+---
+SQL: select ten, count(four), sum(DISTINCT four) from onek group by ten order by ten;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: count sum
+---
+SQL: SELECT newavg(four) AS avg_1 FROM onek;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: newavg
+---
+SQL: SELECT newsum(four) AS sum_1500 FROM onek;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: newsum
+---
+SQL: SELECT newcnt(four) AS cnt_1000 FROM onek;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: newcnt
+---
+SQL: SELECT newcnt(*) AS cnt_1000 FROM onek;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: newcnt
+---
+SQL: SELECT oldcnt(*) AS cnt_1000 FROM onek;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: oldcnt
+---
+SQL: SELECT sum2(q1,q2) FROM int8_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int8_tbl
+Functions: sum2
+---
+SQL: select ten, sum(distinct four) from onek a group by ten having exists (select 1 from onek b where sum(distinct a.four) = b.four);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: sum
+---
+SQL: select ten, sum(distinct four) from onek a group by ten having exists (select 1 from onek b where sum(distinct a.four + b.four) = b.four);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: sum
+---
+SQL: select (select max((select i.unique2 from tenk1 i where i.unique1 = o.unique1))) from tenk1 o;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select s1, s2, sm from generate_series(1, 3) s1, lateral (select s2, sum(s1 + s2) sm from generate_series(1, 3) s2 group by s2) ss order by 1, 2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select s1, s2, sm from generate_series(1, 3) s1, lateral (select s2, sum(s1 + s2) sm from generate_series(1, 3) s2 group by s2) ss order by 1, 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (verbose, costs off) select array(select sum(x+y) s from generate_series(1,3) y group by y order by s) from generate_series(1,3) x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select array(select sum(x+y) s from generate_series(1,3) y group by y order by s) from generate_series(1,3) x;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMPORARY TABLE bitwise_test( i2 INT2, i4 INT4, i8 INT8, i INTEGER, x INT2, y BIT(4) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: bitwise_test
+Functions: (none)
+---
+SQL: SELECT BIT_AND(i2) AS "?", BIT_OR(i4)  AS "?", BIT_XOR(i8) AS "?" FROM bitwise_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bitwise_test
+Functions: BIT_AND BIT_OR BIT_XOR
+---
+SQL: SELECT BIT_AND(i2) AS "1", BIT_AND(i4) AS "1", BIT_AND(i8) AS "1", BIT_AND(i)  AS "?", BIT_AND(x)  AS "0", BIT_AND(y)  AS "0100", BIT_OR(i2)  AS "7", BIT_OR(i4)  AS "7", BIT_OR(i8)  AS "7", BIT_OR(i)   AS "?", BIT_OR(x)   AS "7", BIT_OR(y)   AS "1101", BIT_XOR(i2) AS "5", BIT_XOR(i4) AS "5", BIT_XOR(i8) AS "5", BIT_XOR(i)  AS "?", BIT_XOR(x)  AS "7", BIT_XOR(y)  AS "1101" FROM bitwise_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bitwise_test
+Functions: BIT_AND BIT_OR BIT_XOR
+---
+SQL: SELECT booland_statefunc(NULL, NULL)  IS NULL AS "t", booland_statefunc(TRUE, NULL)  IS NULL AS "t", booland_statefunc(FALSE, NULL) IS NULL AS "t", booland_statefunc(NULL, TRUE)  IS NULL AS "t", booland_statefunc(NULL, FALSE) IS NULL AS "t", booland_statefunc(TRUE, TRUE) AS "t", NOT booland_statefunc(TRUE, FALSE) AS "t", NOT booland_statefunc(FALSE, TRUE) AS "t", NOT booland_statefunc(FALSE, FALSE) AS "t";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: booland_statefunc
+---
+SQL: SELECT boolor_statefunc(NULL, NULL)  IS NULL AS "t", boolor_statefunc(TRUE, NULL)  IS NULL AS "t", boolor_statefunc(FALSE, NULL) IS NULL AS "t", boolor_statefunc(NULL, TRUE)  IS NULL AS "t", boolor_statefunc(NULL, FALSE) IS NULL AS "t", boolor_statefunc(TRUE, TRUE) AS "t", boolor_statefunc(TRUE, FALSE) AS "t", boolor_statefunc(FALSE, TRUE) AS "t", NOT boolor_statefunc(FALSE, FALSE) AS "t";
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: boolor_statefunc
+---
+SQL: CREATE TEMPORARY TABLE bool_test( b1 BOOL, b2 BOOL, b3 BOOL, b4 BOOL);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: bool_test
+Functions: (none)
+---
+SQL: SELECT BOOL_AND(b1)   AS "n", BOOL_OR(b3)    AS "n" FROM bool_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bool_test
+Functions: BOOL_AND BOOL_OR
+---
+SQL: SELECT BOOL_AND(b1)     AS "f", BOOL_AND(b2)     AS "t", BOOL_AND(b3)     AS "f", BOOL_AND(b4)     AS "n", BOOL_AND(NOT b2) AS "f", BOOL_AND(NOT b3) AS "t" FROM bool_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bool_test
+Functions: BOOL_AND
+---
+SQL: SELECT EVERY(b1)     AS "f", EVERY(b2)     AS "t", EVERY(b3)     AS "f", EVERY(b4)     AS "n", EVERY(NOT b2) AS "f", EVERY(NOT b3) AS "t" FROM bool_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bool_test
+Functions: EVERY
+---
+SQL: SELECT BOOL_OR(b1)      AS "t", BOOL_OR(b2)      AS "t", BOOL_OR(b3)      AS "f", BOOL_OR(b4)      AS "n", BOOL_OR(NOT b2)  AS "f", BOOL_OR(NOT b3)  AS "t" FROM bool_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bool_test
+Functions: BOOL_OR
+---
+SQL: explain (costs off) select min(unique1) from tenk1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select min(unique1) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: min
+---
+SQL: explain (costs off) select max(unique1) from tenk1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select max(unique1) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: max
+---
+SQL: explain (costs off) select max(unique1) from tenk1 where unique1 < 42;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select max(unique1) from tenk1 where unique1 < 42;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: max
+---
+SQL: explain (costs off) select max(unique1) from tenk1 where unique1 > 42;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select max(unique1) from tenk1 where unique1 > 42;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: max
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: set local max_parallel_workers_per_gather = 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select max(unique1) from tenk1 where unique1 > 42000;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select max(unique1) from tenk1 where unique1 > 42000;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: max
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select max(tenthous) from tenk1 where thousand = 33;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select max(tenthous) from tenk1 where thousand = 33;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: max
+---
+SQL: explain (costs off) select min(tenthous) from tenk1 where thousand = 33;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select min(tenthous) from tenk1 where thousand = 33;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: min
+---
+SQL: explain (costs off) select f1, (select min(unique1) from tenk1 where unique1 > f1) AS gt from int4_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select f1, (select min(unique1) from tenk1 where unique1 > f1) AS gt from int4_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int4_tbl
+Functions: (none)
+---
+SQL: explain (costs off) select distinct max(unique2) from tenk1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select distinct max(unique2) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: max
+---
+SQL: explain (costs off) select max(unique2) from tenk1 order by 1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select max(unique2) from tenk1 order by 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: max
+---
+SQL: explain (costs off) select max(unique2) from tenk1 order by max(unique2);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select max(unique2) from tenk1 order by max(unique2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: max
+---
+SQL: explain (costs off) select max(unique2) from tenk1 order by max(unique2)+1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select max(unique2) from tenk1 order by max(unique2)+1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: max
+---
+SQL: explain (costs off) select max(unique2), generate_series(1,3) as g from tenk1 order by g desc;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select max(unique2), generate_series(1,3) as g from tenk1 order by g desc;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: max generate_series
+---
+SQL: explain (costs off) select max(100) from tenk1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select max(100) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: max
+---
+SQL: create table minmaxtest(f1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: minmaxtest
+Functions: (none)
+---
+SQL: create table minmaxtest1() inherits (minmaxtest);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: minmaxtest1
+Functions: (none)
+---
+SQL: create table minmaxtest2() inherits (minmaxtest);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: minmaxtest2
+Functions: (none)
+---
+SQL: create table minmaxtest3() inherits (minmaxtest);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: minmaxtest3
+Functions: (none)
+---
+SQL: create index minmaxtesti on minmaxtest(f1);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index minmaxtest1i on minmaxtest1(f1);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index minmaxtest2i on minmaxtest2(f1 desc);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create index minmaxtest3i on minmaxtest3(f1) where f1 is not null;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into minmaxtest values(11), (12);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: minmaxtest
+Functions: (none)
+---
+SQL: insert into minmaxtest1 values(13), (14);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: minmaxtest1
+Functions: (none)
+---
+SQL: insert into minmaxtest2 values(15), (16);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: minmaxtest2
+Functions: (none)
+---
+SQL: insert into minmaxtest3 values(17), (18);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: minmaxtest3
+Functions: (none)
+---
+SQL: explain (costs off) select min(f1), max(f1) from minmaxtest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select min(f1), max(f1) from minmaxtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: minmaxtest
+Functions: min max
+---
+SQL: explain (costs off) select distinct min(f1), max(f1) from minmaxtest;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select distinct min(f1), max(f1) from minmaxtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: minmaxtest
+Functions: min max
+---
+SQL: drop table minmaxtest cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select max(min(unique1)) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: max min
+---
+SQL: select (select max(min(unique1)) from int8_tbl) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: (none)
+---
+SQL: create temp table t1 (a int, b int, c int, d int, primary key (a, b));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: t1
+Functions: (none)
+---
+SQL: create temp table t2 (x int, y int, z int, primary key (x, y));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: t2
+Functions: (none)
+---
+SQL: create temp table t3 (a int, b int, c int, primary key(a, b) deferrable);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: t3
+Functions: (none)
+---
+SQL: explain (costs off) select * from t1 group by a,b,c,d;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select a,c from t1 group by a,c,d;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from t1 inner join t2 on t1.a = t2.x and t1.b = t2.y group by t1.a,t1.b,t1.c,t1.d,t2.x,t2.y,t2.z;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select t1.*,t2.x,t2.z from t1 inner join t2 on t1.a = t2.x and t1.b = t2.y group by t1.a,t1.b,t1.c,t1.d,t2.x,t2.z;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from t3 group by a,b,c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table t1c () inherits (t1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: t1c
+Functions: (none)
+---
+SQL: explain (costs off) select * from t1 group by a,b,c,d;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from only t1 group by a,b,c,d;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table p_t1 ( a int, b int, c int, d int, primary key(a,b) ) partition by list(a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: p_t1
+Functions: (none)
+---
+SQL: create temp table p_t1_1 partition of p_t1 for values in(1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: p_t1_1
+Functions: (none)
+---
+SQL: create temp table p_t1_2 partition of p_t1 for values in(2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: p_t1_2
+Functions: (none)
+---
+SQL: explain (costs off) select * from p_t1 group by a,b,c,d;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table t1 cascade;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table t2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table t3;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table p_t1;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table t1(f1 int, f2 bigint);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: t1
+Functions: (none)
+---
+SQL: create temp table t2(f1 bigint, f22 bigint);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: t2
+Functions: (none)
+---
+SQL: select f1 from t1 left join t2 using (f1) group by f1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t1 t2
+Functions: (none)
+---
+SQL: select f1 from t1 left join t2 using (f1) group by t1.f1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t1 t2
+Functions: (none)
+---
+SQL: select t1.f1 from t1 left join t2 using (f1) group by t1.f1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t1 t2
+Functions: (none)
+---
+SQL: select t1.f1 from t1 left join t2 using (f1) group by f1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t1 t2
+Functions: (none)
+---
+SQL: drop table t1, t2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select array_agg(a order by b) from (values (1,4),(2,3),(3,1),(4,2)) v(a,b);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: array_agg
+---
+SQL: select array_agg(a order by a) from (values (1,4),(2,3),(3,1),(4,2)) v(a,b);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: array_agg
+---
+SQL: select array_agg(a order by a desc) from (values (1,4),(2,3),(3,1),(4,2)) v(a,b);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: array_agg
+---
+SQL: select array_agg(b order by a desc) from (values (1,4),(2,3),(3,1),(4,2)) v(a,b);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: array_agg
+---
+SQL: select array_agg(distinct a) from (values (1),(2),(1),(3),(null),(2)) v(a);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: array_agg
+---
+SQL: select array_agg(distinct a order by a) from (values (1),(2),(1),(3),(null),(2)) v(a);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: array_agg
+---
+SQL: select array_agg(distinct a order by a desc) from (values (1),(2),(1),(3),(null),(2)) v(a);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: array_agg
+---
+SQL: select array_agg(distinct a order by a desc nulls last) from (values (1),(2),(1),(3),(null),(2)) v(a);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: array_agg
+---
+SQL: select aggfstr(a,b,c) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfstr
+---
+SQL: select aggfns(a,b,c) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfns
+---
+SQL: select aggfstr(distinct a,b,c) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c), generate_series(1,3) i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfstr
+---
+SQL: select aggfns(distinct a,b,c) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c), generate_series(1,3) i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfns
+---
+SQL: select aggfstr(distinct a,b,c order by b) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c), generate_series(1,3) i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfstr
+---
+SQL: select aggfns(distinct a,b,c order by b) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c), generate_series(1,3) i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfns
+---
+SQL: select aggfns(distinct a,a,c order by c using ~<~,a) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c), generate_series(1,2) i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfns
+---
+SQL: select aggfns(distinct a,a,c order by c using ~<~) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c), generate_series(1,2) i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfns
+---
+SQL: select aggfns(distinct a,a,c order by a) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c), generate_series(1,2) i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfns
+---
+SQL: select aggfns(distinct a,b,c order by a,c using ~<~,b) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c), generate_series(1,2) i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfns
+---
+SQL: create view agg_view1 as select aggfns(a,b,c) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from agg_view1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: agg_view1
+Functions: (none)
+---
+SQL: select pg_get_viewdef('agg_view1'::regclass);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_viewdef
+---
+SQL: create or replace view agg_view1 as select aggfns(distinct a,b,c) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c), generate_series(1,3) i;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from agg_view1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: agg_view1
+Functions: (none)
+---
+SQL: select pg_get_viewdef('agg_view1'::regclass);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_viewdef
+---
+SQL: create or replace view agg_view1 as select aggfns(distinct a,b,c order by b) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c), generate_series(1,3) i;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from agg_view1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: agg_view1
+Functions: (none)
+---
+SQL: select pg_get_viewdef('agg_view1'::regclass);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_viewdef
+---
+SQL: create or replace view agg_view1 as select aggfns(a,b,c order by b+1) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from agg_view1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: agg_view1
+Functions: (none)
+---
+SQL: select pg_get_viewdef('agg_view1'::regclass);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_viewdef
+---
+SQL: create or replace view agg_view1 as select aggfns(a,a,c order by b) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from agg_view1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: agg_view1
+Functions: (none)
+---
+SQL: select pg_get_viewdef('agg_view1'::regclass);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_viewdef
+---
+SQL: create or replace view agg_view1 as select aggfns(a,b,c order by c using ~<~) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from agg_view1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: agg_view1
+Functions: (none)
+---
+SQL: select pg_get_viewdef('agg_view1'::regclass);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_viewdef
+---
+SQL: create or replace view agg_view1 as select aggfns(distinct a,b,c order by a,c using ~<~,b) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c), generate_series(1,2) i;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from agg_view1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: agg_view1
+Functions: (none)
+---
+SQL: select pg_get_viewdef('agg_view1'::regclass);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_viewdef
+---
+SQL: drop view agg_view1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select aggfns(distinct a,b,c order by i) from (values (1,1,'foo')) v(a,b,c), generate_series(1,2) i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfns
+---
+SQL: select aggfns(distinct a,b,c order by a,b+1) from (values (1,1,'foo')) v(a,b,c), generate_series(1,2) i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfns
+---
+SQL: select aggfns(distinct a,b,c order by a,b,i,c) from (values (1,1,'foo')) v(a,b,c), generate_series(1,2) i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfns
+---
+SQL: select aggfns(distinct a,a,c order by a,b) from (values (1,1,'foo')) v(a,b,c), generate_series(1,2) i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfns
+---
+SQL: select string_agg(a,',') from (values('aaaa'),('bbbb'),('cccc')) g(a);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: string_agg
+---
+SQL: select string_agg(a,',') from (values('aaaa'),(null),('bbbb'),('cccc')) g(a);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: string_agg
+---
+SQL: select string_agg(a,'AB') from (values(null),(null),('bbbb'),('cccc')) g(a);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: string_agg
+---
+SQL: select string_agg(a,',') from (values(null),(null)) g(a);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: string_agg
+---
+SQL: select string_agg(distinct f1, ',' order by f1) from varchar_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: varchar_tbl
+Functions: string_agg
+---
+SQL: select string_agg(distinct f1::text, ',' order by f1) from varchar_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: varchar_tbl
+Functions: string_agg
+---
+SQL: select string_agg(distinct f1, ',' order by f1::text) from varchar_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: varchar_tbl
+Functions: string_agg
+---
+SQL: select string_agg(distinct f1::text, ',' order by f1::text) from varchar_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: varchar_tbl
+Functions: string_agg
+---
+SQL: create table bytea_test_table(v bytea);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bytea_test_table
+Functions: (none)
+---
+SQL: select string_agg(v, '') from bytea_test_table;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bytea_test_table
+Functions: string_agg
+---
+SQL: insert into bytea_test_table values(decode('ff','hex'));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bytea_test_table
+Functions: (none)
+---
+SQL: select string_agg(v, '') from bytea_test_table;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bytea_test_table
+Functions: string_agg
+---
+SQL: insert into bytea_test_table values(decode('aa','hex'));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bytea_test_table
+Functions: (none)
+---
+SQL: select string_agg(v, '') from bytea_test_table;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bytea_test_table
+Functions: string_agg
+---
+SQL: select string_agg(v, NULL) from bytea_test_table;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bytea_test_table
+Functions: string_agg
+---
+SQL: select string_agg(v, decode('ee', 'hex')) from bytea_test_table;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bytea_test_table
+Functions: string_agg decode
+---
+SQL: drop table bytea_test_table;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select min(unique1) filter (where unique1 > 100) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: min
+---
+SQL: select sum(1/ten) filter (where ten > 0) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: sum
+---
+SQL: select ten, sum(distinct four) filter (where four::text ~ '123') from onek a group by ten;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: sum
+---
+SQL: select ten, sum(distinct four) filter (where four > 10) from onek a group by ten having exists (select 1 from onek b where sum(distinct a.four) = b.four);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: sum
+---
+SQL: select max(foo COLLATE "C") filter (where (bar collate "POSIX") > '0') from (values ('a', 'b')) AS v(foo,bar);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: max
+---
+SQL: select (select count(*) from (values (1)) t0(inner_c)) from (values (2),(3)) t1(outer_c);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select (select count(*) filter (where outer_c <> 0) from (values (1)) t0(inner_c)) from (values (2),(3)) t1(outer_c);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select (select count(inner_c) filter (where outer_c <> 0) from (values (1)) t0(inner_c)) from (values (2),(3)) t1(outer_c);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select (select max((select i.unique2 from tenk1 i where i.unique1 = o.unique1)) filter (where o.unique1 < 10)) from tenk1 o;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: (none)
+---
+SQL: select sum(unique1) FILTER (WHERE unique1 IN (SELECT unique1 FROM onek where unique1 < 100)) FROM tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: sum
+---
+SQL: select aggfns(distinct a,b,c order by a,c using ~<~,b) filter (where a > 1) from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c), generate_series(1,2) i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: aggfns
+---
+SQL: select max(0) filter (where b1) from bool_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bool_test
+Functions: max
+---
+SQL: select (select max(0) filter (where b1)) from bool_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bool_test
+Functions: (none)
+---
+SQL: select max(unique1) filter (where sum(ten) > 0) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: max
+---
+SQL: select (select max(unique1) filter (where sum(ten) > 0) from int8_tbl) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: (none)
+---
+SQL: select max(unique1) filter (where bool_or(ten > 0)) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: max
+---
+SQL: select (select max(unique1) filter (where bool_or(ten > 0)) from int8_tbl) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: (none)
+---
+SQL: select p, percentile_cont(p) within group (order by x::float8) from generate_series(1,5) x, (values (0::float8),(0.1),(0.25),(0.4),(0.5),(0.6),(0.75),(0.9),(1)) v(p) group by p order by p;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: percentile_cont
+---
+SQL: select percentile_cont(0.5) within group (order by b) from aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: percentile_cont
+---
+SQL: select percentile_cont(0.5) within group (order by b), sum(b) from aggtest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggtest
+Functions: percentile_cont sum
+---
+SQL: select percentile_cont(0.5) within group (order by thousand) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: percentile_cont
+---
+SQL: select percentile_disc(0.5) within group (order by thousand) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: percentile_disc
+---
+SQL: select rank(3) within group (order by x) from (values (1),(1),(2),(2),(3),(3),(4)) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rank
+---
+SQL: select cume_dist(3) within group (order by x) from (values (1),(1),(2),(2),(3),(3),(4)) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: cume_dist
+---
+SQL: select percent_rank(3) within group (order by x) from (values (1),(1),(2),(2),(3),(3),(4),(5)) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: percent_rank
+---
+SQL: select dense_rank(3) within group (order by x) from (values (1),(1),(2),(2),(3),(3),(4)) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: dense_rank
+---
+SQL: select percentile_disc(array[0,0.1,0.25,0.5,0.75,0.9,1]) within group (order by thousand) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: percentile_disc
+---
+SQL: select percentile_cont(array[0,0.25,0.5,0.75,1]) within group (order by thousand) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: percentile_cont
+---
+SQL: select percentile_disc(array[[null,1,0.5],[0.75,0.25,null]]) within group (order by thousand) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: percentile_disc
+---
+SQL: select percentile_cont(array[0,1,0.25,0.75,0.5,1,0.3,0.32,0.35,0.38,0.4]) within group (order by x) from generate_series(1,6) x;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: percentile_cont
+---
+SQL: select ten, mode() within group (order by string4) from tenk1 group by ten;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: mode
+---
+SQL: select percentile_disc(array[0.25,0.5,0.75]) within group (order by x) from unnest('{fred,jim,fred,jack,jill,fred,jill,jim,jim,sheila,jim,sheila}'::text[]) u(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: percentile_disc
+---
+SQL: select pg_collation_for(percentile_disc(1) within group (order by x collate "POSIX")) from (values ('fred'),('jim')) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_collation_for percentile_disc
+---
+SQL: select test_rank(3) within group (order by x) from (values (1),(1),(2),(2),(3),(3),(4)) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: test_rank
+---
+SQL: select test_percentile_disc(0.5) within group (order by thousand) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: test_percentile_disc
+---
+SQL: select rank(x) within group (order by x) from generate_series(1,5) x;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rank
+---
+SQL: select array(select percentile_disc(a) within group (order by x) from (values (0.3),(0.7)) v(a) group by a) from generate_series(1,5) g(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select rank(sum(x)) within group (order by x) from generate_series(1,5) x;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rank sum
+---
+SQL: select rank(3) within group (order by x) from (values ('fred'),('jim')) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rank
+---
+SQL: select rank(3) within group (order by stringu1,stringu2) from tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: rank
+---
+SQL: select rank('fred') within group (order by x) from generate_series(1,5) x;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rank
+---
+SQL: select rank('adam'::text collate "C") within group (order by x collate "POSIX") from (values ('fred'),('jim')) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rank
+---
+SQL: select rank('adam'::varchar) within group (order by x) from (values ('fred'),('jim')) v(x);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rank
+---
+SQL: select rank('3') within group (order by x) from generate_series(1,5) x;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rank
+---
+SQL: select percent_rank(0) within group (order by x) from generate_series(1,0) x;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: percent_rank
+---
+SQL: create view aggordview1 as select ten, percentile_disc(0.5) within group (order by thousand) as p50, percentile_disc(0.5) within group (order by thousand) filter (where hundred=1) as px, rank(5,'AZZZZ',50) within group (order by hundred, string4 desc, hundred) from tenk1 group by ten order by ten;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select pg_get_viewdef('aggordview1');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_get_viewdef
+---
+SQL: select * from aggordview1 order by ten;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: aggordview1
+Functions: (none)
+---
+SQL: drop view aggordview1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select least_agg(q1,q2) from int8_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int8_tbl
+Functions: least_agg
+---
+SQL: select least_agg(variadic array[q1,q2]) from int8_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int8_tbl
+Functions: least_agg
+---
+SQL: select cleast_agg(q1,q2) from int8_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int8_tbl
+Functions: cleast_agg
+---
+SQL: select cleast_agg(4.5,f1) from int4_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int4_tbl
+Functions: cleast_agg
+---
+SQL: select cleast_agg(variadic array[4.5,f1]) from int4_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int4_tbl
+Functions: cleast_agg
+---
+SQL: select pg_typeof(cleast_agg(variadic array[4.5,f1])) from int4_tbl;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: int4_tbl
+Functions: pg_typeof cleast_agg
+---
+SQL: begin work;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create type avg_state as (total bigint, count bigint);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create or replace function avg_transfn(state avg_state, n int) returns avg_state as $$
+declare new_state avg_state;
+begin
+	raise notice 'avg_transfn called with %', n;
+	if state is null then
+		if n is not null then
+			new_state.total := n;
+			new_state.count := 1;
+			return new_state;
+		end if;
+		return null;
+	elsif n is not null then
+		state.total := state.total + n;
+		state.count := state.count + 1;
+		return state;
+	end if;
+
+	return null;
+end
+$$ language plpgsql;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function avg_finalfn(state avg_state) returns int4 as $$
+begin
+	if state is null then
+		return NULL;
+	else
+		return state.total / state.count;
+	end if;
+end
+$$ language plpgsql;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function sum_finalfn(state avg_state) returns int4 as $$
+begin
+	if state is null then
+		return NULL;
+	else
+		return state.total;
+	end if;
+end
+$$ language plpgsql;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create aggregate my_avg(int4) ( stype = avg_state, sfunc = avg_transfn, finalfunc = avg_finalfn );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create aggregate my_sum(int4) ( stype = avg_state, sfunc = avg_transfn, finalfunc = sum_finalfn );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select my_avg(one),my_avg(one) from (values(1),(3)) t(one);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: my_avg
+---
+SQL: select my_avg(one),my_sum(one) from (values(1),(3)) t(one);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: my_avg my_sum
+---
+SQL: select my_avg(distinct one),my_sum(distinct one) from (values(1),(3),(1)) t(one);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: my_avg my_sum
+---
+SQL: select my_avg(distinct one),my_sum(one) from (values(1),(3)) t(one);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: my_avg my_sum
+---
+SQL: select my_avg(one) filter (where one > 1),my_sum(one) from (values(1),(3)) t(one);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: my_avg my_sum
+---
+SQL: select my_avg(one),my_sum(two) from (values(1,2),(3,4)) t(one,two);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: my_avg my_sum
+---
+SQL: select percentile_cont(0.5) within group (order by a), percentile_disc(0.5) within group (order by a) from (values(1::float8),(3),(5),(7)) t(a);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: percentile_cont percentile_disc
+---
+SQL: select percentile_cont(0.25) within group (order by a), percentile_disc(0.5) within group (order by a) from (values(1::float8),(3),(5),(7)) t(a);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: percentile_cont percentile_disc
+---
+SQL: select rank(4) within group (order by a), dense_rank(4) within group (order by a) from (values(1),(3),(5),(7)) t(a);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: rank dense_rank
+---
+SQL: create aggregate my_sum_init(int4) ( stype = avg_state, sfunc = avg_transfn, finalfunc = sum_finalfn, initcond = '(10,0)' );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create aggregate my_avg_init(int4) ( stype = avg_state, sfunc = avg_transfn, finalfunc = avg_finalfn, initcond = '(10,0)' );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create aggregate my_avg_init2(int4) ( stype = avg_state, sfunc = avg_transfn, finalfunc = avg_finalfn, initcond = '(4,0)' );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select my_sum_init(one),my_avg_init(one) from (values(1),(3)) t(one);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: my_sum_init my_avg_init
+---
+SQL: select my_sum_init(one),my_avg_init2(one) from (values(1),(3)) t(one);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: my_sum_init my_avg_init2
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: begin work;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create or replace function sum_transfn(state int4, n int4) returns int4 as $$
+declare new_state int4;
+begin
+	raise notice 'sum_transfn called with %', n;
+	if state is null then
+		if n is not null then
+			new_state := n;
+			return new_state;
+		end if;
+		return null;
+	elsif n is not null then
+		state := state + n;
+		return state;
+	end if;
+
+	return null;
+end
+$$ language plpgsql;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function halfsum_finalfn(state int4) returns int4 as $$
+begin
+	if state is null then
+		return NULL;
+	else
+		return state / 2;
+	end if;
+end
+$$ language plpgsql;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create aggregate my_sum(int4) ( stype = int4, sfunc = sum_transfn );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create aggregate my_half_sum(int4) ( stype = int4, sfunc = sum_transfn, finalfunc = halfsum_finalfn );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select my_sum(one),my_half_sum(one) from (values(1),(2),(3),(4)) t(one);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: my_sum my_half_sum
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION balkifnull(int8, int4) RETURNS int8 STRICT LANGUAGE plpgsql AS $$
+BEGIN
+    IF $1 IS NULL THEN
+       RAISE 'erroneously called with NULL argument';
+    END IF;
+    RETURN NULL;
+END$$;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE AGGREGATE balk(int4) ( SFUNC = balkifnull(int8, int4), STYPE = int8, PARALLEL = SAFE, INITCOND = '0' );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT balk(hundred) FROM tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: balk
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION balkifnull(int8, int8) RETURNS int8 PARALLEL SAFE STRICT LANGUAGE plpgsql AS $$
+BEGIN
+    IF $1 IS NULL THEN
+       RAISE 'erroneously called with NULL argument';
+    END IF;
+    RETURN NULL;
+END$$;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE AGGREGATE balk(int4) ( SFUNC = int4_sum(int8, int4), STYPE = int8, COMBINEFUNC = balkifnull(int8, int8), PARALLEL = SAFE, INITCOND = '0' );
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE tenk1 set (parallel_workers = 4);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL parallel_setup_cost=0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET LOCAL max_parallel_workers_per_gather=4;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT balk(hundred) FROM tenk1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT balk(hundred) FROM tenk1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: balk
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET parallel_setup_cost = 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET parallel_tuple_cost = 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET min_parallel_table_scan_size = 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET max_parallel_workers_per_gather = 4;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET parallel_leader_participation = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_indexonlyscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF, VERBOSE) SELECT variance(unique1::int4), sum(unique1::int8), regr_count(unique1::float8, unique1::float8) FROM (SELECT * FROM tenk1 UNION ALL SELECT * FROM tenk1 UNION ALL SELECT * FROM tenk1 UNION ALL SELECT * FROM tenk1) u;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT variance(unique1::int4), sum(unique1::int8), regr_count(unique1::float8, unique1::float8) FROM (SELECT * FROM tenk1 UNION ALL SELECT * FROM tenk1 UNION ALL SELECT * FROM tenk1 UNION ALL SELECT * FROM tenk1) u;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: variance sum regr_count
+---
+SQL: EXPLAIN (COSTS OFF, VERBOSE) SELECT variance(unique1::int8), avg(unique1::numeric) FROM (SELECT * FROM tenk1 UNION ALL SELECT * FROM tenk1 UNION ALL SELECT * FROM tenk1 UNION ALL SELECT * FROM tenk1) u;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT variance(unique1::int8), avg(unique1::numeric) FROM (SELECT * FROM tenk1 UNION ALL SELECT * FROM tenk1 UNION ALL SELECT * FROM tenk1 UNION ALL SELECT * FROM tenk1) u;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: variance avg
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT dense_rank(x) WITHIN GROUP (ORDER BY x) FROM (VALUES (1),(1),(2),(2),(3),(3)) v(x) GROUP BY (x) ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: dense_rank
+---
+SQL: SELECT min(x ORDER BY y) FROM (VALUES(1, NULL)) AS d(x,y);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: min
+---
+SQL: SELECT min(x ORDER BY y) FROM (VALUES(1, 2)) AS d(x,y);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: min
+---
+SQL: select v||'a', case v||'a' when 'aa' then 1 else 0 end, count(*) from unnest(array['a','b']) u(v) group by v||'a' order by 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: select v||'a', case when v||'a' = 'aa' then 1 else 0 end, count(*) from unnest(array['a','b']) u(v) group by v||'a' order by 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: count
+---
+SQL: set enable_memoize to off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select 1 from tenk1 where (hundred, thousand) in (select twothousand, twothousand from onek);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_memoize;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_sort=false;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set work_mem='64kB';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select unique1, count(*), sum(twothousand) from tenk1 group by unique1 having sum(fivethous) > 4975 order by sum(twothousand);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tenk1
+Functions: count sum
+---
+SQL: set work_mem to default;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_sort to default;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set work_mem='64kB';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table agg_data_2k as select g from generate_series(0, 1999) g;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: agg_data_2k
+Functions: (none)
+---
+SQL: analyze agg_data_2k;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table agg_data_20k as select g from generate_series(0, 19999) g;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: agg_data_20k
+Functions: (none)
+---
+SQL: analyze agg_data_20k;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_hashagg = false;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set jit_above_cost = 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select g%10000 as c1, sum(g::numeric) as c2, count(*) as c3 from agg_data_20k group by g%10000;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table agg_group_1 as select g%10000 as c1, sum(g::numeric) as c2, count(*) as c3 from agg_data_20k group by g%10000;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: agg_group_1 agg_data_20k
+Functions: sum count
+---
+SQL: create table agg_group_2 as select * from (values (100), (300), (500)) as r(a), lateral ( select (g/2)::numeric as c1, array_agg(g::numeric) as c2, count(*) as c3 from agg_data_2k where g < r.a group by g/2) as s;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: agg_group_2
+Functions: (none)
+---
+SQL: set jit_above_cost to default;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table agg_group_3 as select (g/2)::numeric as c1, sum(7::int4) as c2, count(*) as c3 from agg_data_2k group by g/2;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: agg_group_3 agg_data_2k
+Functions: sum count
+---
+SQL: create table agg_group_4 as select (g/2)::numeric as c1, array_agg(g::numeric) as c2, count(*) as c3 from agg_data_2k group by g/2;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: agg_group_4 agg_data_2k
+Functions: array_agg count
+---
+SQL: set enable_hashagg = true;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_sort = false;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set jit_above_cost = 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select g%10000 as c1, sum(g::numeric) as c2, count(*) as c3 from agg_data_20k group by g%10000;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table agg_hash_1 as select g%10000 as c1, sum(g::numeric) as c2, count(*) as c3 from agg_data_20k group by g%10000;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: agg_hash_1 agg_data_20k
+Functions: sum count
+---
+SQL: create table agg_hash_2 as select * from (values (100), (300), (500)) as r(a), lateral ( select (g/2)::numeric as c1, array_agg(g::numeric) as c2, count(*) as c3 from agg_data_2k where g < r.a group by g/2) as s;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: agg_hash_2
+Functions: (none)
+---
+SQL: set jit_above_cost to default;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table agg_hash_3 as select (g/2)::numeric as c1, sum(7::int4) as c2, count(*) as c3 from agg_data_2k group by g/2;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: agg_hash_3 agg_data_2k
+Functions: sum count
+---
+SQL: create table agg_hash_4 as select (g/2)::numeric as c1, array_agg(g::numeric) as c2, count(*) as c3 from agg_data_2k group by g/2;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: agg_hash_4 agg_data_2k
+Functions: array_agg count
+---
+SQL: set enable_sort = true;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set work_mem to default;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: (select * from agg_hash_1 except select * from agg_group_1) union all (select * from agg_group_1 except select * from agg_hash_1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: agg_hash_1 agg_group_1
+Functions: (none)
+---
+SQL: (select * from agg_hash_2 except select * from agg_group_2) union all (select * from agg_group_2 except select * from agg_hash_2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: agg_hash_2 agg_group_2
+Functions: (none)
+---
+SQL: (select * from agg_hash_3 except select * from agg_group_3) union all (select * from agg_group_3 except select * from agg_hash_3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: agg_hash_3 agg_group_3
+Functions: (none)
+---
+SQL: (select * from agg_hash_4 except select * from agg_group_4) union all (select * from agg_group_4 except select * from agg_hash_4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: agg_hash_4 agg_group_4
+Functions: (none)
+---
+SQL: drop table agg_group_1;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table agg_group_2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table agg_group_3;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table agg_group_4;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table agg_hash_1;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table agg_hash_2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table agg_hash_3;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table agg_hash_4;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

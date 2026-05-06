@@ -1,0 +1,2367 @@
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE xacttest (a smallint, b real);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: xacttest
+Functions: (none)
+---
+SQL: INSERT INTO xacttest VALUES (56, 7.8), (100, 99.097), (0, 0.09561), (42, 324.78);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: xacttest
+Functions: (none)
+---
+SQL: INSERT INTO xacttest (a, b) VALUES (777, 777.777);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: xacttest
+Functions: (none)
+---
+SQL: END;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT a FROM xacttest WHERE a > 100;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: xacttest
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE disappear (a int4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: disappear
+Functions: (none)
+---
+SQL: DELETE FROM xacttest;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: xacttest
+Functions: (none)
+---
+SQL: SELECT * FROM xacttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: xacttest
+Functions: (none)
+---
+SQL: ABORT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT oid FROM pg_class WHERE relname = 'disappear';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: SELECT * FROM xacttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: xacttest
+Functions: (none)
+---
+SQL: CREATE TABLE writetest (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: writetest
+Functions: (none)
+---
+SQL: CREATE TEMPORARY TABLE temptest (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temptest
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY, DEFERRABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM writetest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: writetest
+Functions: (none)
+---
+SQL: SET TRANSACTION READ WRITE; --fail COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET TRANSACTION READ ONLY;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET TRANSACTION READ WRITE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET TRANSACTION READ ONLY;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM writetest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: writetest
+Functions: (none)
+---
+SQL: SAVEPOINT x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET TRANSACTION READ ONLY;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM writetest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: writetest
+Functions: (none)
+---
+SQL: SET TRANSACTION READ ONLY;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET TRANSACTION READ WRITE; --fail COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET TRANSACTION READ WRITE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET TRANSACTION READ WRITE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET TRANSACTION READ ONLY;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM writetest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: writetest
+Functions: (none)
+---
+SQL: SET TRANSACTION READ ONLY;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET TRANSACTION READ WRITE; --fail COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SET TRANSACTION READ WRITE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET TRANSACTION READ ONLY;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM writetest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: writetest
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT y;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET TRANSACTION READ ONLY;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM writetest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: writetest
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT y;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM writetest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: writetest
+Functions: (none)
+---
+SQL: DELETE FROM temptest;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: temptest
+Functions: (none)
+---
+SQL: UPDATE temptest SET a = 0 FROM writetest WHERE temptest.a = 1 AND writetest.a = temptest.a;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: temptest writetest
+Functions: (none)
+---
+SQL: PREPARE test AS UPDATE writetest SET a = 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM writetest, temptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: writetest temptest
+Functions: (none)
+---
+SQL: START TRANSACTION READ WRITE;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_WRITE|sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE writetest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SET SESSION CHARACTERISTICS AS TRANSACTION READ WRITE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE trans_foobar (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trans_foobar
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE trans_foo (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trans_foo
+Functions: (none)
+---
+SQL: SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE trans_foo;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE trans_bar (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trans_bar
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT two;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE trans_baz (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trans_baz
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT two;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop TABLE trans_foobar;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE trans_barbaz (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trans_barbaz
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM trans_foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trans_foo
+Functions: (none)
+---
+SQL: SELECT * FROM trans_bar;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trans_bar
+Functions: (none)
+---
+SQL: SELECT * FROM trans_barbaz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trans_barbaz
+Functions: (none)
+---
+SQL: SELECT * FROM trans_baz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trans_baz
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trans_foo VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trans_foo
+Functions: (none)
+---
+SQL: SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT into trans_bar VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trans_bar
+Functions: (none)
+---
+SQL: ROLLBACK TO one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT two;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT into trans_barbaz VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trans_barbaz
+Functions: (none)
+---
+SQL: RELEASE two;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT three;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT four;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trans_foo VALUES (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trans_foo
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT four;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT three;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT three;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trans_foo VALUES (3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trans_foo
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM trans_foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trans_foo
+Functions: (none)
+---
+SQL: SELECT * FROM trans_barbaz;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trans_barbaz
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT trans_foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT two;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE savepoints (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: SAVEPOINT three;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: SAVEPOINT four;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: SAVEPOINT five;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT five;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM savepoints;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: savepoints
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM savepoints WHERE a=1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT two;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM savepoints WHERE a=1;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: SAVEPOINT three;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM savepoints WHERE a=2;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM savepoints;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: savepoints
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (5);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: SELECT trans_foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM savepoints;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: savepoints
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (6);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (7);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (8);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT a.xmin = b.xmin FROM savepoints a, savepoints b WHERE a.a=6 AND b.a=8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: savepoints
+Functions: (none)
+---
+SQL: SELECT a.xmin = b.xmin FROM savepoints a, savepoints b WHERE a.a=6 AND b.a=7;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: savepoints
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (9);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (10);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (11);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT a FROM savepoints WHERE a in (9, 10, 11);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: savepoints
+Functions: (none)
+---
+SQL: SELECT a.xmin = b.xmin FROM savepoints a, savepoints b WHERE a.a=9 AND b.a=11;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: savepoints
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (12);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (13);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: SAVEPOINT two;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (14);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (15);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: SAVEPOINT two;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (16);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: SAVEPOINT three;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (17);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT a FROM savepoints WHERE a BETWEEN 12 AND 17;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: savepoints
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (18);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (19);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: SAVEPOINT two;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (20);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (21);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO savepoints VALUES (22);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: savepoints
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT a FROM savepoints WHERE a BETWEEN 18 AND 22;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: savepoints
+Functions: (none)
+---
+SQL: DROP TABLE savepoints;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 0/0;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT two;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c CURSOR FOR SELECT unique2 FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 10 FROM c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 10 FROM c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT one;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 10 FROM c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CLOSE c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c CURSOR FOR SELECT unique2/0 FROM tenk1 ORDER BY unique2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT two;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 10 FROM c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT two;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 10 FROM c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT two;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RELEASE SAVEPOINT two;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 10 FROM c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from xacttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: xacttest
+Functions: (none)
+---
+SQL: create or replace function max_xacttest() returns smallint language sql as 'select max(a) from xacttest' stable;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: update xacttest set a = max_xacttest() + 10 where a > 0;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: xacttest
+Functions: max_xacttest
+---
+SQL: select * from xacttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: xacttest
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: create or replace function max_xacttest() returns smallint language sql as 'select max(a) from xacttest' volatile;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: update xacttest set a = max_xacttest() + 10 where a > 0;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: xacttest
+Functions: max_xacttest
+---
+SQL: select * from xacttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: xacttest
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: create or replace function max_xacttest() returns smallint language plpgsql as 'begin return max(a) from xacttest; end' stable;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: update xacttest set a = max_xacttest() + 10 where a > 0;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: xacttest
+Functions: max_xacttest
+---
+SQL: select * from xacttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: xacttest
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: create or replace function max_xacttest() returns smallint language plpgsql as 'begin return max(a) from xacttest; end' volatile;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: update xacttest set a = max_xacttest() + 10 where a > 0;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: xacttest
+Functions: max_xacttest
+---
+SQL: select * from xacttest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: xacttest
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: savepoint x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE koju (a INT UNIQUE);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: koju
+Functions: (none)
+---
+SQL: INSERT INTO koju VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: koju
+Functions: (none)
+---
+SQL: INSERT INTO koju VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: koju
+Functions: (none)
+---
+SQL: rollback to x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE koju (a INT UNIQUE);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: koju
+Functions: (none)
+---
+SQL: INSERT INTO koju VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: koju
+Functions: (none)
+---
+SQL: INSERT INTO koju VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: koju
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE trans_foo;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE trans_baz;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE trans_barbaz;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function inverse(int) returns float8 as $$
+begin
+  analyze revalidate_bug;
+  return 1::float8/$1;
+exception
+  when division_by_zero then return 0;
+end$$ language plpgsql volatile;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table revalidate_bug (c float8 unique);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: revalidate_bug
+Functions: (none)
+---
+SQL: insert into revalidate_bug values (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: revalidate_bug
+Functions: (none)
+---
+SQL: insert into revalidate_bug values (inverse(0));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: revalidate_bug
+Functions: (none)
+---
+SQL: drop table revalidate_bug;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop function inverse(int);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: savepoint x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create table abc (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: insert into abc values (5);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: insert into abc values (10);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: declare foo cursor for select * from abc;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: fetch from foo;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: rollback to x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: fetch from foo;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create table abc (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: insert into abc values (5);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: insert into abc values (10);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: insert into abc values (15);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: declare foo cursor for select * from abc;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: fetch from foo;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: savepoint x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: fetch from foo;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: rollback to x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: fetch from foo;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: abort;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION invert(x float8) RETURNS float8 LANGUAGE plpgsql AS $$ begin return 1/x; end $$;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION create_temp_tab() RETURNS text LANGUAGE plpgsql AS $$
+BEGIN
+  CREATE TEMP TABLE new_table (f1 float8);
+  -- case of interest is that we fail while holding an open
+  -- relcache reference to new_table
+  INSERT INTO new_table SELECT invert(0.0);
+  RETURN 'foo';
+END $$;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE ok CURSOR FOR SELECT * FROM int8_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE ctt CURSOR FOR SELECT create_temp_tab();
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH ok;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT s1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH ok;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO s1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH ok;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH ctt;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FUNCTION create_temp_tab();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FUNCTION invert(x float8);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE abc (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: SET default_transaction_read_only = on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: START TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ WRITE, DEFERRABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_WRITE|sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_deferrable;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO abc VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: INSERT INTO abc VALUES (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: COMMIT AND CHAIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_deferrable;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO abc VALUES ('error');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: INSERT INTO abc VALUES (3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: COMMIT AND CHAIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_deferrable;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO abc VALUES (4);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: START TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ WRITE, DEFERRABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_WRITE|sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_deferrable;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO abc VALUES ('error');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: COMMIT AND CHAIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_deferrable;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO abc VALUES (5);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: START TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ WRITE, DEFERRABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_WRITE|sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_deferrable;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT x;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT AND CHAIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_deferrable;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: START TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ WRITE, NOT DEFERRABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_WRITE|sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_deferrable;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO abc VALUES (6);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: ROLLBACK AND CHAIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_deferrable;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO abc VALUES ('error');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: ROLLBACK AND CHAIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_deferrable;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM abc ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: abc
+Functions: (none)
+---
+SQL: RESET default_transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE abc;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table i_table (f1 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: i_table
+Functions: (none)
+---
+SQL: SELECT 1\; SELECT 2\; SELECT 3;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into i_table values(1)\; select * from i_table;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into i_table values(2)\; select * from i_table\; select 1/0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from i_table;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: i_table
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: begin\; insert into i_table values(3)\; commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: begin\; insert into i_table values(4)\; rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: select 1\; begin\; insert into i_table values(5);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: select 1\; begin\; insert into i_table values(6);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into i_table values(7)\; commit\; insert into i_table values(8)\; select 1/0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into i_table values(9)\; rollback\; select 2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from i_table;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: i_table
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 1\; VACUUM;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 1\; COMMIT\; VACUUM;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 1\; SAVEPOINT sp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 1\; COMMIT\; SAVEPOINT sp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK TO SAVEPOINT sp\; SELECT 2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 2\; RELEASE SAVEPOINT sp\; SELECT 3;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 1\; BEGIN\; SAVEPOINT sp\; ROLLBACK TO SAVEPOINT sp\; COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_read_only;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE abc (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: abc
+Functions: (none)
+---
+SQL: INSERT INTO abc VALUES (7)\; COMMIT\; INSERT INTO abc VALUES (8)\; COMMIT AND CHAIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO abc VALUES (9)\; ROLLBACK\; INSERT INTO abc VALUES (10)\; ROLLBACK AND CHAIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO abc VALUES (11)\; COMMIT AND CHAIN\; INSERT INTO abc VALUES (12)\; COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO abc VALUES (13)\; ROLLBACK AND CHAIN\; INSERT INTO abc VALUES (14)\; ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: START TRANSACTION ISOLATION LEVEL REPEATABLE READ\; INSERT INTO abc VALUES (15)\; COMMIT AND CHAIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: START TRANSACTION ISOLATION LEVEL REPEATABLE READ\; INSERT INTO abc VALUES (16)\; ROLLBACK AND CHAIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SET default_transaction_isolation = 'read committed';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: START TRANSACTION ISOLATION LEVEL REPEATABLE READ\; INSERT INTO abc VALUES (17)\; COMMIT\; INSERT INTO abc VALUES (18)\; COMMIT AND CHAIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: START TRANSACTION ISOLATION LEVEL REPEATABLE READ\; INSERT INTO abc VALUES (19)\; ROLLBACK\; INSERT INTO abc VALUES (20)\; ROLLBACK AND CHAIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SHOW transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET default_transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM abc ORDER BY 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: abc
+Functions: (none)
+---
+SQL: DROP TABLE abc;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: select 1/0;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: rollback to X;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---

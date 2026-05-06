@@ -1,0 +1,492 @@
+SQL: CREATE TABLE pxtest1 (foobar VARCHAR(10));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest1
+Functions: (none)
+---
+SQL: INSERT INTO pxtest1 VALUES ('aaa');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest1
+Functions: (none)
+---
+SQL: BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE pxtest1 SET foobar = 'bbb' WHERE foobar = 'aaa';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest1
+Functions: (none)
+---
+SQL: SELECT * FROM pxtest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pxtest1
+Functions: (none)
+---
+SQL: PREPARE TRANSACTION 'foo1';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM pxtest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pxtest1
+Functions: (none)
+---
+SQL: SELECT gid FROM pg_prepared_xacts;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_xacts
+Functions: (none)
+---
+SQL: ROLLBACK PREPARED 'foo1';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM pxtest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pxtest1
+Functions: (none)
+---
+SQL: SELECT gid FROM pg_prepared_xacts;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_xacts
+Functions: (none)
+---
+SQL: BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO pxtest1 VALUES ('ddd');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest1
+Functions: (none)
+---
+SQL: SELECT * FROM pxtest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pxtest1
+Functions: (none)
+---
+SQL: PREPARE TRANSACTION 'foo2';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM pxtest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pxtest1
+Functions: (none)
+---
+SQL: COMMIT PREPARED 'foo2';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM pxtest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pxtest1
+Functions: (none)
+---
+SQL: BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE pxtest1 SET foobar = 'eee' WHERE foobar = 'ddd';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest1
+Functions: (none)
+---
+SQL: SELECT * FROM pxtest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pxtest1
+Functions: (none)
+---
+SQL: PREPARE TRANSACTION 'foo3';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT gid FROM pg_prepared_xacts;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_xacts
+Functions: (none)
+---
+SQL: BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO pxtest1 VALUES ('fff');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest1
+Functions: (none)
+---
+SQL: PREPARE TRANSACTION 'foo3';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM pxtest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pxtest1
+Functions: (none)
+---
+SQL: ROLLBACK PREPARED 'foo3';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM pxtest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pxtest1
+Functions: (none)
+---
+SQL: BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE pxtest1 SET foobar = 'eee' WHERE foobar = 'ddd';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest1
+Functions: (none)
+---
+SQL: SELECT * FROM pxtest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pxtest1
+Functions: (none)
+---
+SQL: PREPARE TRANSACTION 'foo4';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT gid FROM pg_prepared_xacts;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_xacts
+Functions: (none)
+---
+SQL: BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM pxtest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pxtest1
+Functions: (none)
+---
+SQL: INSERT INTO pxtest1 VALUES ('fff');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest1
+Functions: (none)
+---
+SQL: PREPARE TRANSACTION 'foo5';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT gid FROM pg_prepared_xacts;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_xacts
+Functions: (none)
+---
+SQL: ROLLBACK PREPARED 'foo4';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT gid FROM pg_prepared_xacts;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_xacts
+Functions: (none)
+---
+SQL: DROP TABLE pxtest1;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_advisory_lock(1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_lock
+---
+SQL: SELECT pg_advisory_xact_lock_shared(1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: (none)
+Functions: pg_advisory_xact_lock_shared
+---
+SQL: BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE pxtest2 (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest2
+Functions: (none)
+---
+SQL: INSERT INTO pxtest2 VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest2
+Functions: (none)
+---
+SQL: SAVEPOINT a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO pxtest2 VALUES (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest2
+Functions: (none)
+---
+SQL: ROLLBACK TO a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SAVEPOINT b;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO pxtest2 VALUES (3);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest2
+Functions: (none)
+---
+SQL: PREPARE TRANSACTION 'regress-one';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE pxtest3(fff int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest3
+Functions: (none)
+---
+SQL: BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE pxtest3;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE pxtest4 (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest4
+Functions: (none)
+---
+SQL: INSERT INTO pxtest4 VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest4
+Functions: (none)
+---
+SQL: INSERT INTO pxtest4 VALUES (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: pxtest4
+Functions: (none)
+---
+SQL: DECLARE foo CURSOR FOR SELECT * FROM pxtest4;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 1 FROM foo;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: PREPARE TRANSACTION 'regress-two';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH 1 FROM foo;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM pxtest2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pxtest2
+Functions: (none)
+---
+SQL: SELECT gid FROM pg_prepared_xacts;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_xacts
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: lock table pxtest3 in access share mode nowait;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT gid FROM pg_prepared_xacts;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_xacts
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: lock table pxtest3 in access share mode nowait;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: rollback;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT PREPARED 'regress-one';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM pxtest2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pxtest2
+Functions: (none)
+---
+SQL: SELECT gid FROM pg_prepared_xacts;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_xacts
+Functions: (none)
+---
+SQL: COMMIT PREPARED 'regress-two';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM pxtest3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pxtest3
+Functions: (none)
+---
+SQL: SELECT gid FROM pg_prepared_xacts;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: pg_prepared_xacts
+Functions: (none)
+---
+SQL: DROP TABLE pxtest2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE pxtest3;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE pxtest4;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

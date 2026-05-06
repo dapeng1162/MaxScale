@@ -1,0 +1,174 @@
+SQL: SELECT '(0,0)'::tid as tid00, '(0,1)'::tid as tid01, '(-1,0)'::tid as tidm10, '(4294967295,65535)'::tid as tidmax;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tid_tab (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tid_tab
+Functions: (none)
+---
+SQL: INSERT INTO tid_tab VALUES (1), (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tid_tab
+Functions: (none)
+---
+SQL: SELECT min(ctid) FROM tid_tab;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tid_tab
+Functions: min
+---
+SQL: SELECT max(ctid) FROM tid_tab;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tid_tab
+Functions: max
+---
+SQL: TRUNCATE tid_tab;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE MATERIALIZED VIEW tid_matview AS SELECT a FROM tid_tab;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tid_matview tid_tab
+Functions: (none)
+---
+SQL: INSERT INTO tid_tab VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tid_tab
+Functions: (none)
+---
+SQL: REFRESH MATERIALIZED VIEW tid_matview;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT currtid2('tid_matview'::text, '(0,1)'::tid);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: currtid2
+---
+SQL: DROP MATERIALIZED VIEW tid_matview;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: TRUNCATE tid_tab;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE tid_seq;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT currtid2('tid_seq'::text, '(0,1)'::tid);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: currtid2
+---
+SQL: DROP SEQUENCE tid_seq;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX tid_ind ON tid_tab(a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP INDEX tid_ind;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tid_part (a int) PARTITION BY RANGE (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tid_part
+Functions: (none)
+---
+SQL: DROP TABLE tid_part;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW tid_view_no_ctid AS SELECT a FROM tid_tab;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP VIEW tid_view_no_ctid;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW tid_view_with_ctid AS SELECT ctid, a FROM tid_tab;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO tid_tab VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tid_tab
+Functions: (none)
+---
+SQL: SELECT currtid2('tid_view_with_ctid'::text, '(0,1)'::tid);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: currtid2
+---
+SQL: DROP VIEW tid_view_with_ctid;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: TRUNCATE tid_tab;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW tid_view_fake_ctid AS SELECT 1 AS ctid, 2 AS a;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP VIEW tid_view_fake_ctid;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE tid_tab CASCADE;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

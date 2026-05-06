@@ -1,0 +1,102 @@
+SQL: SELECT * FROM users
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: users
+Functions: (none)
+---
+SQL: INSERT INTO users (name) VALUES ('John')
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: users
+Functions: (none)
+---
+SQL: UPDATE users SET name = 'Jane' WHERE id = 1
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: users
+Functions: (none)
+---
+SQL: DELETE FROM users WHERE id = 1
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: users
+Functions: (none)
+---
+SQL: BEGIN
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE users (id INT PRIMARY KEY)
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: users
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE temp_data (id INT)
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temp_data
+Functions: (none)
+---
+SQL: SELECT * FROM users FOR UPDATE
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: users
+Functions: (none)
+---
+SQL: SELECT * FROM users FOR SHARE
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: users
+Functions: (none)
+---
+SQL: SELECT * FROM users FOR NO KEY UPDATE
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: users
+Functions: (none)
+---
+SQL: SELECT * FROM users FOR KEY SHARE
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: users
+Functions: (none)
+---
+SQL: WITH x AS (UPDATE users SET name = 'x' RETURNING *) SELECT * FROM x
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: x users
+Functions: (none)
+---
+SQL: WITH x AS (INSERT INTO users VALUES (1)) SELECT * FROM x
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: x users
+Functions: (none)
+---
+SQL: WITH x AS (DELETE FROM users) SELECT * FROM x
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: x users
+Functions: (none)
+---
+SQL: WITH x AS (SELECT 1) SELECT * FROM x
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: x
+Functions: (none)
+---

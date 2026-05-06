@@ -1,0 +1,270 @@
+SQL: SET enable_seqscan TO off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE tidrangescan(id integer, data text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid < '(1, 0)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE ctid < '(1, 0)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid > '(9, 0)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE ctid > '(9, 0)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: INSERT INTO tidrangescan SELECT i,repeat('x', 100) FROM generate_series(1,200) AS s(i);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: tidrangescan
+Functions: repeat
+---
+SQL: DELETE FROM tidrangescan WHERE substring(ctid::text FROM ',(\d+)\)')::integer > 10 OR substring(ctid::text FROM '\((\d+),')::integer > 2;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: tidrangescan
+Functions: substring
+---
+SQL: VACUUM tidrangescan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid < '(1,0)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE ctid < '(1,0)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid <= '(1,5)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE ctid <= '(1,5)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid < '(0,0)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE ctid < '(0,0)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid > '(2,8)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE ctid > '(2,8)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE '(2,8)' < ctid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE '(2,8)' < ctid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid >= '(2,8)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE ctid >= '(2,8)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid >= '(100,0)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE ctid >= '(100,0)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE ctid > '(1,4)' AND '(1,7)' >= ctid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE ctid > '(1,4)' AND '(1,7)' >= ctid;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT ctid FROM tidrangescan WHERE '(1,7)' >= ctid AND ctid > '(1,4)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE '(1,7)' >= ctid AND ctid > '(1,4)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE ctid > '(0,65535)' AND ctid < '(1,0)' LIMIT 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE ctid < '(0,0)' LIMIT 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE ctid > '(4294967295,65535)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE ctid < '(0,0)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: SELECT ctid FROM tidrangescan WHERE ctid >= (SELECT NULL::tid);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) SELECT t.ctid,t2.c FROM tidrangescan t, LATERAL (SELECT count(*) c FROM tidrangescan t2 WHERE t2.ctid <= t.ctid) t2 WHERE t.ctid < '(1,0)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT t.ctid,t2.c FROM tidrangescan t, LATERAL (SELECT count(*) c FROM tidrangescan t2 WHERE t2.ctid <= t.ctid) t2 WHERE t.ctid < '(1,0)';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: tidrangescan
+Functions: (none)
+---
+SQL: EXPLAIN (COSTS OFF) DECLARE c SCROLL CURSOR FOR SELECT ctid FROM tidrangescan WHERE ctid < '(1,0)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: DECLARE c SCROLL CURSOR FOR SELECT ctid FROM tidrangescan WHERE ctid < '(1,0)';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH NEXT c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH NEXT c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH PRIOR c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH FIRST c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: FETCH LAST c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE tidrangescan;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET enable_seqscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---

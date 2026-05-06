@@ -1,0 +1,90 @@
+SQL: CREATE TEMP TABLE articles ( id int CONSTRAINT articles_pkey PRIMARY KEY, keywords text, title text UNIQUE NOT NULL, body text UNIQUE, created date );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: articles
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE articles_in_category ( article_id int, category_id int, changed date, PRIMARY KEY (article_id, category_id) );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: articles_in_category
+Functions: (none)
+---
+SQL: SELECT id, keywords, title, body, created FROM articles GROUP BY id;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: articles
+Functions: (none)
+---
+SQL: SELECT id, keywords, title, body, created FROM articles GROUP BY title;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: articles
+Functions: (none)
+---
+SQL: SELECT id, keywords, title, body, created FROM articles GROUP BY body;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: articles
+Functions: (none)
+---
+SQL: SELECT id, keywords, title, body, created FROM articles GROUP BY keywords;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: articles
+Functions: (none)
+---
+SQL: SELECT a.id, a.keywords, a.title, a.body, a.created FROM articles AS a, articles_in_category AS aic WHERE a.id = aic.article_id AND aic.category_id in (14,62,70,53,138) GROUP BY a.id;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: articles articles_in_category
+Functions: (none)
+---
+SQL: SELECT a.id, a.keywords, a.title, a.body, a.created FROM articles AS a, articles_in_category AS aic WHERE a.id = aic.article_id AND aic.category_id in (14,62,70,53,138) GROUP BY aic.article_id, aic.category_id;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: articles articles_in_category
+Functions: (none)
+---
+SQL: SELECT a.id, a.keywords, a.title, a.body, a.created FROM articles AS a JOIN articles_in_category AS aic ON a.id = aic.article_id WHERE aic.category_id in (14,62,70,53,138) GROUP BY a.id;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: articles articles_in_category
+Functions: (none)
+---
+SQL: SELECT a.id, a.keywords, a.title, a.body, a.created FROM articles AS a JOIN articles_in_category AS aic ON a.id = aic.article_id WHERE aic.category_id in (14,62,70,53,138) GROUP BY aic.article_id, aic.category_id;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: articles articles_in_category
+Functions: (none)
+---
+SQL: SELECT aic.changed FROM articles AS a JOIN articles_in_category AS aic ON a.id = aic.article_id WHERE aic.category_id in (14,62,70,53,138) GROUP BY aic.category_id, aic.article_id;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: articles articles_in_category
+Functions: (none)
+---
+SQL: SELECT aic.changed FROM articles AS a JOIN articles_in_category AS aic ON a.id = aic.article_id WHERE aic.category_id in (14,62,70,53,138) GROUP BY aic.article_id;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: articles articles_in_category
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE products (product_id int, name text, price numeric);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: products
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE sales (product_id int, units int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: sales
+Functions: (none)
+---
+SQL: SELECT product_id, p.name, (sum(s.units) * p.price) AS sales FROM products p LEFT JOIN sales s USING (product_id) GROUP BY product_id, p.name, p.price;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: products sales
+Functions: sum
+---

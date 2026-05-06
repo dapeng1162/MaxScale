@@ -1,0 +1,3510 @@
+SQL: select ''::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{,}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(,)}.'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[a,c),}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{,[a,c)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{-[a,z)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[a,z) - }'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(",a)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(,,a)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(),a)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(a,))}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(],a)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(a,])}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[z,a]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '  {}  '::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ' { empty, empty }  '::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select ' {( " a " " a ", " z " " z " )  }'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select textrange('\\\\', repeat('a', 200))::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: textrange repeat
+---
+SQL: select '{(,z)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(a,)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[,z]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[a,]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(,)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[ , ]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{["",""]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[",",","]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{["\\","\\"]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{["""","\""]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(\\,a)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{((,z)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{([,z)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(!,()}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(!,[)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[a,a]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[a,a],[a,b]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[a,b), [b,e]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[a,d), [b,f]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[a,a],[b,b]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[a,a], [b,b]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[1,2], [3,4]}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[a,a], [b,b], [c,c]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[a,d], [b,e]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[a,d), [d,e)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[a,a)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(a,a]}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(a,a)}'::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select textmultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: textmultirange
+---
+SQL: select textmultirange(textrange('a', 'c'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: textmultirange textrange
+---
+SQL: select textmultirange(textrange('a', 'c'), textrange('f', 'g'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: textmultirange textrange
+---
+SQL: select textmultirange(textrange('\\\\', repeat('a', 200)), textrange('c', 'd'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: textmultirange textrange repeat
+---
+SQL: select 'empty'::int4range::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select int4range(1, 3)::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: int4range
+---
+SQL: select int4range(1, null)::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: int4range
+---
+SQL: select int4range(null, null)::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: int4range
+---
+SQL: select 'empty'::textrange::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select textrange('a', 'c')::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: textrange
+---
+SQL: select textrange('a', null)::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: textrange
+---
+SQL: select textrange(null, null)::textmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: textrange
+---
+SQL: select unnest(int4multirange(int4range('5', '6'), int4range('1', '2')));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: unnest int4multirange int4range
+---
+SQL: select unnest(textmultirange(textrange('a', 'b'), textrange('d', 'e')));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: unnest textmultirange textrange
+---
+SQL: select unnest(textmultirange(textrange('\\\\', repeat('a', 200)), textrange('c', 'd')));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: unnest textmultirange textrange repeat
+---
+SQL: CREATE TABLE nummultirange_test (nmr NUMMULTIRANGE);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: CREATE INDEX nummultirange_test_btree ON nummultirange_test(nmr);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test VALUES('{}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test VALUES('{[,)}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test VALUES('{[3,]}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test VALUES('{[,), [3,]}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test VALUES('{[, 5)}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test VALUES(nummultirange());
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test VALUES(nummultirange(variadic '{}'::numrange[]));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test VALUES(nummultirange(numrange(1.1, 2.2)));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test VALUES('{empty}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test VALUES(nummultirange(numrange(1.7, 1.7, '[]'), numrange(1.7, 1.9)));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test VALUES(nummultirange(numrange(1.7, 1.7, '[]'), numrange(1.9, 2.1)));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT nmr, isempty(nmr), lower(nmr), upper(nmr) FROM nummultirange_test ORDER BY nmr;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: isempty lower upper
+---
+SQL: SELECT nmr, lower_inc(nmr), lower_inf(nmr), upper_inc(nmr), upper_inf(nmr) FROM nummultirange_test ORDER BY nmr;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: lower_inc lower_inf upper_inc upper_inf
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr = '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr = '{(,5)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr = '{[3,)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr = '{[1.7,1.7]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr = '{[1.7,1.7],[1.9,2.1)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr < '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr < '{[-1000.0, -1000.0]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr < '{[0.0, 1.0]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr < '{[1000.0, 1001.0]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr <= '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr <= '{[3,)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr >= '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr >= '{[3,)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr > '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr > '{[-1000.0, -1000.0]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr > '{[0.0, 1.0]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr > '{[1000.0, 1001.0]}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr <> '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr <> '{(,5)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: select nummultirange(numrange(2.0, 1.0));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(5.0, 6.0), numrange(1.0, 2.0));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: analyze nummultirange_test;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE range_overlaps_multirange(numrange(4.0, 4.2), nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: range_overlaps_multirange numrange
+---
+SQL: SELECT * FROM nummultirange_test WHERE numrange(4.0, 4.2) && nmr;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: numrange
+---
+SQL: SELECT * FROM nummultirange_test WHERE multirange_overlaps_range(nmr, numrange(4.0, 4.2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: multirange_overlaps_range numrange
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr && numrange(4.0, 4.2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: numrange
+---
+SQL: SELECT * FROM nummultirange_test WHERE multirange_overlaps_multirange(nmr, nummultirange(numrange(4.0, 4.2), numrange(6.0, 7.0)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: multirange_overlaps_multirange nummultirange numrange
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr && nummultirange(numrange(4.0, 4.2), numrange(6.0, 7.0));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: nummultirange numrange
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr && nummultirange(numrange(6.0, 7.0));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: nummultirange numrange
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr && nummultirange(numrange(6.0, 7.0), numrange(8.0, 9.0));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: nummultirange numrange
+---
+SQL: SELECT * FROM nummultirange_test WHERE multirange_contains_elem(nmr, 4.0);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: multirange_contains_elem
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr @> 4.0;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE multirange_contains_range(nmr, numrange(4.0, 4.2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: multirange_contains_range numrange
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr @> numrange(4.0, 4.2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: numrange
+---
+SQL: SELECT * FROM nummultirange_test WHERE multirange_contains_multirange(nmr, '{[4.0,4.2), [6.0, 8.0)}');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: multirange_contains_multirange
+---
+SQL: SELECT * FROM nummultirange_test WHERE nmr @> '{[4.0,4.2), [6.0, 8.0)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE elem_contained_by_multirange(4.0, nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: elem_contained_by_multirange
+---
+SQL: SELECT * FROM nummultirange_test WHERE 4.0 <@ nmr;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT * FROM nummultirange_test WHERE range_contained_by_multirange(numrange(4.0, 4.2), nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: range_contained_by_multirange numrange
+---
+SQL: SELECT * FROM nummultirange_test WHERE numrange(4.0, 4.2) <@ nmr;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: numrange
+---
+SQL: SELECT * FROM nummultirange_test WHERE multirange_contained_by_multirange('{[4.0,4.2), [6.0, 8.0)}', nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: multirange_contained_by_multirange
+---
+SQL: SELECT * FROM nummultirange_test WHERE '{[4.0,4.2), [6.0, 8.0)}'::nummultirange <@ nmr;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: (none)
+---
+SQL: SELECT 'empty'::numrange && nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT 'empty'::numrange && nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange() && 'empty'::numrange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT nummultirange(numrange(1,2)) && 'empty'::numrange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange() && nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT nummultirange() && nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) && nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3,4)) && nummultirange(numrange(1,2), numrange(7,8));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(7,8)) && nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3,4)) && nummultirange(numrange(1,2), numrange(3.5,8));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(3.5,8)) && numrange(3,4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(3.5,8)) && nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select '{(10,20),(30,40),(50,60)}'::nummultirange && '(42,92)'::numrange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nummultirange() @> nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT nummultirange() @> 'empty'::numrange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT nummultirange(numrange(null,null)) @> numrange(1,2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(null,null)) @> numrange(null,2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(null,null)) @> numrange(2,null);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(null,5)) @> numrange(null,3);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(null,5)) @> numrange(null,8);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(5,null)) @> numrange(8,null);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(5,null)) @> numrange(3,null);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,5)) @> numrange(8,9);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,5)) @> numrange(3,9);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,5)) @> numrange(1,4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,5)) @> numrange(1,5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(-4,-2), numrange(1,5)) @> numrange(1,5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,5), numrange(8,9)) @> numrange(1,5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,5), numrange(8,9)) @> numrange(6,7);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,5), numrange(6,9)) @> numrange(6,7);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT '{[1,5)}'::nummultirange @> '{[1,5)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[-4,-2), [1,5)}'::nummultirange @> '{[1,5)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,5), [8,9)}'::nummultirange @> '{[1,5)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,5), [8,9)}'::nummultirange @> '{[6,7)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,5), [6,9)}'::nummultirange @> '{[6,7)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(10,20),(30,40),(50,60)}'::nummultirange @> '(52,56)'::numrange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT numrange(null,null) @> nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(null,null) @> nummultirange(numrange(null,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(null,null) @> nummultirange(numrange(2,null));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(null,5) @> nummultirange(numrange(null,3));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(null,5) @> nummultirange(numrange(null,8));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(5,null) @> nummultirange(numrange(8,null));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(5,null) @> nummultirange(numrange(3,null));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,5) @> nummultirange(numrange(8,9));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,5) @> nummultirange(numrange(3,9));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,5) @> nummultirange(numrange(1,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,5) @> nummultirange(numrange(1,5));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,9) @> nummultirange(numrange(-4,-2), numrange(1,5));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,9) @> nummultirange(numrange(1,5), numrange(8,9));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,9) @> nummultirange(numrange(1,5), numrange(6,9));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,9) @> nummultirange(numrange(1,5), numrange(6,10));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT '{[1,9)}' @> '{[1,5)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,9)}' @> '{[-4,-2), [1,5)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,9)}' @> '{[1,5), [8,9)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,9)}' @> '{[1,5), [6,9)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,9)}' @> '{[1,5), [6,10)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nummultirange() <@ nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT 'empty'::numrange <@ nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT numrange(1,2) <@ nummultirange(numrange(null,null));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(null,2) <@ nummultirange(numrange(null,null));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(2,null) <@ nummultirange(numrange(null,null));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(null,3) <@ nummultirange(numrange(null,5));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(null,8) <@ nummultirange(numrange(null,5));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(8,null) <@ nummultirange(numrange(5,null));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(3,null) <@ nummultirange(numrange(5,null));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(8,9) <@ nummultirange(numrange(1,5));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(3,9) <@ nummultirange(numrange(1,5));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,4) <@ nummultirange(numrange(1,5));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,5) <@ nummultirange(numrange(1,5));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,5) <@ nummultirange(numrange(-4,-2), numrange(1,5));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,5) <@ nummultirange(numrange(1,5), numrange(8,9));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(6,7) <@ nummultirange(numrange(1,5), numrange(8,9));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(6,7) <@ nummultirange(numrange(1,5), numrange(6,9));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT '{[1,5)}' <@ '{[1,5)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,5)}' <@ '{[-4,-2), [1,5)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,5)}' <@ '{[1,5), [8,9)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[6,7)}' <@ '{[1,5), [8,9)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[6,7)}' <@ '{[1,5), [6,9)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT nummultirange(numrange(1,2)) <@ numrange(null,null);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(null,2)) <@ numrange(null,null);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(2,null)) <@ numrange(null,null);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(null,3)) <@ numrange(null,5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(null,8)) <@ numrange(null,5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(8,null)) <@ numrange(5,null);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3,null)) <@ numrange(5,null);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(8,9)) <@ numrange(1,5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3,9)) <@ numrange(1,5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,4)) <@ numrange(1,5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,5)) <@ numrange(1,5);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(-4,-2), numrange(1,5)) <@ numrange(1,9);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,5), numrange(8,9)) <@ numrange(1,9);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,5), numrange(6,9)) <@ numrange(1,9);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,5), numrange(6,10)) <@ numrange(1,9);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT '{[1,5)}'::nummultirange <@ '{[1,9)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[-4,-2), [1,5)}'::nummultirange <@ '{[1,9)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,5), [8,9)}'::nummultirange <@ '{[1,9)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,5), [6,9)}'::nummultirange <@ '{[1,9)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,5), [6,10)}'::nummultirange <@ '{[1,9)}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT 'empty'::numrange &< nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT 'empty'::numrange &< nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange() &< 'empty'::numrange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT nummultirange(numrange(1,2)) &< 'empty'::numrange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange() &< nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT nummultirange(numrange(1,2)) &< nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange() &< nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT numrange(6,7) &< nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,2) &< nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,4) &< nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,6) &< nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(3.5,6) &< nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT nummultirange(numrange(6,7)) &< numrange(3,4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) &< numrange(3,4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,4)) &< numrange(3,4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,6)) &< numrange(3,4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3.5,6)) &< numrange(3,4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(6,7)) &< nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) &< nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,4)) &< nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,6)) &< nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3.5,6)) &< nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange() &> 'empty'::numrange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT nummultirange(numrange(1,2)) &> 'empty'::numrange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT 'empty'::numrange &> nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT 'empty'::numrange &> nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange() &> nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT nummultirange() &> nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) &> nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3,4)) &> numrange(6,7);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3,4)) &> numrange(1,2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3,4)) &> numrange(1,4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3,4)) &> numrange(1,6);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3,4)) &> numrange(3.5,6);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT numrange(3,4) &> nummultirange(numrange(6,7));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(3,4) &> nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(3,4) &> nummultirange(numrange(1,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(3,4) &> nummultirange(numrange(1,6));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(3,4) &> nummultirange(numrange(3.5,6));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT nummultirange(numrange(3,4)) &> nummultirange(numrange(6,7));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3,4)) &> nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3,4)) &> nummultirange(numrange(1,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3,4)) &> nummultirange(numrange(1,6));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(3,4)) &> nummultirange(numrange(3.5,6));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT 'empty'::numrange -|- nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT 'empty'::numrange -|- nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange() -|- 'empty'::numrange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT nummultirange(numrange(1,2)) -|- 'empty'::numrange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange() -|- nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT nummultirange(numrange(1,2)) -|- nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange() -|- nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT numrange(1,2) -|- nummultirange(numrange(2,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT numrange(1,2) -|- nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: SELECT nummultirange(numrange(1,2)) -|- numrange(2,4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) -|- numrange(3,4);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) -|- nummultirange(numrange(2,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) -|- nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(5,6)) -|- nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(5,6)) -|- nummultirange(numrange(6,7));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(5,6)) -|- nummultirange(numrange(8,9));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) -|- nummultirange(numrange(2,4), numrange(6,7));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select 'empty'::numrange << nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: select numrange(1,2) << nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: select numrange(1,2) << nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: select numrange(1,2) << nummultirange(numrange(0,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: select numrange(1,2) << nummultirange(numrange(0,4), numrange(7,8));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: select nummultirange() << 'empty'::numrange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: select nummultirange() << numrange(1,2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(3,4)) << numrange(3,6);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(0,2)) << numrange(3,6);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(0,2), numrange(7,8)) << numrange(3,6);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(-4,-2), numrange(0,2)) << numrange(3,6);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange() << nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: select nummultirange() << nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(1,2)) << nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(1,2)) << nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(1,2)) << nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(1,2)) << nummultirange(numrange(3,4), numrange(7,8));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(1,2), numrange(4,5)) << nummultirange(numrange(3,4), numrange(7,8));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange() >> 'empty'::numrange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: select nummultirange() >> numrange(1,2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(3,4)) >> numrange(1,2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(0,4)) >> numrange(1,2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(0,4), numrange(7,8)) >> numrange(1,2);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select 'empty'::numrange >> nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: select numrange(1,2) >> nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: select numrange(3,6) >> nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: select numrange(3,6) >> nummultirange(numrange(0,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: select numrange(3,6) >> nummultirange(numrange(0,2), numrange(7,8));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: select numrange(3,6) >> nummultirange(numrange(-4,-2), numrange(0,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: numrange nummultirange
+---
+SQL: select nummultirange() >> nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: select nummultirange(numrange(1,2)) >> nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange() >> nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(1,2)) >> nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(3,4)) >> nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(3,4), numrange(7,8)) >> nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: select nummultirange(numrange(3,4), numrange(7,8)) >> nummultirange(numrange(1,2), numrange(4,5));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange() + nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT nummultirange() + nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) + nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) + nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) + nummultirange(numrange(2,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) + nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(4,5)) + nummultirange(numrange(2,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(4,5)) + nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(4,5)) + nummultirange(numrange(0,9));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT range_merge(nummultirange());
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_merge nummultirange
+---
+SQL: SELECT range_merge(nummultirange(numrange(1,2)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_merge nummultirange numrange
+---
+SQL: SELECT range_merge(nummultirange(numrange(1,2), numrange(7,8)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_merge nummultirange numrange
+---
+SQL: SELECT nummultirange() - nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT nummultirange() - nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) - nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(3,4)) - nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) - nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) - nummultirange(numrange(2,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) - nummultirange(numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,4)) - nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,4)) - nummultirange(numrange(2,3));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,4)) - nummultirange(numrange(0,8));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,4)) - nummultirange(numrange(0,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,8)) - nummultirange(numrange(0,2), numrange(3,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,8)) - nummultirange(numrange(2,3), numrange(5,null));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(4,5)) - nummultirange(numrange(-2,0));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(4,5)) - nummultirange(numrange(2,4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(4,5)) - nummultirange(numrange(3,5));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(4,5)) - nummultirange(numrange(0,9));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,3), numrange(4,5)) - nummultirange(numrange(2,9));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(4,5)) - nummultirange(numrange(8,9));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2), numrange(4,5)) - nummultirange(numrange(-2,0), numrange(8,9));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange() * nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange
+---
+SQL: SELECT nummultirange() * nummultirange(numrange(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT nummultirange(numrange(1,2)) * nummultirange();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nummultirange numrange
+---
+SQL: SELECT '{[1,3)}'::nummultirange * '{[1,5)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,3)}'::nummultirange * '{[0,5)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,3)}'::nummultirange * '{[0,2)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,3)}'::nummultirange * '{[2,5)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,4)}'::nummultirange * '{[2,3)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,4)}'::nummultirange * '{[0,2), [3,5)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,4), [7,10)}'::nummultirange * '{[0,8), [9,12)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,4), [7,10)}'::nummultirange * '{[9,12)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,4), [7,10)}'::nummultirange * '{[-5,-4), [5,6), [9,12)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,4), [7,10)}'::nummultirange * '{[0,2), [3,8), [9,12)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT '{[1,4), [7,10)}'::nummultirange * '{[0,2), [3,8), [9,12)}'::nummultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: create table test_multirange_gist(mr int4multirange);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: test_multirange_gist
+Functions: (none)
+---
+SQL: insert into test_multirange_gist select int4multirange(int4range(g, g+10),int4range(g+20, g+30),int4range(g+40, g+50)) from generate_series(1,2000) g;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_multirange_gist
+Functions: int4multirange int4range
+---
+SQL: insert into test_multirange_gist select '{}'::int4multirange from generate_series(1,500) g;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_multirange_gist
+Functions: (none)
+---
+SQL: insert into test_multirange_gist select int4multirange(int4range(g, g+10000)) from generate_series(1,1000) g;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_multirange_gist
+Functions: int4multirange int4range
+---
+SQL: insert into test_multirange_gist select int4multirange(int4range(NULL, g*10, '(]'), int4range(g*10, g*20, '(]')) from generate_series(1,100) g;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_multirange_gist
+Functions: int4multirange int4range
+---
+SQL: insert into test_multirange_gist select int4multirange(int4range(g*10, g*20, '(]'), int4range(g*20, NULL, '(]')) from generate_series(1,100) g;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: test_multirange_gist
+Functions: int4multirange int4range
+---
+SQL: create index test_mulrirange_gist_idx on test_multirange_gist using gist (mr);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: analyze test_multirange_gist;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_seqscan    = t;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_indexscan  = f;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_bitmapscan = f;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) from test_multirange_gist where mr = '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr @> 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr && 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr <@ 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr << 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr >> 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr &< 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr &> 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr -|- 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr @> '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr @> '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr && '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr <@ '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr << '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr >> '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr &< '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr &> '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr -|- '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr = int4multirange(int4range(10,20), int4range(30,40), int4range(50,60));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4multirange int4range
+---
+SQL: select count(*) from test_multirange_gist where mr @> 10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr @> int4range(10,20);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr && int4range(10,20);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr <@ int4range(10,50);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr << int4range(100,500);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr >> int4range(100,500);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr &< int4range(100,500);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr &> int4range(100,500);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr -|- int4range(100,500);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr @> '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr @> int4multirange(int4range(10,20), int4range(30,40));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4multirange int4range
+---
+SQL: select count(*) from test_multirange_gist where mr && '{(10,20),(30,40),(50,60)}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr <@ '{(10,30),(40,60),(70,90)}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr << int4multirange(int4range(100,200), int4range(400,500));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4multirange int4range
+---
+SQL: select count(*) from test_multirange_gist where mr >> int4multirange(int4range(100,200), int4range(400,500));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4multirange int4range
+---
+SQL: select count(*) from test_multirange_gist where mr &< int4multirange(int4range(100,200), int4range(400,500));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4multirange int4range
+---
+SQL: select count(*) from test_multirange_gist where mr &> int4multirange(int4range(100,200), int4range(400,500));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4multirange int4range
+---
+SQL: select count(*) from test_multirange_gist where mr -|- int4multirange(int4range(100,200), int4range(400,500));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4multirange int4range
+---
+SQL: SET enable_seqscan    = f;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_indexscan  = t;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET enable_bitmapscan = f;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) from test_multirange_gist where mr = '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr @> 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr && 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr <@ 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr << 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr >> 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr &< 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr &> 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr -|- 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr @> '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr @> '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr && '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr <@ '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr << '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr >> '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr &< '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr &> '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr -|- '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr @> 'empty'::int4range;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr = int4multirange(int4range(10,20), int4range(30,40), int4range(50,60));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4multirange int4range
+---
+SQL: select count(*) from test_multirange_gist where mr @> 10;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr @> int4range(10,20);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr && int4range(10,20);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr <@ int4range(10,50);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr << int4range(100,500);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr >> int4range(100,500);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr &< int4range(100,500);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr &> int4range(100,500);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr -|- int4range(100,500);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4range
+---
+SQL: select count(*) from test_multirange_gist where mr @> '{}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr @> int4multirange(int4range(10,20), int4range(30,40));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4multirange int4range
+---
+SQL: select count(*) from test_multirange_gist where mr && '{(10,20),(30,40),(50,60)}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr <@ '{(10,30),(40,60),(70,90)}'::int4multirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count
+---
+SQL: select count(*) from test_multirange_gist where mr << int4multirange(int4range(100,200), int4range(400,500));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4multirange int4range
+---
+SQL: select count(*) from test_multirange_gist where mr >> int4multirange(int4range(100,200), int4range(400,500));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4multirange int4range
+---
+SQL: select count(*) from test_multirange_gist where mr &< int4multirange(int4range(100,200), int4range(400,500));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4multirange int4range
+---
+SQL: select count(*) from test_multirange_gist where mr &> int4multirange(int4range(100,200), int4range(400,500));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4multirange int4range
+---
+SQL: select count(*) from test_multirange_gist where mr -|- int4multirange(int4range(100,200), int4range(400,500));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: test_multirange_gist
+Functions: count int4multirange int4range
+---
+SQL: drop table test_multirange_gist;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table reservations ( room_id integer not null, booked_during daterange );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: reservations
+Functions: (none)
+---
+SQL: insert into reservations values (1, daterange('2018-07-01', '2018-07-07')), (1, daterange('2018-07-07', '2018-07-14')), (1, daterange('2018-07-20', '2018-07-22')), (2, daterange('2018-07-01', '2018-07-03')), (3, NULL), (4, NULL), (4, NULL), (5, NULL), (5, daterange('2018-07-01', '2018-07-03')), (6, daterange('2018-07-01', '2018-07-07')), (6, daterange('2018-07-05', '2018-07-10')), (7, daterange('2018-07-01', '2018-07-07')), (7, daterange('2018-07-07', '2018-07-14')), (8, 'empty'::daterange) ;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: reservations
+Functions: (none)
+---
+SQL: SELECT   room_id, range_agg(booked_during) FROM     reservations GROUP BY room_id ORDER BY room_id;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: reservations
+Functions: range_agg
+---
+SQL: SELECT  range_agg(r) FROM    (VALUES ('[a,c]'::textrange), ('[b,b]'::textrange), ('[c,f]'::textrange), ('[g,h)'::textrange), ('[h,j)'::textrange) ) t(r);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_agg
+---
+SQL: select range_agg(nmr) from nummultirange_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: range_agg
+---
+SQL: select range_agg(nmr) from nummultirange_test where false;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: range_agg
+---
+SQL: select range_agg(null::nummultirange) from nummultirange_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: range_agg
+---
+SQL: select range_agg(nmr) from (values ('{}'::nummultirange)) t(nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_agg
+---
+SQL: select range_agg(nmr) from (values ('{}'::nummultirange), ('{}'::nummultirange)) t(nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_agg
+---
+SQL: select range_agg(nmr) from (values ('{[1,2]}'::nummultirange)) t(nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_agg
+---
+SQL: select range_agg(nmr) from (values ('{[1,2], [5,6]}'::nummultirange)) t(nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_agg
+---
+SQL: select range_agg(nmr) from (values ('{[1,2], [2,3]}'::nummultirange)) t(nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_agg
+---
+SQL: select range_agg(nmr) from (values ('{[1,2]}'::nummultirange), ('{[5,6]}'::nummultirange)) t(nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_agg
+---
+SQL: select range_agg(nmr) from (values ('{[1,2]}'::nummultirange), ('{[2,3]}'::nummultirange)) t(nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_agg
+---
+SQL: select range_intersect_agg(nmr) from nummultirange_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: range_intersect_agg
+---
+SQL: select range_intersect_agg(nmr) from nummultirange_test where false;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: range_intersect_agg
+---
+SQL: select range_intersect_agg(null::nummultirange) from nummultirange_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: range_intersect_agg
+---
+SQL: select range_intersect_agg(nmr) from (values ('{[1,3]}'::nummultirange), ('{[6,12]}'::nummultirange)) t(nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_intersect_agg
+---
+SQL: select range_intersect_agg(nmr) from (values ('{[1,6]}'::nummultirange), ('{[3,12]}'::nummultirange)) t(nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_intersect_agg
+---
+SQL: select range_intersect_agg(nmr) from (values ('{[1,6], [10,12]}'::nummultirange), ('{[4,14]}'::nummultirange)) t(nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_intersect_agg
+---
+SQL: select range_intersect_agg(nmr) from (values ('{}'::nummultirange)) t(nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_intersect_agg
+---
+SQL: select range_intersect_agg(nmr) from (values ('{[1,2]}'::nummultirange)) t(nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_intersect_agg
+---
+SQL: select range_intersect_agg(nmr) from (values ('{[1,6], [10,12]}'::nummultirange)) t(nmr);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_intersect_agg
+---
+SQL: select range_intersect_agg(nmr) from nummultirange_test where nmr @> 4.0;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test
+Functions: range_intersect_agg
+---
+SQL: create table nummultirange_test2(nmr nummultirange);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test2
+Functions: (none)
+---
+SQL: create index nummultirange_test2_hash_idx on nummultirange_test2 using hash (nmr);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test2 VALUES('{[, 5)}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test2
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test2 VALUES(nummultirange(numrange(1.1, 2.2)));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test2
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test2 VALUES(nummultirange(numrange(1.1, 2.2)));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test2
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test2 VALUES(nummultirange(numrange(1.1, 2.2,'()')));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test2
+Functions: (none)
+---
+SQL: INSERT INTO nummultirange_test2 VALUES('{}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: nummultirange_test2
+Functions: (none)
+---
+SQL: select * from nummultirange_test2 where nmr = '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test2
+Functions: (none)
+---
+SQL: select * from nummultirange_test2 where nmr = nummultirange(numrange(1.1, 2.2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test2
+Functions: nummultirange numrange
+---
+SQL: select * from nummultirange_test2 where nmr = nummultirange(numrange(1.1, 2.3));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test2
+Functions: nummultirange numrange
+---
+SQL: set enable_nestloop=t;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_hashjoin=f;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_mergejoin=f;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from nummultirange_test natural join nummultirange_test2 order by nmr;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test nummultirange_test2
+Functions: (none)
+---
+SQL: set enable_nestloop=f;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_hashjoin=t;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_mergejoin=f;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from nummultirange_test natural join nummultirange_test2 order by nmr;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test nummultirange_test2
+Functions: (none)
+---
+SQL: set enable_nestloop=f;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_hashjoin=f;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_mergejoin=t;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from nummultirange_test natural join nummultirange_test2 order by nmr;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: nummultirange_test nummultirange_test2
+Functions: (none)
+---
+SQL: set enable_nestloop to default;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_hashjoin to default;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_mergejoin to default;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE nummultirange_test2;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[123.001, 5.e9)}'::float8multirange @> 888.882::float8;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: create table float8multirange_test(f8mr float8multirange, i int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: float8multirange_test
+Functions: (none)
+---
+SQL: insert into float8multirange_test values(float8multirange(float8range(-100.00007, '1.111113e9')), 42);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: float8multirange_test
+Functions: (none)
+---
+SQL: select * from float8multirange_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: float8multirange_test
+Functions: (none)
+---
+SQL: drop table float8multirange_test;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create domain mydomain as int4;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create type mydomainrange as range(subtype=mydomain);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[4,50)}'::mydomainmultirange @> 7::mydomain;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: drop domain mydomain cascade;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create domain restrictedmultirange as int4multirange check (upper(value) < 10);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[4,5)}'::restrictedmultirange @> 7;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{[4,50)}'::restrictedmultirange @> 7;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: drop domain restrictedmultirange;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create type intr as range(subtype=int);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select intr_multirange(intr(1,10));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: intr_multirange intr
+---
+SQL: drop type intr;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create type intmultirange as (x int, y int);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create type intrange as range(subtype=int);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop type intmultirange;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create type intr_multirange as (x int, y int);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create type intr as range(subtype=int);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop type intr_multirange;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create type textrange1 as range(subtype=text, multirange_type_name=int, collation="C");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create type textrange1 as range(subtype=text, multirange_type_name=multirange_of_text, collation="C");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create type textrange2 as range(subtype=text, multirange_type_name=_textrange1, collation="C");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select multirange_of_text(textrange2('a','Z'));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: multirange_of_text textrange2
+---
+SQL: select multirange_of_text(textrange1('a','Z')) @> 'b'::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: multirange_of_text textrange1
+---
+SQL: select unnest(multirange_of_text(textrange1('a','b'), textrange1('d','e')));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: unnest multirange_of_text textrange1
+---
+SQL: select _textrange1(textrange2('a','z')) @> 'b'::text;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: _textrange1 textrange2
+---
+SQL: drop type textrange1;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop type textrange2;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function anyarray_anymultirange_func(a anyarray, r anymultirange) returns anyelement as 'select $1[1] + lower($2);' language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select anyarray_anymultirange_func(ARRAY[1,2], int4multirange(int4range(10,20)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: anyarray_anymultirange_func int4multirange int4range
+---
+SQL: select anyarray_anymultirange_func(ARRAY[1,2], nummultirange(numrange(10,20)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: anyarray_anymultirange_func nummultirange numrange
+---
+SQL: drop function anyarray_anymultirange_func(anyarray, anymultirange);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function bogus_func(anyelement) returns anymultirange as 'select int4multirange(int4range(1,10))' language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function bogus_func(int) returns anymultirange as 'select int4multirange(int4range(1,10))' language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function range_add_bounds(anymultirange) returns anyelement as 'select lower($1) + upper($1)' language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select range_add_bounds(int4multirange(int4range(1, 17)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_add_bounds int4multirange int4range
+---
+SQL: select range_add_bounds(nummultirange(numrange(1.0001, 123.123)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: range_add_bounds nummultirange numrange
+---
+SQL: create function multirangetypes_sql(q anymultirange, b anyarray, out c anyelement) as $$ select upper($1) + $2[1] $$ language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select multirangetypes_sql(int4multirange(int4range(1,10)), ARRAY[2,20]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: multirangetypes_sql int4multirange int4range
+---
+SQL: select multirangetypes_sql(nummultirange(numrange(1,10)), ARRAY[2,20]);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: multirangetypes_sql nummultirange numrange
+---
+SQL: create function anycompatiblearray_anycompatiblemultirange_func(a anycompatiblearray, mr anycompatiblemultirange) returns anycompatible as 'select $1[1] + lower($2);' language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select anycompatiblearray_anycompatiblemultirange_func(ARRAY[1,2], multirange(int4range(10,20)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: anycompatiblearray_anycompatiblemultirange_func multirange int4range
+---
+SQL: select anycompatiblearray_anycompatiblemultirange_func(ARRAY[1,2], multirange(numrange(10,20)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: anycompatiblearray_anycompatiblemultirange_func multirange numrange
+---
+SQL: select anycompatiblearray_anycompatiblemultirange_func(ARRAY[1.1,2], multirange(int4range(10,20)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: anycompatiblearray_anycompatiblemultirange_func multirange int4range
+---
+SQL: drop function anycompatiblearray_anycompatiblemultirange_func(anycompatiblearray, anycompatiblemultirange);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function anycompatiblerange_anycompatiblemultirange_func(r anycompatiblerange, mr anycompatiblemultirange) returns anycompatible as 'select lower($1) + lower($2);' language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select anycompatiblerange_anycompatiblemultirange_func(int4range(1,2), multirange(int4range(10,20)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: anycompatiblerange_anycompatiblemultirange_func int4range multirange
+---
+SQL: select anycompatiblerange_anycompatiblemultirange_func(numrange(1,2), multirange(int4range(10,20)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: anycompatiblerange_anycompatiblemultirange_func numrange multirange int4range
+---
+SQL: drop function anycompatiblerange_anycompatiblemultirange_func(anycompatiblerange, anycompatiblemultirange);
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function bogus_func(anycompatible) returns anycompatiblerange as 'select int4range(1,10)' language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select ARRAY[nummultirange(numrange(1.1, 1.2)), nummultirange(numrange(12.3, 155.5))];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: create table i8mr_array (f1 int, f2 int8multirange[]);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: i8mr_array
+Functions: (none)
+---
+SQL: insert into i8mr_array values (42, array[int8multirange(int8range(1,10)), int8multirange(int8range(2,20))]);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: i8mr_array
+Functions: (none)
+---
+SQL: select * from i8mr_array;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: i8mr_array
+Functions: (none)
+---
+SQL: drop table i8mr_array;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select arraymultirange(arrayrange(ARRAY[1,2], ARRAY[2,1]));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: arraymultirange arrayrange
+---
+SQL: select array[1,1] <@ arraymultirange(arrayrange(array[1,2], array[2,1]));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: arraymultirange arrayrange
+---
+SQL: select array[1,3] <@ arraymultirange(arrayrange(array[1,2], array[2,1]));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: arraymultirange arrayrange
+---
+SQL: create type two_ints as (a int, b int);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create type two_ints_range as range (subtype = two_ints);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select *, row_to_json(upper(t)) as u from (values (two_ints_multirange(two_ints_range(row(1,2), row(3,4)))), (two_ints_multirange(two_ints_range(row(5,6), row(7,8))))) v(t);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: row_to_json upper
+---
+SQL: drop type two_ints cascade;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_sort = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select '{(2,5)}'::cashmultirange except select '{(5,6)}'::cashmultirange;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_sort;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create function mr_outparam_succeed(i anymultirange, out r anymultirange, out t text) as $$ select $1, 'foo'::text $$ language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from mr_outparam_succeed(int4multirange(int4range(1,2)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: create function mr_outparam_succeed2(i anymultirange, out r anyarray, out t text) as $$ select ARRAY[upper($1)], 'foo'::text $$ language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from mr_outparam_succeed2(int4multirange(int4range(1,2)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: create function mr_outparam_succeed3(i anymultirange, out r anyrange, out t text) as $$ select range_merge($1), 'foo'::text $$ language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from mr_outparam_succeed3(int4multirange(int4range(1,2)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: create function mr_outparam_succeed4(i anyrange, out r anymultirange, out t text) as $$ select multirange($1), 'foo'::text $$ language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from mr_outparam_succeed4(int4range(1,2));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: create function mr_inoutparam_succeed(out i anyelement, inout r anymultirange) as $$ select upper($1), $1 $$ language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from mr_inoutparam_succeed(int4multirange(int4range(1,2)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: create function mr_table_succeed(i anyelement, r anymultirange) returns table(i anyelement, r anymultirange) as $$ select $1, $2 $$ language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from mr_table_succeed(123, int4multirange(int4range(1,11)));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: create function mr_polymorphic(i anyrange) returns anymultirange as $$ begin return multirange($1); end; $$ language plpgsql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select mr_polymorphic(int4range(1, 4));
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: mr_polymorphic int4range
+---
+SQL: create function mr_outparam_fail(i anyelement, out r anymultirange, out t text) as $$ select '[1,10]', 'foo' $$ language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function mr_inoutparam_fail(inout i anyelement, out r anymultirange) as $$ select $1, '[1,10]' $$ language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function mr_table_fail(i anyelement) returns table(i anyelement, r anymultirange) as $$ select $1, '[1,10]' $$ language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

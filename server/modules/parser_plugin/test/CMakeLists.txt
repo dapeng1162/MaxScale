@@ -13,7 +13,7 @@ target_link_libraries(crash_pp_sqlite maxscale-common)
 add_executable(test_pp_sqlite test_pp_sqlite.cc)
 target_link_libraries(test_pp_sqlite maxscale-common)
 
-add_executable(test_pg_query test_pg_query.cc)
+add_executable(test_pg_query test_pg_query.cc testreader.cc)
 target_link_libraries(test_pg_query maxscale-common postgresprotocol)
 
 add_test(test_crash_pp_sqlite crash_pp_sqlite)
@@ -111,5 +111,35 @@ if (BUILD_POSTGRES)
   add_test(test_pg_query_extract test_pg_query
     -c -e ${CMAKE_CURRENT_SOURCE_DIR}/postgres/expected/test_pg_query.expected
     ${CMAKE_CURRENT_SOURCE_DIR}/postgres/test_pg_query.sql)
+
+  # Custom target: batch-generate all expected files for postgres/*.sql
+  add_custom_target(gen_pg_expected
+    COMMAND ${CMAKE_COMMAND} -E env
+      LD_LIBRARY_PATH=${CMAKE_BINARY_DIR}/server/modules/parser_plugin/pp_pg_query:$ENV{LD_LIBRARY_PATH}
+      ${CMAKE_CURRENT_BINARY_DIR}/test_pg_query
+      -r -l ${CMAKE_BINARY_DIR}/server/modules/parser_plugin/pp_pg_query
+      -o ${CMAKE_CURRENT_SOURCE_DIR}/postgres/expected
+      ${POSTGRES_TEST_FILES}
+    DEPENDS test_pg_query pp_pg_query
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "Generating expected files for PostgreSQL parser tests"
+  )
+
+  # Batch regression tests: compare each postgres/*.sql with its expected file
+  foreach(sql_file ${POSTGRES_TEST_FILES})
+    get_filename_component(file_name ${sql_file} NAME)
+    string(REGEX REPLACE "\\.sql$" "" base_name ${file_name})
+    set(expected_file ${CMAKE_CURRENT_SOURCE_DIR}/postgres/expected/${base_name}.expected)
+    if(EXISTS ${expected_file})
+      add_test(NAME pg_query_${base_name}
+        COMMAND ${CMAKE_COMMAND} -E env
+          LD_LIBRARY_PATH=${CMAKE_BINARY_DIR}/server/modules/parser_plugin/pp_pg_query:$ENV{LD_LIBRARY_PATH}
+          ${CMAKE_CURRENT_BINARY_DIR}/test_pg_query
+          -c -e ${expected_file} ${sql_file}
+      )
+      set_tests_properties(pg_query_${base_name} PROPERTIES
+        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
+    endif()
+  endforeach()
 
 endif()

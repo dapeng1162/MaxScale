@@ -1,0 +1,1121 @@
+SQL: CREATE TABLE truncate_a (col1 integer primary key);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: INSERT INTO truncate_a VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: INSERT INTO truncate_a VALUES (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: SELECT * FROM truncate_a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: truncate_a
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: TRUNCATE truncate_a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM truncate_a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: truncate_a
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: TRUNCATE truncate_a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM truncate_a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: truncate_a
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_b (a int REFERENCES truncate_a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_b
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_c (a serial PRIMARY KEY);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_c
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_d (a int REFERENCES trunc_c);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_d
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_e (a int REFERENCES truncate_a, b int REFERENCES trunc_c);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_e
+Functions: (none)
+---
+SQL: TRUNCATE TABLE truncate_a,trunc_b,trunc_e;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: TRUNCATE TABLE trunc_c,trunc_d,trunc_e;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: TRUNCATE TABLE trunc_c,trunc_d,trunc_e,truncate_a,trunc_b;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: TRUNCATE TABLE truncate_a CASCADE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE truncate_a ADD FOREIGN KEY (col1) REFERENCES trunc_c;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trunc_c VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_c
+Functions: (none)
+---
+SQL: INSERT INTO truncate_a VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: INSERT INTO trunc_b VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_b
+Functions: (none)
+---
+SQL: INSERT INTO trunc_d VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_d
+Functions: (none)
+---
+SQL: INSERT INTO trunc_e VALUES (1,1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_e
+Functions: (none)
+---
+SQL: TRUNCATE TABLE trunc_c;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: TRUNCATE TABLE trunc_c,truncate_a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: TRUNCATE TABLE trunc_c,truncate_a,trunc_d;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: TRUNCATE TABLE trunc_c,truncate_a,trunc_d,trunc_e;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: TRUNCATE TABLE trunc_c,truncate_a,trunc_d,trunc_e,trunc_b;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM truncate_a UNION ALL SELECT * FROM trunc_c UNION ALL SELECT * FROM trunc_b UNION ALL SELECT * FROM trunc_d;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: truncate_a trunc_c trunc_b trunc_d
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_e;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_e
+Functions: (none)
+---
+SQL: INSERT INTO trunc_c VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_c
+Functions: (none)
+---
+SQL: INSERT INTO truncate_a VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: INSERT INTO trunc_b VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_b
+Functions: (none)
+---
+SQL: INSERT INTO trunc_d VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_d
+Functions: (none)
+---
+SQL: INSERT INTO trunc_e VALUES (1,1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_e
+Functions: (none)
+---
+SQL: TRUNCATE TABLE trunc_c CASCADE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM truncate_a UNION ALL SELECT * FROM trunc_c UNION ALL SELECT * FROM trunc_b UNION ALL SELECT * FROM trunc_d;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: truncate_a trunc_c trunc_b trunc_d
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_e;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_e
+Functions: (none)
+---
+SQL: DROP TABLE truncate_a,trunc_c,trunc_b,trunc_d,trunc_e CASCADE;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_f (col1 integer primary key);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_f
+Functions: (none)
+---
+SQL: INSERT INTO trunc_f VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_f
+Functions: (none)
+---
+SQL: INSERT INTO trunc_f VALUES (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_f
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_fa (col2a text) INHERITS (trunc_f);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_fa
+Functions: (none)
+---
+SQL: INSERT INTO trunc_fa VALUES (3, 'three');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_fa
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_fb (col2b int) INHERITS (trunc_f);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_fb
+Functions: (none)
+---
+SQL: INSERT INTO trunc_fb VALUES (4, 444);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_fb
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_faa (col3 text) INHERITS (trunc_fa);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_faa
+Functions: (none)
+---
+SQL: INSERT INTO trunc_faa VALUES (5, 'five', 'FIVE');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_faa
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_f;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_f
+Functions: (none)
+---
+SQL: TRUNCATE trunc_f;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_f;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_f
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_f;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_f
+Functions: (none)
+---
+SQL: TRUNCATE ONLY trunc_f;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_f;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_f
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_f;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_f
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_fa;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_fa
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_faa;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_faa
+Functions: (none)
+---
+SQL: TRUNCATE ONLY trunc_fb, ONLY trunc_fa;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_f;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_f
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_fa;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_fa
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_faa;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_faa
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_f;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_f
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_fa;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_fa
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_faa;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_faa
+Functions: (none)
+---
+SQL: TRUNCATE ONLY trunc_fb, trunc_fa;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_f;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_f
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_fa;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_fa
+Functions: (none)
+---
+SQL: SELECT * FROM trunc_faa;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_faa
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE trunc_f CASCADE;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_trigger_test (f1 int, f2 text, f3 text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_trigger_test
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_trigger_log (tgop text, tglevel text, tgwhen text, tgargv text, tgtable name, rowcount bigint);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_trigger_log
+Functions: (none)
+---
+SQL: CREATE FUNCTION trunctrigger() RETURNS trigger as $$
+declare c bigint;
+begin
+    execute 'select count(*) from ' || quote_ident(tg_table_name) into c;
+    insert into trunc_trigger_log values
+      (TG_OP, TG_LEVEL, TG_WHEN, TG_ARGV[0], tg_table_name, c);
+    return null;
+end;
+$$ LANGUAGE plpgsql;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trunc_trigger_test VALUES(1, 'foo', 'bar'), (2, 'baz', 'quux');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_trigger_test
+Functions: (none)
+---
+SQL: CREATE TRIGGER t BEFORE TRUNCATE ON trunc_trigger_test FOR EACH STATEMENT EXECUTE PROCEDURE trunctrigger('before trigger truncate');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) as "Row count in test table" FROM trunc_trigger_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_trigger_test
+Functions: count
+---
+SQL: SELECT * FROM trunc_trigger_log;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_trigger_log
+Functions: (none)
+---
+SQL: TRUNCATE trunc_trigger_test;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) as "Row count in test table" FROM trunc_trigger_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_trigger_test
+Functions: count
+---
+SQL: SELECT * FROM trunc_trigger_log;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_trigger_log
+Functions: (none)
+---
+SQL: DROP TRIGGER t ON trunc_trigger_test;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: truncate trunc_trigger_log;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO trunc_trigger_test VALUES(1, 'foo', 'bar'), (2, 'baz', 'quux');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_trigger_test
+Functions: (none)
+---
+SQL: CREATE TRIGGER tt AFTER TRUNCATE ON trunc_trigger_test FOR EACH STATEMENT EXECUTE PROCEDURE trunctrigger('after trigger truncate');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) as "Row count in test table" FROM trunc_trigger_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_trigger_test
+Functions: count
+---
+SQL: SELECT * FROM trunc_trigger_log;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_trigger_log
+Functions: (none)
+---
+SQL: TRUNCATE trunc_trigger_test;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) as "Row count in test table" FROM trunc_trigger_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_trigger_test
+Functions: count
+---
+SQL: SELECT * FROM trunc_trigger_log;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_trigger_log
+Functions: (none)
+---
+SQL: DROP TABLE trunc_trigger_test;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE trunc_trigger_log;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FUNCTION trunctrigger();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE SEQUENCE truncate_a_id1 START WITH 33;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE truncate_a (id serial, id1 integer default nextval('truncate_a_id1'));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: ALTER SEQUENCE truncate_a_id1 OWNED BY truncate_a.id1;
+Operation: sql::OP_ALTER
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO truncate_a DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: INSERT INTO truncate_a DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: SELECT * FROM truncate_a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: truncate_a
+Functions: (none)
+---
+SQL: TRUNCATE truncate_a;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO truncate_a DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: INSERT INTO truncate_a DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: SELECT * FROM truncate_a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: truncate_a
+Functions: (none)
+---
+SQL: TRUNCATE truncate_a RESTART IDENTITY;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO truncate_a DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: INSERT INTO truncate_a DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: SELECT * FROM truncate_a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: truncate_a
+Functions: (none)
+---
+SQL: CREATE TABLE truncate_b (id int GENERATED ALWAYS AS IDENTITY (START WITH 44));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_b
+Functions: (none)
+---
+SQL: INSERT INTO truncate_b DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_b
+Functions: (none)
+---
+SQL: INSERT INTO truncate_b DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_b
+Functions: (none)
+---
+SQL: SELECT * FROM truncate_b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: truncate_b
+Functions: (none)
+---
+SQL: TRUNCATE truncate_b;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO truncate_b DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_b
+Functions: (none)
+---
+SQL: INSERT INTO truncate_b DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_b
+Functions: (none)
+---
+SQL: SELECT * FROM truncate_b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: truncate_b
+Functions: (none)
+---
+SQL: TRUNCATE truncate_b RESTART IDENTITY;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO truncate_b DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_b
+Functions: (none)
+---
+SQL: INSERT INTO truncate_b DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_b
+Functions: (none)
+---
+SQL: SELECT * FROM truncate_b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: truncate_b
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: TRUNCATE truncate_a RESTART IDENTITY;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO truncate_a DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: SELECT * FROM truncate_a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: truncate_a
+Functions: (none)
+---
+SQL: ROLLBACK;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_ROLLBACK
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO truncate_a DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: INSERT INTO truncate_a DEFAULT VALUES;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncate_a
+Functions: (none)
+---
+SQL: SELECT * FROM truncate_a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: truncate_a
+Functions: (none)
+---
+SQL: DROP TABLE truncate_a;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE truncparted (a int, b char) PARTITION BY LIST (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: truncparted
+Functions: (none)
+---
+SQL: CREATE TABLE truncparted1 PARTITION OF truncparted FOR VALUES IN (1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: truncparted1
+Functions: (none)
+---
+SQL: INSERT INTO truncparted VALUES (1, 'a');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: truncparted
+Functions: (none)
+---
+SQL: TRUNCATE truncparted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE truncparted;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION tp_ins_data() RETURNS void LANGUAGE plpgsql AS $$
+  BEGIN
+	INSERT INTO truncprim VALUES (1), (100), (150);
+	INSERT INTO truncpart VALUES (1), (100), (150);
+  END
+$$;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION tp_chk_data(OUT pktb regclass, OUT pkval int, OUT fktb regclass, OUT fkval int) RETURNS SETOF record LANGUAGE plpgsql AS $$
+  BEGIN
+    RETURN QUERY SELECT
+      pk.tableoid::regclass, pk.a, fk.tableoid::regclass, fk.a
+    FROM truncprim pk FULL JOIN truncpart fk USING (a)
+    ORDER BY 2, 4;
+  END
+$$;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE truncprim (a int PRIMARY KEY);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: truncprim
+Functions: (none)
+---
+SQL: CREATE TABLE truncpart (a int REFERENCES truncprim) PARTITION BY RANGE (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: truncpart
+Functions: (none)
+---
+SQL: CREATE TABLE truncpart_1 PARTITION OF truncpart FOR VALUES FROM (0) TO (100);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: truncpart_1
+Functions: (none)
+---
+SQL: CREATE TABLE truncpart_2 PARTITION OF truncpart FOR VALUES FROM (100) TO (200) PARTITION BY RANGE (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: truncpart_2
+Functions: (none)
+---
+SQL: CREATE TABLE truncpart_2_1 PARTITION OF truncpart_2 FOR VALUES FROM (100) TO (150);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: truncpart_2_1
+Functions: (none)
+---
+SQL: CREATE TABLE truncpart_2_d PARTITION OF truncpart_2 DEFAULT;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: truncpart_2_d
+Functions: (none)
+---
+SQL: TRUNCATE TABLE truncprim;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select tp_ins_data();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: tp_ins_data
+---
+SQL: TRUNCATE TABLE truncprim, truncpart;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from tp_chk_data();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: select tp_ins_data();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: tp_ins_data
+---
+SQL: TRUNCATE TABLE truncprim CASCADE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM tp_chk_data();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT tp_ins_data();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: tp_ins_data
+---
+SQL: TRUNCATE TABLE truncpart;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM tp_chk_data();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE truncprim, truncpart;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP FUNCTION tp_ins_data(), tp_chk_data();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_a (a INT PRIMARY KEY) PARTITION BY RANGE (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_a
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_a1 PARTITION OF trunc_a FOR VALUES FROM (0) TO (10);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_a1
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_a2 PARTITION OF trunc_a FOR VALUES FROM (10) TO (20) PARTITION BY RANGE (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_a2
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_a21 PARTITION OF trunc_a2 FOR VALUES FROM (10) TO (12);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_a21
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_a22 PARTITION OF trunc_a2 FOR VALUES FROM (12) TO (16);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_a22
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_a2d PARTITION OF trunc_a2 DEFAULT;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_a2d
+Functions: (none)
+---
+SQL: CREATE TABLE trunc_a3 PARTITION OF trunc_a FOR VALUES FROM (20) TO (30);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_a3
+Functions: (none)
+---
+SQL: INSERT INTO trunc_a VALUES (0), (5), (10), (15), (20), (25);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: trunc_a
+Functions: (none)
+---
+SQL: CREATE TABLE ref_b ( b INT PRIMARY KEY, a INT REFERENCES trunc_a(a) ON DELETE CASCADE );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ref_b
+Functions: (none)
+---
+SQL: INSERT INTO ref_b VALUES (10, 0), (50, 5), (100, 10), (150, 15);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ref_b
+Functions: (none)
+---
+SQL: TRUNCATE TABLE trunc_a1 CASCADE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT a FROM ref_b;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: ref_b
+Functions: (none)
+---
+SQL: DROP TABLE ref_b;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE ref_c ( c INT PRIMARY KEY, a INT REFERENCES trunc_a(a) ON DELETE CASCADE ) PARTITION BY RANGE (c);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ref_c
+Functions: (none)
+---
+SQL: CREATE TABLE ref_c1 PARTITION OF ref_c FOR VALUES FROM (100) TO (200);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ref_c1
+Functions: (none)
+---
+SQL: CREATE TABLE ref_c2 PARTITION OF ref_c FOR VALUES FROM (200) TO (300);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: ref_c2
+Functions: (none)
+---
+SQL: INSERT INTO ref_c VALUES (100, 10), (150, 15), (200, 20), (250, 25);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: ref_c
+Functions: (none)
+---
+SQL: TRUNCATE TABLE trunc_a21 CASCADE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT a as "from table ref_c" FROM ref_c;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: ref_c
+Functions: (none)
+---
+SQL: SELECT a as "from table trunc_a" FROM trunc_a ORDER BY a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: trunc_a
+Functions: (none)
+---
+SQL: DROP TABLE trunc_a, ref_c;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

@@ -1,0 +1,60 @@
+SQL: CREATE TABLE bmscantest (a int, b int, t text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: bmscantest
+Functions: (none)
+---
+SQL: INSERT INTO bmscantest SELECT (r%53), (r%59), 'foooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo' FROM generate_series(1,70000) r;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: bmscantest
+Functions: (none)
+---
+SQL: CREATE INDEX i_bmtest_a ON bmscantest(a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX i_bmtest_b ON bmscantest(b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_indexscan=false;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_seqscan=false;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set work_mem = 64;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT count(*) FROM bmscantest WHERE a = 1 AND b = 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bmscantest
+Functions: count
+---
+SQL: SELECT count(*) FROM bmscantest WHERE a = 1 OR b = 1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: bmscantest
+Functions: count
+---
+SQL: DROP TABLE bmscantest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

@@ -1,0 +1,375 @@
+SQL: create table gin_test_tbl(i int4[]) with (autovacuum_enabled = off);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: gin_test_tbl
+Functions: (none)
+---
+SQL: create index gin_test_idx on gin_test_tbl using gin (i) with (fastupdate = on, gin_pending_list_limit = 4096);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into gin_test_tbl select array[1, 2, g] from generate_series(1, 20000) g;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: gin_test_tbl
+Functions: (none)
+---
+SQL: insert into gin_test_tbl select array[1, 3, g] from generate_series(1, 1000) g;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: gin_test_tbl
+Functions: (none)
+---
+SQL: select gin_clean_pending_list('gin_test_idx')>10 as many;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: gin_clean_pending_list
+---
+SQL: insert into gin_test_tbl select array[3, 1, g] from generate_series(1, 1000) g;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: gin_test_tbl
+Functions: (none)
+---
+SQL: vacuum gin_test_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select gin_clean_pending_list('gin_test_idx');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: gin_clean_pending_list
+---
+SQL: delete from gin_test_tbl where i @> array[2];
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: gin_test_tbl
+Functions: (none)
+---
+SQL: vacuum gin_test_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index gin_test_idx set (fastupdate = off);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into gin_test_tbl select array[1, 2, g] from generate_series(1, 1000) g;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: gin_test_tbl
+Functions: (none)
+---
+SQL: insert into gin_test_tbl select array[1, 3, g] from generate_series(1, 1000) g;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: gin_test_tbl
+Functions: (none)
+---
+SQL: delete from gin_test_tbl where i @> array[2];
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: gin_test_tbl
+Functions: (none)
+---
+SQL: vacuum gin_test_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select count(*) from gin_test_tbl where i @> array[1, 999];
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) from gin_test_tbl where i @> array[1, 999];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: gin_test_tbl
+Functions: count
+---
+SQL: set gin_fuzzy_search_limit = 1000;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select count(*) > 0 as ok from gin_test_tbl where i @> array[1];
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) > 0 as ok from gin_test_tbl where i @> array[1];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: gin_test_tbl
+Functions: count
+---
+SQL: reset gin_fuzzy_search_limit;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table t_gin_test_tbl(i int4[], j int4[]);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: t_gin_test_tbl
+Functions: (none)
+---
+SQL: create index on t_gin_test_tbl using gin (i, j);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into t_gin_test_tbl values (null,    null), ('{}',    null), ('{1}',   null), ('{1,2}', null), (null,    '{}'), (null,    '{10}'), ('{1,2}', '{10}'), ('{2}',   '{10}'), ('{1,3}', '{}'), ('{1,1}', '{10}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t_gin_test_tbl
+Functions: (none)
+---
+SQL: set enable_seqscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select * from t_gin_test_tbl where array[0] <@ i;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from t_gin_test_tbl where array[0] <@ i;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t_gin_test_tbl
+Functions: (none)
+---
+SQL: select * from t_gin_test_tbl where array[0] <@ i and '{}'::int4[] <@ j;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t_gin_test_tbl
+Functions: (none)
+---
+SQL: explain (costs off) select * from t_gin_test_tbl where i @> '{}';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from t_gin_test_tbl where i @> '{}';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t_gin_test_tbl
+Functions: (none)
+---
+SQL: create function explain_query_json(query_sql text) returns table (explain_line json) language plpgsql as $$
+begin
+  set enable_seqscan = off;
+  set enable_bitmapscan = on;
+  return query execute 'EXPLAIN (ANALYZE, FORMAT json) ' || query_sql;
+end;
+$$;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function execute_text_query_index(query_sql text) returns setof text language plpgsql as $$
+begin
+  set enable_seqscan = off;
+  set enable_bitmapscan = on;
+  return query execute query_sql;
+end;
+$$;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function execute_text_query_heap(query_sql text) returns setof text language plpgsql as $$
+begin
+  set enable_seqscan = on;
+  set enable_bitmapscan = off;
+  return query execute query_sql;
+end;
+$$;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select query, js->0->'Plan'->'Plans'->0->'Actual Rows' as "return by index", js->0->'Plan'->'Rows Removed by Index Recheck' as "removed by recheck", (res_index = res_heap) as "match" from (values ($$ i @> '{}' $$), ($$ j @> '{}' $$), ($$ i @> '{}' and j @> '{}' $$), ($$ i @> '{1}' $$), ($$ i @> '{1}' and j @> '{}' $$), ($$ i @> '{1}' and i @> '{}' and j @> '{}' $$), ($$ j @> '{10}' $$), ($$ j @> '{10}' and i @> '{}' $$), ($$ j @> '{10}' and j @> '{}' and i @> '{}' $$), ($$ i @> '{1}' and j @> '{10}' $$) ) q(query), lateral explain_query_json($$select * from t_gin_test_tbl where $$ || query) js, lateral execute_text_query_index($$select string_agg((i, j)::text, ' ') from t_gin_test_tbl where $$ || query) res_index, lateral execute_text_query_heap($$select string_agg((i, j)::text, ' ') from t_gin_test_tbl where $$ || query) res_heap;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_seqscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_bitmapscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into t_gin_test_tbl select array[1, g, g/10], array[2, g, g/10] from generate_series(1, 20000) g;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t_gin_test_tbl
+Functions: (none)
+---
+SQL: select gin_clean_pending_list('t_gin_test_tbl_i_j_idx') is not null;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: analyze t_gin_test_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_seqscan = off;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: set enable_bitmapscan = on;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) select count(*) from t_gin_test_tbl where j @> array[50];
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) from t_gin_test_tbl where j @> array[50];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t_gin_test_tbl
+Functions: count
+---
+SQL: explain (costs off) select count(*) from t_gin_test_tbl where j @> array[2];
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) from t_gin_test_tbl where j @> array[2];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t_gin_test_tbl
+Functions: count
+---
+SQL: explain (costs off) select count(*) from t_gin_test_tbl where j @> '{}'::int[];
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) from t_gin_test_tbl where j @> '{}'::int[];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t_gin_test_tbl
+Functions: count
+---
+SQL: delete from t_gin_test_tbl where j @> array[2];
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: t_gin_test_tbl
+Functions: (none)
+---
+SQL: vacuum t_gin_test_tbl;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select count(*) from t_gin_test_tbl where j @> array[50];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t_gin_test_tbl
+Functions: count
+---
+SQL: select count(*) from t_gin_test_tbl where j @> array[2];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t_gin_test_tbl
+Functions: count
+---
+SQL: select count(*) from t_gin_test_tbl where j @> '{}'::int[];
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: t_gin_test_tbl
+Functions: count
+---
+SQL: reset enable_seqscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: reset enable_bitmapscan;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table t_gin_test_tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unlogged table t_gin_test_tbl(i int4[], j int4[]);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: t_gin_test_tbl
+Functions: (none)
+---
+SQL: create index on t_gin_test_tbl using gin (i, j);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into t_gin_test_tbl values (null,    null), ('{}',    null), ('{1}',   '{2,3}');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: t_gin_test_tbl
+Functions: (none)
+---
+SQL: drop table t_gin_test_tbl;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

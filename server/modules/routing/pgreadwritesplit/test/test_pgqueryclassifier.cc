@@ -17,6 +17,10 @@
 
 #include <cstdio>
 #include <cstring>
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <vector>
 #include <maxbase/log.hh>
 #include <maxbase/alloc.hh>
 #include <maxscale/parser.hh>
@@ -106,118 +110,140 @@ private:
     std::unique_ptr<mxs::Parser> m_sParser;
 };
 
+// Expected entry parsed from .expected file
+struct ExpectedEntry
+{
+    std::string sql;
+    uint32_t type_mask;
+    bool has_tmp_table;
+};
+
+// Parse type mask string like "sql::TYPE_READ|sql::TYPE_WRITE" into uint32_t
+uint32_t parse_type_mask(const std::string& s)
+{
+    uint32_t mask = 0;
+    std::stringstream ss(s);
+    std::string token;
+    while (std::getline(ss, token, '|'))
+    {
+        // Trim whitespace
+        size_t start = token.find_first_not_of(" \t");
+        size_t end = token.find_last_not_of(" \t");
+        if (start == std::string::npos)
+        {
+            continue;
+        }
+        std::string part = token.substr(start, end - start + 1);
+        if (part == "sql::TYPE_READ")
+        {
+            mask |= PgQueryClassifier::TYPE_READ;
+        }
+        else if (part == "sql::TYPE_WRITE")
+        {
+            mask |= PgQueryClassifier::TYPE_WRITE;
+        }
+        else if (part == "sql::TYPE_BEGIN_TRX")
+        {
+            mask |= PgQueryClassifier::TYPE_BEGIN_TRX;
+        }
+        else if (part == "sql::TYPE_COMMIT")
+        {
+            mask |= PgQueryClassifier::TYPE_COMMIT;
+        }
+        else if (part == "sql::TYPE_ROLLBACK")
+        {
+            mask |= PgQueryClassifier::TYPE_ROLLBACK;
+        }
+        else if (part == "sql::TYPE_CREATE_TMP_TABLE")
+        {
+            mask |= PgQueryClassifier::TYPE_CREATE_TMP_TABLE;
+        }
+    }
+    return mask;
+}
+
+std::vector<ExpectedEntry> parse_expected_file(const std::string& filename)
+{
+    std::vector<ExpectedEntry> entries;
+    std::ifstream file(filename);
+    if (!file)
+    {
+        printf("Error: Cannot open expected file: %s\n", filename.c_str());
+        return entries;
+    }
+
+    std::string line;
+    ExpectedEntry current;
+    bool in_entry = false;
+
+    while (std::getline(file, line))
+    {
+        if (line.substr(0, 5) == "SQL: ")
+        {
+            if (in_entry)
+            {
+                entries.push_back(current);
+            }
+            current.sql = line.substr(5);
+            current.type_mask = 0;
+            current.has_tmp_table = false;
+            in_entry = true;
+        }
+        else if (line.substr(0, 10) == "TypeMask: ")
+        {
+            current.type_mask = parse_type_mask(line.substr(10));
+        }
+        else if (line.substr(0, 10) == "Tables: " && in_entry)
+        {
+            // Detect temp table from tables line (not in expected, but we check separately)
+        }
+        else if (line == "---")
+        {
+            if (in_entry)
+            {
+                entries.push_back(current);
+                in_entry = false;
+            }
+        }
+    }
+
+    if (in_entry)
+    {
+        entries.push_back(current);
+    }
+
+    return entries;
+}
+
 // ===== PgQueryClassifier::classify tests using real parser =====
 
-void test_classify_select(TestParserHelper& helper)
+void test_classify_from_file(TestParserHelper& helper, const std::string& sql_file,
+                             const std::string& expected_file)
 {
-    printf("Testing PgQueryClassifier::classify(SELECT)...\n");
+    printf("Testing PgQueryClassifier::classify from %s...\n", sql_file.c_str());
 
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet("SELECT * FROM users");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
+    auto expected_entries = parse_expected_file(expected_file);
+    if (expected_entries.empty())
+    {
+        printf("Error: No expected entries found in %s\n", expected_file.c_str());
+        fails++;
+        return;
+    }
 
-    TEST(PgQueryClassifier::is_read_query(type));
-    TEST(!PgQueryClassifier::is_write_query(type));
-    TEST((type & PgQueryClassifier::TYPE_READ) != 0);
-}
+    for (const auto& entry : expected_entries)
+    {
+        PgQueryClassifier classifier;
+        GWBUF buffer = helper.create_query_packet(entry.sql.c_str());
+        uint32_t actual_type = classifier.classify(buffer, *helper.parser());
 
-void test_classify_insert(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(INSERT)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet("INSERT INTO users (name) VALUES ('John')");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(!PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-    TEST((type & PgQueryClassifier::TYPE_WRITE) != 0);
-}
-
-void test_classify_update(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(UPDATE)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet("UPDATE users SET name = 'Jane' WHERE id = 1");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(!PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-}
-
-void test_classify_delete(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(DELETE)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet("DELETE FROM users WHERE id = 1");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(!PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-}
-
-void test_classify_begin(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(BEGIN)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet("BEGIN");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(PgQueryClassifier::is_transaction_command(type));
-    TEST((type & PgQueryClassifier::TYPE_BEGIN_TRX) != 0);
-}
-
-void test_classify_commit(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(COMMIT)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet("COMMIT");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(PgQueryClassifier::is_transaction_command(type));
-    TEST((type & PgQueryClassifier::TYPE_COMMIT) != 0);
-}
-
-void test_classify_rollback(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(ROLLBACK)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet("ROLLBACK");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(PgQueryClassifier::is_transaction_command(type));
-    TEST((type & PgQueryClassifier::TYPE_ROLLBACK) != 0);
-}
-
-void test_classify_create_table(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(CREATE TABLE)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet("CREATE TABLE users (id INT PRIMARY KEY)");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(!PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-}
-
-void test_classify_create_temp_table(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(CREATE TEMP TABLE)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet("CREATE TEMP TABLE temp_data (id INT)");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(!PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-    TEST(PgQueryClassifier::creates_temporary_table(type));
-    TEST((type & PgQueryClassifier::TYPE_CREATE_TMP_TABLE) != 0);
+        if (actual_type != entry.type_mask)
+        {
+            fails++;
+            printf("FAIL: SQL '%s'\n", entry.sql.c_str());
+            printf("      Expected type_mask: 0x%08x\n", entry.type_mask);
+            printf("      Actual type_mask:   0x%08x\n", actual_type);
+        }
+    }
 }
 
 void test_classify_empty_buffer(TestParserHelper& helper)
@@ -232,107 +258,6 @@ void test_classify_empty_buffer(TestParserHelper& helper)
 
     uint32_t type = classifier.classify(empty_buf, *helper.parser());
     TEST(type == PgQueryClassifier::TYPE_UNKNOWN);
-}
-
-void test_classify_select_for_update(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(SELECT FOR UPDATE)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet("SELECT * FROM users FOR UPDATE");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-    TEST((type & PgQueryClassifier::TYPE_WRITE) != 0);
-}
-
-void test_classify_select_for_share(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(SELECT FOR SHARE)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet("SELECT * FROM users FOR SHARE");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-}
-
-void test_classify_select_for_no_key_update(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(SELECT FOR NO KEY UPDATE)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet("SELECT * FROM users FOR NO KEY UPDATE");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-}
-
-void test_classify_select_for_key_share(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(SELECT FOR KEY SHARE)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet("SELECT * FROM users FOR KEY SHARE");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-}
-
-void test_classify_modifying_cte_update(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(modifying CTE UPDATE)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet(
-        "WITH x AS (UPDATE users SET name = 'x' RETURNING *) SELECT * FROM x");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-}
-
-void test_classify_modifying_cte_insert(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(modifying CTE INSERT)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet(
-        "WITH x AS (INSERT INTO users VALUES (1)) SELECT * FROM x");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-}
-
-void test_classify_modifying_cte_delete(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(modifying CTE DELETE)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet(
-        "WITH x AS (DELETE FROM users) SELECT * FROM x");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(PgQueryClassifier::is_read_query(type));
-    TEST(PgQueryClassifier::is_write_query(type));
-}
-
-void test_classify_readonly_cte(TestParserHelper& helper)
-{
-    printf("Testing PgQueryClassifier::classify(read-only CTE)...\n");
-
-    PgQueryClassifier classifier;
-    GWBUF buffer = helper.create_query_packet(
-        "WITH x AS (SELECT 1) SELECT * FROM x");
-    uint32_t type = classifier.classify(buffer, *helper.parser());
-
-    TEST(PgQueryClassifier::is_read_query(type));
-    TEST(!PgQueryClassifier::is_write_query(type));
 }
 
 // ===== Query type check tests =====
@@ -445,24 +370,11 @@ int main(int argc, char** argv)
     }
 
     printf("=== Parser-based PgQueryClassifier::classify tests ===\n");
-    test_classify_select(helper);
-    test_classify_insert(helper);
-    test_classify_update(helper);
-    test_classify_delete(helper);
-    test_classify_begin(helper);
-    test_classify_commit(helper);
-    test_classify_rollback(helper);
-    test_classify_create_table(helper);
-    test_classify_create_temp_table(helper);
+    std::string test_dir = "/workspaces/maxscale/server/modules/parser_plugin/test/postgres";
+    test_classify_from_file(helper,
+                            test_dir + "/test_pgqueryclassifier.sql",
+                            test_dir + "/expected/test_pgqueryclassifier.expected");
     test_classify_empty_buffer(helper);
-    test_classify_select_for_update(helper);
-    test_classify_select_for_share(helper);
-    test_classify_select_for_no_key_update(helper);
-    test_classify_select_for_key_share(helper);
-    test_classify_modifying_cte_update(helper);
-    test_classify_modifying_cte_insert(helper);
-    test_classify_modifying_cte_delete(helper);
-    test_classify_readonly_cte(helper);
     printf("\n");
 
     printf("=== Query type check tests ===\n");

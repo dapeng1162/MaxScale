@@ -1,0 +1,1410 @@
+SQL: CREATE TABLE vactst (i INT);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst VALUES (0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: SELECT count(*) FROM vactst;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: vactst
+Functions: count
+---
+SQL: DELETE FROM vactst WHERE i != 0;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: SELECT * FROM vactst;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: vactst
+Functions: (none)
+---
+SQL: VACUUM FULL vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE vactst SET i = i + 1;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT * FROM vactst;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: INSERT INTO vactst VALUES (0);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: SELECT count(*) FROM vactst;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: vactst
+Functions: count
+---
+SQL: DELETE FROM vactst WHERE i != 0;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: VACUUM (FULL) vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM vactst;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: SELECT * FROM vactst;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: vactst
+Functions: (none)
+---
+SQL: VACUUM (FULL, FREEZE) vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE, FULL) vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE vaccluster (i INT PRIMARY KEY);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: vaccluster
+Functions: (none)
+---
+SQL: ALTER TABLE vaccluster CLUSTER ON vaccluster_pkey;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CLUSTER vaccluster;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION do_analyze() RETURNS VOID VOLATILE LANGUAGE SQL AS 'ANALYZE pg_am';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION wrap_do_analyze(c INT) RETURNS INT IMMUTABLE LANGUAGE SQL AS 'SELECT $1 FROM do_analyze()';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX ON vaccluster(wrap_do_analyze(i));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO vaccluster VALUES (1), (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vaccluster
+Functions: (none)
+---
+SQL: ANALYZE vaccluster;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT generate_series(1, 300);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: generate_series
+---
+SQL: DELETE FROM vactst WHERE i % 7 = 0;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO vactst SELECT generate_series(301, 400);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: generate_series
+---
+SQL: DELETE FROM vactst WHERE i % 5 <> 0;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: vactst
+Functions: (none)
+---
+SQL: ANALYZE vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM FULL pg_am;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM FULL pg_class;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM FULL pg_database;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM FULL vaccluster;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM FULL vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (DISABLE_PAGE_SKIPPING) vaccluster;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE pvactst (i INT, a INT[], p POINT) with (autovacuum_enabled = off);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: pvactst
+Functions: (none)
+---
+SQL: INSERT INTO pvactst SELECT i, array[1,2,3], point(i, i+1) FROM generate_series(1,1000) i;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: pvactst
+Functions: point
+---
+SQL: CREATE INDEX btree_pvactst ON pvactst USING btree (i);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX hash_pvactst ON pvactst USING hash (i);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX brin_pvactst ON pvactst USING brin (i);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX gin_pvactst ON pvactst USING gin (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX gist_pvactst ON pvactst USING gist (p);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE INDEX spgist_pvactst ON pvactst USING spgist (p);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET min_parallel_index_scan_size to 0;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (PARALLEL 2) pvactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE pvactst SET i = i WHERE i < 1000;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: pvactst
+Functions: (none)
+---
+SQL: VACUUM (PARALLEL 2) pvactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: UPDATE pvactst SET i = i WHERE i < 1000;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: pvactst
+Functions: (none)
+---
+SQL: VACUUM (PARALLEL 0) pvactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (PARALLEL 2, INDEX_CLEANUP FALSE) pvactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMPORARY TABLE tmp (a int PRIMARY KEY);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: tmp
+Functions: (none)
+---
+SQL: CREATE INDEX tmp_idx1 ON tmp (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (PARALLEL 1, FULL FALSE) tmp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (PARALLEL 0, FULL TRUE) tmp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET min_parallel_index_scan_size;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE pvactst;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE no_index_cleanup (i INT PRIMARY KEY, t TEXT);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: no_index_cleanup
+Functions: (none)
+---
+SQL: CREATE INDEX no_index_cleanup_idx ON no_index_cleanup(t);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE no_index_cleanup ALTER COLUMN t SET STORAGE EXTERNAL;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO no_index_cleanup(i, t) VALUES (generate_series(1,30), repeat('1234567890',269));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: no_index_cleanup
+Functions: (none)
+---
+SQL: VACUUM (INDEX_CLEANUP TRUE, FULL TRUE) no_index_cleanup;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (FULL TRUE) no_index_cleanup;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE no_index_cleanup SET (vacuum_index_cleanup = false);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DELETE FROM no_index_cleanup WHERE i < 15;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: no_index_cleanup
+Functions: (none)
+---
+SQL: VACUUM no_index_cleanup;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE no_index_cleanup SET (vacuum_index_cleanup = true);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM no_index_cleanup;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE no_index_cleanup SET (vacuum_index_cleanup = auto);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM no_index_cleanup;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO no_index_cleanup(i, t) VALUES (generate_series(31,60), repeat('1234567890',269));
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: no_index_cleanup
+Functions: (none)
+---
+SQL: DELETE FROM no_index_cleanup WHERE i < 45;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: no_index_cleanup
+Functions: (none)
+---
+SQL: ALTER TABLE no_index_cleanup SET (vacuum_index_cleanup = off, toast.vacuum_index_cleanup = yes);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM no_index_cleanup;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE no_index_cleanup SET (vacuum_index_cleanup = true, toast.vacuum_index_cleanup = false);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM no_index_cleanup;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (INDEX_CLEANUP FALSE) vaccluster;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (INDEX_CLEANUP AUTO) vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (INDEX_CLEANUP FALSE, FREEZE TRUE) vaccluster;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE vac_truncate_test(i INT NOT NULL, j text) WITH (vacuum_truncate=true, autovacuum_enabled=false);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: vac_truncate_test
+Functions: (none)
+---
+SQL: INSERT INTO vac_truncate_test VALUES (1, NULL), (NULL, NULL);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vac_truncate_test
+Functions: (none)
+---
+SQL: VACUUM (TRUNCATE FALSE, DISABLE_PAGE_SKIPPING) vac_truncate_test;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_relation_size('vac_truncate_test') > 0;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_relation_size
+---
+SQL: VACUUM (DISABLE_PAGE_SKIPPING) vac_truncate_test;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT pg_relation_size('vac_truncate_test') = 0;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: pg_relation_size
+---
+SQL: VACUUM (TRUNCATE FALSE, FULL TRUE) vac_truncate_test;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE vac_truncate_test;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE vacparted (a int, b char) PARTITION BY LIST (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: vacparted
+Functions: (none)
+---
+SQL: CREATE TABLE vacparted1 PARTITION OF vacparted FOR VALUES IN (1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: vacparted1
+Functions: (none)
+---
+SQL: INSERT INTO vacparted VALUES (1, 'a');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vacparted
+Functions: (none)
+---
+SQL: UPDATE vacparted SET b = 'b';
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: vacparted
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacparted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (FULL) vacparted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (FREEZE) vacparted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM ANALYZE vacparted(a,b,a);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacparted(a,b,b);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE vacparted_i (a int primary key, b varchar(100)) PARTITION BY HASH (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: vacparted_i
+Functions: (none)
+---
+SQL: CREATE TABLE vacparted_i1 PARTITION OF vacparted_i FOR VALUES WITH (MODULUS 2, REMAINDER 0);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: vacparted_i1
+Functions: (none)
+---
+SQL: CREATE TABLE vacparted_i2 PARTITION OF vacparted_i FOR VALUES WITH (MODULUS 2, REMAINDER 1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: vacparted_i2
+Functions: (none)
+---
+SQL: INSERT INTO vacparted_i SELECT i, 'test_'|| i from generate_series(1,10) i;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: vacparted_i
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacparted_i;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (FULL) vacparted_i;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (FREEZE) vacparted_i;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT relname, relhasindex FROM pg_class WHERE relname LIKE 'vacparted_i%' AND relkind IN ('p','r') ORDER BY relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: DROP TABLE vacparted_i;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vaccluster, vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vacparted, does_not_exist;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (FREEZE) vacparted, vaccluster, vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (FREEZE) does_not_exist, vaccluster;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM ANALYZE vactst, vacparted (a);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM ANALYZE vactst (does_not_exist), vacparted (b);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM FULL vacparted, vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM FULL vactst, vacparted (a, b), vaccluster (i);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vactst, vacparted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacparted (b), vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vactst, does_not_exist, vacparted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vactst (i), vacparted (does_not_exist);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vactst, vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vactst, vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE (VERBOSE) does_not_exist;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE (nonexistent-arg) does_not_exist;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE (nonexistentarg) does_not_exit;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET client_min_messages TO 'ERROR';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE (SKIP_LOCKED, VERBOSE) does_not_exist;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE (VERBOSE, SKIP_LOCKED) does_not_exist;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (SKIP_LOCKED) vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (SKIP_LOCKED, FULL) vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE (SKIP_LOCKED) vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET client_min_messages;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET default_transaction_isolation = serializable;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET default_transaction_isolation;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE vactst ADD COLUMN t TEXT;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE vactst ALTER COLUMN t SET STORAGE EXTERNAL;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (PROCESS_TOAST FALSE) vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (PROCESS_TOAST FALSE, FULL) vactst;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE vaccluster;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE vactst;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE vacparted;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE no_index_cleanup;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE vacowned (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: vacowned
+Functions: (none)
+---
+SQL: CREATE TABLE vacowned_parted (a int) PARTITION BY LIST (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: vacowned_parted
+Functions: (none)
+---
+SQL: CREATE TABLE vacowned_part1 PARTITION OF vacowned_parted FOR VALUES IN (1);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: vacowned_part1
+Functions: (none)
+---
+SQL: CREATE TABLE vacowned_part2 PARTITION OF vacowned_parted FOR VALUES IN (2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: vacowned_part2
+Functions: (none)
+---
+SQL: CREATE ROLE regress_vacuum;
+Operation: sql::OP_CREATE_ROLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET ROLE regress_vacuum;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vacowned;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacowned;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacowned;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM pg_catalog.pg_class;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE pg_catalog.pg_class;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) pg_catalog.pg_class;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM pg_catalog.pg_authid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE pg_catalog.pg_authid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) pg_catalog.pg_authid;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vacowned_parted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vacowned_part1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vacowned_part2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacowned_parted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacowned_part1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacowned_part2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacowned_parted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacowned_part1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacowned_part2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET ROLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE vacowned_parted OWNER TO regress_vacuum;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE vacowned_part1 OWNER TO regress_vacuum;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET ROLE regress_vacuum;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vacowned_parted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vacowned_part1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vacowned_part2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacowned_parted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacowned_part1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacowned_part2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacowned_parted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacowned_part1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacowned_part2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET ROLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE vacowned_parted OWNER TO CURRENT_USER;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET ROLE regress_vacuum;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vacowned_parted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vacowned_part1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vacowned_part2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacowned_parted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacowned_part1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacowned_part2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacowned_parted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacowned_part1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacowned_part2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET ROLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE vacowned_parted OWNER TO regress_vacuum;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER TABLE vacowned_part1 OWNER TO CURRENT_USER;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET ROLE regress_vacuum;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vacowned_parted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vacowned_part1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM vacowned_part2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacowned_parted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacowned_part1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ANALYZE vacowned_part2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacowned_parted;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacowned_part1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: VACUUM (ANALYZE) vacowned_part2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET ROLE;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE vacowned;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE vacowned_parted;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP ROLE regress_vacuum;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

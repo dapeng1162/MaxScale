@@ -1,0 +1,18 @@
+SQL: create function infinite_recurse() returns int as 'select infinite_recurse()' language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT version() ~ 'powerpc64[^,]*-linux-gnu' AS skip_test \gset 
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select infinite_recurse();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: infinite_recurse
+---

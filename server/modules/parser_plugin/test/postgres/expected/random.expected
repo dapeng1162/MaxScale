@@ -1,0 +1,48 @@
+SQL: SELECT count(*) FROM onek;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: count
+---
+SQL: (SELECT unique1 AS random FROM onek ORDER BY random() LIMIT 1) INTERSECT (SELECT unique1 AS random FROM onek ORDER BY random() LIMIT 1) INTERSECT (SELECT unique1 AS random FROM onek ORDER BY random() LIMIT 1);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: onek
+Functions: random
+---
+SQL: CREATE TABLE RANDOM_TBL AS SELECT count(*) AS random FROM onek WHERE random() < 1.0/10;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: RANDOM_TBL onek
+Functions: count random
+---
+SQL: INSERT INTO RANDOM_TBL (random) SELECT count(*) FROM onek WHERE random() < 1.0/10;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: RANDOM_TBL onek
+Functions: count random
+---
+SQL: INSERT INTO RANDOM_TBL (random) SELECT count(*) FROM onek WHERE random() < 1.0/10;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: RANDOM_TBL onek
+Functions: count random
+---
+SQL: INSERT INTO RANDOM_TBL (random) SELECT count(*) FROM onek WHERE random() < 1.0/10;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: RANDOM_TBL onek
+Functions: count random
+---
+SQL: SELECT random, count(random) FROM RANDOM_TBL GROUP BY random HAVING count(random) > 3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: RANDOM_TBL
+Functions: count
+---
+SQL: SELECT AVG(random) FROM RANDOM_TBL HAVING AVG(random) NOT BETWEEN 80 AND 120;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: RANDOM_TBL
+Functions: AVG
+---

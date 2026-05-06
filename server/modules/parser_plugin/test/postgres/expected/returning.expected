@@ -1,0 +1,192 @@
+SQL: CREATE TEMP TABLE foo (f1 serial, f2 text, f3 int default 42);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: foo
+Functions: (none)
+---
+SQL: INSERT INTO foo (f2,f3) VALUES ('test', DEFAULT), ('More', 11), (upper('more'), 7+9) RETURNING *, f1+f3 AS sum;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: (none)
+---
+SQL: SELECT * FROM foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: UPDATE foo SET f2 = lower(f2), f3 = DEFAULT RETURNING foo.*, f1+f3 AS sum13;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: lower
+---
+SQL: SELECT * FROM foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: DELETE FROM foo WHERE f1 > 2 RETURNING f3, f2, f1, least(f1,f3);
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: (none)
+---
+SQL: SELECT * FROM foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: INSERT INTO foo SELECT f1+10, f2, f3+99 FROM foo RETURNING *, f1+112 IN (SELECT q1 FROM int8_tbl) AS subplan, EXISTS(SELECT * FROM int4_tbl) AS initplan;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: (none)
+---
+SQL: UPDATE foo SET f3 = f3 * 2 WHERE f1 > 10 RETURNING *, f1+112 IN (SELECT q1 FROM int8_tbl) AS subplan, EXISTS(SELECT * FROM int4_tbl) AS initplan;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: (none)
+---
+SQL: DELETE FROM foo WHERE f1 > 10 RETURNING *, f1+112 IN (SELECT q1 FROM int8_tbl) AS subplan, EXISTS(SELECT * FROM int4_tbl) AS initplan;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: (none)
+---
+SQL: UPDATE foo SET f3 = f3*2 FROM int4_tbl i WHERE foo.f1 + 123455 = i.f1 RETURNING foo.*, i.f1 as "i.f1";
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: foo int4_tbl
+Functions: (none)
+---
+SQL: SELECT * FROM foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: DELETE FROM foo USING int4_tbl i WHERE foo.f1 + 123455 = i.f1 RETURNING foo.*, i.f1 as "i.f1";
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: foo int4_tbl
+Functions: (none)
+---
+SQL: SELECT * FROM foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE foochild (fc int) INHERITS (foo);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: foochild
+Functions: (none)
+---
+SQL: INSERT INTO foochild VALUES(123,'child',999,-123);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: foochild
+Functions: (none)
+---
+SQL: ALTER TABLE foo ADD COLUMN f4 int8 DEFAULT 99;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: SELECT * FROM foochild;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foochild
+Functions: (none)
+---
+SQL: UPDATE foo SET f4 = f4 + f3 WHERE f4 = 99 RETURNING *;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: foo
+Functions: (none)
+---
+SQL: SELECT * FROM foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: SELECT * FROM foochild;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foochild
+Functions: (none)
+---
+SQL: UPDATE foo SET f3 = f3*2 FROM int8_tbl i WHERE foo.f1 = i.q2 RETURNING *;
+Operation: sql::OP_UPDATE
+TypeMask: sql::TYPE_WRITE
+Tables: foo int8_tbl
+Functions: (none)
+---
+SQL: SELECT * FROM foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: SELECT * FROM foochild;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foochild
+Functions: (none)
+---
+SQL: DELETE FROM foo USING int8_tbl i WHERE foo.f1 = i.q2 RETURNING *;
+Operation: sql::OP_DELETE
+TypeMask: sql::TYPE_WRITE
+Tables: foo int8_tbl
+Functions: (none)
+---
+SQL: SELECT * FROM foo;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foo
+Functions: (none)
+---
+SQL: SELECT * FROM foochild;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: foochild
+Functions: (none)
+---
+SQL: DROP TABLE foochild;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP VIEW voo AS SELECT f1, f2 FROM foo;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE RULE voo_i AS ON INSERT TO voo DO INSTEAD INSERT INTO foo VALUES(new.*, 57);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO voo VALUES(11,'zit');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: voo
+Functions: (none)
+---

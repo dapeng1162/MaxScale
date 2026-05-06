@@ -1,0 +1,942 @@
+SQL: CREATE TABLE temptest(col int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: temptest
+Functions: (none)
+---
+SQL: CREATE INDEX i_temptest ON temptest(col);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE temptest(tcol int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temptest
+Functions: (none)
+---
+SQL: CREATE INDEX i_temptest ON temptest(tcol);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM temptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest
+Functions: (none)
+---
+SQL: DROP INDEX i_temptest;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE temptest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM temptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest
+Functions: (none)
+---
+SQL: DROP INDEX i_temptest;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE temptest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE temptest(col int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: temptest
+Functions: (none)
+---
+SQL: INSERT INTO temptest VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: temptest
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE temptest(tcol float);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temptest
+Functions: (none)
+---
+SQL: INSERT INTO temptest VALUES (2.1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: temptest
+Functions: (none)
+---
+SQL: SELECT * FROM temptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest
+Functions: (none)
+---
+SQL: DROP TABLE temptest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM temptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest
+Functions: (none)
+---
+SQL: DROP TABLE temptest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE temptest(col int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temptest
+Functions: (none)
+---
+SQL: SELECT * FROM temptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE temptest(col int) ON COMMIT DELETE ROWS;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temptest
+Functions: (none)
+---
+SQL: CREATE INDEX ON temptest(bit_length(''));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO temptest VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: temptest
+Functions: (none)
+---
+SQL: INSERT INTO temptest VALUES (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: temptest
+Functions: (none)
+---
+SQL: SELECT * FROM temptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM temptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest
+Functions: (none)
+---
+SQL: DROP TABLE temptest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE temptest(col) ON COMMIT DELETE ROWS AS SELECT 1;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: temptest
+Functions: (none)
+---
+SQL: SELECT * FROM temptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM temptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest
+Functions: (none)
+---
+SQL: DROP TABLE temptest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE temptest(col int) ON COMMIT DROP;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temptest
+Functions: (none)
+---
+SQL: INSERT INTO temptest VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: temptest
+Functions: (none)
+---
+SQL: INSERT INTO temptest VALUES (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: temptest
+Functions: (none)
+---
+SQL: SELECT * FROM temptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM temptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE temptest(col) ON COMMIT DROP AS SELECT 1;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: temptest
+Functions: (none)
+---
+SQL: SELECT * FROM temptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM temptest;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest
+Functions: (none)
+---
+SQL: CREATE TABLE temptest(col int) ON COMMIT DELETE ROWS;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: temptest
+Functions: (none)
+---
+SQL: CREATE TABLE temptest(col) ON COMMIT DELETE ROWS AS SELECT 1;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: temptest
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE temptest1(col int PRIMARY KEY);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temptest1
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE temptest2(col int REFERENCES temptest1) ON COMMIT DELETE ROWS;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temptest2
+Functions: (none)
+---
+SQL: INSERT INTO temptest1 VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: temptest1
+Functions: (none)
+---
+SQL: INSERT INTO temptest2 VALUES (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: temptest2
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM temptest1;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest1
+Functions: (none)
+---
+SQL: SELECT * FROM temptest2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temptest2
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE temptest3(col int PRIMARY KEY) ON COMMIT DELETE ROWS;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temptest3
+Functions: (none)
+---
+SQL: CREATE TEMP TABLE temptest4(col int REFERENCES temptest3);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temptest4
+Functions: (none)
+---
+SQL: COMMIT;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: create table public.whereami (f1 text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: public.whereami
+Functions: (none)
+---
+SQL: insert into public.whereami values ('public');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: public.whereami
+Functions: (none)
+---
+SQL: create temp table whereami (f1 text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: whereami
+Functions: (none)
+---
+SQL: insert into whereami values ('temp');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: whereami
+Functions: (none)
+---
+SQL: create function public.whoami() returns text as $$select 'public'::text$$ language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create function pg_temp.whoami() returns text as $$select 'temp'::text$$ language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from whereami;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: whereami
+Functions: (none)
+---
+SQL: select whoami();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: whoami
+---
+SQL: set search_path = pg_temp, public;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from whereami;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: whereami
+Functions: (none)
+---
+SQL: select whoami();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: whoami
+---
+SQL: set search_path = public, pg_temp;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from whereami;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: whereami
+Functions: (none)
+---
+SQL: select whoami();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: whoami
+---
+SQL: select pg_temp.whoami();
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: whoami
+---
+SQL: drop table public.whereami;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: set search_path = pg_temp, public;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create domain pg_temp.nonempty as text check (value <> '');
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: select nonempty('');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nonempty
+---
+SQL: select pg_temp.nonempty('');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: nonempty
+---
+SQL: select ''::nonempty;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: (none)
+---
+SQL: reset search_path;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table temp_parted_oncommit (a int) partition by list (a) on commit delete rows;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temp_parted_oncommit
+Functions: (none)
+---
+SQL: create temp table temp_parted_oncommit_1 partition of temp_parted_oncommit for values in (1) on commit delete rows;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temp_parted_oncommit_1
+Functions: (none)
+---
+SQL: insert into temp_parted_oncommit values (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: temp_parted_oncommit
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from temp_parted_oncommit;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temp_parted_oncommit
+Functions: (none)
+---
+SQL: drop table temp_parted_oncommit;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table temp_parted_oncommit_test (a int) partition by list (a) on commit drop;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temp_parted_oncommit_test
+Functions: (none)
+---
+SQL: create temp table temp_parted_oncommit_test1 partition of temp_parted_oncommit_test for values in (1) on commit delete rows;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temp_parted_oncommit_test1
+Functions: (none)
+---
+SQL: create temp table temp_parted_oncommit_test2 partition of temp_parted_oncommit_test for values in (2) on commit drop;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temp_parted_oncommit_test2
+Functions: (none)
+---
+SQL: insert into temp_parted_oncommit_test values (1), (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: temp_parted_oncommit_test
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname from pg_class where relname ~ '^temp_parted_oncommit_test';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table temp_parted_oncommit_test (a int) partition by list (a) on commit delete rows;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temp_parted_oncommit_test
+Functions: (none)
+---
+SQL: create temp table temp_parted_oncommit_test1 partition of temp_parted_oncommit_test for values in (1) on commit preserve rows;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temp_parted_oncommit_test1
+Functions: (none)
+---
+SQL: create temp table temp_parted_oncommit_test2 partition of temp_parted_oncommit_test for values in (2) on commit drop;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temp_parted_oncommit_test2
+Functions: (none)
+---
+SQL: insert into temp_parted_oncommit_test values (1), (2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: temp_parted_oncommit_test
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from temp_parted_oncommit_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temp_parted_oncommit_test
+Functions: (none)
+---
+SQL: select relname from pg_class where relname ~ '^temp_parted_oncommit_test' order by relname;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: drop table temp_parted_oncommit_test;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table temp_inh_oncommit_test (a int) on commit drop;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temp_inh_oncommit_test
+Functions: (none)
+---
+SQL: create temp table temp_inh_oncommit_test1 () inherits(temp_inh_oncommit_test) on commit delete rows;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temp_inh_oncommit_test1
+Functions: (none)
+---
+SQL: insert into temp_inh_oncommit_test1 values (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: temp_inh_oncommit_test1
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: select relname from pg_class where relname ~ '^temp_inh_oncommit_test';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table temp_inh_oncommit_test (a int) on commit delete rows;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temp_inh_oncommit_test
+Functions: (none)
+---
+SQL: create temp table temp_inh_oncommit_test1 () inherits(temp_inh_oncommit_test) on commit drop;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: temp_inh_oncommit_test1
+Functions: (none)
+---
+SQL: insert into temp_inh_oncommit_test1 values (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: temp_inh_oncommit_test1
+Functions: (none)
+---
+SQL: insert into temp_inh_oncommit_test values (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: temp_inh_oncommit_test
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from temp_inh_oncommit_test;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: temp_inh_oncommit_test
+Functions: (none)
+---
+SQL: select relname from pg_class where relname ~ '^temp_inh_oncommit_test';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ|sql::TYPE_WRITE
+Tables: pg_class
+Functions: (none)
+---
+SQL: drop table temp_inh_oncommit_test;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create function pg_temp.twophase_func() returns void as $$ select '2pc_func'::text $$ language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: prepare transaction 'twophase_func';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create function pg_temp.twophase_func() returns void as $$ select '2pc_func'::text $$ language sql;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: drop function pg_temp.twophase_func();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: prepare transaction 'twophase_func';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create operator pg_temp.@@ (leftarg = int4, rightarg = int4, procedure = int4mi);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: prepare transaction 'twophase_operator';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create type pg_temp.twophase_type as (a int);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: prepare transaction 'twophase_type';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create view pg_temp.twophase_view as select 1;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: prepare transaction 'twophase_view';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: create sequence pg_temp.twophase_seq;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: prepare transaction 'twophase_sequence';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: create temp table twophase_tab (a int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE|sql::TYPE_CREATE_TMP_TABLE
+Tables: twophase_tab
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: select a from twophase_tab;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: twophase_tab
+Functions: (none)
+---
+SQL: prepare transaction 'twophase_tab';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into twophase_tab values (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: twophase_tab
+Functions: (none)
+---
+SQL: prepare transaction 'twophase_tab';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: lock twophase_tab in access exclusive mode;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: prepare transaction 'twophase_tab';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: begin;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table twophase_tab;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: prepare transaction 'twophase_tab';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SET search_path TO 'pg_temp';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: BEGIN;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT current_schema() ~ 'pg_temp' AS is_temp_schema;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: current_schema
+---
+SQL: PREPARE TRANSACTION 'twophase_search';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---

@@ -1,0 +1,162 @@
+SQL: CREATE TABLE OID_TBL(f1 oid);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('1234');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('1235');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('987');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('-1040');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('99999999');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('5     ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('   10  ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('	  15 	  ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('    ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('asdfasd');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('99asdfasd');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('5    d');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('    5d');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('5    5');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES (' - 500');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('32958209582039852935');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: INSERT INTO OID_TBL(f1) VALUES ('-23582358720398502385');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: SELECT * FROM OID_TBL;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: SELECT o.* FROM OID_TBL o WHERE o.f1 = 1234;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: SELECT o.* FROM OID_TBL o WHERE o.f1 <> '1234';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: SELECT o.* FROM OID_TBL o WHERE o.f1 <= '1234';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: SELECT o.* FROM OID_TBL o WHERE o.f1 < '1234';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: SELECT o.* FROM OID_TBL o WHERE o.f1 >= '1234';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: SELECT o.* FROM OID_TBL o WHERE o.f1 > '1234';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: OID_TBL
+Functions: (none)
+---
+SQL: DROP TABLE OID_TBL;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

@@ -1,0 +1,312 @@
+SQL: SELECT * FROM street;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: street
+Functions: (none)
+---
+SQL: SELECT name, #thepath FROM iexit ORDER BY name COLLATE "C", 2;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: iexit
+Functions: (none)
+---
+SQL: SELECT * FROM toyemp WHERE name = 'sharon';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: toyemp
+Functions: (none)
+---
+SQL: CREATE ROLE regress_alice;
+Operation: sql::OP_CREATE_ROLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE FUNCTION f_leak (text) RETURNS bool LANGUAGE 'plpgsql' COST 0.0000001 AS 'BEGIN RAISE NOTICE ''f_leak => %'', $1; RETURN true; END';
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE customer ( cid      int primary key, name     text not null, tel      text, passwd	text );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: customer
+Functions: (none)
+---
+SQL: CREATE TABLE credit_card ( cid      int references customer(cid), cnum     text, climit   int );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: credit_card
+Functions: (none)
+---
+SQL: CREATE TABLE credit_usage ( cid      int references customer(cid), ymd      date, usage    int );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: credit_usage
+Functions: (none)
+---
+SQL: INSERT INTO customer VALUES (101, 'regress_alice', '+81-12-3456-7890', 'passwd123'), (102, 'regress_bob',   '+01-234-567-8901', 'beafsteak'), (103, 'regress_eve',   '+49-8765-43210',   'hamburger');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: customer
+Functions: (none)
+---
+SQL: INSERT INTO credit_card VALUES (101, '1111-2222-3333-4444', 4000), (102, '5555-6666-7777-8888', 3000), (103, '9801-2345-6789-0123', 2000);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: credit_card
+Functions: (none)
+---
+SQL: INSERT INTO credit_usage VALUES (101, '2011-09-15', 120), (101, '2011-10-05',  90), (101, '2011-10-18', 110), (101, '2011-10-21', 200), (101, '2011-11-10',  80), (102, '2011-09-22', 300), (102, '2011-10-12', 120), (102, '2011-10-28', 200), (103, '2011-10-15', 480);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: credit_usage
+Functions: (none)
+---
+SQL: CREATE VIEW my_property_normal AS SELECT * FROM customer WHERE name = current_user;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW my_property_secure WITH (security_barrier) AS SELECT * FROM customer WHERE name = current_user;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW my_credit_card_normal AS SELECT * FROM customer l NATURAL JOIN credit_card r WHERE l.name = current_user;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW my_credit_card_secure WITH (security_barrier) AS SELECT * FROM customer l NATURAL JOIN credit_card r WHERE l.name = current_user;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW my_credit_card_usage_normal AS SELECT * FROM my_credit_card_secure l NATURAL JOIN credit_usage r;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE VIEW my_credit_card_usage_secure WITH (security_barrier) AS SELECT * FROM my_credit_card_secure l NATURAL JOIN credit_usage r;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT SELECT ON my_property_normal TO public;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT SELECT ON my_property_secure TO public;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT SELECT ON my_credit_card_normal TO public;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT SELECT ON my_credit_card_secure TO public;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT SELECT ON my_credit_card_usage_normal TO public;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: GRANT SELECT ON my_credit_card_usage_secure TO public;
+Operation: sql::OP_GRANT
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET SESSION AUTHORIZATION regress_alice;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM my_property_normal WHERE f_leak(passwd);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: my_property_normal
+Functions: f_leak
+---
+SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_property_normal WHERE f_leak(passwd);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM my_property_secure WHERE f_leak(passwd);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: my_property_secure
+Functions: f_leak
+---
+SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_property_secure WHERE f_leak(passwd);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM my_property_normal v WHERE f_leak('passwd') AND f_leak(passwd);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: my_property_normal
+Functions: f_leak
+---
+SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_property_normal v WHERE f_leak('passwd') AND f_leak(passwd);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM my_property_secure v WHERE f_leak('passwd') AND f_leak(passwd);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: my_property_secure
+Functions: f_leak
+---
+SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_property_secure v WHERE f_leak('passwd') AND f_leak(passwd);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM my_credit_card_normal WHERE f_leak(cnum);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: my_credit_card_normal
+Functions: f_leak
+---
+SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_credit_card_normal WHERE f_leak(cnum);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM my_credit_card_secure WHERE f_leak(cnum);
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: my_credit_card_secure
+Functions: f_leak
+---
+SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_credit_card_secure WHERE f_leak(cnum);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM my_credit_card_usage_normal WHERE f_leak(cnum) AND ymd >= '2011-10-01' AND ymd < '2011-11-01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: my_credit_card_usage_normal
+Functions: f_leak
+---
+SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_credit_card_usage_normal WHERE f_leak(cnum) AND ymd >= '2011-10-01' AND ymd < '2011-11-01';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT * FROM my_credit_card_usage_secure WHERE f_leak(cnum) AND ymd >= '2011-10-01' AND ymd < '2011-11-01';
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: my_credit_card_usage_secure
+Functions: f_leak
+---
+SQL: EXPLAIN (COSTS OFF) SELECT * FROM my_credit_card_usage_secure WHERE f_leak(cnum) AND ymd >= '2011-10-01' AND ymd < '2011-11-01';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: PREPARE p1 AS SELECT * FROM my_property_normal WHERE f_leak(passwd);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: PREPARE p2 AS SELECT * FROM my_property_secure WHERE f_leak(passwd);
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXECUTE p1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXECUTE p2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET SESSION AUTHORIZATION;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER VIEW my_property_normal SET (security_barrier=true);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: ALTER VIEW my_property_secure SET (security_barrier=false);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: SET SESSION AUTHORIZATION regress_alice;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXECUTE p1;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: EXECUTE p2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: RESET SESSION AUTHORIZATION;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP ROLE regress_alice;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---

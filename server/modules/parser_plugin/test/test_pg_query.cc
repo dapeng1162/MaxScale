@@ -18,12 +18,14 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include <sys/stat.h>
 
 #include <maxbase/assert.hh>
 #include <maxscale/log.hh>
 #include <maxscale/parser.hh>
 #include <maxscale/paths.hh>
 #include "../../protocol/Postgres/pgparser.hh"
+#include "testreader.hh"
 
 using namespace std;
 
@@ -155,7 +157,14 @@ string format_result(const TestResult& result)
     {
         for (const auto& t : result.tables)
         {
-            oss << " " << t;
+            if (t.find(' ') != string::npos)
+            {
+                oss << " \"" << t << "\"";
+            }
+            else
+            {
+                oss << " " << t;
+            }
         }
     }
     oss << "\n";
@@ -169,7 +178,14 @@ string format_result(const TestResult& result)
     {
         for (const auto& f : result.functions)
         {
-            oss << " " << f;
+            if (f.find(' ') != string::npos)
+            {
+                oss << " \"" << f << "\"";
+            }
+            else
+            {
+                oss << " " << f;
+            }
         }
     }
     oss << "\n";
@@ -177,7 +193,7 @@ string format_result(const TestResult& result)
     return oss.str();
 }
 
-vector<string> read_lines(const string& filename)
+vector<string> read_lines_raw(const string& filename)
 {
     vector<string> lines;
     ifstream file(filename);
@@ -196,6 +212,29 @@ vector<string> read_lines(const string& filename)
     return lines;
 }
 
+vector<string> read_statements(const string& filename)
+{
+    vector<string> statements;
+    ifstream file(filename);
+
+    maxscale::TestReader reader(maxscale::TestReader::Expect::POSTGRES, file);
+
+    string stmt;
+    while (reader.get_statement(stmt) == maxscale::TestReader::RESULT_STMT)
+    {
+        statements.push_back(stmt);
+    }
+
+    // Fallback: TestReader drops any trailing statement without a terminator
+    // (e.g. files with no semicolons). In that case, fall back to raw lines.
+    if (statements.empty())
+    {
+        statements = read_lines_raw(filename);
+    }
+
+    return statements;
+}
+
 void write_results(const string& filename, const vector<TestResult>& results)
 {
     ofstream file(filename);
@@ -212,11 +251,15 @@ vector<TestResult> parse_expected(const string& filename)
     ifstream file(filename);
     string line;
     TestResult current;
+    enum State { NONE, SQL, TABLES, FUNCTIONS } state = NONE;
 
     while (getline(file, line))
     {
-        // Remove trailing whitespace and CR
-        line.erase(line.find_last_not_of("\r") + 1);
+        // Remove trailing CR
+        if (!line.empty() && line.back() == '\r')
+        {
+            line.pop_back();
+        }
 
         if (line == "---")
         {
@@ -225,45 +268,93 @@ vector<TestResult> parse_expected(const string& filename)
                 results.push_back(current);
                 current = TestResult{};
             }
+            state = NONE;
         }
         else if (line.rfind("SQL: ", 0) == 0)
         {
             current.sql = line.substr(5);
+            state = SQL;
         }
         else if (line.rfind("Operation: ", 0) == 0)
         {
             current.operation = line.substr(11);
+            state = NONE;
         }
         else if (line.rfind("TypeMask: ", 0) == 0)
         {
             current.type_mask = line.substr(10);
+            state = NONE;
         }
         else if (line.rfind("Tables:", 0) == 0)
         {
             string rest = line.substr(7);
-            // Parse space-separated table names
-            istringstream iss(rest);
-            string t;
-            while (iss >> t)
+            // Parse space-separated table names, respecting double quotes
+            size_t pos = 0;
+            while (pos < rest.size())
             {
-                if (t != "(none)")
+                while (pos < rest.size() && isspace(rest[pos])) pos++;
+                if (pos >= rest.size()) break;
+                string t;
+                if (rest[pos] == '"')
+                {
+                    pos++;
+                    while (pos < rest.size() && rest[pos] != '"')
+                    {
+                        t += rest[pos++];
+                    }
+                    if (pos < rest.size()) pos++;
+                }
+                else
+                {
+                    while (pos < rest.size() && !isspace(rest[pos]))
+                    {
+                        t += rest[pos++];
+                    }
+                }
+                if (!t.empty() && t != "(none)")
                 {
                     current.tables.push_back(t);
                 }
             }
+            state = TABLES;
         }
         else if (line.rfind("Functions:", 0) == 0)
         {
             string rest = line.substr(10);
-            istringstream iss(rest);
-            string f;
-            while (iss >> f)
+            // Parse space-separated function names, respecting double quotes
+            size_t pos = 0;
+            while (pos < rest.size())
             {
-                if (f != "(none)")
+                while (pos < rest.size() && isspace(rest[pos])) pos++;
+                if (pos >= rest.size()) break;
+                string f;
+                if (rest[pos] == '"')
+                {
+                    pos++;
+                    while (pos < rest.size() && rest[pos] != '"')
+                    {
+                        f += rest[pos++];
+                    }
+                    if (pos < rest.size()) pos++;
+                }
+                else
+                {
+                    while (pos < rest.size() && !isspace(rest[pos]))
+                    {
+                        f += rest[pos++];
+                    }
+                }
+                if (!f.empty() && f != "(none)")
                 {
                     current.functions.push_back(f);
                 }
             }
+            state = FUNCTIONS;
+        }
+        else if (state == SQL)
+        {
+            // Continuation of multi-line SQL
+            current.sql += "\n" + line;
         }
     }
 
@@ -346,12 +437,12 @@ int compare_results(const vector<TestResult>& actual, const vector<TestResult>& 
 
 void print_usage(const char* prog)
 {
-    cout << "Usage: " << prog << " [options] <input.sql>\n"
+    cout << "Usage: " << prog << " [options] <input.sql> [<input2.sql> ...]\n"
          << "Options:\n"
-         << "  -c          Compare mode: compare results with expected file\n"
-         << "  -r          Record mode: record results to output file\n"
-         << "  -e <file>   Expected results file (for compare mode)\n"
-         << "  -o <file>   Output results file (for record mode)\n"
+         << "  -c          Compare mode: compare results with expected file(s)\n"
+         << "  -r          Record mode: record results to output file(s)\n"
+         << "  -e <file>   Expected results file (for compare mode, single file)\n"
+         << "  -o <file|dir> Output results file (single) or directory (batch)\n"
          << "  -l <dir>    Plugin library directory\n"
          << "  -h          Show this help\n";
 }
@@ -362,7 +453,7 @@ int main(int argc, char** argv)
     bool record_mode = false;
     string expected_file;
     string output_file;
-    string input_file;
+    vector<string> input_files;
     string libdir;
 
     // Parse arguments
@@ -397,11 +488,11 @@ int main(int argc, char** argv)
         }
         else if (arg[0] != '-')
         {
-            input_file = arg;
+            input_files.push_back(arg);
         }
     }
 
-    if (input_file.empty())
+    if (input_files.empty())
     {
         cerr << "Error: No input file specified" << endl;
         print_usage(argv[0]);
@@ -414,63 +505,110 @@ int main(int argc, char** argv)
         return 1;
     }
 
-    if (compare_mode && expected_file.empty())
+    if (compare_mode && expected_file.empty() && input_files.size() > 1)
     {
-        cerr << "Error: Compare mode requires expected file (-e)" << endl;
+        cerr << "Error: Compare mode with multiple files requires explicit -e per file, "
+             << "or use single file input" << endl;
         return 1;
     }
 
-    if (record_mode && output_file.empty())
+    // Determine if output_file is a directory (for batch record mode)
+    bool output_is_dir = false;
+    if (record_mode && !output_file.empty())
     {
-        // Default output file for record mode
-        output_file = input_file + ".out";
+        struct stat st;
+        if (stat(output_file.c_str(), &st) == 0 && S_ISDIR(st.st_mode))
+        {
+            output_is_dir = true;
+        }
     }
 
     try
     {
         PgQueryTester tester(libdir.empty() ? nullptr : libdir.c_str());
+        int total_errors = 0;
+        size_t total_statements = 0;
 
-        vector<string> sql_lines = read_lines(input_file);
-        vector<TestResult> results;
-
-        for (const auto& sql : sql_lines)
+        for (const auto& input_file : input_files)
         {
-            results.push_back(tester.test(sql));
+            vector<string> sql_lines = read_statements(input_file);
+            vector<TestResult> results;
+
+            for (const auto& sql : sql_lines)
+            {
+                results.push_back(tester.test(sql));
+            }
+
+            if (record_mode)
+            {
+                string out_path;
+                if (output_is_dir)
+                {
+                    // Output to directory: <dir>/<basename>.expected
+                    size_t pos = input_file.find_last_of("/\\");
+                    string basename = (pos == string::npos) ? input_file : input_file.substr(pos + 1);
+                    // Remove .sql extension and add .expected
+                    if (basename.size() > 4 && basename.substr(basename.size() - 4) == ".sql")
+                    {
+                        basename = basename.substr(0, basename.size() - 4);
+                    }
+                    out_path = output_file + "/" + basename + ".expected";
+                }
+                else if (!output_file.empty())
+                {
+                    out_path = output_file;
+                }
+                else
+                {
+                    out_path = input_file + ".out";
+                }
+                write_results(out_path, results);
+                cout << "Results recorded to: " << out_path << endl;
+                total_statements += results.size();
+            }
+            else if (compare_mode)
+            {
+                string exp_path = expected_file.empty()
+                    ? (input_file.substr(0, input_file.find_last_of('.')) + ".expected")
+                    : expected_file;
+                vector<TestResult> expected = parse_expected(exp_path);
+                int errors = compare_results(results, expected);
+                total_errors += errors;
+                total_statements += results.size();
+            }
+            else
+            {
+                // Default: just print results
+                for (const auto& r : results)
+                {
+                    cout << format_result(r);
+                    cout << "---" << endl;
+                }
+            }
         }
 
         if (record_mode)
         {
-            write_results(output_file, results);
-            cout << "Results recorded to: " << output_file << endl;
-            cout << "Processed " << results.size() << " statements" << endl;
+            cout << "Processed " << total_statements << " statements across "
+                 << input_files.size() << " file(s)" << endl;
             return 0;
         }
         else if (compare_mode)
         {
-            vector<TestResult> expected = parse_expected(expected_file);
-            int errors = compare_results(results, expected);
-
-            if (errors == 0)
+            if (total_errors == 0)
             {
-                cout << "All " << results.size() << " tests passed!" << endl;
+                cout << "All " << total_statements << " tests passed across "
+                     << input_files.size() << " file(s)!" << endl;
                 return 0;
             }
             else
             {
-                cerr << errors << " test(s) failed" << endl;
+                cerr << total_errors << " test(s) failed across "
+                     << input_files.size() << " file(s)" << endl;
                 return 1;
             }
         }
-        else
-        {
-            // Default: just print results
-            for (const auto& r : results)
-            {
-                cout << format_result(r);
-                cout << "---" << endl;
-            }
-            return 0;
-        }
+        return 0;
     }
     catch (const exception& e)
     {

@@ -1,0 +1,240 @@
+SQL: CREATE SCHEMA testxmlschema;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testxmlschema.test1 (a int, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testxmlschema.test1
+Functions: (none)
+---
+SQL: INSERT INTO testxmlschema.test1 VALUES (1, 'one'), (2, 'two'), (-1, null);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: testxmlschema.test1
+Functions: (none)
+---
+SQL: CREATE DOMAIN testxmldomain AS varchar;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testxmlschema.test2 (z int, y varchar(500), x char(6), w numeric(9,2), v smallint, u bigint, t real, s time, stz timetz, r timestamp, rtz timestamptz, q date, p xml, o testxmldomain, n bool, m bytea, aaa text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testxmlschema.test2
+Functions: (none)
+---
+SQL: ALTER TABLE testxmlschema.test2 DROP COLUMN aaa;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: INSERT INTO testxmlschema.test2 VALUES (55, 'abc', 'def', 98.6, 2, 999, 0, '21:07', '21:11 +05', '2009-06-08 21:07:30', '2009-06-08 21:07:30 -07', '2009-06-08', NULL, 'ABC', true, 'XYZ');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: testxmlschema.test2
+Functions: (none)
+---
+SQL: SELECT table_to_xml('testxmlschema.test1', false, false, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xml
+---
+SQL: SELECT table_to_xml('testxmlschema.test1', true, false, 'foo');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xml
+---
+SQL: SELECT table_to_xml('testxmlschema.test1', false, true, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xml
+---
+SQL: SELECT table_to_xml('testxmlschema.test1', true, true, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xml
+---
+SQL: SELECT table_to_xml('testxmlschema.test2', false, false, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xml
+---
+SQL: SELECT table_to_xmlschema('testxmlschema.test1', false, false, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xmlschema
+---
+SQL: SELECT table_to_xmlschema('testxmlschema.test1', true, false, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xmlschema
+---
+SQL: SELECT table_to_xmlschema('testxmlschema.test1', false, true, 'foo');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xmlschema
+---
+SQL: SELECT table_to_xmlschema('testxmlschema.test1', true, true, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xmlschema
+---
+SQL: SELECT table_to_xmlschema('testxmlschema.test2', false, false, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xmlschema
+---
+SQL: SELECT table_to_xml_and_xmlschema('testxmlschema.test1', false, false, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xml_and_xmlschema
+---
+SQL: SELECT table_to_xml_and_xmlschema('testxmlschema.test1', true, false, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xml_and_xmlschema
+---
+SQL: SELECT table_to_xml_and_xmlschema('testxmlschema.test1', false, true, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xml_and_xmlschema
+---
+SQL: SELECT table_to_xml_and_xmlschema('testxmlschema.test1', true, true, 'foo');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xml_and_xmlschema
+---
+SQL: SELECT query_to_xml('SELECT * FROM testxmlschema.test1', false, false, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: query_to_xml
+---
+SQL: SELECT query_to_xmlschema('SELECT * FROM testxmlschema.test1', false, false, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: query_to_xmlschema
+---
+SQL: SELECT query_to_xml_and_xmlschema('SELECT * FROM testxmlschema.test1', true, true, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: query_to_xml_and_xmlschema
+---
+SQL: DECLARE xc CURSOR WITH HOLD FOR SELECT * FROM testxmlschema.test1 ORDER BY 1, 2;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT cursor_to_xml('xc'::refcursor, 5, false, true, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: cursor_to_xml
+---
+SQL: SELECT cursor_to_xmlschema('xc'::refcursor, false, true, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: cursor_to_xmlschema
+---
+SQL: MOVE BACKWARD ALL IN xc;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: SELECT cursor_to_xml('xc'::refcursor, 5, true, false, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: cursor_to_xml
+---
+SQL: SELECT cursor_to_xmlschema('xc'::refcursor, true, false, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: cursor_to_xmlschema
+---
+SQL: SELECT schema_to_xml('testxmlschema', false, true, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: schema_to_xml
+---
+SQL: SELECT schema_to_xml('testxmlschema', true, false, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: schema_to_xml
+---
+SQL: SELECT schema_to_xmlschema('testxmlschema', false, true, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: schema_to_xmlschema
+---
+SQL: SELECT schema_to_xmlschema('testxmlschema', true, false, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: schema_to_xmlschema
+---
+SQL: SELECT schema_to_xml_and_xmlschema('testxmlschema', true, true, 'foo');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: schema_to_xml_and_xmlschema
+---
+SQL: CREATE DOMAIN testboolxmldomain AS bool;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE DOMAIN testdatexmldomain AS date;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: CREATE TABLE testxmlschema.test3 AS SELECT true c1, true::testboolxmldomain c2, '2013-02-21'::date c3, '2013-02-21'::testdatexmldomain c4;
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: testxmlschema.test3
+Functions: (none)
+---
+SQL: SELECT xmlforest(c1, c2, c3, c4) FROM testxmlschema.test3;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: testxmlschema.test3
+Functions: (none)
+---
+SQL: SELECT table_to_xml('testxmlschema.test3', true, true, '');
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: (none)
+Functions: table_to_xml
+---

@@ -1,0 +1,1276 @@
+SQL: create table insertconflicttest(key int4, fruit text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: create unique index op_index_key on insertconflicttest(key, fruit text_pattern_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index collation_index_key on insertconflicttest(key, fruit collate "C");
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index both_index_key on insertconflicttest(key, fruit collate "C" text_pattern_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index both_index_expr_key on insertconflicttest(key, lower(fruit) collate "C" text_pattern_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) insert into insertconflicttest values(0, 'Crowberry') on conflict (lower(fruit) collate "C" text_pattern_ops, key, key) do nothing;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop index op_index_key;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop index collation_index_key;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop index both_index_key;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop index both_index_expr_key;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index cross_match on insertconflicttest(lower(fruit) collate "C", upper(fruit) text_pattern_ops);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) insert into insertconflicttest values (0, 'Bilberry') on conflict (key) do update set fruit = excluded.fruit;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) insert into insertconflicttest values (0, 'Bilberry') on conflict (key) do update set fruit = excluded.fruit where insertconflicttest.fruit != 'Cawesh';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) insert into insertconflicttest values(0, 'Crowberry') on conflict (key) do update set fruit = excluded.fruit where excluded.fruit != 'Elderberry';
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off, format json) insert into insertconflicttest values (0, 'Bilberry') on conflict (key) do update set fruit = excluded.fruit where insertconflicttest.fruit != 'Lime' returning *;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (7, 'Raspberry') on conflict (key, fruit) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (8, 'Lime') on conflict (fruit, key) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (9, 'Banana') on conflict (key) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (10, 'Blueberry') on conflict (key, key, key) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (11, 'Cherry') on conflict (key, lower(fruit)) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (12, 'Date') on conflict (lower(fruit), key) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: drop index comp_key_index;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index part_comp_key_index on insertconflicttest(key, fruit) where key < 5;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index expr_part_comp_key_index on insertconflicttest(key, lower(fruit)) where key < 5;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (13, 'Grape') on conflict (key, fruit) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (14, 'Raisin') on conflict (fruit, key) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (15, 'Cranberry') on conflict (key) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (16, 'Melon') on conflict (key, key, key) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (17, 'Mulberry') on conflict (key, lower(fruit)) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (18, 'Pineapple') on conflict (lower(fruit), key) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: drop index part_comp_key_index;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop index expr_part_comp_key_index;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index expr_key_index on insertconflicttest(lower(fruit));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (20, 'Quince') on conflict (lower(fruit)) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (21, 'Pomegranate') on conflict (lower(fruit), lower(fruit)) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (22, 'Apricot') on conflict (upper(fruit)) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (23, 'Blackberry') on conflict (fruit) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: drop index expr_key_index;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index expr_comp_key_index on insertconflicttest(key, lower(fruit));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index tricky_expr_comp_key_index on insertconflicttest(key, lower(fruit), upper(fruit));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (24, 'Plum') on conflict (key, lower(fruit)) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (25, 'Peach') on conflict (lower(fruit), key) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: explain (costs off) insert into insertconflicttest values (26, 'Fig') on conflict (lower(fruit), key, lower(fruit), key) do update set fruit = excluded.fruit;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (27, 'Prune') on conflict (key, upper(fruit)) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (28, 'Redcurrant') on conflict (fruit, key) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (29, 'Nectarine') on conflict (key) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: drop index expr_comp_key_index;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop index tricky_expr_comp_key_index;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index key_index on insertconflicttest(key);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index fruit_index on insertconflicttest(fruit);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (26, 'Fig') on conflict (key) do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest values (23, 'Blackberry') on conflict (key) where fruit like '%berry' do update set fruit = excluded.fruit;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest as t values (23, 'Blackberry') on conflict (key) where fruit like '%berry' and t.fruit = 'inconsequential' do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest as i values (23, 'Jackfruit') on conflict (key) do update set fruit = excluded.fruit where i.* != excluded.* returning *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest as i values (23, 'Jackfruit') on conflict (key) do update set fruit = excluded.fruit where i.* != excluded.* returning *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest as i values (23, 'Jackfruit') on conflict (key) do update set fruit = excluded.fruit where i.* = excluded.* returning *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: insert into insertconflicttest as i values (23, 'Avocado') on conflict (key) do update set fruit = excluded.*::text returning *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflicttest
+Functions: (none)
+---
+SQL: explain (costs off) insert into insertconflicttest as i values (23, 'Avocado') on conflict (key) do update set fruit = excluded.fruit where excluded.* is null;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: explain (costs off) insert into insertconflicttest as i values (23, 'Avocado') on conflict (key) do update set fruit = excluded.*::text;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: drop index plain;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table insertconflicttest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table syscolconflicttest(key int4, data text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: syscolconflicttest
+Functions: (none)
+---
+SQL: insert into syscolconflicttest values (1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: syscolconflicttest
+Functions: (none)
+---
+SQL: insert into syscolconflicttest values (1) on conflict (key) do update set data = excluded.ctid::text;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: syscolconflicttest
+Functions: (none)
+---
+SQL: drop table syscolconflicttest;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table insertconflict (a bigint, b bigint);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflict
+Functions: (none)
+---
+SQL: create unique index insertconflicti1 on insertconflict(coalesce(a, 0));
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index insertconflicti2 on insertconflict(b) where coalesce(a, 1) > 0;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into insertconflict values (1, 2) on conflict (coalesce(a, 0)) do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflict
+Functions: (none)
+---
+SQL: insert into insertconflict values (1, 2) on conflict (b) where coalesce(a, 1) > 0 do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflict
+Functions: (none)
+---
+SQL: insert into insertconflict values (1, 2) on conflict (b) where coalesce(a, 1) > 1 do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflict
+Functions: (none)
+---
+SQL: drop table insertconflict;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table insertconflict (f1 int primary key, f2 text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflict
+Functions: (none)
+---
+SQL: create view insertconflictv as select * from insertconflict with cascaded check option;
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into insertconflictv values (1,'foo') on conflict (f1) do update set f2 = excluded.f2;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflictv
+Functions: (none)
+---
+SQL: select * from insertconflict;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: insertconflict
+Functions: (none)
+---
+SQL: insert into insertconflictv values (1,'bar') on conflict (f1) do update set f2 = excluded.f2;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: insertconflictv
+Functions: (none)
+---
+SQL: select * from insertconflict;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: insertconflict
+Functions: (none)
+---
+SQL: drop view insertconflictv;
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table insertconflict;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table cities ( name		text, population	float8, altitude	int );
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: cities
+Functions: (none)
+---
+SQL: create table capitals ( state		char(2) ) inherits (cities);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: capitals
+Functions: (none)
+---
+SQL: create unique index cities_names_unique on cities (name);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index capitals_names_unique on capitals (name);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into cities values ('San Francisco', 7.24E+5, 63);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cities
+Functions: (none)
+---
+SQL: insert into cities values ('Las Vegas', 2.583E+5, 2174);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cities
+Functions: (none)
+---
+SQL: insert into cities values ('Mariposa', 1200, 1953);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cities
+Functions: (none)
+---
+SQL: insert into capitals values ('Sacramento', 3.694E+5, 30, 'CA');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: capitals
+Functions: (none)
+---
+SQL: insert into capitals values ('Madison', 1.913E+5, 845, 'WI');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: capitals
+Functions: (none)
+---
+SQL: select * from capitals;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: capitals
+Functions: (none)
+---
+SQL: insert into cities values ('Las Vegas', 2.583E+5, 2174) on conflict do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cities
+Functions: (none)
+---
+SQL: insert into capitals values ('Sacramento', 4664.E+5, 30, 'CA') on conflict (name) do update set population = excluded.population;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: capitals
+Functions: (none)
+---
+SQL: insert into capitals values ('Sacramento', 50, 2267, 'NE') on conflict (name) do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: capitals
+Functions: (none)
+---
+SQL: select * from capitals;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: capitals
+Functions: (none)
+---
+SQL: insert into cities values ('Las Vegas', 5.83E+5, 2001) on conflict (name) do update set population = excluded.population, altitude = excluded.altitude;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cities
+Functions: (none)
+---
+SQL: select tableoid::regclass, * from cities;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cities
+Functions: (none)
+---
+SQL: insert into capitals values ('Las Vegas', 5.83E+5, 2222, 'NV') on conflict (name) do update set population = excluded.population;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: capitals
+Functions: (none)
+---
+SQL: select * from capitals;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: capitals
+Functions: (none)
+---
+SQL: select tableoid::regclass, * from cities;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cities
+Functions: (none)
+---
+SQL: insert into cities values ('Las Vegas', 5.86E+5, 2223) on conflict (name) do update set population = excluded.population, altitude = excluded.altitude;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: cities
+Functions: (none)
+---
+SQL: select tableoid::regclass, * from cities;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: cities
+Functions: (none)
+---
+SQL: drop table capitals;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop table cities;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table excluded(key int primary key, data text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: excluded
+Functions: (none)
+---
+SQL: insert into excluded values(1, '1');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: excluded
+Functions: (none)
+---
+SQL: insert into excluded AS target values(1, '2') on conflict (key) do update set data = excluded.data RETURNING *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: excluded
+Functions: (none)
+---
+SQL: insert into excluded AS target values(1, '2') on conflict (key) do update set data = target.data RETURNING *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: excluded
+Functions: (none)
+---
+SQL: insert into excluded values(1, '2') on conflict (key) do update set data = 3 RETURNING excluded.*;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: excluded
+Functions: (none)
+---
+SQL: drop table excluded;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table dropcol(key int primary key, drop1 int, keep1 text, drop2 numeric, keep2 float);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: dropcol
+Functions: (none)
+---
+SQL: insert into dropcol(key, drop1, keep1, drop2, keep2) values(1, 1, '1', '1', 1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: dropcol
+Functions: (none)
+---
+SQL: insert into dropcol(key, drop1, keep1, drop2, keep2) values(1, 2, '2', '2', 2) on conflict(key) do update set drop1 = excluded.drop1, keep1 = excluded.keep1, drop2 = excluded.drop2, keep2 = excluded.keep2 where excluded.drop1 is not null and excluded.keep1 is not null and excluded.drop2 is not null and excluded.keep2 is not null and dropcol.drop1 is not null and dropcol.keep1 is not null and dropcol.drop2 is not null and dropcol.keep2 is not null returning *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: dropcol
+Functions: (none)
+---
+SQL: ;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into dropcol(key, drop1, keep1, drop2, keep2) values(1, 3, '3', '3', 3) on conflict(key) do update set drop1 = dropcol.drop1, keep1 = dropcol.keep1, drop2 = dropcol.drop2, keep2 = dropcol.keep2 returning *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: dropcol
+Functions: (none)
+---
+SQL: ;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table dropcol drop column drop1, drop column drop2;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into dropcol(key, keep1, keep2) values(1, '4', 4) on conflict(key) do update set keep1 = excluded.keep1, keep2 = excluded.keep2 where excluded.keep1 is not null and excluded.keep2 is not null and dropcol.keep1 is not null and dropcol.keep2 is not null returning *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: dropcol
+Functions: (none)
+---
+SQL: ;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into dropcol(key, keep1, keep2) values(1, '5', 5) on conflict(key) do update set keep1 = dropcol.keep1, keep2 = dropcol.keep2 returning *;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: dropcol
+Functions: (none)
+---
+SQL: ;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: DROP TABLE dropcol;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table twoconstraints (f1 int unique, f2 box, exclude using gist(f2 with &&));
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: twoconstraints
+Functions: (none)
+---
+SQL: insert into twoconstraints values(1, '((0,0),(1,1))');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: twoconstraints
+Functions: (none)
+---
+SQL: insert into twoconstraints values(2, '((0,0),(1,2))') on conflict on constraint twoconstraints_f2_excl do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: twoconstraints
+Functions: (none)
+---
+SQL: select * from twoconstraints;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: twoconstraints
+Functions: (none)
+---
+SQL: drop table twoconstraints;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table selfconflict (f1 int primary key, f2 int);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: selfconflict
+Functions: (none)
+---
+SQL: begin transaction isolation level read committed;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into selfconflict values (1,1), (1,2) on conflict do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: selfconflict
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: begin transaction isolation level repeatable read;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into selfconflict values (2,1), (2,2) on conflict do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: selfconflict
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: begin transaction isolation level serializable;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into selfconflict values (3,1), (3,2) on conflict do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: selfconflict
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: begin transaction isolation level read committed;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into selfconflict values (4,1), (4,2) on conflict(f1) do update set f2 = 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: selfconflict
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: begin transaction isolation level repeatable read;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into selfconflict values (5,1), (5,2) on conflict(f1) do update set f2 = 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: selfconflict
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: begin transaction isolation level serializable;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_BEGIN_TRX
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into selfconflict values (6,1), (6,2) on conflict(f1) do update set f2 = 0;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: selfconflict
+Functions: (none)
+---
+SQL: commit;
+Operation: sql::OP_UNDEFINED
+TypeMask: sql::TYPE_COMMIT
+Tables: (none)
+Functions: (none)
+---
+SQL: select * from selfconflict;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: selfconflict
+Functions: (none)
+---
+SQL: drop table selfconflict;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table parted_conflict_test (a int unique, b char) partition by list (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: create table parted_conflict_test_1 partition of parted_conflict_test (b unique) for values in (1, 2);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test_1
+Functions: (none)
+---
+SQL: insert into parted_conflict_test values (1, 'a') on conflict do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: insert into parted_conflict_test values (1, 'a') on conflict (a) do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: insert into parted_conflict_test values (1, 'a') on conflict (a) do update set b = excluded.b;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: insert into parted_conflict_test_1 values (1, 'a') on conflict (a) do nothing;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test_1
+Functions: (none)
+---
+SQL: insert into parted_conflict_test_1 values (1, 'b') on conflict (a) do update set b = excluded.b;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test_1
+Functions: (none)
+---
+SQL: insert into parted_conflict_test values (2, 'b') on conflict (b) do update set a = excluded.a;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: insert into parted_conflict_test_1 values (2, 'b') on conflict (b) do update set a = excluded.a;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test_1
+Functions: (none)
+---
+SQL: select * from parted_conflict_test order by a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: create table parted_conflict_test_2 (b char, a int unique);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test_2
+Functions: (none)
+---
+SQL: alter table parted_conflict_test attach partition parted_conflict_test_2 for values in (3);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: truncate parted_conflict_test;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into parted_conflict_test values (3, 'a') on conflict (a) do update set b = excluded.b;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: insert into parted_conflict_test values (3, 'b') on conflict (a) do update set b = excluded.b;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: select * from parted_conflict_test order by a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: alter table parted_conflict_test drop b, add b char;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table parted_conflict_test_3 partition of parted_conflict_test for values in (4);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test_3
+Functions: (none)
+---
+SQL: truncate parted_conflict_test;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into parted_conflict_test (a, b) values (4, 'a') on conflict (a) do update set b = excluded.b;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: insert into parted_conflict_test (a, b) values (4, 'b') on conflict (a) do update set b = excluded.b where parted_conflict_test.b = 'a';
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: select * from parted_conflict_test order by a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: create table parted_conflict_test_4 partition of parted_conflict_test for values in (5) partition by list (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test_4
+Functions: (none)
+---
+SQL: create table parted_conflict_test_4_1 partition of parted_conflict_test_4 for values in (5);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test_4_1
+Functions: (none)
+---
+SQL: truncate parted_conflict_test;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into parted_conflict_test (a, b) values (5, 'a') on conflict (a) do update set b = excluded.b;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: insert into parted_conflict_test (a, b) values (5, 'b') on conflict (a) do update set b = excluded.b where parted_conflict_test.b = 'a';
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: select * from parted_conflict_test order by a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: truncate parted_conflict_test;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into parted_conflict_test (a, b) values (1, 'a'), (2, 'a'), (4, 'a') on conflict (a) do update set b = excluded.b where excluded.b = 'b';
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: insert into parted_conflict_test (a, b) values (1, 'b'), (2, 'c'), (4, 'b') on conflict (a) do update set b = excluded.b where excluded.b = 'b';
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: select * from parted_conflict_test order by a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: parted_conflict_test
+Functions: (none)
+---
+SQL: drop table parted_conflict_test;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table parted_conflict (a int primary key, b text) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict
+Functions: (none)
+---
+SQL: create table parted_conflict_1 partition of parted_conflict for values from (0) to (1000) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_1
+Functions: (none)
+---
+SQL: create table parted_conflict_1_1 partition of parted_conflict_1 for values from (0) to (500);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_1_1
+Functions: (none)
+---
+SQL: insert into parted_conflict values (40, 'forty');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict
+Functions: (none)
+---
+SQL: insert into parted_conflict_1 values (40, 'cuarenta') on conflict (a) do update set b = excluded.b;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_1
+Functions: (none)
+---
+SQL: drop table parted_conflict;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table parted_conflict (a int, b text) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict
+Functions: (none)
+---
+SQL: create table parted_conflict_1 partition of parted_conflict for values from (0) to (1000) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_1
+Functions: (none)
+---
+SQL: create table parted_conflict_1_1 partition of parted_conflict_1 for values from (0) to (500);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_1_1
+Functions: (none)
+---
+SQL: create unique index on only parted_conflict_1 (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index on only parted_conflict (a);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter index parted_conflict_a_idx attach partition parted_conflict_1_a_idx;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into parted_conflict values (40, 'forty');
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict
+Functions: (none)
+---
+SQL: insert into parted_conflict_1 values (40, 'cuarenta') on conflict (a) do update set b = excluded.b;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_1
+Functions: (none)
+---
+SQL: drop table parted_conflict;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create table parted_conflict (a int, b text, c int) partition by range (a);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict
+Functions: (none)
+---
+SQL: create table parted_conflict_1 (drp text, c int, a int, b text);
+Operation: sql::OP_CREATE_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict_1
+Functions: (none)
+---
+SQL: alter table parted_conflict_1 drop column drp;
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create unique index on parted_conflict (a, b);
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: alter table parted_conflict attach partition parted_conflict_1 for values from (0) to (1000);
+Operation: sql::OP_ALTER_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: truncate parted_conflict;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into parted_conflict values (50, 'cincuenta', 1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict
+Functions: (none)
+---
+SQL: insert into parted_conflict values (50, 'cincuenta', 2) on conflict (a, b) do update set (a, b, c) = row(excluded.*) where parted_conflict = (50, text 'cincuenta', 1) and excluded = (50, text 'cincuenta', 2);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict
+Functions: (none)
+---
+SQL: select * from parted_conflict order by a;
+Operation: sql::OP_SELECT
+TypeMask: sql::TYPE_READ
+Tables: parted_conflict
+Functions: (none)
+---
+SQL: create or replace function parted_conflict_update_func() returns trigger as $$
+declare
+    r record;
+begin
+ for r in select * from inserted loop
+	raise notice 'a = %, b = %, c = %', r.a, r.b, r.c;
+ end loop;
+ return new;
+end;
+$$ language plpgsql;
+
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: create trigger parted_conflict_update after update on parted_conflict referencing new table as inserted for each statement execute procedure parted_conflict_update_func();
+Operation: sql::OP_CREATE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: truncate parted_conflict;
+Operation: sql::OP_UNDEFINED
+TypeMask: 
+Tables: (none)
+Functions: (none)
+---
+SQL: insert into parted_conflict values (0, 'cero', 1);
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict
+Functions: (none)
+---
+SQL: insert into parted_conflict values(0, 'cero', 1) on conflict (a,b) do update set c = parted_conflict.c + 1;
+Operation: sql::OP_INSERT
+TypeMask: sql::TYPE_WRITE
+Tables: parted_conflict
+Functions: (none)
+---
+SQL: drop table parted_conflict;
+Operation: sql::OP_DROP_TABLE
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
+SQL: drop function parted_conflict_update_func();
+Operation: sql::OP_DROP
+TypeMask: sql::TYPE_WRITE
+Tables: (none)
+Functions: (none)
+---
