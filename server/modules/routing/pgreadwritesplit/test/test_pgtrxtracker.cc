@@ -385,6 +385,66 @@ void test_autocommit_during_transaction()
     TEST(tracker.is_autocommit() == false);
 }
 
+// ===== ready_for_query_status tests =====
+
+void test_rfq_status_idle()
+{
+    printf("Testing ready_for_query_status (idle)...\n");
+
+    PgTrxTracker tracker;
+    TEST(tracker.ready_for_query_status() == 'I');
+}
+
+void test_rfq_status_in_transaction()
+{
+    printf("Testing ready_for_query_status (in transaction)...\n");
+
+    PgTrxTracker tracker;
+    tracker.begin_transaction(false);
+    TEST(tracker.ready_for_query_status() == 'T');
+}
+
+void test_rfq_status_ro_transaction()
+{
+    printf("Testing ready_for_query_status (read-only transaction)...\n");
+
+    PgTrxTracker tracker;
+    tracker.begin_transaction(true);
+    TEST(tracker.ready_for_query_status() == 'T');
+}
+
+void test_rfq_status_failed()
+{
+    printf("Testing ready_for_query_status (failed transaction)...\n");
+
+    PgTrxTracker tracker;
+    tracker.begin_transaction(false);
+    tracker.update_from_ready_for_query('E');
+    TEST(tracker.ready_for_query_status() == 'E');
+}
+
+void test_rfq_status_after_commit()
+{
+    printf("Testing ready_for_query_status (after commit)...\n");
+
+    PgTrxTracker tracker;
+    tracker.begin_transaction(false);
+    TEST(tracker.ready_for_query_status() == 'T');
+    tracker.commit_transaction();
+    TEST(tracker.ready_for_query_status() == 'I');
+}
+
+void test_rfq_status_after_rollback()
+{
+    printf("Testing ready_for_query_status (after rollback)...\n");
+
+    PgTrxTracker tracker;
+    tracker.begin_transaction(false);
+    TEST(tracker.ready_for_query_status() == 'T');
+    tracker.rollback_transaction();
+    TEST(tracker.ready_for_query_status() == 'I');
+}
+
 } // namespace
 
 int main(int argc, char** argv)
@@ -425,6 +485,14 @@ int main(int argc, char** argv)
     test_multiple_transactions();
     test_failed_transaction_recovery();
     test_autocommit_during_transaction();
+
+    // ready_for_query_status tests
+    test_rfq_status_idle();
+    test_rfq_status_in_transaction();
+    test_rfq_status_ro_transaction();
+    test_rfq_status_failed();
+    test_rfq_status_after_commit();
+    test_rfq_status_after_rollback();
 
     printf("\n=== Test Summary ===\n");
     if (fails == 0)

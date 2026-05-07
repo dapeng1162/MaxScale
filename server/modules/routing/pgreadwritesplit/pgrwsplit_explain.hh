@@ -23,6 +23,7 @@ namespace pgrwsplit
 {
 
 class PgRWSplitSession;
+class PgTrxTracker;
 
 /**
  * Check if SQL is "select explain_last_route"
@@ -62,11 +63,11 @@ bool handle_explain_last_route(PgRWSplitSession* session, const GWBUF& packet);
 /**
  * Create PostgreSQL response packet for explain_last_route query
  *
- * @param session The pgreadwritesplit session
+ * @param tracker The transaction tracker for determining ReadyForQuery status
  * @param json_data JSON data to return
  * @return GWBUF containing the response packets
  */
-GWBUF create_explain_last_route_response(PgRWSplitSession* session, const std::string& json_data);
+GWBUF create_explain_last_route_response(const PgTrxTracker& tracker, const std::string& json_data);
 
 /**
  * Send explain_last_route response asynchronously

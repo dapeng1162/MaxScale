@@ -28,6 +28,7 @@ namespace pgrwsplit
 // Forward declarations
 class PgRWSplitSession;
 class PgBackend;
+class PgTrxTracker;
 
 /**
  * Token-based parser for "select explain_last_route" following SetParser pattern
@@ -116,5 +117,14 @@ private:
     uint8_t m_local_target = 0x00;  // TARGET_UNDEFINED
     PgBackend* m_local_backend = nullptr;
 };
+
+/**
+ * Create PostgreSQL response packet for SET command
+ *
+ * @param command_tag The command tag (e.g. "SET")
+ * @param rfq_status The ReadyForQuery status byte ('I', 'T', or 'E')
+ * @return GWBUF containing CommandComplete + ReadyForQuery
+ */
+GWBUF create_set_command_response(const char* command_tag, char rfq_status);
 
 } // namespace pgrwsplit

@@ -137,7 +137,7 @@ bool handle_explain_last_route(PgRWSplitSession* session, const GWBUF& packet)
     return true;
 }
 
-GWBUF create_explain_last_route_response(PgRWSplitSession* session, const std::string& json_data)
+GWBUF create_explain_last_route_response(const PgTrxTracker& tracker, const std::string& json_data)
 {
     const std::string& response_data = json_data;
 
@@ -247,10 +247,10 @@ GWBUF create_explain_last_route_response(PgRWSplitSession* session, const std::s
     ptr += pg::set_uint32(ptr, cmd_complete_len_value);
     ptr += pg::set_string(ptr, cmd_tag);
 
-    // 4. ReadyForQuery 'Z' - status 'I' (Idle)
+    // 4. ReadyForQuery 'Z' - reflect current transaction state
     *ptr++ = pg::READY_FOR_QUERY;
     ptr += pg::set_uint32(ptr, rfq_len_value);
-    *ptr++ = 'I';
+    *ptr++ = tracker.ready_for_query_status();
 
     // Verify we wrote the expected number of bytes
     mxb_assert(static_cast<size_t>(ptr - start) == total_size);
@@ -266,7 +266,7 @@ void send_explain_last_route_response(PgRWSplitSession* session, std::string jso
     worker->execute(
         [session, json_data = std::move(json_data)]() {
             MXB_INFO("Sending explain_last_route response asynchronously");
-            GWBUF response = create_explain_last_route_response(session, json_data);
+            GWBUF response = create_explain_last_route_response(session->trx_tracker(), json_data);
             mxs::ReplyRoute route;
             mxs::Reply reply;
             reply.set_reply_state(mxs::ReplyState::DONE);

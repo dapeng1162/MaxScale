@@ -52,9 +52,23 @@ target_include_directories(test_tokenparser PRIVATE
     ${CMAKE_SOURCE_DIR}/server/modules/routing/pgreadwritesplit
 )
 
+# Synthetic response tests
+add_executable(test_synthetic_response test_synthetic_response.cc
+    ../pgrwsplit_explain.cc
+    ../pgrwsplit_utils.cc
+    ../pgqueryclassifier.cc
+    ../pgtrxtracker.cc
+)
+target_link_libraries(test_synthetic_response maxscale-common postgresprotocol pgreadwritesplit)
+target_include_directories(test_synthetic_response PRIVATE
+    ${CMAKE_SOURCE_DIR}/server/modules/protocol/Postgres
+    ${CMAKE_SOURCE_DIR}/server/modules/routing/pgreadwritesplit
+)
+
 # Add tests to CTest
 add_test(NAME pgreadwritesplit_rules COMMAND test_pgrwsplit_rules)
 add_test(NAME pgqueryclassifier COMMAND test_pgqueryclassifier)
 add_test(NAME pgtrxtracker COMMAND test_pgtrxtracker)
 add_test(NAME backend_selection COMMAND test_backend_selection)
 add_test(NAME tokenparser COMMAND test_tokenparser)
+add_test(NAME synthetic_response COMMAND test_synthetic_response)

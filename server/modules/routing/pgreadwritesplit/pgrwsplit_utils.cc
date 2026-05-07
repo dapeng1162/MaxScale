@@ -262,6 +262,40 @@ void ExplainCtx::log_backend(PgBackend* backend)
     m_local_log.emplace_back(mxb::cat("Routed to ", role, ": ", backend->name()));
 }
 
+namespace pgrwsplit {
+
+GWBUF create_set_command_response(const char* command_tag, char rfq_status)
+{
+    // Build PostgreSQL response packet sequence for SET command:
+    // 1. CommandComplete 'C'
+    // 2. ReadyForQuery 'Z'
+
+    // CommandComplete body: string tag + null
+    size_t cmd_complete_body_size = strlen(command_tag) + 1;
+    size_t cmd_complete_len_value = 4 + cmd_complete_body_size;
+
+    // ReadyForQuery body: 1 byte status
+    size_t rfq_len_value = 4 + 1;
+
+    // Total size
+    size_t total_size = (1 + cmd_complete_len_value) + (1 + rfq_len_value);
+
+    GWBUF buf(total_size);
+    uint8_t* ptr = buf.data();
+
+    // 1. CommandComplete 'C'
+    *ptr++ = pg::COMMAND_COMPLETE;
+    ptr += pg::set_uint32(ptr, cmd_complete_len_value);
+    ptr += pg::set_string(ptr, command_tag);
+
+    // 2. ReadyForQuery 'Z' - reflect current transaction state
+    *ptr++ = pg::READY_FOR_QUERY;
+    ptr += pg::set_uint32(ptr, rfq_len_value);
+    *ptr++ = rfq_status;
+
+    return buf;
+}
+
 template<typename Session>
 void ExplainCtx::send_set_command_response(Session* session, const char* command_tag)
 {
@@ -271,32 +305,8 @@ void ExplainCtx::send_set_command_response(Session* session, const char* command
         [session, command_tag = std::string(command_tag)]() {
             MXB_INFO("Sending SET command response asynchronously");
 
-            // Build PostgreSQL response packet sequence for SET command:
-            // 1. CommandComplete 'C'
-            // 2. ReadyForQuery 'Z'
-
-            // CommandComplete body: string tag + null
-            size_t cmd_complete_body_size = command_tag.length() + 1;
-            size_t cmd_complete_len_value = 4 + cmd_complete_body_size;
-
-            // ReadyForQuery body: 1 byte status
-            size_t rfq_len_value = 4 + 1;
-
-            // Total size
-            size_t total_size = (1 + cmd_complete_len_value) + (1 + rfq_len_value);
-
-            GWBUF buf(total_size);
-            uint8_t* ptr = buf.data();
-
-            // 1. CommandComplete 'C'
-            *ptr++ = pg::COMMAND_COMPLETE;
-            ptr += pg::set_uint32(ptr, cmd_complete_len_value);
-            ptr += pg::set_string(ptr, command_tag);
-
-            // 2. ReadyForQuery 'Z' - status 'I' (Idle)
-            *ptr++ = pg::READY_FOR_QUERY;
-            ptr += pg::set_uint32(ptr, rfq_len_value);
-            *ptr++ = 'I';
+            GWBUF buf = create_set_command_response(command_tag.c_str(),
+                                                    session->trx_tracker().ready_for_query_status());
 
             mxs::ReplyRoute route;
             mxs::Reply reply;
@@ -308,6 +318,6 @@ void ExplainCtx::send_set_command_response(Session* session, const char* command
 }
 
 // Explicit template instantiation
-namespace pgrwsplit {
 template void ExplainCtx::send_set_command_response<PgRWSplitSession>(PgRWSplitSession*, const char*);
-}
+
+} // namespace pgrwsplit

@@ -97,6 +97,24 @@ public:
     void rollback_transaction();
 
     /**
+     * Get the PostgreSQL ReadyForQuery status byte for current state
+     *
+     * @return 'I' if idle, 'T' if in transaction, 'E' if failed transaction
+     */
+    char ready_for_query_status() const
+    {
+        if (m_trx_failed)
+        {
+            return 'E';
+        }
+        if (m_trx_open)
+        {
+            return 'T';
+        }
+        return 'I';
+    }
+
+    /**
      * Reset all state
      */
     void reset();
