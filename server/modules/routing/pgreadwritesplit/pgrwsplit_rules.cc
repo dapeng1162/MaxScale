@@ -144,6 +144,19 @@ void QueryTypeRule::apply(RoutingContext& ctx)
         // Transaction commands go to master
         ctx.target = TARGET_MASTER;
         ctx.log("QueryTypeRule: Transaction command -> MASTER");
+
+        // Preemptively mark transaction as open for BEGIN/START TRANSACTION.
+        // This ensures subsequent pipelined queries see trx_open=true before
+        // the backend ReadyForQuery 'T' arrives.
+        if ((ctx.query_type & PgQueryClassifier::TYPE_BEGIN_TRX)
+            && ctx.session)
+        {
+            bool read_only = (ctx.query_type & PgQueryClassifier::TYPE_READ) != 0;
+            ctx.session->trx_tracker().begin_transaction(read_only);
+            ctx.log(read_only
+                    ? "QueryTypeRule: Preemptive begin_transaction(READ ONLY)"
+                    : "QueryTypeRule: Preemptive begin_transaction(RW)");
+        }
     }
     else if (PgQueryClassifier::is_write_query(ctx.query_type))
     {

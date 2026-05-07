@@ -94,6 +94,9 @@ struct TestContext
     std::unordered_set<std::string> tmp_table_names;  //< Session temp tables
     std::vector<std::string> query_tables;            //< Tables referenced by current query
 
+    // Transaction tracker for testing preemptive state changes
+    PgTrxTracker tracker;
+
     TestContext()
         : buffer_data(1, 'Q')  // Single byte buffer with 'Q' command
         , buffer(buffer_data.data(), buffer_data.size())
@@ -154,6 +157,18 @@ struct TestContext
             {
                 target = TARGET_MASTER;
                 log_handler.log("QueryTypeRule: Transaction command -> MASTER");
+
+                // Match implementation in pgrwsplit_rules.cc
+                if (query_type & PgQueryClassifier::TYPE_BEGIN_TRX)
+                {
+                    bool read_only = (query_type & PgQueryClassifier::TYPE_READ) != 0;
+                    tracker.begin_transaction(read_only);
+                    trx_open = tracker.is_trx_open();
+                    trx_read_only = tracker.is_trx_read_only();
+                    log_handler.log(read_only
+                                    ? "QueryTypeRule: Preemptive begin_transaction(READ ONLY)"
+                                    : "QueryTypeRule: Preemptive begin_transaction(RW)");
+                }
             }
             else if (PgQueryClassifier::is_write_query(query_type))
             {
@@ -420,6 +435,38 @@ void test_query_type_rule_transaction_command()
 
     TEST(ctx.target == TARGET_MASTER);
     TEST(ctx.log_handler.contains("Transaction command -> MASTER"));
+}
+
+void test_query_type_rule_begin_sets_trx_state()
+{
+    printf("Testing QueryTypeRule (BEGIN) sets preemptive transaction state...\n");
+
+    TestContext ctx;
+    ctx.query_type = PgQueryClassifier::TYPE_BEGIN_TRX;
+
+    QueryTypeRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_MASTER);
+    TEST(ctx.tracker.is_trx_open() == true);
+    TEST(ctx.tracker.is_trx_read_only() == false);
+    TEST(ctx.log_handler.contains("Preemptive begin_transaction(RW)"));
+}
+
+void test_query_type_rule_begin_ro_sets_trx_state()
+{
+    printf("Testing QueryTypeRule (BEGIN READ ONLY) sets preemptive RO state...\n");
+
+    TestContext ctx;
+    ctx.query_type = PgQueryClassifier::TYPE_BEGIN_TRX | PgQueryClassifier::TYPE_READ;
+
+    QueryTypeRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_MASTER);
+    TEST(ctx.tracker.is_trx_open() == true);
+    TEST(ctx.tracker.is_trx_read_only() == true);
+    TEST(ctx.log_handler.contains("Preemptive begin_transaction(READ ONLY)"));
 }
 
 void test_query_type_rule_read_in_rw_trx()
@@ -779,6 +826,8 @@ int main(int argc, char** argv)
     test_query_type_rule_read();
     test_query_type_rule_write();
     test_query_type_rule_transaction_command();
+    test_query_type_rule_begin_sets_trx_state();
+    test_query_type_rule_begin_ro_sets_trx_state();
     test_query_type_rule_read_in_rw_trx();
     test_query_type_rule_session_write_single();
     test_query_type_rule_session_write_multi();
