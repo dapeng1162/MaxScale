@@ -77,43 +77,24 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
     ExplainCtx ctx(this, packet);
 
     // Determine routing target (logs decisions internally)
-    // Returns RoutingContext containing all routing decision info
+    // Returns RoutingContext containing all routing decision info.
+    // For non-QUERY commands, target is set to MASTER as a safe default.
     auto routing_ctx = resolve_route(packet, ctx);
     uint8_t target = routing_ctx->target;
 
-    // Handle session-write broadcast for single-statement queries
-    if (cmd == pg::QUERY && target == TARGET_ALL)
+    // Handle session-write broadcast (only possible for QUERY commands)
+    if (target == TARGET_ALL)
     {
         return route_session_write(std::move(packet));
     }
 
-    PgBackend* backend = nullptr;
-
-    // Handle simple query
-    if (cmd == pg::QUERY)
+    // Select backend based on routing target.
+    // Non-QUERY commands resolve to TARGET_MASTER in resolve_route().
+    PgBackend* backend = select_backend(target, ctx);
+    if (!backend)
     {
-        // Select backend based on routing target
-        backend = select_backend(target, ctx);
-        if (!backend)
-        {
-            MXB_ERROR("No backend available for target type %s", target_to_string(target));
-            return false;
-        }
-    }
-    else
-    {
-        // For all other commands (including Extended Query Protocol commands),
-        // route to master for safety.
-        // Extended Query Protocol (Parse/Bind/Execute/Sync/Close/Describe) is not
-        // fully supported yet and will be routed to master.
-        // TODO: Add full Extended Query Protocol support with proper routing logic.
-        if (!m_current_master)
-        {
-            std::string errmsg = get_master_routing_failure(false, nullptr, nullptr);
-            MXB_ERROR("%s", errmsg.c_str());
-            return false;
-        }
-        backend = m_current_master;
+        MXB_ERROR("No backend available for target type %s", target_to_string(target));
+        return false;
     }
 
     // Log query info - only compute when info logging is enabled
@@ -134,8 +115,14 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
                     sql_str.c_str());
     }
 
-    // Track temporary table lifecycle
-    if (PgQueryClassifier::creates_temporary_table(routing_ctx->query_type))
+    track_temporary_table_lifecycle(packet, routing_ctx->query_type);
+
+    return route_to_backend(std::move(packet), backend);
+}
+
+void PgRWSplitSession::track_temporary_table_lifecycle(const GWBUF& packet, uint32_t query_type)
+{
+    if (PgQueryClassifier::creates_temporary_table(query_type))
     {
         auto table_names = m_query_classifier.get_table_names(packet, parser());
         for (const auto& tn : table_names)
@@ -155,8 +142,6 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
         MXB_INFO("Dropped table(s), session now has %zu temp table(s)",
                  m_tmp_table_names.size());
     }
-
-    return route_to_backend(std::move(packet), backend);
 }
 
 bool PgRWSplitSession::route_session_write(GWBUF&& buffer)
@@ -220,7 +205,17 @@ bool PgRWSplitSession::route_session_write(GWBUF&& buffer)
 
     if (ok)
     {
-        cmd.expected_responses = 1;
+        // expected_responses must match the number of in-use backends we broadcast to,
+        // so that clientReply() knows when all responses have arrived.
+        int count = 0;
+        for (PgBackend* backend : m_raw_backends)
+        {
+            if (backend->in_use())
+            {
+                ++count;
+            }
+        }
+        cmd.expected_responses = count;
         m_current_sescmd = std::move(cmd);
         MXB_INFO("Session command broadcast started, expecting response from '%s'",
                  replier->name());
@@ -316,28 +311,32 @@ bool PgRWSplitSession::clientReply(GWBUF&& packet,
     {
         if (backend == m_current_sescmd->replier)
         {
-            --m_current_sescmd->expected_responses;
-
-            // Session command completed, move to history and route any queued queries
-            if (m_current_sescmd->expected_responses == 0)
+            if (reply.is_complete())
             {
-                // Save completed command to history for future backend replay
-                SessionCommand completed = std::move(*m_current_sescmd);
-                completed.expected_responses = 0;
-                completed.replier = nullptr;
-                m_sescmd_history.push_back(std::move(completed));
+                --m_current_sescmd->expected_responses;
+                backend->ack_write();
 
-                if (m_sescmd_history.size() > MAX_SESCMD_HISTORY)
+                // Session command completed, move to history and route any queued queries
+                if (m_current_sescmd->expected_responses == 0)
                 {
-                    m_sescmd_history.erase(m_sescmd_history.begin());
-                }
+                    // Save completed command to history for future backend replay
+                    SessionCommand completed = std::move(*m_current_sescmd);
+                    completed.expected_responses = 0;
+                    completed.replier = nullptr;
+                    m_sescmd_history.push_back(std::move(completed));
 
-                m_current_sescmd.reset();
+                    if (m_sescmd_history.size() > MAX_SESCMD_HISTORY)
+                    {
+                        m_sescmd_history.erase(m_sescmd_history.begin());
+                    }
 
-                if (!m_query_queue.empty())
-                {
-                    RouterSession::clientReply(std::move(packet), down, reply);
-                    return route_stored_query();
+                    m_current_sescmd.reset();
+
+                    if (!m_query_queue.empty())
+                    {
+                        RouterSession::clientReply(std::move(packet), down, reply);
+                        return route_stored_query();
+                    }
                 }
             }
 
@@ -346,8 +345,25 @@ bool PgRWSplitSession::clientReply(GWBUF&& packet,
         else
         {
             // Discard response from non-replier backends
+            if (reply.is_complete())
+            {
+                --m_current_sescmd->expected_responses;
+                backend->ack_write();
+            }
             return true;
         }
+    }
+
+    // For non-session-command responses, check if this should be ignored
+    // (e.g., backlog replay of session commands).
+    // This check must come after the broadcast handling above.
+    if (backend->should_ignore_response())
+    {
+        if (reply.is_complete())
+        {
+            backend->ack_write();
+        }
+        return true;
     }
 
     return RouterSession::clientReply(std::move(packet), down, reply);
@@ -422,9 +438,14 @@ std::unique_ptr<RoutingContext> PgRWSplitSession::resolve_route(const GWBUF& buf
     if (cmd == pg::QUERY)
     {
         // Build routing context for simple queries
-       
         RuleChain chain;
         chain.apply(*routing_ctx);
+    }
+    else
+    {
+        // Non-QUERY commands (Extended Query Protocol, etc.) route to master for safety.
+        // TODO: Add full Extended Query Protocol support with proper routing logic.
+        routing_ctx->target = TARGET_MASTER;
     }
 
     // Update statistics based on logical routing target

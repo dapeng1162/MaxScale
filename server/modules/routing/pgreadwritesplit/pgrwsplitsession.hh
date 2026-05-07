@@ -225,6 +225,9 @@ private:
     mutable std::vector<std::string> m_decision_log;
     mutable std::string m_last_query;
 
+    // Temporary table lifecycle tracking
+    void track_temporary_table_lifecycle(const GWBUF& packet, uint32_t query_type);
+
     // Statistics
     mxb::StopWatch   m_session_timer;
     int64_t          m_session_queries = 0;
