@@ -45,6 +45,7 @@ public:
 struct RoutingContext
 {
     const GWBUF& buffer;                    //< The query buffer
+    std::unique_ptr<GWBUF> temp_buffer;     //< Temporary buffer for Parse packet conversion
     uint8_t pg_command = 0;                 //< PostgreSQL command type
     uint32_t query_type = PgQueryClassifier::TYPE_UNKNOWN;  //< Classified query type
     bool trx_open = false;                  //< Is a transaction open?

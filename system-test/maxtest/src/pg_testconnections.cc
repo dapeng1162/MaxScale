@@ -629,6 +629,73 @@ unique_ptr<QueryResult> PGTestConnections::query_maxscale(const std::string& que
     return m_mxs_conn->query(query);
 }
 
+unique_ptr<QueryResult> PGTestConnections::query_params_maxscale(const std::string& sql,
+                                                                 int nParams,
+                                                                 const char* const* params)
+{
+    if (!m_mxs_conn)
+    {
+        add_failure("MaxScale connection object is null");
+        return nullptr;
+    }
+    if (!m_mxs_conn->is_open())
+    {
+        add_failure("MaxScale connection is not open: %s", m_mxs_conn->error());
+        return nullptr;
+    }
+    return m_mxs_conn->query_params(sql, nParams, params);
+}
+
+bool PGTestConnections::cmd_params_maxscale(const std::string& sql,
+                                            int nParams, const char* const* params)
+{
+    if (!m_mxs_conn || !m_mxs_conn->is_open())
+    {
+        add_failure("Not connected to MaxScale");
+        return false;
+    }
+    return m_mxs_conn->cmd_params(sql, nParams, params);
+}
+
+bool PGTestConnections::prepare_maxscale(const std::string& stmt_name,
+                                         const std::string& sql, int nParams)
+{
+    if (!m_mxs_conn || !m_mxs_conn->is_open())
+    {
+        add_failure("Not connected to MaxScale");
+        return false;
+    }
+    return m_mxs_conn->prepare(stmt_name, sql, nParams);
+}
+
+unique_ptr<QueryResult> PGTestConnections::query_prepared_maxscale(const std::string& stmt_name,
+                                                                   int nParams,
+                                                                   const char* const* params)
+{
+    if (!m_mxs_conn)
+    {
+        add_failure("MaxScale connection object is null");
+        return nullptr;
+    }
+    if (!m_mxs_conn->is_open())
+    {
+        add_failure("MaxScale connection is not open: %s", m_mxs_conn->error());
+        return nullptr;
+    }
+    return m_mxs_conn->query_prepared(stmt_name, nParams, params);
+}
+
+bool PGTestConnections::cmd_prepared_maxscale(const std::string& stmt_name,
+                                              int nParams, const char* const* params)
+{
+    if (!m_mxs_conn || !m_mxs_conn->is_open())
+    {
+        add_failure("Not connected to MaxScale");
+        return false;
+    }
+    return m_mxs_conn->cmd_prepared(stmt_name, nParams, params);
+}
+
 bool PGTestConnections::cmd_master(const std::string& query)
 {
     auto* master = pg_cluster->master();

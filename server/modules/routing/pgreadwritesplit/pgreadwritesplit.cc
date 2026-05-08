@@ -77,6 +77,14 @@ mxs::config::ParamCount PgRWSConfig::s_max_slave_connections(
     mxs::config::Param::AT_RUNTIME
 );
 
+mxs::config::ParamBool PgRWSConfig::s_reuse_ps(
+    &s_specification,
+    "reuse_ps",
+    "Cache named prepared statements and auto-replay on backend change",
+    true,
+    mxs::config::Param::AT_RUNTIME
+);
+
 PgRWSConfig::PgRWSConfig(SERVICE* service)
     : mxs::config::Configuration(service->name(), &s_specification)
     , m_service(service)
@@ -87,6 +95,7 @@ PgRWSConfig::PgRWSConfig(SERVICE* service)
     add_native(&PgRWSConfig::m_v, &Values::lazy_connect, &s_lazy_connect);
     add_native(&PgRWSConfig::m_v, &Values::strict_tmp_tables, &s_strict_tmp_tables);
     add_native(&PgRWSConfig::m_v, &Values::max_slave_connections, &s_max_slave_connections);
+    add_native(&PgRWSConfig::m_v, &Values::reuse_ps, &s_reuse_ps);
 }
 
 bool PgRWSConfig::post_configure(const std::map<std::string, mxs::ConfigParameters>& nested_params)

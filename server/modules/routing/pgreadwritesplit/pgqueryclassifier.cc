@@ -38,9 +38,9 @@ uint32_t PgQueryClassifier::classify(const GWBUF& buffer, mxs::Parser& parser) c
 
     uint8_t cmd = buffer[0];
 
-    // Only classify simple queries (Q command)
-    // Extended query protocol commands (Parse/Bind/Execute/Sync) are not classified here
-    if (cmd == pg::QUERY)
+    // Classify simple queries (Q command) and Parse messages (P command)
+    // Extended query protocol Bind/Execute/Sync/Describe/Close/Flush are not classified here
+    if (cmd == pg::QUERY || cmd == pg::PARSE)
     {
         // Use the parser to get the type mask
         // The parser (pp_pg_query) already handles all SQL classification including:
@@ -49,8 +49,8 @@ uint32_t PgQueryClassifier::classify(const GWBUF& buffer, mxs::Parser& parser) c
         // - Temporary table creation (TYPE_CREATE_TMP_TABLE)
         type_mask = parser.get_type_mask(buffer);
     }
-    // For all other commands (including extended query protocol), return TYPE_UNKNOWN
-    // The router will handle routing for these commands
+    // For all other commands (Bind/Execute/Sync/Describe/Close/Flush), return TYPE_UNKNOWN
+    // The router will handle routing for these commands based on statement/portal mappings
 
     return type_mask;
 }

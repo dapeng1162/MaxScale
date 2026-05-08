@@ -27,6 +27,12 @@
 #include <maxscale/paths.hh>
 #include "../../../protocol/Postgres/pgparser.hh"
 
+// Include postgresprotocol for Parse packet creation helpers
+#pragma push_macro("MXB_MODULE_NAME")
+#undef MXB_MODULE_NAME
+#include "postgresprotocol.hh"
+#pragma pop_macro("MXB_MODULE_NAME")
+
 using namespace pgrwsplit;
 
 namespace
@@ -103,6 +109,23 @@ public:
     GWBUF create_query_packet(const char* sql)
     {
         return PgParser::Helper::get().create_packet(sql);
+    }
+
+    // Create a PostgreSQL Parse packet (type 'P')
+    GWBUF create_parse_packet(const char* stmt_name, const char* sql)
+    {
+        size_t name_len = strlen(stmt_name) + 1;
+        size_t sql_len = strlen(sql) + 1;
+        size_t total_len = 1 + 4 + name_len + sql_len + 2; // cmd + len + name + sql + param_count
+
+        GWBUF buf(total_len);
+        uint8_t* ptr = buf.data();
+        *ptr++ = 'P';
+        ptr += pg::set_uint32(ptr, total_len - 1);
+        ptr += pg::set_string(ptr, stmt_name);
+        ptr += pg::set_string(ptr, sql);
+        pg::set_uint16(ptr, 0); // 0 parameter types
+        return buf;
     }
 
 private:
@@ -460,6 +483,97 @@ void test_get_operation_create_table(TestParserHelper& helper)
     TEST(op == mxs::sql::OP_CREATE_TABLE);
 }
 
+// ===== Parse message classification tests =====
+
+void test_parse_classify_select(TestParserHelper& helper)
+{
+    printf("Testing Parse packet classification for SELECT...\n");
+
+    PgQueryClassifier classifier;
+    GWBUF buf = helper.create_parse_packet("", "SELECT 1");
+    uint32_t type = classifier.classify(buf, *helper.parser());
+
+    TEST(type == PgQueryClassifier::TYPE_READ);
+}
+
+void test_parse_classify_insert(TestParserHelper& helper)
+{
+    printf("Testing Parse packet classification for INSERT...\n");
+
+    PgQueryClassifier classifier;
+    GWBUF buf = helper.create_parse_packet("", "INSERT INTO t VALUES (1)");
+    uint32_t type = classifier.classify(buf, *helper.parser());
+
+    TEST(type == PgQueryClassifier::TYPE_WRITE);
+}
+
+void test_parse_classify_update(TestParserHelper& helper)
+{
+    printf("Testing Parse packet classification for UPDATE...\n");
+
+    PgQueryClassifier classifier;
+    GWBUF buf = helper.create_parse_packet("stmt1", "UPDATE t SET x = 1");
+    uint32_t type = classifier.classify(buf, *helper.parser());
+
+    TEST(type == PgQueryClassifier::TYPE_WRITE);
+}
+
+void test_parse_classify_delete(TestParserHelper& helper)
+{
+    printf("Testing Parse packet classification for DELETE...\n");
+
+    PgQueryClassifier classifier;
+    GWBUF buf = helper.create_parse_packet("", "DELETE FROM t WHERE id = 1");
+    uint32_t type = classifier.classify(buf, *helper.parser());
+
+    TEST(type == PgQueryClassifier::TYPE_WRITE);
+}
+
+void test_parse_classify_begin(TestParserHelper& helper)
+{
+    printf("Testing Parse packet classification for BEGIN...\n");
+
+    PgQueryClassifier classifier;
+    GWBUF buf = helper.create_parse_packet("", "BEGIN");
+    uint32_t type = classifier.classify(buf, *helper.parser());
+
+    TEST(type == PgQueryClassifier::TYPE_BEGIN_TRX);
+}
+
+void test_parse_classify_set(TestParserHelper& helper)
+{
+    printf("Testing Parse packet classification for SET...\n");
+
+    PgQueryClassifier classifier;
+    GWBUF buf = helper.create_parse_packet("", "SET search_path = public");
+    uint32_t type = classifier.classify(buf, *helper.parser());
+
+    // SET should be classified as session write or at least write
+    TEST((type & PgQueryClassifier::TYPE_SESSION_WRITE) != 0 || (type & PgQueryClassifier::TYPE_WRITE) != 0);
+}
+
+void test_parse_classify_empty_buffer(TestParserHelper& helper)
+{
+    printf("Testing Parse packet classification with empty buffer...\n");
+
+    PgQueryClassifier classifier;
+    uint8_t data = 0;
+    GWBUF empty_buf(&data, 0);
+
+    uint32_t type = classifier.classify(empty_buf, *helper.parser());
+    TEST(type == PgQueryClassifier::TYPE_UNKNOWN);
+}
+
+void test_parse_get_sql(TestParserHelper& helper)
+{
+    printf("Testing pg::get_sql() for Parse packet...\n");
+
+    GWBUF buf = helper.create_parse_packet("stmt_name", "SELECT * FROM foo");
+    auto sql = pg::get_sql(buf);
+
+    TEST(std::string(sql) == "SELECT * FROM foo");
+}
+
 } // namespace
 
 int main(int argc, char** argv)
@@ -512,6 +626,16 @@ int main(int argc, char** argv)
     printf("\n=== get_operation tests ===\n");
     test_get_operation_drop_table(helper);
     test_get_operation_create_table(helper);
+
+    printf("\n=== Parse packet classification tests ===\n");
+    test_parse_classify_select(helper);
+    test_parse_classify_insert(helper);
+    test_parse_classify_update(helper);
+    test_parse_classify_delete(helper);
+    test_parse_classify_begin(helper);
+    test_parse_classify_set(helper);
+    test_parse_classify_empty_buffer(helper);
+    test_parse_get_sql(helper);
 
     printf("\n=== Test Summary ===\n");
     if (fails == 0)

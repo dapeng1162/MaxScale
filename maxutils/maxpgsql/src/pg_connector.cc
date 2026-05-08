@@ -367,6 +367,248 @@ std::unique_ptr<QueryResult> PgSQL::query(const std::string& query)
     return rval;
 }
 
+std::unique_ptr<QueryResult> PgSQL::query_params(const std::string& sql, int nParams,
+                                                       const char* const* params)
+{
+    std::unique_ptr<QueryResult> rval;
+    if (m_conn)
+    {
+        auto result = PQexecParams(m_conn, sql.c_str(), nParams, nullptr, params, nullptr, nullptr, 0);
+        auto res_status = PQresultStatus(result);
+        if (res_status == PGRES_TUPLES_OK)
+        {
+            rval = std::make_unique<PgQueryResult>(result);
+            m_errormsg.clear();
+        }
+        else if (res_status == PGRES_FATAL_ERROR)
+        {
+            const char* errmsg = PQresultErrorMessage(result);
+            if (*errmsg)
+            {
+                m_errormsg = mxb::string_printf(query_failed, sql.c_str(), errmsg);
+            }
+            else
+            {
+                m_errormsg = mxb::string_printf(query_failed, sql.c_str(), read_pg_error().c_str());
+            }
+            PQclear(result);
+        }
+        else
+        {
+            const char* errmsg = PQresultErrorMessage(result);
+            if (*errmsg)
+            {
+                m_errormsg = mxb::string_printf(query_failed, sql.c_str(), errmsg);
+            }
+            else
+            {
+                const char* expected = PQresStatus(PGRES_TUPLES_OK);
+                const char* found = PQresStatus(res_status);
+                m_errormsg = mxb::string_printf(wrong_result_type, sql.c_str(), expected, found);
+            }
+            PQclear(result);
+        }
+    }
+    else
+    {
+        m_errormsg = no_connection;
+    }
+    return rval;
+}
+
+bool PgSQL::cmd_params(const std::string& sql, int nParams, const char* const* params)
+{
+    bool rval = false;
+    if (m_conn)
+    {
+        auto result = PQexecParams(m_conn, sql.c_str(), nParams, nullptr, params, nullptr, nullptr, 0);
+        auto res_status = PQresultStatus(result);
+        if (res_status == PGRES_COMMAND_OK)
+        {
+            rval = true;
+            m_errormsg.clear();
+        }
+        else if (res_status == PGRES_FATAL_ERROR)
+        {
+            const char* errmsg = PQresultErrorMessage(result);
+            if (*errmsg)
+            {
+                m_errormsg = mxb::string_printf(query_failed, sql.c_str(), errmsg);
+            }
+            else
+            {
+                m_errormsg = mxb::string_printf(query_failed, sql.c_str(), read_pg_error().c_str());
+            }
+            PQclear(result);
+        }
+        else
+        {
+            const char* errmsg = PQresultErrorMessage(result);
+            if (*errmsg)
+            {
+                m_errormsg = mxb::string_printf(query_failed, sql.c_str(), errmsg);
+            }
+            else
+            {
+                const char* expected = PQresStatus(PGRES_COMMAND_OK);
+                const char* found = PQresStatus(res_status);
+                m_errormsg = mxb::string_printf(wrong_result_type, sql.c_str(), expected, found);
+            }
+            PQclear(result);
+        }
+    }
+    else
+    {
+        m_errormsg = no_connection;
+    }
+    return rval;
+}
+
+bool PgSQL::prepare(const std::string& stmt_name, const std::string& sql, int nParams)
+{
+    bool rval = false;
+    if (m_conn)
+    {
+        auto result = PQprepare(m_conn, stmt_name.c_str(), sql.c_str(), nParams, nullptr);
+        auto res_status = PQresultStatus(result);
+        if (res_status == PGRES_COMMAND_OK)
+        {
+            rval = true;
+            m_errormsg.clear();
+        }
+        else if (res_status == PGRES_FATAL_ERROR)
+        {
+            const char* errmsg = PQresultErrorMessage(result);
+            if (*errmsg)
+            {
+                m_errormsg = mxb::string_printf(query_failed, sql.c_str(), errmsg);
+            }
+            else
+            {
+                m_errormsg = mxb::string_printf(query_failed, sql.c_str(), read_pg_error().c_str());
+            }
+            PQclear(result);
+        }
+        else
+        {
+            const char* errmsg = PQresultErrorMessage(result);
+            if (*errmsg)
+            {
+                m_errormsg = mxb::string_printf(query_failed, sql.c_str(), errmsg);
+            }
+            else
+            {
+                const char* expected = PQresStatus(PGRES_COMMAND_OK);
+                const char* found = PQresStatus(res_status);
+                m_errormsg = mxb::string_printf(wrong_result_type, sql.c_str(), expected, found);
+            }
+            PQclear(result);
+        }
+    }
+    else
+    {
+        m_errormsg = no_connection;
+    }
+    return rval;
+}
+
+std::unique_ptr<QueryResult> PgSQL::query_prepared(const std::string& stmt_name, int nParams,
+                                                   const char* const* params)
+{
+    std::unique_ptr<QueryResult> rval;
+    if (m_conn)
+    {
+        auto result = PQexecPrepared(m_conn, stmt_name.c_str(), nParams, params, nullptr, nullptr, 0);
+        auto res_status = PQresultStatus(result);
+        if (res_status == PGRES_TUPLES_OK)
+        {
+            rval = std::make_unique<PgQueryResult>(result);
+            m_errormsg.clear();
+        }
+        else if (res_status == PGRES_FATAL_ERROR)
+        {
+            const char* errmsg = PQresultErrorMessage(result);
+            if (*errmsg)
+            {
+                m_errormsg = mxb::string_printf(query_failed, stmt_name.c_str(), errmsg);
+            }
+            else
+            {
+                m_errormsg = mxb::string_printf(query_failed, stmt_name.c_str(), read_pg_error().c_str());
+            }
+            PQclear(result);
+        }
+        else
+        {
+            const char* errmsg = PQresultErrorMessage(result);
+            if (*errmsg)
+            {
+                m_errormsg = mxb::string_printf(query_failed, stmt_name.c_str(), errmsg);
+            }
+            else
+            {
+                const char* expected = PQresStatus(PGRES_TUPLES_OK);
+                const char* found = PQresStatus(res_status);
+                m_errormsg = mxb::string_printf(wrong_result_type, stmt_name.c_str(), expected, found);
+            }
+            PQclear(result);
+        }
+    }
+    else
+    {
+        m_errormsg = no_connection;
+    }
+    return rval;
+}
+
+bool PgSQL::cmd_prepared(const std::string& stmt_name, int nParams, const char* const* params)
+{
+    bool rval = false;
+    if (m_conn)
+    {
+        auto result = PQexecPrepared(m_conn, stmt_name.c_str(), nParams, params, nullptr, nullptr, 0);
+        auto res_status = PQresultStatus(result);
+        if (res_status == PGRES_COMMAND_OK)
+        {
+            rval = true;
+            m_errormsg.clear();
+        }
+        else if (res_status == PGRES_FATAL_ERROR)
+        {
+            const char* errmsg = PQresultErrorMessage(result);
+            if (*errmsg)
+            {
+                m_errormsg = mxb::string_printf(query_failed, stmt_name.c_str(), errmsg);
+            }
+            else
+            {
+                m_errormsg = mxb::string_printf(query_failed, stmt_name.c_str(), read_pg_error().c_str());
+            }
+            PQclear(result);
+        }
+        else
+        {
+            const char* errmsg = PQresultErrorMessage(result);
+            if (*errmsg)
+            {
+                m_errormsg = mxb::string_printf(query_failed, stmt_name.c_str(), errmsg);
+            }
+            else
+            {
+                const char* expected = PQresStatus(PGRES_COMMAND_OK);
+                const char* found = PQresStatus(res_status);
+                m_errormsg = mxb::string_printf(wrong_result_type, stmt_name.c_str(), expected, found);
+            }
+            PQclear(result);
+        }
+    }
+    else
+    {
+        m_errormsg = no_connection;
+    }
+    return rval;
+}
+
 std::string PgSQL::read_pg_error() const
 {
     // PG error messages can contain linebreaks. Replace the linebreaks with space. If the linebreak is at

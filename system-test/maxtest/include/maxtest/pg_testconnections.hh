@@ -228,13 +228,24 @@ public:
     void disconnect_maxscale();
     void disconnect_all();
 
-    // Query execution
+    // Query execution (Simple Query Protocol)
     bool                              cmd_maxscale(const std::string& query);
     std::unique_ptr<mxb::QueryResult> query_maxscale(const std::string& query);
     bool                              cmd_master(const std::string& query);
     std::unique_ptr<mxb::QueryResult> query_master(const std::string& query);
     bool                              cmd_slave(const std::string& query);
     std::unique_ptr<mxb::QueryResult> query_slave(const std::string& query);
+
+    // Query execution (Extended Query Protocol)
+    std::unique_ptr<mxb::QueryResult> query_params_maxscale(const std::string& sql,
+                                                            int nParams,
+                                                            const char* const* params);
+    bool cmd_params_maxscale(const std::string& sql, int nParams, const char* const* params);
+    bool prepare_maxscale(const std::string& stmt_name, const std::string& sql, int nParams);
+    std::unique_ptr<mxb::QueryResult> query_prepared_maxscale(const std::string& stmt_name,
+                                                              int nParams,
+                                                              const char* const* params);
+    bool cmd_prepared_maxscale(const std::string& stmt_name, int nParams, const char* const* params);
 
     // Routing verification
     bool is_connected_to_master();

@@ -95,6 +95,64 @@ public:
      */
     std::unique_ptr<mxb::QueryResult> query(const std::string& query);
 
+    /**
+     * Run a query with parameters which returns data.
+     * Uses PostgreSQL Extended Query Protocol (PQexecParams).
+     *
+     * @param sql SQL to run
+     * @param nParams Number of parameters
+     * @param params Parameter values
+     * @return Query results on success, null otherwise
+     */
+    std::unique_ptr<mxb::QueryResult> query_params(const std::string& sql,
+                                                   int nParams,
+                                                   const char* const* params);
+
+    /**
+     * Run a query with parameters which returns no data.
+     * Uses PostgreSQL Extended Query Protocol (PQexecParams).
+     *
+     * @param sql SQL to run
+     * @param nParams Number of parameters
+     * @param params Parameter values
+     * @return True on success
+     */
+    bool cmd_params(const std::string& sql, int nParams, const char* const* params);
+
+    /**
+     * Prepare a named statement.
+     * Uses PostgreSQL Extended Query Protocol (PQprepare).
+     *
+     * @param stmt_name Statement name
+     * @param sql SQL to prepare
+     * @param nParams Number of parameters
+     * @return True on success
+     */
+    bool prepare(const std::string& stmt_name, const std::string& sql, int nParams);
+
+    /**
+     * Execute a prepared statement which returns data.
+     * Uses PostgreSQL Extended Query Protocol (PQexecPrepared).
+     *
+     * @param stmt_name Statement name
+     * @param nParams Number of parameters
+     * @param params Parameter values
+     * @return Query results on success, null otherwise
+     */
+    std::unique_ptr<mxb::QueryResult> query_prepared(const std::string& stmt_name,
+                                                     int nParams,
+                                                     const char* const* params);
+
+    /**
+     * Execute a prepared statement which returns no data.
+     *
+     * @param stmt_name Statement name
+     * @param nParams Number of parameters
+     * @param params Parameter values
+     * @return True on success
+     */
+    bool cmd_prepared(const std::string& stmt_name, int nParams, const char* const* params);
+
 private:
     PGconn*            m_conn {nullptr};
     ConnectionSettings m_settings;

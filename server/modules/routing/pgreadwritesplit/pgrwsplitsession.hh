@@ -159,6 +159,9 @@ private:
     PgBackend* select_slave();
     bool route_to_backend(GWBUF&& buffer, PgBackend* backend);
 
+    // Simple Query Protocol routing (non-extended query)
+    bool route_simple_query(GWBUF&& packet);
+
     // Session command broadcast
     bool route_session_write(GWBUF&& buffer);
     void replay_session_commands(PgBackend* backend);
@@ -176,6 +179,8 @@ private:
     void open_connections();
 
     // Error handling
+    bool handle_master_failure(PgBackend* backend);
+    void remove_backend_mappings(PgBackend* backend);
     void handle_backend_error(PgBackend* backend, const std::string& message);
 
     // Generate detailed error message for master routing failure
@@ -231,6 +236,82 @@ private:
     // Statistics
     mxb::StopWatch   m_session_timer;
     int64_t          m_session_queries = 0;
+
+    // Extended Query Protocol state tracking
+    enum class ExtQueryState
+    {
+        IDLE,               // No active extended query sequence
+        IN_EXTENDED_QUERY,  // Inside Parse/Bind/Execute sequence, backend is pinned
+    };
+
+    ExtQueryState       m_ext_state = ExtQueryState::IDLE;
+    PgBackend*          m_ext_backend = nullptr;  // Pinned backend during extended query
+
+    // Named prepared statement → backend mapping
+    std::unordered_map<std::string, PgBackend*> m_stmt_backends;
+
+    // Named portal → backend mapping
+    std::unordered_map<std::string, PgBackend*> m_portal_backends;
+
+    // Cached PARSE packet for a named prepared statement
+    struct PsCacheEntry
+    {
+        GWBUF    parse_packet;     //< Deep copy of original PARSE packet
+        uint32_t query_type = 0;   //< Query type mask at PARSE time
+        uint8_t  target = TARGET_MASTER; //< Routing target at PARSE time
+    };
+
+    // Cached BIND packet for a named portal
+    struct PortalCacheEntry
+    {
+        std::string stmt_name;     //< Associated statement name
+        GWBUF       bind_packet;   //< Deep copy of original BIND packet
+    };
+
+    // Replay suppression state per backend
+    struct ReplayState
+    {
+        int pending_parse_completes = 0;
+        int pending_bind_completes = 0;
+    };
+
+    // Named PS cache (stmt_name → PARSE packet + metadata)
+    std::unordered_map<std::string, PsCacheEntry> m_ps_cache;
+
+    // Named portal cache (portal_name → BIND packet + stmt_name)
+    std::unordered_map<std::string, PortalCacheEntry> m_portal_cache;
+
+    // Replay suppression state per backend
+    std::unordered_map<PgBackend*, ReplayState> m_replay_states;
+
+    // Extended Query routing helpers
+    bool route_extended_query(GWBUF&& packet);
+    PgBackend* get_stmt_backend(const std::string& stmt_name);
+    PgBackend* get_portal_backend(const std::string& portal_name);
+    void       record_stmt_backend(const std::string& stmt_name, PgBackend* backend);
+    void       record_portal_backend(const std::string& portal_name, PgBackend* backend);
+    void       clear_extended_query_state();
+    void       remove_stmt_mapping(const std::string& stmt_name);
+    void       remove_portal_mapping(const std::string& portal_name);
+
+    void cache_parse_packet(const std::string& stmt_name, const GWBUF& packet,
+                            uint32_t query_type, uint8_t target);
+    void cache_bind_packet(const std::string& portal_name, const std::string& stmt_name,
+                           const GWBUF& packet);
+    void remove_ps_cache_entry(const std::string& stmt_name);
+    void remove_portal_cache_entry(const std::string& portal_name);
+    void clear_ps_cache();
+    bool replay_parse_if_needed(const std::string& stmt_name, PgBackend* backend);
+    bool replay_bind_if_needed(const std::string& portal_name, PgBackend* backend);
+    bool replay_parse_and_bind(const std::string& portal_name, PgBackend* backend);
+    void track_replay_state(PgBackend* backend, int parse_count, int bind_count);
+    bool suppress_replay_response(PgBackend* backend, uint8_t cmd);
+
+    // Extract statement name from Bind message
+    std::string extract_bind_stmt_name(const GWBUF& buffer);
+
+    // Extract portal name from Bind/Execute message
+    std::string extract_portal_name(const GWBUF& buffer, uint8_t cmd);
 
     // Configuration reference
     std::shared_ptr<const PgRWSConfig::Values> m_config;

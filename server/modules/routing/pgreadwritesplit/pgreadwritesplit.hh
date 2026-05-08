@@ -142,6 +142,7 @@ struct PgRWSConfig : public mxs::config::Configuration
         bool                    lazy_connect;                /**< Create connections on demand */
         bool                    strict_tmp_tables;           /**< Lock to master with temp tables */
         int64_t                 max_slave_connections;       /**< Max slaves per session */
+        bool                    reuse_ps;                    /**< Cache named PS and auto-replay on backend change */
         PgBackendSelectFunction backend_select_fct;          /**< Function for slave selection */
     };
 
@@ -158,6 +159,7 @@ struct PgRWSConfig : public mxs::config::Configuration
     static mxs::config::ParamBool                s_lazy_connect;
     static mxs::config::ParamBool                s_strict_tmp_tables;
     static mxs::config::ParamCount               s_max_slave_connections;
+    static mxs::config::ParamBool                s_reuse_ps;
 
     static void populate(MXS_MODULE& module);
 

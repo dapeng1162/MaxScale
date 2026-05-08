@@ -1108,6 +1108,9 @@ add_test_executable(pg_rwsplit_master_failure.cc pg_rwsplit_master_failure pg_rw
 # PostgreSQL Read/Write Split session command broadcast test
 add_test_executable(pg_rwsplit_session_cmd.cc pg_rwsplit_session_cmd pg_rwsplit_session_cmd LABELS POSTGRESQL)
 
+# PostgreSQL Read/Write Split Extended Query Protocol test
+add_test_executable(pg_rwsplit_extended_query.cc pg_rwsplit_extended_query pg_rwsplit_extended_query LABELS POSTGRESQL)
+
 ############################################
 # END: PostgreSQL tests                    #
 ############################################
