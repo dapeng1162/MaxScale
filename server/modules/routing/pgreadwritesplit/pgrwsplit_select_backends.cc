@@ -79,7 +79,7 @@ PgBackend* pgrwsplit::backend_cmp_current_load(const std::vector<PgBackend*>& ca
 
 void PgRWSplitSession::open_connections()
 {
-    if (m_backends.empty())
+    if (m_backend_mgr.empty())
     {
         throw PgRWSException("Service has no servers");
     }
@@ -90,69 +90,40 @@ void PgRWSplitSession::open_connections()
     }
 
     // Find master
-    for (auto* backend : m_raw_backends)
+    for (auto* backend : m_backend_mgr.all())
     {
         if (backend->is_master())
         {
-            m_current_master = backend;
+            m_backend_mgr.set_current_master(backend);
             break;
         }
     }
 
-    if (!m_current_master)
+    if (!m_backend_mgr.current_master())
     {
         throw PgRWSException("No master server found for pgreadwritesplit session");
     }
 
     // Connect to master (required)
-    if (!prepare_backend(m_current_master))
+    if (!prepare_backend(m_backend_mgr.current_master()))
     {
-        throw PgRWSException("Failed to connect to master server '", m_current_master->name(), "'");
+        throw PgRWSException("Failed to connect to master server '",
+                             m_backend_mgr.current_master()->name(), "'");
     }
 
-    MXB_INFO("pgreadwritesplit session initialized: master='%s'", m_current_master->name());
+    MXB_INFO("pgreadwritesplit session initialized: master='%s'", m_backend_mgr.current_master()->name());
 }
 
-PgBackend* PgRWSplitSession::select_master()
-{
-    return m_current_master;
-}
-
-PgBackend* PgRWSplitSession::select_slave()
-{
-    std::vector<PgBackend*> candidates;
-
-    for (auto* backend : m_raw_backends)
-    {
-        if (backend->is_slave() && backend->can_connect())
-        {
-            candidates.push_back(backend);
-        }
-    }
-
-    if (candidates.empty())
-    {
-        if (m_config->master_accept_reads)
-        {
-            return select_master();
-        }
-        return nullptr;
-    }
-
-    // Select based on criteria using function pointer
-    return m_config->backend_select_fct(candidates);
-}
-
-std::string PgRWSplitSession::get_master_routing_failure(bool found,
+std::string PgRWSplitSession::get_master_routing_failure(size_t backend_count,
                                                          PgBackend* old_master,
-                                                         PgBackend* curr_master) const
+                                                         PgBackend* curr_master)
 {
     std::string errmsg;
 
-    if (!found)
+    if (backend_count == 0)
     {
         errmsg = mxb::string_printf("Could not find a valid master connection from %zu candidates",
-                                    m_raw_backends.size());
+                                    backend_count);
     }
     else if (old_master && curr_master && old_master != curr_master)
     {

@@ -15,6 +15,7 @@
 #include "pgreadwritesplit.hh"
 #include "pgqueryclassifier.hh"
 #include "pgtrxtracker.hh"
+#include "pgrwsplit_backend_manager.hh"
 #include "pgrwsplit_rules.hh"
 #include "pgrwsplit_utils.hh"
 
@@ -34,20 +35,6 @@ namespace pgrwsplit
 {
 
 // Forward declarations
-class PgBackend;
-
-// Backend connection wrapper
-class PgBackend : public mxs::Backend
-{
-public:
-    PgBackend(mxs::Endpoint* endpoint)
-        : mxs::Backend(endpoint)
-    {
-    }
-};
-
-using PgBackends = std::vector<std::unique_ptr<PgBackend>>;
-using PPgBackends = std::vector<PgBackend*>;
 
 /**
  * Session class for pgreadwritesplit router
@@ -97,7 +84,7 @@ public:
     // Get the current master backend
     PgBackend* current_master() const
     {
-        return m_current_master;
+        return m_backend_mgr.current_master();
     }
 
     // Check if session is locked to master
@@ -154,9 +141,6 @@ private:
 
     // Routing methods
     std::unique_ptr<RoutingContext> resolve_route(const GWBUF& buffer, ExplainCtx& ctx);
-    PgBackend* select_backend(uint8_t target, ExplainCtx& ctx);
-    PgBackend* select_master();
-    PgBackend* select_slave();
     bool route_to_backend(GWBUF&& buffer, PgBackend* backend);
 
     // Simple Query Protocol routing (non-extended query)
@@ -173,27 +157,24 @@ private:
     void update_trx_state_from_response(const mxs::Reply& reply);
 
     // Backend management
-    PgBackend* get_backend_by_endpoint(mxs::Endpoint* ep);
-    void close_backend(PgBackend* backend);
     bool prepare_backend(PgBackend* backend);
     void open_connections();
 
     // Error handling
     bool handle_master_failure(PgBackend* backend);
     void remove_backend_mappings(PgBackend* backend);
-    void handle_backend_error(PgBackend* backend, const std::string& message);
 
     // Generate detailed error message for master routing failure
-    std::string get_master_routing_failure(bool found, PgBackend* old_master, PgBackend* curr_master) const;
+    static std::string get_master_routing_failure(size_t backend_count,
+                                                  PgBackend* old_master,
+                                                  PgBackend* curr_master);
 
     // Statistics
     void update_statistics(uint8_t target);
 
     // Connection state
     PgRWSplit*       m_router;
-    PgBackends       m_backends;
-    PPgBackends      m_raw_backends;
-    PgBackend*       m_current_master = nullptr;
+    BackendManager   m_backend_mgr;
 
     // State tracking
     PgTrxTracker     m_trx_tracker;

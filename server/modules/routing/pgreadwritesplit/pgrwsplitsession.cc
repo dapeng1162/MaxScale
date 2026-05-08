@@ -29,13 +29,7 @@ PgRWSplitSession::PgRWSplitSession(PgRWSplit* instance,
     , m_router(instance)
     , m_config(instance->config().get_ref())
 {
-    // Create backend wrappers
-    for (auto* ep : endpoints)
-    {
-        auto backend = std::make_unique<PgBackend>(ep);
-        m_raw_backends.push_back(backend.get());
-        m_backends.push_back(std::move(backend));
-    }
+    m_backend_mgr.initialize(endpoints);
 
     open_connections();
     mxb::atomic::add(&m_router->stats().n_sessions, 1, mxb::atomic::RELAXED);
@@ -104,7 +98,7 @@ bool PgRWSplitSession::route_simple_query(GWBUF&& packet)
 
     // Select backend based on routing target.
     // Non-QUERY commands resolve to TARGET_MASTER in resolve_route().
-    PgBackend* backend = select_backend(target, ctx);
+    PgBackend* backend = m_backend_mgr.select_backend(target, *m_config, ctx);
     if (!backend)
     {
         MXB_ERROR("No backend available for target type %s", target_to_string(target));
@@ -171,11 +165,11 @@ bool PgRWSplitSession::route_session_write(GWBUF&& buffer)
 
     // Choose a replier: prefer master, then last used backend, then first in-use backend
     PgBackend* replier = nullptr;
-    for (PgBackend* backend : m_raw_backends)
+    for (PgBackend* backend : m_backend_mgr.all())
     {
         if (backend->in_use())
         {
-            if (!replier || backend == m_current_master)
+            if (!replier || backend == m_backend_mgr.current_master())
             {
                 replier = backend;
             }
@@ -196,7 +190,7 @@ bool PgRWSplitSession::route_session_write(GWBUF&& buffer)
 
     // Broadcast to all in-use backends
     bool ok = true;
-    for (PgBackend* backend : m_raw_backends)
+    for (PgBackend* backend : m_backend_mgr.all())
     {
         if (backend->in_use())
         {
@@ -222,7 +216,7 @@ bool PgRWSplitSession::route_session_write(GWBUF&& buffer)
         // expected_responses must match the number of in-use backends we broadcast to,
         // so that clientReply() knows when all responses have arrived.
         int count = 0;
-        for (PgBackend* backend : m_raw_backends)
+        for (PgBackend* backend : m_backend_mgr.all())
         {
             if (backend->in_use())
             {
@@ -310,7 +304,7 @@ bool PgRWSplitSession::clientReply(GWBUF&& packet,
                                    const mxs::ReplyRoute& down,
                                    const mxs::Reply& reply)
 {
-    auto* backend = get_backend_by_endpoint(down.endpoint());
+    auto* backend = m_backend_mgr.get_by_endpoint(down.endpoint());
     if (!backend)
     {
         MXB_ERROR("Received reply from unknown backend");
@@ -400,34 +394,27 @@ bool PgRWSplitSession::clientReply(GWBUF&& packet,
 
 bool PgRWSplitSession::handle_master_failure(PgBackend* backend)
 {
-    PgBackend* old_master = m_current_master;
-    m_current_master = nullptr;
+    PgBackend* old_master = m_backend_mgr.current_master();
+    m_backend_mgr.set_current_master(nullptr);
 
     if (!m_config->master_reconnection)
     {
-        std::string errmsg = get_master_routing_failure(false, old_master, nullptr);
+        std::string errmsg = get_master_routing_failure(m_backend_mgr.count(), old_master, nullptr);
         MXB_ERROR("%s", errmsg.c_str());
         return false;
     }
 
     // Try to find a new master among remaining backends
-    for (auto* b : m_raw_backends)
-    {
-        if (b->is_master() && b != backend)
-        {
-            m_current_master = b;
-            break;
-        }
-    }
+    m_backend_mgr.set_current_master(m_backend_mgr.find_new_master(backend));
 
-    if (!m_current_master)
+    if (!m_backend_mgr.current_master())
     {
-        std::string errmsg = get_master_routing_failure(false, old_master, nullptr);
+        std::string errmsg = get_master_routing_failure(m_backend_mgr.count(), old_master, nullptr);
         MXB_ERROR("%s", errmsg.c_str());
         return false;
     }
 
-    MXB_INFO("Switched to new master: %s", m_current_master->name());
+    MXB_INFO("Switched to new master: %s", m_backend_mgr.current_master()->name());
     return true;
 }
 
@@ -474,7 +461,7 @@ bool PgRWSplitSession::handleError(mxs::ErrorType type,
                                    mxs::Endpoint* pProblem,
                                    const mxs::Reply& reply)
 {
-    auto* backend = get_backend_by_endpoint(pProblem);
+    auto* backend = m_backend_mgr.get_by_endpoint(pProblem);
     if (!backend)
     {
         MXB_ERROR("Error from unknown backend: %s", message.c_str());
@@ -484,7 +471,7 @@ bool PgRWSplitSession::handleError(mxs::ErrorType type,
     MXB_ERROR("Backend '%s' error: %s", backend->name(), message.c_str());
 
     // Handle master failure first - may decide to close the session
-    if (backend == m_current_master)
+    if (backend == m_backend_mgr.current_master())
     {
         if (!handle_master_failure(backend))
         {
@@ -501,7 +488,7 @@ bool PgRWSplitSession::handleError(mxs::ErrorType type,
 void PgRWSplitSession::endpointConnReleased(mxs::Endpoint* down)
 {
     // Called when a connection is returned to the pool
-    auto* backend = get_backend_by_endpoint(down);
+    auto* backend = m_backend_mgr.get_by_endpoint(down);
     if (backend)
     {
         MXB_INFO("Connection to '%s' released to pool", backend->name());
@@ -554,23 +541,6 @@ std::unique_ptr<RoutingContext> PgRWSplitSession::resolve_route(const GWBUF& buf
 
 
 
-PgBackend* PgRWSplitSession::select_backend(uint8_t target, ExplainCtx& ctx)
-{
-    PgBackend* backend = nullptr;
-
-    if (target_is_master(target) || target_is_all(target))
-    {
-        backend = select_master();
-    }
-    else if (target_is_slave(target))
-    {
-        backend = select_slave();
-    }
-
-    ctx.log_backend(backend);
-    return backend;
-}
-
 bool PgRWSplitSession::route_to_backend(GWBUF&& buffer, PgBackend* backend)
 {
     if (!backend)
@@ -586,7 +556,7 @@ bool PgRWSplitSession::route_to_backend(GWBUF&& buffer, PgBackend* backend)
     }
 
     m_last_backend = backend;
-    m_last_target = (backend == m_current_master) ? TARGET_MASTER : TARGET_SLAVE;
+    m_last_target = (backend == m_backend_mgr.current_master()) ? TARGET_MASTER : TARGET_SLAVE;
 
     MXB_INFO("Routing to '%s': %s", backend->name(), protocol().describe(buffer).c_str());
 
@@ -607,18 +577,6 @@ void PgRWSplitSession::update_trx_state_from_response(const mxs::Reply& reply)
     {
         m_trx_tracker.update_from_ready_for_query(state);
     }
-}
-
-PgBackend* PgRWSplitSession::get_backend_by_endpoint(mxs::Endpoint* ep)
-{
-    for (auto* backend : m_raw_backends)
-    {
-        if (backend->backend() == ep)
-        {
-            return backend;
-        }
-    }
-    return nullptr;
 }
 
 bool PgRWSplitSession::prepare_backend(PgBackend* backend)
@@ -701,7 +659,7 @@ bool PgRWSplitSession::route_extended_query(GWBUF&& packet)
                     return route_session_write(std::move(packet));
                 }
 
-                backend = select_backend(target, ctx);
+                backend = m_backend_mgr.select_backend(target, *m_config, ctx);
                 if (!backend)
                 {
                     MXB_ERROR("No backend available for PARSE command");
@@ -770,7 +728,7 @@ bool PgRWSplitSession::route_extended_query(GWBUF&& packet)
                     {
                         {
                             ExplainCtx ctx(this, packet);
-                            backend = select_backend(ps_it->second.target, ctx);
+                            backend = m_backend_mgr.select_backend(ps_it->second.target, *m_config, ctx);
                         }
                         if (backend && !replay_parse_if_needed(stmt_name, backend))
                         {
@@ -787,7 +745,7 @@ bool PgRWSplitSession::route_extended_query(GWBUF&& packet)
 
             if (!backend)
             {
-                backend = select_master();
+                backend = m_backend_mgr.select_master();
                 MXB_INFO("BIND fallback to master (no statement mapping)");
             }
 
@@ -830,7 +788,7 @@ bool PgRWSplitSession::route_extended_query(GWBUF&& packet)
                         {
                             {
                                 ExplainCtx ctx(this, packet);
-                                backend = select_backend(ps_it->second.target, ctx);
+                                backend = m_backend_mgr.select_backend(ps_it->second.target, *m_config, ctx);
                             }
                             if (backend && !replay_parse_and_bind(portal_name, backend))
                             {
@@ -848,7 +806,7 @@ bool PgRWSplitSession::route_extended_query(GWBUF&& packet)
 
             if (!backend)
             {
-                backend = select_master();
+                backend = m_backend_mgr.select_master();
                 MXB_INFO("EXECUTE fallback to master (no portal mapping)");
             }
 
@@ -879,7 +837,7 @@ bool PgRWSplitSession::route_extended_query(GWBUF&& packet)
                         {
                             {
                                 ExplainCtx ctx(this, packet);
-                                backend = select_backend(ps_it->second.target, ctx);
+                                backend = m_backend_mgr.select_backend(ps_it->second.target, *m_config, ctx);
                             }
                             if (backend && !replay_parse_if_needed(desc_name, backend))
                             {
@@ -903,7 +861,7 @@ bool PgRWSplitSession::route_extended_query(GWBUF&& packet)
                             {
                                 {
                                     ExplainCtx ctx(this, packet);
-                                    backend = select_backend(ps_it->second.target, ctx);
+                                    backend = m_backend_mgr.select_backend(ps_it->second.target, *m_config, ctx);
                                 }
                                 if (backend && !replay_parse_and_bind(desc_name, backend))
                                 {
@@ -922,7 +880,7 @@ bool PgRWSplitSession::route_extended_query(GWBUF&& packet)
 
             if (!backend)
             {
-                backend = select_master();
+                backend = m_backend_mgr.select_master();
                 MXB_INFO("DESCRIBE fallback to master (no mapping)");
             }
         }
@@ -960,7 +918,7 @@ bool PgRWSplitSession::route_extended_query(GWBUF&& packet)
             }
             else
             {
-                backend = select_master();
+                backend = m_backend_mgr.select_master();
             }
         }
         break;
@@ -973,7 +931,7 @@ bool PgRWSplitSession::route_extended_query(GWBUF&& packet)
             }
             else
             {
-                backend = select_master();
+                backend = m_backend_mgr.select_master();
             }
         }
         break;
@@ -986,14 +944,14 @@ bool PgRWSplitSession::route_extended_query(GWBUF&& packet)
             }
             else
             {
-                backend = select_master();
+                backend = m_backend_mgr.select_master();
             }
             // Don't clear state here - wait for ReadyForQuery response
         }
         break;
 
     default:
-        backend = select_master();
+        backend = m_backend_mgr.select_master();
         break;
     }
 

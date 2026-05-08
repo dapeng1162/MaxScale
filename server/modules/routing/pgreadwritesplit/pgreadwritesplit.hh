@@ -27,6 +27,7 @@
 #include <maxscale/session_stats.hh>
 #include <maxscale/workerlocal.hh>
 #include <maxscale/config.hh>
+#include <maxscale/backend.hh>
 #include <maxscale/protocol/postgresql/module_names.hh>
 
 #include <maxbase/format.hh>
@@ -111,8 +112,18 @@ enum class SelectCriteria
     LEAST_CURRENT_OPERATIONS,   /**< Least current operations */
 };
 
-// Forward declaration for function pointer typedef
-class PgBackend;
+// Backend connection wrapper
+class PgBackend : public mxs::Backend
+{
+public:
+    PgBackend(mxs::Endpoint* endpoint)
+        : mxs::Backend(endpoint)
+    {
+    }
+};
+
+using PgBackends = std::vector<std::unique_ptr<PgBackend>>;
+using PPgBackends = std::vector<PgBackend*>;
 
 /** Function pointer type for backend selection */
 using PgBackendSelectFunction = PgBackend* (*)(const std::vector<PgBackend*>& candidates);

@@ -6,6 +6,7 @@ add_library(pgreadwritesplit SHARED
     pgrwsplit_route_stmt.cc
     pgrwsplit_select_backends.cc
     pgrwsplit_rules.cc
+    pgrwsplit_backend_manager.cc
     pgqueryclassifier.cc
     pgtrxtracker.cc
 )
