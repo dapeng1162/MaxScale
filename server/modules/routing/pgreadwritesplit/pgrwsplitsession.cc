@@ -376,7 +376,7 @@ bool PgRWSplitSession::clientReply(GWBUF&& packet,
 
     // Suppress auto-replayed ParseComplete / BindComplete responses
     uint8_t resp_cmd = packet.empty() ? 0 : packet[0];
-    if (suppress_replay_response(backend, resp_cmd))
+    if (m_ps_cache_mgr.suppress_response(backend, resp_cmd))
     {
         return true;
     }
@@ -424,7 +424,7 @@ void PgRWSplitSession::remove_backend_mappings(PgBackend* backend)
     m_ext_query_sm.remove_backend(backend);
 
     // Clear any replay state for the failed backend
-    m_replay_states.erase(backend);
+    m_ps_cache_mgr.clear_replay_state(backend);
 }
 
 bool PgRWSplitSession::handleError(mxs::ErrorType type,
@@ -683,7 +683,7 @@ bool PgRWSplitSession::route_parse(GWBUF&& packet)
         if (m_config->reuse_ps)
         {
             uint32_t qt = routing_ctx ? routing_ctx->query_type : 0;
-            cache_parse_packet(stmt_name, packet, qt, target);
+            m_ps_cache_mgr.cache_parse(stmt_name, packet, qt, target);
         }
     }
 
@@ -702,12 +702,12 @@ bool PgRWSplitSession::route_bind(GWBUF&& packet)
 
         if (!backend && m_config->reuse_ps)
         {
-            auto ps_it = m_ps_cache.find(stmt_name);
-            if (ps_it != m_ps_cache.end())
+            auto ps_entry = m_ps_cache_mgr.find_ps(stmt_name);
+            if (ps_entry)
             {
                 {
                     ExplainCtx ctx(this, packet);
-                    backend = m_backend_mgr.select_backend(ps_it->second.target, *m_config, ctx);
+                    backend = m_backend_mgr.select_backend(ps_entry->target, *m_config, ctx);
                 }
                 if (backend && !replay_parse_if_needed(stmt_name, backend))
                 {
@@ -735,7 +735,7 @@ bool PgRWSplitSession::route_bind(GWBUF&& packet)
 
     if (m_config->reuse_ps && !portal_name.empty())
     {
-        cache_bind_packet(portal_name, stmt_name, packet);
+        m_ps_cache_mgr.cache_bind(portal_name, stmt_name, packet);
     }
 
     m_ext_query_sm.pin(backend);
@@ -756,15 +756,15 @@ bool PgRWSplitSession::route_execute(GWBUF&& packet)
 
         if (!backend && m_config->reuse_ps)
         {
-            auto portal_it = m_portal_cache.find(portal_name);
-            if (portal_it != m_portal_cache.end())
+            auto portal_entry = m_ps_cache_mgr.find_portal(portal_name);
+            if (portal_entry)
             {
-                auto ps_it = m_ps_cache.find(portal_it->second.stmt_name);
-                if (ps_it != m_ps_cache.end())
+                auto ps_entry = m_ps_cache_mgr.find_ps(portal_entry->stmt_name);
+                if (ps_entry)
                 {
                     {
                         ExplainCtx ctx(this, packet);
-                        backend = m_backend_mgr.select_backend(ps_it->second.target, *m_config, ctx);
+                        backend = m_backend_mgr.select_backend(ps_entry->target, *m_config, ctx);
                     }
                     if (backend && !replay_parse_and_bind(portal_name, backend))
                     {
@@ -808,12 +808,12 @@ bool PgRWSplitSession::route_describe(GWBUF&& packet)
 
             if (!backend && m_config->reuse_ps)
             {
-                auto ps_it = m_ps_cache.find(desc_name);
-                if (ps_it != m_ps_cache.end())
+                auto ps_entry = m_ps_cache_mgr.find_ps(desc_name);
+                if (ps_entry)
                 {
                     {
                         ExplainCtx ctx(this, packet);
-                        backend = m_backend_mgr.select_backend(ps_it->second.target, *m_config, ctx);
+                        backend = m_backend_mgr.select_backend(ps_entry->target, *m_config, ctx);
                     }
                     if (backend && !replay_parse_if_needed(desc_name, backend))
                     {
@@ -828,15 +828,15 @@ bool PgRWSplitSession::route_describe(GWBUF&& packet)
 
             if (!backend && m_config->reuse_ps)
             {
-                auto portal_it = m_portal_cache.find(desc_name);
-                if (portal_it != m_portal_cache.end())
+                auto portal_entry = m_ps_cache_mgr.find_portal(desc_name);
+                if (portal_entry)
                 {
-                    auto ps_it = m_ps_cache.find(portal_it->second.stmt_name);
-                    if (ps_it != m_ps_cache.end())
+                    auto ps_entry = m_ps_cache_mgr.find_ps(portal_entry->stmt_name);
+                    if (ps_entry)
                     {
                         {
                             ExplainCtx ctx(this, packet);
-                            backend = m_backend_mgr.select_backend(ps_it->second.target, *m_config, ctx);
+                            backend = m_backend_mgr.select_backend(ps_entry->target, *m_config, ctx);
                         }
                         if (backend && !replay_parse_and_bind(desc_name, backend))
                         {
@@ -877,7 +877,7 @@ bool PgRWSplitSession::route_close(GWBUF&& packet)
             m_ext_query_sm.remove_stmt(std::string(name));
             if (m_config->reuse_ps)
             {
-                remove_ps_cache_entry(std::string(name));
+                m_ps_cache_mgr.remove_stmt(std::string(name));
             }
         }
         else if (type == 'P')
@@ -885,7 +885,7 @@ bool PgRWSplitSession::route_close(GWBUF&& packet)
             m_ext_query_sm.remove_portal(std::string(name));
             if (m_config->reuse_ps)
             {
-                remove_portal_cache_entry(std::string(name));
+                m_ps_cache_mgr.remove_portal(std::string(name));
             }
         }
     }
@@ -957,75 +957,10 @@ bool PgRWSplitSession::route_sync(GWBUF&& packet)
 // PS Cache and auto-replay helpers
 //
 
-void PgRWSplitSession::cache_parse_packet(const std::string& stmt_name,
-                                          const GWBUF& packet,
-                                          uint32_t query_type,
-                                          uint8_t target)
-{
-    if (stmt_name.empty())
-    {
-        return;
-    }
 
-    PsCacheEntry entry;
-    entry.parse_packet = packet.deep_clone();
-    entry.query_type = query_type;
-    entry.target = target;
-    m_ps_cache[stmt_name] = std::move(entry);
 
-    MXB_INFO("Cached PARSE packet for statement '%s'", stmt_name.c_str());
-}
 
-void PgRWSplitSession::cache_bind_packet(const std::string& portal_name,
-                                         const std::string& stmt_name,
-                                         const GWBUF& packet)
-{
-    if (portal_name.empty())
-    {
-        return;
-    }
 
-    PortalCacheEntry entry;
-    entry.stmt_name = stmt_name;
-    entry.bind_packet = packet.deep_clone();
-    m_portal_cache[portal_name] = std::move(entry);
-
-    MXB_INFO("Cached BIND packet for portal '%s' (statement '%s')",
-             portal_name.c_str(), stmt_name.c_str());
-}
-
-void PgRWSplitSession::remove_ps_cache_entry(const std::string& stmt_name)
-{
-    m_ps_cache.erase(stmt_name);
-
-    // Also remove any portals associated with this statement
-    for (auto it = m_portal_cache.begin(); it != m_portal_cache.end();)
-    {
-        if (it->second.stmt_name == stmt_name)
-        {
-            it = m_portal_cache.erase(it);
-        }
-        else
-        {
-            ++it;
-        }
-    }
-
-    MXB_INFO("Removed PS cache entry for statement '%s'", stmt_name.c_str());
-}
-
-void PgRWSplitSession::remove_portal_cache_entry(const std::string& portal_name)
-{
-    m_portal_cache.erase(portal_name);
-    MXB_INFO("Removed portal cache entry for portal '%s'", portal_name.c_str());
-}
-
-void PgRWSplitSession::clear_ps_cache()
-{
-    m_ps_cache.clear();
-    m_portal_cache.clear();
-    m_replay_states.clear();
-}
 
 bool PgRWSplitSession::replay_parse_if_needed(const std::string& stmt_name, PgBackend* backend)
 {
@@ -1040,8 +975,8 @@ bool PgRWSplitSession::replay_parse_if_needed(const std::string& stmt_name, PgBa
         return true;
     }
 
-    auto it = m_ps_cache.find(stmt_name);
-    if (it == m_ps_cache.end())
+    auto ps_entry = m_ps_cache_mgr.find_ps(stmt_name);
+    if (!ps_entry)
     {
         MXB_WARNING("Cannot replay PARSE for '%s': not in cache", stmt_name.c_str());
         return false;
@@ -1050,9 +985,9 @@ bool PgRWSplitSession::replay_parse_if_needed(const std::string& stmt_name, PgBa
     MXB_INFO("Replaying PARSE for statement '%s' on backend '%s'",
              stmt_name.c_str(), backend->name());
 
-    track_replay_state(backend, 1, 0);
+    m_ps_cache_mgr.track_replay(backend, 1, 0);
 
-    if (!route_to_backend(it->second.parse_packet.shallow_clone(), backend))
+    if (!route_to_backend(ps_entry->parse_packet.shallow_clone(), backend))
     {
         MXB_ERROR("Failed to replay PARSE for '%s' on '%s'",
                   stmt_name.c_str(), backend->name());
@@ -1077,8 +1012,8 @@ bool PgRWSplitSession::replay_bind_if_needed(const std::string& portal_name, PgB
         return true;
     }
 
-    auto it = m_portal_cache.find(portal_name);
-    if (it == m_portal_cache.end())
+    auto portal_entry = m_ps_cache_mgr.find_portal(portal_name);
+    if (!portal_entry)
     {
         MXB_WARNING("Cannot replay BIND for '%s': not in cache", portal_name.c_str());
         return false;
@@ -1087,9 +1022,9 @@ bool PgRWSplitSession::replay_bind_if_needed(const std::string& portal_name, PgB
     MXB_INFO("Replaying BIND for portal '%s' on backend '%s'",
              portal_name.c_str(), backend->name());
 
-    track_replay_state(backend, 0, 1);
+    m_ps_cache_mgr.track_replay(backend, 0, 1);
 
-    if (!route_to_backend(it->second.bind_packet.shallow_clone(), backend))
+    if (!route_to_backend(portal_entry->bind_packet.shallow_clone(), backend))
     {
         MXB_ERROR("Failed to replay BIND for '%s' on '%s'",
                   portal_name.c_str(), backend->name());
@@ -1108,14 +1043,14 @@ bool PgRWSplitSession::replay_parse_and_bind(const std::string& portal_name, PgB
         return false;
     }
 
-    auto portal_it = m_portal_cache.find(portal_name);
-    if (portal_it == m_portal_cache.end())
+    auto portal_entry = m_ps_cache_mgr.find_portal(portal_name);
+    if (!portal_entry)
     {
         MXB_WARNING("Cannot replay PARSE+BIND for portal '%s': not in cache", portal_name.c_str());
         return false;
     }
 
-    const auto& stmt_name = portal_it->second.stmt_name;
+    const auto& stmt_name = portal_entry->stmt_name;
 
     bool ok = replay_parse_if_needed(stmt_name, backend);
     if (ok)
@@ -1126,55 +1061,4 @@ bool PgRWSplitSession::replay_parse_and_bind(const std::string& portal_name, PgB
     return ok;
 }
 
-void PgRWSplitSession::track_replay_state(PgBackend* backend, int parse_count, int bind_count)
-{
-    auto& state = m_replay_states[backend];
-    state.pending_parse_completes += parse_count;
-    state.pending_bind_completes += bind_count;
 
-    MXB_INFO("Replay state for '%s': pending ParseComplete=%d, BindComplete=%d",
-             backend->name(), state.pending_parse_completes, state.pending_bind_completes);
-}
-
-bool PgRWSplitSession::suppress_replay_response(PgBackend* backend, uint8_t cmd)
-{
-    auto it = m_replay_states.find(backend);
-    if (it == m_replay_states.end())
-    {
-        return false;
-    }
-
-    auto& state = it->second;
-
-    // Replay failed: clear state and let client see the error
-    if (cmd == pg::ERROR_RESPONSE)
-    {
-        MXB_INFO("Replay failed on '%s', clearing replay state", backend->name());
-        m_replay_states.erase(it);
-        return false; // Don't suppress ErrorResponse
-    }
-
-    if (cmd == pg::PARSE_COMPLETE && state.pending_parse_completes > 0)
-    {
-        state.pending_parse_completes--;
-        MXB_INFO("Suppressing ParseComplete from '%s'", backend->name());
-        if (state.pending_parse_completes == 0 && state.pending_bind_completes == 0)
-        {
-            m_replay_states.erase(it);
-        }
-        return true;
-    }
-
-    if (cmd == pg::BIND_COMPLETE && state.pending_bind_completes > 0)
-    {
-        state.pending_bind_completes--;
-        MXB_INFO("Suppressing BindComplete from '%s'", backend->name());
-        if (state.pending_parse_completes == 0 && state.pending_bind_completes == 0)
-        {
-            m_replay_states.erase(it);
-        }
-        return true;
-    }
-
-    return false;
-}

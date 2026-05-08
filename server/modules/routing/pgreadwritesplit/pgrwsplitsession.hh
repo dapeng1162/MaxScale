@@ -17,6 +17,7 @@
 #include "pgtrxtracker.hh"
 #include "pgrwsplit_backend_manager.hh"
 #include "pgrwsplit_ext_query_sm.hh"
+#include "pgrwsplit_ps_cache_manager.hh"
 #include "pgrwsplit_rules.hh"
 #include "pgrwsplit_utils.hh"
 
@@ -222,36 +223,8 @@ private:
     // Extended Query Protocol state machine
     ExtQueryStateMachine m_ext_query_sm;
 
-    // Cached PARSE packet for a named prepared statement
-    struct PsCacheEntry
-    {
-        GWBUF    parse_packet;     //< Deep copy of original PARSE packet
-        uint32_t query_type = 0;   //< Query type mask at PARSE time
-        uint8_t  target = TARGET_MASTER; //< Routing target at PARSE time
-    };
-
-    // Cached BIND packet for a named portal
-    struct PortalCacheEntry
-    {
-        std::string stmt_name;     //< Associated statement name
-        GWBUF       bind_packet;   //< Deep copy of original BIND packet
-    };
-
-    // Replay suppression state per backend
-    struct ReplayState
-    {
-        int pending_parse_completes = 0;
-        int pending_bind_completes = 0;
-    };
-
-    // Named PS cache (stmt_name → PARSE packet + metadata)
-    std::unordered_map<std::string, PsCacheEntry> m_ps_cache;
-
-    // Named portal cache (portal_name → BIND packet + stmt_name)
-    std::unordered_map<std::string, PortalCacheEntry> m_portal_cache;
-
-    // Replay suppression state per backend
-    std::unordered_map<PgBackend*, ReplayState> m_replay_states;
+    // PS Cache manager
+    PsCacheManager m_ps_cache_mgr;
 
     // Extended Query Protocol routing
     bool route_extended_query(GWBUF&& packet);
@@ -263,19 +236,10 @@ private:
     bool route_flush(GWBUF&& packet);
     bool route_sync(GWBUF&& packet);
 
-    // PS Cache and auto-replay helpers
-    void cache_parse_packet(const std::string& stmt_name, const GWBUF& packet,
-                            uint32_t query_type, uint8_t target);
-    void cache_bind_packet(const std::string& portal_name, const std::string& stmt_name,
-                           const GWBUF& packet);
-    void remove_ps_cache_entry(const std::string& stmt_name);
-    void remove_portal_cache_entry(const std::string& portal_name);
-    void clear_ps_cache();
+    // PS Cache auto-replay helpers
     bool replay_parse_if_needed(const std::string& stmt_name, PgBackend* backend);
     bool replay_bind_if_needed(const std::string& portal_name, PgBackend* backend);
     bool replay_parse_and_bind(const std::string& portal_name, PgBackend* backend);
-    void track_replay_state(PgBackend* backend, int parse_count, int bind_count);
-    bool suppress_replay_response(PgBackend* backend, uint8_t cmd);
 
     // Configuration reference
     std::shared_ptr<const PgRWSConfig::Values> m_config;
