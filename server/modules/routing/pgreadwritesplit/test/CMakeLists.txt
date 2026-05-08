@@ -65,6 +65,16 @@ target_include_directories(test_synthetic_response PRIVATE
     ${CMAKE_SOURCE_DIR}/server/modules/routing/pgreadwritesplit
 )
 
+# PS Cache Manager tests
+add_executable(test_ps_cache_manager test_ps_cache_manager.cc
+    ../pgrwsplit_ps_cache_manager.cc
+)
+target_link_libraries(test_ps_cache_manager maxscale-common postgresprotocol pgreadwritesplit)
+target_include_directories(test_ps_cache_manager PRIVATE
+    ${CMAKE_SOURCE_DIR}/server/modules/protocol/Postgres
+    ${CMAKE_SOURCE_DIR}/server/modules/routing/pgreadwritesplit
+)
+
 # Add tests to CTest
 add_test(NAME pgreadwritesplit_rules COMMAND test_pgrwsplit_rules)
 add_test(NAME pgqueryclassifier COMMAND test_pgqueryclassifier)
@@ -72,3 +82,4 @@ add_test(NAME pgtrxtracker COMMAND test_pgtrxtracker)
 add_test(NAME backend_selection COMMAND test_backend_selection)
 add_test(NAME tokenparser COMMAND test_tokenparser)
 add_test(NAME synthetic_response COMMAND test_synthetic_response)
+add_test(NAME ps_cache_manager COMMAND test_ps_cache_manager)

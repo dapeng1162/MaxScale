@@ -16,6 +16,13 @@
 #include "pgmonitor.hh"
 #include "pgserver.hh"
 
+#include <maxscale/dcb.hh>
+#include <maxscale/modulecmd.hh>
+#include <maxscale/routingworker.hh>
+#include <maxscale/target.hh>
+
+#include <sys/socket.h>
+
 namespace
 {
 namespace cfg = mxs::config;
@@ -131,8 +138,48 @@ bool PgMonitor::Config::post_configure(const std::map<std::string, mxs::ConfigPa
 }
 
 
+#ifdef SS_DEBUG
+static bool handle_debug_hangup(const MODULECMD_ARG* argv, json_t** output)
+{
+    SERVER* server = argv->argv[0].value.server;
+
+    auto shutdown_backend = [server]() {
+        auto* rworker = mxs::RoutingWorker::get_current();
+        for (DCB* dcb : rworker->dcbs())
+        {
+            if (dcb->state() == DCB::State::POLLING && dcb->role() == DCB::Role::BACKEND)
+            {
+                auto* backend_dcb = static_cast<BackendDCB*>(dcb);
+                if (backend_dcb->server() == server && backend_dcb->is_open())
+                {
+                    ::shutdown(backend_dcb->fd(), SHUT_RDWR);
+                }
+            }
+        }
+    };
+
+    mxs::RoutingWorker::broadcast(shutdown_backend, nullptr, mxb::Worker::EXECUTE_QUEUED);
+    server->clear_status(SERVER_RUNNING);
+    return true;
+}
+
+static void register_pgmon_commands()
+{
+    static modulecmd_arg_type_t hangup_argv[] = {
+        {MODULECMD_ARG_SERVER, "Server to hangup"}
+    };
+    modulecmd_register_command(MXB_MODULE_NAME, "debug-hangup-server", MODULECMD_TYPE_ACTIVE,
+                               handle_debug_hangup, MXS_ARRAY_NELEMS(hangup_argv), hangup_argv,
+                               "Debug: hangup all DCBs to a server and mark it down");
+}
+#endif
+
 extern "C" MXS_MODULE* MXS_CREATE_MODULE()
 {
+#ifdef SS_DEBUG
+    register_pgmon_commands();
+#endif
+
     static MXS_MODULE info =
     {
         mxs::MODULE_INFO_VERSION,

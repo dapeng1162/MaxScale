@@ -100,6 +100,11 @@ const PsCacheManager::PortalCacheEntry* PsCacheManager::find_portal(const std::s
 
 void PsCacheManager::track_replay(PgBackend* backend, int parse_count, int bind_count)
 {
+    if (!backend)
+    {
+        return;
+    }
+
     auto& state = m_replay_states[backend];
     state.pending_parse_completes += parse_count;
     state.pending_bind_completes += bind_count;
@@ -110,6 +115,11 @@ void PsCacheManager::track_replay(PgBackend* backend, int parse_count, int bind_
 
 bool PsCacheManager::suppress_response(PgBackend* backend, uint8_t cmd)
 {
+    if (!backend)
+    {
+        return false;
+    }
+
     auto it = m_replay_states.find(backend);
     if (it == m_replay_states.end())
     {

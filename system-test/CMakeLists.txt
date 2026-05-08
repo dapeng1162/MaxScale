@@ -1111,6 +1111,9 @@ add_test_executable(pg_rwsplit_session_cmd.cc pg_rwsplit_session_cmd pg_rwsplit_
 # PostgreSQL Read/Write Split Extended Query Protocol test
 add_test_executable(pg_rwsplit_extended_query.cc pg_rwsplit_extended_query pg_rwsplit_extended_query LABELS POSTGRESQL)
 
+# PostgreSQL PS Cache auto-replay test
+add_test_executable(pg_rwsplit_ps_cache_replay.cc pg_rwsplit_ps_cache_replay pg_rwsplit_ps_cache_replay LABELS POSTGRESQL)
+
 ############################################
 # END: PostgreSQL tests                    #
 ############################################

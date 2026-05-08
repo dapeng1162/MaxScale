@@ -105,6 +105,7 @@ private:
 
     GWBUF read_complete_packets();
     GWBUF process_packets(GWBUF& buffer);
+    void  reset_reply();
     void  track_query(const GWBUF& buffer);
     void  start_tracking(const TrackedQuery& query);
     bool  track_next_result();

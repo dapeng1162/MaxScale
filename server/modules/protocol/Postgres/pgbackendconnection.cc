@@ -118,9 +118,22 @@ void PgBackendConnection::ready_for_reading(DCB* dcb)
     }
 }
 
+void PgBackendConnection::reset_reply()
+{
+    m_reply.clear();
+    m_reply.set_reply_state(mxs::ReplyState::START);
+}
+
 void PgBackendConnection::error(DCB* dcb, const char* errmsg)
 {
-    m_upstream->handleError(mxs::ErrorType::TRANSIENT, errmsg, nullptr, m_reply);
+    reset_reply();
+    if (!m_upstream->handleError(mxs::ErrorType::TRANSIENT, errmsg, nullptr, m_reply))
+    {
+        if (dcb->is_open())
+        {
+            BackendDCB::close(static_cast<BackendDCB*>(dcb));
+        }
+    }
 }
 
 bool PgBackendConnection::routeQuery(GWBUF&& buffer)
@@ -273,7 +286,13 @@ void PgBackendConnection::handle_error(const std::string& error, mxs::ErrorType 
     // the DCB is in the zombie queue.
     m_subscriber.reset();
 
-    m_upstream->handleError(type, error, nullptr, m_reply);
+    if (!m_upstream->handleError(type, error, nullptr, m_reply))
+    {
+        if (m_dcb->is_open())
+        {
+            BackendDCB::close(m_dcb);
+        }
+    }
     m_state = State::FAILED;
 }
 
@@ -564,7 +583,10 @@ void PgBackendConnection::send_history()
 
 bool PgBackendConnection::handle_history()
 {
-    mxb_assert_message(!m_reply.is_complete(), "A reply should always be expected at this point");
+    if (m_reply.is_complete())
+    {
+        reset_reply();
+    }
     bool keep_going = false;
 
     if (GWBUF packets = read_complete_packets())
@@ -641,6 +663,13 @@ void PgBackendConnection::send_backlog()
 GWBUF PgBackendConnection::read_complete_packets()
 {
     GWBUF complete_packets;
+
+    // If a previous reply was already complete but we're being called again,
+    // reset the reply state to handle unexpected input (e.g., from hangup).
+    if (m_reply.is_complete())
+    {
+        reset_reply();
+    }
 
     if (auto [ok, buf] = m_dcb->read(pg::HEADER_LEN, 0); ok)
     {
@@ -740,7 +769,10 @@ bool PgBackendConnection::handle_ping()
 
 GWBUF PgBackendConnection::process_packets(GWBUF& buffer)
 {
-    mxb_assert(!m_reply.is_complete());
+    if (m_reply.is_complete())
+    {
+        reset_reply();
+    }
     mxb_assert(buffer.length() >= pg::HEADER_LEN);
     size_t size = 0;
     auto it = buffer.begin();

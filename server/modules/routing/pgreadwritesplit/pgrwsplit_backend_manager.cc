@@ -40,6 +40,7 @@ PgBackend* BackendManager::select_slave(const PgRWSConfig::Values& config) const
 
     for (auto* backend : m_raw_backends)
     {
+        backend->recover();
         if (backend->is_slave() && backend->can_connect())
         {
             candidates.push_back(backend);

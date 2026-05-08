@@ -118,6 +118,7 @@ public:
     const char*        error() const;
 
     bool block();
+    bool block_with_rst();
     bool unblock();
     bool is_blocked() const { return m_blocked; }
 
@@ -152,6 +153,7 @@ public:
     size_t node_count() const { return m_nodes.size(); }
 
     bool block_node(int idx);
+    bool block_node_with_rst(int idx);
     bool unblock_node(int idx);
 
     bool sync_slaves(int timeout_seconds = 30);
@@ -276,6 +278,7 @@ public:
 
     // Backend node management
     bool block_node(int node);
+    bool block_node_with_rst(int node);
     bool unblock_node(int node);
     bool sync_slaves(int timeout_seconds = 30);
 

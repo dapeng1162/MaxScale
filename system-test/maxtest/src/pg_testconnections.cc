@@ -208,10 +208,25 @@ const char* PgNode::error() const
 
 bool PgNode::block()
 {
-    // Use iptables to block PostgreSQL port
+    // Use iptables to block PostgreSQL port (DROP - silent discard)
     char cmd[256];
     snprintf(cmd, sizeof(cmd),
              "sudo iptables -A INPUT -p tcp --dport %d -j DROP 2>/dev/null || true", m_port);
+    int rc = system(cmd);
+    m_blocked = (rc == 0);
+    return m_blocked;
+}
+
+bool PgNode::block_with_rst()
+{
+    // First: actively kill existing established connections to this port using ss -K.
+    // Then: install iptables REJECT rules to block new connection attempts.
+    char cmd[512];
+    snprintf(cmd, sizeof(cmd),
+             "sudo ss -K dst 127.0.0.1 dport = %d 2>/dev/null || true && "
+             "sudo iptables -I INPUT 1 -p tcp --dport %d -j REJECT --reject-with tcp-reset 2>/dev/null || true && "
+             "sudo iptables -I OUTPUT 1 -p tcp --dport %d -j REJECT --reject-with tcp-reset 2>/dev/null || true",
+             m_port, m_port, m_port);
     int rc = system(cmd);
     m_blocked = (rc == 0);
     return m_blocked;
@@ -288,6 +303,15 @@ bool PgCluster::block_node(int idx)
     if (auto* n = node(idx))
     {
         return n->block();
+    }
+    return false;
+}
+
+bool PgCluster::block_node_with_rst(int idx)
+{
+    if (auto* n = node(idx))
+    {
+        return n->block_with_rst();
     }
     return false;
 }
@@ -921,10 +945,58 @@ void PGTestConnections::wait_for_monitor(int intervals)
     std::this_thread::sleep_for(std::chrono::seconds(2 * intervals));
 }
 
+static string find_maxctrl()
+{
+    // Try to locate maxctrl executable
+    const char* paths[] = {
+        "/workspaces/run/mxs/bin/maxctrl",
+        "/workspaces/run2/bin/maxctrl",
+        "/usr/local/bin/maxctrl",
+        "/usr/bin/maxctrl",
+        nullptr
+    };
+
+    for (int i = 0; paths[i]; ++i)
+    {
+        if (access(paths[i], X_OK) == 0)
+        {
+            return paths[i];
+        }
+    }
+
+    // Fall back to PATH lookup
+    FILE* fp = popen("which maxctrl 2>/dev/null", "r");
+    if (fp)
+    {
+        char buf[256];
+        if (fgets(buf, sizeof(buf), fp))
+        {
+            pclose(fp);
+            string path = buf;
+            // Trim trailing newline
+            if (!path.empty() && path.back() == '\n')
+            {
+                path.pop_back();
+            }
+            if (!path.empty())
+            {
+                return path;
+            }
+        }
+        else
+        {
+            pclose(fp);
+        }
+    }
+
+    return "maxctrl";
+}
+
 PGTestConnections::CmdResult PGTestConnections::maxctrl(const std::string& cmd, bool sudo)
 {
     CmdResult result;
-    string full_cmd = sudo ? "sudo maxctrl " : "maxctrl ";
+    static string maxctrl_path = find_maxctrl();
+    string full_cmd = sudo ? "sudo " + maxctrl_path + " " : maxctrl_path + " ";
     full_cmd += cmd;
 
     FILE* fp = popen(full_cmd.c_str(), "r");
@@ -953,6 +1025,11 @@ void PGTestConnections::check_maxctrl(const std::string& cmd, bool sudo)
 bool PGTestConnections::block_node(int node)
 {
     return pg_cluster->block_node(node);
+}
+
+bool PGTestConnections::block_node_with_rst(int node)
+{
+    return pg_cluster->block_node_with_rst(node);
 }
 
 bool PGTestConnections::unblock_node(int node)

@@ -238,6 +238,20 @@ public:
     }
 
     /**
+     * @brief Reset FATAL_FAILURE state if the server has recovered
+     *
+     * This allows a backend that was previously marked as failed to be
+     * reused after the server comes back up.
+     */
+    inline void recover()
+    {
+        if (m_state == FATAL_FAILURE && m_target->is_connectable())
+        {
+            m_state = CLOSED;
+        }
+    }
+
+    /**
      * @brief Get the object name of this server
      *
      * @return The unique object name of this server
