@@ -17,7 +17,6 @@
 #include "pgtrxtracker.hh"
 #include "pgrwsplit_backend_manager.hh"
 #include "pgrwsplit_ext_query_sm.hh"
-#include "pgrwsplit_ps_cache_manager.hh"
 #include "pgrwsplit_rules.hh"
 #include "pgrwsplit_utils.hh"
 
@@ -164,7 +163,6 @@ private:
 
     // Error handling
     bool handle_master_failure(PgBackend* backend);
-    void remove_backend_mappings(PgBackend* backend);
 
     // Generate detailed error message for master routing failure
     static std::string get_master_routing_failure(size_t backend_count,
@@ -220,11 +218,8 @@ private:
     mxb::StopWatch   m_session_timer;
     int64_t          m_session_queries = 0;
 
-    // Extended Query Protocol state machine
+    // Extended Query Protocol state machine (includes PS cache)
     ExtQueryStateMachine m_ext_query_sm;
-
-    // PS Cache manager
-    PsCacheManager m_ps_cache_mgr;
 
     // Extended Query Protocol routing
     bool route_extended_query(GWBUF&& packet);

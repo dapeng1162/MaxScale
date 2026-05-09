@@ -65,9 +65,9 @@ target_include_directories(test_synthetic_response PRIVATE
     ${CMAKE_SOURCE_DIR}/server/modules/routing/pgreadwritesplit
 )
 
-# PS Cache Manager tests
+# PS Cache Manager tests (now testing ExtQueryStateMachine facade)
 add_executable(test_ps_cache_manager test_ps_cache_manager.cc
-    ../pgrwsplit_ps_cache_manager.cc
+    ../pgrwsplit_ext_query_sm.cc
 )
 target_link_libraries(test_ps_cache_manager maxscale-common postgresprotocol pgreadwritesplit)
 target_include_directories(test_ps_cache_manager PRIVATE

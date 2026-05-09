@@ -215,6 +215,11 @@ int main(int argc, char* argv[])
             test.expect(false, "EXECUTE after slave hangup should succeed via auto-replay");
         }
 
+        // Clear maintenance so monitor can recover server2
+        test.tprintf("Clearing maintenance on server2...");
+        auto clear_maint = test.maxctrl("clear server server2 maintenance", false);
+        test.expect(clear_maint.rc == 0, "clear server server2 maintenance should succeed");
+
         // Wait for monitor to recover server2
         test.tprintf("Waiting for monitor to recover server2...");
         test.wait_for_monitor(3);
@@ -277,6 +282,11 @@ int main(int argc, char* argv[])
         {
             test.tprintf("Write after master hangup failed (expected)");
         }
+
+        // Clear maintenance so monitor can recover server1
+        test.tprintf("Clearing maintenance on server1...");
+        auto clear_maint1 = test.maxctrl("clear server server1 maintenance", false);
+        test.expect(clear_maint1.rc == 0, "clear server server1 maintenance should succeed");
 
         // Wait for monitor to recover server1
         test.tprintf("Waiting for monitor to recover server1...");

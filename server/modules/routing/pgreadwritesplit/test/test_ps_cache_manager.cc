@@ -12,7 +12,7 @@
  */
 
 // Include pgreadwritesplit first to set MXB_MODULE_NAME
-#include "../pgrwsplit_ps_cache_manager.hh"
+#include "../pgrwsplit_ext_query_sm.hh"
 
 #undef MXB_MODULE_NAME
 #include "postgresprotocol.hh"
@@ -50,109 +50,109 @@ void test_cache_parse_and_find()
 {
     printf("Testing cache_parse and find_ps...\n");
 
-    PsCacheManager mgr;
+    ExtQueryStateMachine eqsm;
 
     // Initially empty
-    TEST(mgr.find_ps("stmt1") == nullptr);
+    TEST(eqsm.find_ps("stmt1") == nullptr);
 
     // Cache a PARSE packet
     const uint8_t data[] = {'P', 0, 0, 0, 5, 't', 'e', 's', 't'};
     GWBUF packet(data, sizeof(data));
-    mgr.cache_parse("stmt1", packet, 0x1234, TARGET_SLAVE);
+    eqsm.cache_parse("stmt1", packet, 0x1234, TARGET_SLAVE);
 
-    auto* entry = mgr.find_ps("stmt1");
+    auto* entry = eqsm.find_ps("stmt1");
     TEST(entry != nullptr);
     TEST(entry->query_type == 0x1234);
     TEST(entry->target == TARGET_SLAVE);
     TEST(entry->parse_packet.length() == sizeof(data));
 
     // Empty name should not be cached
-    mgr.cache_parse("", packet, 0, TARGET_MASTER);
-    TEST(mgr.find_ps("") == nullptr);
+    eqsm.cache_parse("", packet, 0, TARGET_MASTER);
+    TEST(eqsm.find_ps("") == nullptr);
 }
 
 void test_cache_bind_and_find_portal()
 {
     printf("Testing cache_bind and find_portal...\n");
 
-    PsCacheManager mgr;
+    ExtQueryStateMachine eqsm;
 
-    TEST(mgr.find_portal("portal1") == nullptr);
+    TEST(eqsm.find_portal("portal1") == nullptr);
 
     const uint8_t data[] = {'B', 0, 0, 0, 4, 'b', 'i', 'n', 'd'};
     GWBUF packet(data, sizeof(data));
-    mgr.cache_bind("portal1", "stmt1", packet);
+    eqsm.cache_bind("portal1", "stmt1", packet);
 
-    auto* entry = mgr.find_portal("portal1");
+    auto* entry = eqsm.find_portal("portal1");
     TEST(entry != nullptr);
     TEST(entry->stmt_name == "stmt1");
     TEST(entry->bind_packet.length() == sizeof(data));
 
     // Empty portal name should not be cached
-    mgr.cache_bind("", "stmt1", packet);
-    TEST(mgr.find_portal("") == nullptr);
+    eqsm.cache_bind("", "stmt1", packet);
+    TEST(eqsm.find_portal("") == nullptr);
 }
 
 void test_remove_stmt_cascades_portals()
 {
     printf("Testing remove_stmt cascades to portals...\n");
 
-    PsCacheManager mgr;
+    ExtQueryStateMachine eqsm;
 
     const uint8_t data[] = {'X'};
     GWBUF packet(data, sizeof(data));
 
-    mgr.cache_parse("stmt1", packet, 0, TARGET_MASTER);
-    mgr.cache_bind("portal1", "stmt1", packet);
-    mgr.cache_bind("portal2", "stmt1", packet);
-    mgr.cache_bind("portal3", "stmt2", packet);
+    eqsm.cache_parse("stmt1", packet, 0, TARGET_MASTER);
+    eqsm.cache_bind("portal1", "stmt1", packet);
+    eqsm.cache_bind("portal2", "stmt1", packet);
+    eqsm.cache_bind("portal3", "stmt2", packet);
 
-    TEST(mgr.find_ps("stmt1") != nullptr);
-    TEST(mgr.find_portal("portal1") != nullptr);
-    TEST(mgr.find_portal("portal2") != nullptr);
-    TEST(mgr.find_portal("portal3") != nullptr);
+    TEST(eqsm.find_ps("stmt1") != nullptr);
+    TEST(eqsm.find_portal("portal1") != nullptr);
+    TEST(eqsm.find_portal("portal2") != nullptr);
+    TEST(eqsm.find_portal("portal3") != nullptr);
 
-    mgr.remove_stmt("stmt1");
+    eqsm.remove_stmt("stmt1");
 
-    TEST(mgr.find_ps("stmt1") == nullptr);
-    TEST(mgr.find_portal("portal1") == nullptr);
-    TEST(mgr.find_portal("portal2") == nullptr);
-    TEST(mgr.find_portal("portal3") != nullptr);  // belongs to stmt2
+    TEST(eqsm.find_ps("stmt1") == nullptr);
+    TEST(eqsm.find_portal("portal1") == nullptr);
+    TEST(eqsm.find_portal("portal2") == nullptr);
+    TEST(eqsm.find_portal("portal3") != nullptr);  // belongs to stmt2
 }
 
 void test_remove_portal()
 {
     printf("Testing remove_portal...\n");
 
-    PsCacheManager mgr;
+    ExtQueryStateMachine eqsm;
 
     const uint8_t data[] = {'X'};
     GWBUF packet(data, sizeof(data));
-    mgr.cache_bind("portal1", "stmt1", packet);
+    eqsm.cache_bind("portal1", "stmt1", packet);
 
-    TEST(mgr.find_portal("portal1") != nullptr);
-    mgr.remove_portal("portal1");
-    TEST(mgr.find_portal("portal1") == nullptr);
+    TEST(eqsm.find_portal("portal1") != nullptr);
+    eqsm.remove_portal("portal1");
+    TEST(eqsm.find_portal("portal1") == nullptr);
 }
 
 void test_clear()
 {
     printf("Testing clear...\n");
 
-    PsCacheManager mgr;
+    ExtQueryStateMachine eqsm;
 
     const uint8_t data[] = {'X'};
     GWBUF packet(data, sizeof(data));
-    mgr.cache_parse("stmt1", packet, 0, TARGET_MASTER);
-    mgr.cache_bind("portal1", "stmt1", packet);
+    eqsm.cache_parse("stmt1", packet, 0, TARGET_MASTER);
+    eqsm.cache_bind("portal1", "stmt1", packet);
 
-    TEST(mgr.find_ps("stmt1") != nullptr);
-    TEST(mgr.find_portal("portal1") != nullptr);
+    TEST(eqsm.find_ps("stmt1") != nullptr);
+    TEST(eqsm.find_portal("portal1") != nullptr);
 
-    mgr.clear();
+    eqsm.clear();
 
-    TEST(mgr.find_ps("stmt1") == nullptr);
-    TEST(mgr.find_portal("portal1") == nullptr);
+    TEST(eqsm.find_ps("stmt1") == nullptr);
+    TEST(eqsm.find_portal("portal1") == nullptr);
 }
 
 // ===== Replay state tests =====
@@ -161,84 +161,84 @@ void test_replay_state_with_fake_backend()
 {
     printf("Testing replay state tracking with fake backend keys...\n");
 
-    PsCacheManager mgr;
+    ExtQueryStateMachine eqsm;
 
     // Track replay for backend_a
-    mgr.track_replay(backend_a, 2, 1);
+    eqsm.track_replay(backend_a, 2, 1);
     // Track replay for backend_b
-    mgr.track_replay(backend_b, 1, 3);
+    eqsm.track_replay(backend_b, 1, 3);
 
     // Suppress ParseComplete for backend_a (2 pending)
-    TEST(mgr.suppress_response(backend_a, pg::PARSE_COMPLETE) == true);
-    TEST(mgr.suppress_response(backend_a, pg::PARSE_COMPLETE) == true);
+    TEST(eqsm.suppress_response(backend_a, pg::PARSE_COMPLETE) == true);
+    TEST(eqsm.suppress_response(backend_a, pg::PARSE_COMPLETE) == true);
     // No more pending parse completes
-    TEST(mgr.suppress_response(backend_a, pg::PARSE_COMPLETE) == false);
+    TEST(eqsm.suppress_response(backend_a, pg::PARSE_COMPLETE) == false);
 
     // Suppress BindComplete for backend_a (1 pending)
-    TEST(mgr.suppress_response(backend_a, pg::BIND_COMPLETE) == true);
+    TEST(eqsm.suppress_response(backend_a, pg::BIND_COMPLETE) == true);
     // After all suppressed, state should be cleared
-    TEST(mgr.suppress_response(backend_a, pg::BIND_COMPLETE) == false);
+    TEST(eqsm.suppress_response(backend_a, pg::BIND_COMPLETE) == false);
 
     // Backend_b should still have pending state
-    TEST(mgr.suppress_response(backend_b, pg::PARSE_COMPLETE) == true);
-    TEST(mgr.suppress_response(backend_b, pg::BIND_COMPLETE) == true);
-    TEST(mgr.suppress_response(backend_b, pg::BIND_COMPLETE) == true);
-    TEST(mgr.suppress_response(backend_b, pg::BIND_COMPLETE) == true);
+    TEST(eqsm.suppress_response(backend_b, pg::PARSE_COMPLETE) == true);
+    TEST(eqsm.suppress_response(backend_b, pg::BIND_COMPLETE) == true);
+    TEST(eqsm.suppress_response(backend_b, pg::BIND_COMPLETE) == true);
+    TEST(eqsm.suppress_response(backend_b, pg::BIND_COMPLETE) == true);
     // All cleared
-    TEST(mgr.suppress_response(backend_b, pg::BIND_COMPLETE) == false);
+    TEST(eqsm.suppress_response(backend_b, pg::BIND_COMPLETE) == false);
 }
 
 void test_replay_state_error_response()
 {
     printf("Testing replay state on ERROR_RESPONSE...\n");
 
-    PsCacheManager mgr;
+    ExtQueryStateMachine eqsm;
 
-    mgr.track_replay(backend_a, 2, 1);
+    eqsm.track_replay(backend_a, 2, 1);
 
     // ERROR_RESPONSE should clear state without suppressing
-    TEST(mgr.suppress_response(backend_a, pg::ERROR_RESPONSE) == false);
+    TEST(eqsm.suppress_response(backend_a, pg::ERROR_RESPONSE) == false);
     // State cleared, subsequent suppressions fail
-    TEST(mgr.suppress_response(backend_a, pg::PARSE_COMPLETE) == false);
+    TEST(eqsm.suppress_response(backend_a, pg::PARSE_COMPLETE) == false);
 }
 
 void test_replay_state_nullptr_safety()
 {
     printf("Testing replay state nullptr safety...\n");
 
-    PsCacheManager mgr;
+    ExtQueryStateMachine eqsm;
 
     // Should not crash
-    mgr.track_replay(nullptr, 1, 1);
-    TEST(mgr.suppress_response(nullptr, pg::PARSE_COMPLETE) == false);
-    mgr.clear_replay_state(nullptr);
+    eqsm.track_replay(nullptr, 1, 1);
+    TEST(eqsm.suppress_response(nullptr, pg::PARSE_COMPLETE) == false);
+    eqsm.clear_replay_state(nullptr);
 }
 
 void test_clear_replay_state()
 {
     printf("Testing clear_replay_state...\n");
 
-    PsCacheManager mgr;
+    ExtQueryStateMachine eqsm;
 
-    mgr.track_replay(backend_a, 1, 1);
-    mgr.track_replay(backend_b, 2, 2);
+    eqsm.track_replay(backend_a, 1, 1);
+    eqsm.track_replay(backend_b, 2, 2);
 
-    mgr.clear_replay_state(backend_a);
+    eqsm.clear_replay_state(backend_a);
 
-    TEST(mgr.suppress_response(backend_a, pg::PARSE_COMPLETE) == false);
-    TEST(mgr.suppress_response(backend_b, pg::PARSE_COMPLETE) == true);
+    TEST(eqsm.suppress_response(backend_a, pg::PARSE_COMPLETE) == false);
+    TEST(eqsm.suppress_response(backend_b, pg::PARSE_COMPLETE) == true);
 }
 
 void test_clear_clears_replay_state()
 {
     printf("Testing clear() clears replay state...\n");
 
-    PsCacheManager mgr;
+    ExtQueryStateMachine eqsm;
 
-    mgr.track_replay(backend_a, 1, 1);
-    mgr.clear();
+    eqsm.track_replay(backend_a, 1, 1);
+    eqsm.clear();
 
-    TEST(mgr.suppress_response(backend_a, pg::PARSE_COMPLETE) == false);
+    TEST(eqsm.suppress_response(backend_a, pg::PARSE_COMPLETE) == false);
 }
 
 } // namespace

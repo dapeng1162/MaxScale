@@ -11,6 +11,10 @@
 namespace pgrwsplit
 {
 
+// ============================================================================
+// ExtQueryStateMachine core methods
+// ============================================================================
+
 void ExtQueryStateMachine::pin(PgBackend* backend)
 {
     m_pinned = backend;
@@ -29,6 +33,7 @@ void ExtQueryStateMachine::clear()
     m_pinned = nullptr;
     m_stmt_backends.clear();
     m_portal_backends.clear();
+    m_ps_cache.clear();
 }
 
 PgBackend* ExtQueryStateMachine::get_stmt(const std::string& name) const
@@ -64,11 +69,13 @@ void ExtQueryStateMachine::record_portal(const std::string& name, PgBackend* bac
 void ExtQueryStateMachine::remove_stmt(const std::string& name)
 {
     m_stmt_backends.erase(name);
+    m_ps_cache.remove_stmt(name);
 }
 
 void ExtQueryStateMachine::remove_portal(const std::string& name)
 {
     m_portal_backends.erase(name);
+    m_ps_cache.remove_portal(name);
 }
 
 void ExtQueryStateMachine::remove_backend(PgBackend* backend)
@@ -104,7 +111,57 @@ void ExtQueryStateMachine::remove_backend(PgBackend* backend)
             ++it;
         }
     }
+
+    // Clear any replay state for the failed backend
+    m_ps_cache.clear_replay_state(backend);
 }
+
+// ============================================================================
+// PS Cache facade methods
+// ============================================================================
+
+void ExtQueryStateMachine::cache_parse(const std::string& stmt_name, const GWBUF& packet,
+                                       uint32_t query_type, uint8_t target)
+{
+    m_ps_cache.cache_parse(stmt_name, packet, query_type, target);
+}
+
+void ExtQueryStateMachine::cache_bind(const std::string& portal_name, const std::string& stmt_name,
+                                      const GWBUF& packet)
+{
+    m_ps_cache.cache_bind(portal_name, stmt_name, packet);
+}
+
+bool ExtQueryStateMachine::suppress_response(PgBackend* backend, uint8_t cmd)
+{
+    return m_ps_cache.suppress_response(backend, cmd);
+}
+
+void ExtQueryStateMachine::track_replay(PgBackend* backend, int parse_count, int bind_count)
+{
+    m_ps_cache.track_replay(backend, parse_count, bind_count);
+}
+
+void ExtQueryStateMachine::clear_replay_state(PgBackend* backend)
+{
+    m_ps_cache.clear_replay_state(backend);
+}
+
+const ExtQueryStateMachine::PsCache::PsEntry* ExtQueryStateMachine::find_ps(
+    const std::string& stmt_name) const
+{
+    return m_ps_cache.find_ps(stmt_name);
+}
+
+const ExtQueryStateMachine::PsCache::PortalEntry* ExtQueryStateMachine::find_portal(
+    const std::string& portal_name) const
+{
+    return m_ps_cache.find_portal(portal_name);
+}
+
+// ============================================================================
+// Packet extraction helpers
+// ============================================================================
 
 std::string ExtQueryStateMachine::extract_stmt_name(const GWBUF& packet)
 {
@@ -147,6 +204,167 @@ std::string ExtQueryStateMachine::extract_portal_name(const GWBUF& buffer, uint8
         }
     }
     return portal_name;
+}
+
+// ============================================================================
+// PsCache implementation (nested class)
+// ============================================================================
+
+void ExtQueryStateMachine::PsCache::cache_parse(const std::string& stmt_name, const GWBUF& packet,
+                                                uint32_t query_type, uint8_t target)
+{
+    if (stmt_name.empty())
+    {
+        return;
+    }
+
+    PsEntry entry;
+    entry.parse_packet = packet.deep_clone();
+    entry.query_type = query_type;
+    entry.target = target;
+    m_ps_cache[stmt_name] = std::move(entry);
+
+    MXB_INFO("Cached PARSE packet for statement '%s'", stmt_name.c_str());
+}
+
+void ExtQueryStateMachine::PsCache::cache_bind(const std::string& portal_name, const std::string& stmt_name,
+                                               const GWBUF& packet)
+{
+    if (portal_name.empty())
+    {
+        return;
+    }
+
+    PortalEntry entry;
+    entry.stmt_name = stmt_name;
+    entry.bind_packet = packet.deep_clone();
+    m_portal_cache[portal_name] = std::move(entry);
+
+    MXB_INFO("Cached BIND packet for portal '%s' (statement '%s')",
+             portal_name.c_str(), stmt_name.c_str());
+}
+
+void ExtQueryStateMachine::PsCache::remove_stmt(const std::string& stmt_name)
+{
+    m_ps_cache.erase(stmt_name);
+
+    // Also remove any portals associated with this statement
+    for (auto it = m_portal_cache.begin(); it != m_portal_cache.end();)
+    {
+        if (it->second.stmt_name == stmt_name)
+        {
+            it = m_portal_cache.erase(it);
+        }
+        else
+        {
+            ++it;
+        }
+    }
+
+    MXB_INFO("Removed PS cache entry for statement '%s'", stmt_name.c_str());
+}
+
+void ExtQueryStateMachine::PsCache::remove_portal(const std::string& portal_name)
+{
+    m_portal_cache.erase(portal_name);
+    MXB_INFO("Removed portal cache entry for portal '%s'", portal_name.c_str());
+}
+
+void ExtQueryStateMachine::PsCache::clear()
+{
+    m_ps_cache.clear();
+    m_portal_cache.clear();
+    m_replay_states.clear();
+}
+
+const ExtQueryStateMachine::PsCache::PsEntry* ExtQueryStateMachine::PsCache::find_ps(
+    const std::string& stmt_name) const
+{
+    auto it = m_ps_cache.find(stmt_name);
+    if (it != m_ps_cache.end())
+    {
+        return &it->second;
+    }
+    return nullptr;
+}
+
+const ExtQueryStateMachine::PsCache::PortalEntry* ExtQueryStateMachine::PsCache::find_portal(
+    const std::string& portal_name) const
+{
+    auto it = m_portal_cache.find(portal_name);
+    if (it != m_portal_cache.end())
+    {
+        return &it->second;
+    }
+    return nullptr;
+}
+
+void ExtQueryStateMachine::PsCache::track_replay(PgBackend* backend, int parse_count, int bind_count)
+{
+    if (!backend)
+    {
+        return;
+    }
+
+    auto& state = m_replay_states[backend];
+    state.pending_parse_completes += parse_count;
+    state.pending_bind_completes += bind_count;
+
+    MXB_INFO("Replay state for '%s': pending ParseComplete=%d, BindComplete=%d",
+             backend->name(), state.pending_parse_completes, state.pending_bind_completes);
+}
+
+bool ExtQueryStateMachine::PsCache::suppress_response(PgBackend* backend, uint8_t cmd)
+{
+    if (!backend)
+    {
+        return false;
+    }
+
+    auto it = m_replay_states.find(backend);
+    if (it == m_replay_states.end())
+    {
+        return false;
+    }
+
+    auto& state = it->second;
+
+    // Replay failed: clear state and let client see the error
+    if (cmd == pg::ERROR_RESPONSE)
+    {
+        MXB_INFO("Replay failed on '%s', clearing replay state", backend->name());
+        m_replay_states.erase(it);
+        return false; // Don't suppress ErrorResponse
+    }
+
+    if (cmd == pg::PARSE_COMPLETE && state.pending_parse_completes > 0)
+    {
+        state.pending_parse_completes--;
+        MXB_INFO("Suppressing ParseComplete from '%s'", backend->name());
+        if (state.pending_parse_completes == 0 && state.pending_bind_completes == 0)
+        {
+            m_replay_states.erase(it);
+        }
+        return true;
+    }
+
+    if (cmd == pg::BIND_COMPLETE && state.pending_bind_completes > 0)
+    {
+        state.pending_bind_completes--;
+        MXB_INFO("Suppressing BindComplete from '%s'", backend->name());
+        if (state.pending_parse_completes == 0 && state.pending_bind_completes == 0)
+        {
+            m_replay_states.erase(it);
+        }
+        return true;
+    }
+
+    return false;
+}
+
+void ExtQueryStateMachine::PsCache::clear_replay_state(PgBackend* backend)
+{
+    m_replay_states.erase(backend);
 }
 
 } // namespace pgrwsplit

@@ -158,8 +158,11 @@ static bool handle_debug_hangup(const MODULECMD_ARG* argv, json_t** output)
         }
     };
 
-    mxs::RoutingWorker::broadcast(shutdown_backend, nullptr, mxb::Worker::EXECUTE_QUEUED);
+    mxs::RoutingWorker::execute_concurrently(shutdown_backend);
     server->clear_status(SERVER_RUNNING);
+    server->set_status(SERVER_MAINT);
+    MXB_INFO("debug-hangup-server: cleared SERVER_RUNNING and set MAINT for '%s', status=%lu",
+             server->name(), (unsigned long)server->status());
     return true;
 }
 
