@@ -145,6 +145,25 @@ private:
     bool route_to_backend(GWBUF&& buffer, PgBackend* backend,
                           uint32_t query_type = 0, const GWBUF* track_buffer = nullptr);
 
+    /**
+     * Route a query that has been classified by resolve_route().
+     * Encapsulates: TARGET_ALL check -> select_backend -> info-log -> route_to_backend.
+     */
+    bool route_classified_query(GWBUF&& packet,
+                                const std::unique_ptr<RoutingContext>& routing_ctx,
+                                ExplainCtx& ctx);
+
+    /**
+     * Resolve a backend for an Extended Query command using stmt/portal mapping.
+     * Handles: mapping lookup -> replay target selection -> replay execution
+     * -> fallback to pinned / master.
+     */
+    PgBackend* resolve_backend_for_extended_query(
+        const GWBUF& packet,
+        const ExtQueryStateMachine::StmtResolution& resolved,
+        std::function<bool(PgBackend*)> replay_fn,
+        const char* fallback_log);
+
     // Simple Query Protocol routing (non-extended query)
     bool route_simple_query(GWBUF&& packet);
 

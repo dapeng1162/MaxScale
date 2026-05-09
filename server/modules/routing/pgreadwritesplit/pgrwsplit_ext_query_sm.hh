@@ -78,12 +78,7 @@ public:
                                 const BackendManager& mgr,
                                 const PgRWSConfig::Values& config);
 
-    struct PortalResolution
-    {
-        PgBackend* backend = nullptr;
-        bool needs_replay = false;
-        uint8_t    replay_target = TARGET_UNDEFINED;
-    };
+    using PortalResolution = StmtResolution;
     PortalResolution resolve_portal(const std::string& name,
                                     const BackendManager& mgr,
                                     const PgRWSConfig::Values& config);

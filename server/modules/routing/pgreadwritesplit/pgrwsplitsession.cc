@@ -20,6 +20,8 @@
 #include <maxscale/session.hh>
 #include <maxscale/routingworker.hh>
 
+#include <functional>
+
 using namespace pgrwsplit;
 
 PgRWSplitSession::PgRWSplitSession(PgRWSplit* instance,
@@ -76,28 +78,19 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
     return route_simple_query(std::move(packet));
 }
 
-bool PgRWSplitSession::route_simple_query(GWBUF&& packet)
+bool PgRWSplitSession::route_classified_query(GWBUF&& packet,
+                                                const std::unique_ptr<RoutingContext>& routing_ctx,
+                                                ExplainCtx& ctx)
 {
-    uint8_t cmd = packet.length() > 0 ? packet[0] : 0;
-
-    // Normal processing with ExplainCtx for automatic log management
-    // ExplainCtx constructor will derive query/cmd from packet, clear decision log
-    ExplainCtx ctx(this, packet);
-
-    // Determine routing target (logs decisions internally)
-    // Returns RoutingContext containing all routing decision info.
-    // For non-QUERY commands, target is set to MASTER as a safe default.
-    auto routing_ctx = resolve_route(packet, ctx);
     uint8_t target = routing_ctx->target;
 
-    // Handle session-write broadcast (only possible for QUERY commands)
+    // Handle session-write broadcast (only possible for QUERY/PARSE commands)
     if (target == TARGET_ALL)
     {
         return route_session_write(std::move(packet));
     }
 
     // Select backend based on routing target.
-    // Non-QUERY commands resolve to TARGET_MASTER in resolve_route().
     PgBackend* backend = m_backend_mgr.select_backend(target, *m_config, ctx);
     if (!backend)
     {
@@ -108,22 +101,30 @@ bool PgRWSplitSession::route_simple_query(GWBUF&& packet)
     // Log query info - only compute when info logging is enabled
     if (mxb_log_should_log(LOG_INFO))
     {
+        uint8_t cmd = packet.empty() ? 0 : packet[0];
         std::string_view sql_view = pg::get_sql(packet);
         size_t sql_len = sql_view.length();
         std::string sql_str = sql_len == 0 ? "<empty>"
             : std::string(sql_view.substr(0, std::min(sql_len, size_t(1024))));
         MXB_INFO("Routing cmd:%s, len:%zu, trx:%s, target:%s to node:%s, sql[%s]",
-                    pg::client_command_to_str(cmd),
-                    sql_len,
-                    routing_ctx ? (routing_ctx->trx_open
-                        ? (routing_ctx->trx_read_only ? "readonly" : "active")
-                        : "not_active") : "unknown",
-                    target_to_str(target).c_str(),
-                    backend->name(),
-                    sql_str.c_str());
+                 pg::client_command_to_str(cmd),
+                 sql_len,
+                 routing_ctx ? (routing_ctx->trx_open
+                     ? (routing_ctx->trx_read_only ? "readonly" : "active")
+                     : "not_active") : "unknown",
+                 target_to_str(target).c_str(),
+                 backend->name(),
+                 sql_str.c_str());
     }
 
     return route_to_backend(std::move(packet), backend, routing_ctx->query_type);
+}
+
+bool PgRWSplitSession::route_simple_query(GWBUF&& packet)
+{
+    ExplainCtx ctx(this, packet);
+    auto routing_ctx = resolve_route(packet, ctx);
+    return route_classified_query(std::move(packet), routing_ctx, ctx);
 }
 
 void PgRWSplitSession::track_temporary_table_lifecycle(const GWBUF& packet, uint32_t query_type)
@@ -516,6 +517,46 @@ std::unique_ptr<RoutingContext> PgRWSplitSession::resolve_route(const GWBUF& buf
 
 
 
+PgBackend* PgRWSplitSession::resolve_backend_for_extended_query(
+    const GWBUF& packet,
+    const ExtQueryStateMachine::StmtResolution& resolved,
+    std::function<bool(PgBackend*)> replay_fn,
+    const char* fallback_log)
+{
+    PgBackend* backend = resolved.backend;
+    bool replay_needed = resolved.needs_replay;
+
+    if (!backend && replay_needed)
+    {
+        ExplainCtx ctx(this, packet);
+        backend = m_backend_mgr.select_backend(resolved.replay_target, *m_config, ctx);
+    }
+
+    if (!backend && !m_ext_query_sm.is_idle())
+    {
+        backend = m_ext_query_sm.pinned();
+    }
+
+    if (!backend)
+    {
+        backend = m_backend_mgr.select_master();
+        if (backend && fallback_log)
+        {
+            MXB_INFO("%s", fallback_log);
+        }
+    }
+
+    if (backend && replay_needed)
+    {
+        if (!replay_fn(backend))
+        {
+            backend = nullptr;
+        }
+    }
+
+    return backend;
+}
+
 bool PgRWSplitSession::route_to_backend(GWBUF&& buffer, PgBackend* backend,
                                           uint32_t query_type, const GWBUF* track_buffer)
 {
@@ -637,7 +678,6 @@ bool PgRWSplitSession::route_extended_query(GWBUF&& packet)
 bool PgRWSplitSession::route_parse(GWBUF&& packet)
 {
     std::unique_ptr<RoutingContext> routing_ctx;
-    uint8_t target = TARGET_MASTER;
     PgBackend* backend = nullptr;
 
     // If already in an extended query sequence, route to the same backend.
@@ -652,20 +692,18 @@ bool PgRWSplitSession::route_parse(GWBUF&& packet)
     {
         ExplainCtx ctx(this, packet);
         routing_ctx = resolve_route(packet, ctx);
-        target = routing_ctx->target;
 
-        if (target == TARGET_ALL)
+        if (routing_ctx->target == TARGET_ALL)
         {
             return route_session_write(std::move(packet));
         }
 
-        backend = m_backend_mgr.select_backend(target, *m_config, ctx);
+        backend = m_backend_mgr.select_backend(routing_ctx->target, *m_config, ctx);
         if (!backend)
         {
             MXB_ERROR("No backend available for PARSE command");
             return false;
         }
-
     }
 
     auto stmt_name = ExtQueryStateMachine::extract_stmt_name(packet);
@@ -685,12 +723,14 @@ bool PgRWSplitSession::route_parse(GWBUF&& packet)
         if (m_config->reuse_ps)
         {
             uint32_t qt = routing_ctx ? routing_ctx->query_type : 0;
+            uint8_t target = routing_ctx ? routing_ctx->target : static_cast<uint8_t>(TARGET_MASTER);
             m_ext_query_sm.cache_parse(stmt_name, packet, qt, target);
         }
     }
 
-    return route_to_backend(std::move(packet), backend, routing_ctx->query_type,
-                            routing_ctx->temp_buffer.get());
+    return route_to_backend(std::move(packet), backend,
+                            routing_ctx ? routing_ctx->query_type : 0,
+                            routing_ctx ? routing_ctx->temp_buffer.get() : nullptr);
 }
 
 bool PgRWSplitSession::route_bind(GWBUF&& packet)
@@ -698,47 +738,25 @@ bool PgRWSplitSession::route_bind(GWBUF&& packet)
     std::string portal_name = ExtQueryStateMachine::extract_portal_name(packet, pg::BIND);
     std::string stmt_name = ExtQueryStateMachine::extract_bind_stmt_name(packet);
     PgBackend* backend = nullptr;
-    bool replay_needed = false;
 
     if (!stmt_name.empty())
     {
         auto resolved = m_ext_query_sm.resolve_stmt(stmt_name, m_backend_mgr, *m_config);
-        backend = resolved.backend;
-        if (!backend && resolved.needs_replay)
-        {
-            {
-                ExplainCtx ctx(this, packet);
-                backend = m_backend_mgr.select_backend(resolved.replay_target, *m_config, ctx);
-            }
-            replay_needed = true;
-        }
+        backend = resolve_backend_for_extended_query(
+            packet, resolved,
+            [this, &stmt_name](PgBackend* b) { return replay_parse_if_needed(stmt_name, b); },
+            "BIND fallback to master (no statement mapping)");
     }
-
-    if (!backend && !m_ext_query_sm.is_idle())
+    else
     {
-        backend = m_ext_query_sm.pinned();
-    }
-
-    if (!backend)
-    {
-        backend = m_backend_mgr.select_master();
-        if (replay_needed && backend)
+        if (!m_ext_query_sm.is_idle())
         {
-            if (!replay_parse_if_needed(stmt_name, backend))
-            {
-                backend = nullptr;
-            }
+            backend = m_ext_query_sm.pinned();
         }
-        else
+        if (!backend)
         {
+            backend = m_backend_mgr.select_master();
             MXB_INFO("BIND fallback to master (no statement mapping)");
-        }
-    }
-    else if (replay_needed)
-    {
-        if (!replay_parse_if_needed(stmt_name, backend))
-        {
-            backend = nullptr;
         }
     }
 
@@ -773,29 +791,22 @@ bool PgRWSplitSession::route_execute(GWBUF&& packet)
     if (!portal_name.empty())
     {
         auto resolved = m_ext_query_sm.resolve_portal(portal_name, m_backend_mgr, *m_config);
-        backend = resolved.backend;
-        if (!backend && resolved.needs_replay)
+        backend = resolve_backend_for_extended_query(
+            packet, resolved,
+            [this, &portal_name](PgBackend* b) { return replay_parse_and_bind(portal_name, b); },
+            "EXECUTE fallback to master (no portal mapping)");
+    }
+    else
+    {
+        if (!m_ext_query_sm.is_idle())
         {
-            {
-                ExplainCtx ctx(this, packet);
-                backend = m_backend_mgr.select_backend(resolved.replay_target, *m_config, ctx);
-            }
-            if (backend && !replay_parse_and_bind(portal_name, backend))
-            {
-                backend = nullptr;
-            }
+            backend = m_ext_query_sm.pinned();
         }
-    }
-
-    if (!backend && !m_ext_query_sm.is_idle())
-    {
-        backend = m_ext_query_sm.pinned();
-    }
-
-    if (!backend)
-    {
-        backend = m_backend_mgr.select_master();
-        MXB_INFO("EXECUTE fallback to master (no portal mapping)");
+        if (!backend)
+        {
+            backend = m_backend_mgr.select_master();
+            MXB_INFO("EXECUTE fallback to master (no portal mapping)");
+        }
     }
 
     if (!backend)
@@ -823,34 +834,18 @@ bool PgRWSplitSession::route_describe(GWBUF&& packet)
         if (desc_type == 'S')
         {
             auto resolved = m_ext_query_sm.resolve_stmt(desc_name, m_backend_mgr, *m_config);
-            backend = resolved.backend;
-            if (!backend && resolved.needs_replay)
-            {
-                {
-                    ExplainCtx ctx(this, packet);
-                    backend = m_backend_mgr.select_backend(resolved.replay_target, *m_config, ctx);
-                }
-                if (backend && !replay_parse_if_needed(desc_name, backend))
-                {
-                    backend = nullptr;
-                }
-            }
+            backend = resolve_backend_for_extended_query(
+                packet, resolved,
+                [this, &desc_name](PgBackend* b) { return replay_parse_if_needed(desc_name, b); },
+                "DESCRIBE fallback to master (no mapping)");
         }
         else if (desc_type == 'P')
         {
             auto resolved = m_ext_query_sm.resolve_portal(desc_name, m_backend_mgr, *m_config);
-            backend = resolved.backend;
-            if (!backend && resolved.needs_replay)
-            {
-                {
-                    ExplainCtx ctx(this, packet);
-                    backend = m_backend_mgr.select_backend(resolved.replay_target, *m_config, ctx);
-                }
-                if (backend && !replay_parse_and_bind(desc_name, backend))
-                {
-                    backend = nullptr;
-                }
-            }
+            backend = resolve_backend_for_extended_query(
+                packet, resolved,
+                [this, &desc_name](PgBackend* b) { return replay_parse_and_bind(desc_name, b); },
+                "DESCRIBE fallback to master (no mapping)");
         }
     }
 
