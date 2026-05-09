@@ -1,4 +1,5 @@
 #include "pgrwsplit_ext_query_sm.hh"
+#include "pgrwsplit_backend_manager.hh"
 #undef MXB_MODULE_NAME
 #include "postgresprotocol.hh"
 #undef MXB_MODULE_NAME
@@ -365,6 +366,89 @@ bool ExtQueryStateMachine::PsCache::suppress_response(PgBackend* backend, uint8_
 void ExtQueryStateMachine::PsCache::clear_replay_state(PgBackend* backend)
 {
     m_replay_states.erase(backend);
+}
+
+// ============================================================================
+// Unified statement/portal resolution
+// ============================================================================
+
+ExtQueryStateMachine::StmtResolution ExtQueryStateMachine::resolve_stmt(
+    const std::string& name, const BackendManager& mgr, const PgRWSConfig::Values& config)
+{
+    auto* backend = get_stmt(name);
+    if (backend) {
+        bool ok = backend->can_connect();
+        MXB_INFO("resolve_stmt: backend='%s' can_connect=%d status=%lu",
+                 backend->name(), ok, (unsigned long)backend->target()->status());
+        if (!ok) {
+            MXB_INFO("Statement '%s' mapped to backend '%s' which is no longer connectable, clearing mapping",
+                     name.c_str(), backend->name());
+            remove_stmt(name);
+            backend = nullptr;
+        } else if (backend == mgr.current_master()) {
+            auto* ps_entry = m_ps_cache.find_ps(name);
+            if (ps_entry && !target_is_master(ps_entry->target)) {
+                auto* slave = mgr.select_slave(config);
+                if (slave && slave != backend) {
+                    MXB_INFO("Statement '%s' cached on master but slave available, clearing mapping",
+                             name.c_str());
+                    m_stmt_backends.erase(name);
+                    backend = nullptr;
+                }
+            }
+        }
+        if (backend) {
+            return {backend, false, TARGET_UNDEFINED};
+        }
+    }
+
+    auto* ps_entry = m_ps_cache.find_ps(name);
+    if (ps_entry) {
+        return {nullptr, true, ps_entry->target};
+    }
+
+    return {nullptr, false, TARGET_UNDEFINED};
+}
+
+ExtQueryStateMachine::PortalResolution ExtQueryStateMachine::resolve_portal(
+    const std::string& name, const BackendManager& mgr, const PgRWSConfig::Values& config)
+{
+    auto* backend = get_portal(name);
+    if (backend) {
+        if (!backend->can_connect()) {
+            MXB_INFO("Portal '%s' mapped to backend '%s' which is no longer connectable, clearing mapping",
+                     name.c_str(), backend->name());
+            remove_portal(name);
+            backend = nullptr;
+        } else if (backend == mgr.current_master()) {
+            auto* portal_entry = m_ps_cache.find_portal(name);
+            if (portal_entry) {
+                auto* ps_entry = m_ps_cache.find_ps(portal_entry->stmt_name);
+                if (ps_entry && !target_is_master(ps_entry->target)) {
+                    auto* slave = mgr.select_slave(config);
+                    if (slave && slave != backend) {
+                        MXB_INFO("Portal '%s' cached on master but slave available, clearing mapping",
+                                 name.c_str());
+                        m_portal_backends.erase(name);
+                        backend = nullptr;
+                    }
+                }
+            }
+        }
+        if (backend) {
+            return {backend, false, TARGET_UNDEFINED};
+        }
+    }
+
+    auto* portal_entry = m_ps_cache.find_portal(name);
+    if (portal_entry) {
+        auto* ps_entry = m_ps_cache.find_ps(portal_entry->stmt_name);
+        if (ps_entry) {
+            return {nullptr, true, ps_entry->target};
+        }
+    }
+
+    return {nullptr, false, TARGET_UNDEFINED};
 }
 
 } // namespace pgrwsplit
