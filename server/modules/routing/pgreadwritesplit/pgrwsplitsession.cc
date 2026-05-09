@@ -299,6 +299,98 @@ void PgRWSplitSession::replay_session_commands(PgBackend* backend)
     }
 }
 
+bool PgRWSplitSession::handle_session_command_reply(GWBUF&& packet,
+                                                      PgBackend* backend,
+                                                      const mxs::Reply& reply,
+                                                      const mxs::ReplyRoute& down)
+{
+    mxb_assert(m_current_sescmd.has_value());
+
+    if (backend == m_current_sescmd->replier)
+    {
+        if (reply.is_complete())
+        {
+            --m_current_sescmd->expected_responses;
+            backend->ack_write();
+
+            // Session command completed, move to history and route any queued queries
+            if (m_current_sescmd->expected_responses == 0)
+            {
+                // Save completed command to history for future backend replay
+                SessionCommand completed = std::move(*m_current_sescmd);
+                completed.expected_responses = 0;
+                completed.replier = nullptr;
+                m_sescmd_history.push_back(std::move(completed));
+
+                if (m_sescmd_history.size() > MAX_SESCMD_HISTORY)
+                {
+                    m_sescmd_history.erase(m_sescmd_history.begin());
+                }
+
+                m_current_sescmd.reset();
+
+                if (!m_query_queue.empty())
+                {
+                    RouterSession::clientReply(std::move(packet), down, reply);
+                    return route_stored_query();
+                }
+            }
+        }
+
+        return RouterSession::clientReply(std::move(packet), down, reply);
+    }
+    else
+    {
+        // Discard response from non-replier backends
+        if (reply.is_complete())
+        {
+            --m_current_sescmd->expected_responses;
+            backend->ack_write();
+        }
+        return true;
+    }
+}
+
+bool PgRWSplitSession::handle_ignored_reply(PgBackend* backend, const mxs::Reply& reply)
+{
+    if (reply.is_complete())
+    {
+        backend->ack_write();
+    }
+    return true;
+}
+
+void PgRWSplitSession::process_extended_query_response(GWBUF& packet,
+                                                       PgBackend* backend,
+                                                       const mxs::Reply& reply)
+{
+    // Suppress auto-replayed ParseComplete / BindComplete responses.
+    // These are single-message packets (5 bytes each). If they are bundled with
+    // other responses (e.g. RowDescription, CommandComplete), strip the
+    // suppressed message and forward the rest so the client does not hang.
+    uint8_t resp_cmd = packet.empty() ? 0 : packet[0];
+    if (m_ext_query_sm.suppress_response(backend, resp_cmd))
+    {
+        if (packet.length() == pg::HEADER_LEN)
+        {
+            return;
+        }
+        else if (packet.length() > pg::HEADER_LEN)
+        {
+            packet.split(pg::HEADER_LEN);
+            resp_cmd = packet.empty() ? 0 : packet[0];
+        }
+    }
+
+    // Clear extended query state when ReadyForQuery is received.
+    // This indicates the end of an Extended Query batch.
+    if (reply.is_complete() && !m_ext_query_sm.is_idle())
+    {
+        MXB_INFO("Extended query batch complete on '%s'", backend->name());
+        m_ext_query_sm.on_batch_complete();
+    }
+}
+
 bool PgRWSplitSession::clientReply(GWBUF&& packet,
                                    const mxs::ReplyRoute& down,
                                    const mxs::Reply& reply)
@@ -316,49 +408,7 @@ bool PgRWSplitSession::clientReply(GWBUF&& packet,
     // Handle session command broadcast responses
     if (m_current_sescmd.has_value())
     {
-        if (backend == m_current_sescmd->replier)
-        {
-            if (reply.is_complete())
-            {
-                --m_current_sescmd->expected_responses;
-                backend->ack_write();
-
-                // Session command completed, move to history and route any queued queries
-                if (m_current_sescmd->expected_responses == 0)
-                {
-                    // Save completed command to history for future backend replay
-                    SessionCommand completed = std::move(*m_current_sescmd);
-                    completed.expected_responses = 0;
-                    completed.replier = nullptr;
-                    m_sescmd_history.push_back(std::move(completed));
-
-                    if (m_sescmd_history.size() > MAX_SESCMD_HISTORY)
-                    {
-                        m_sescmd_history.erase(m_sescmd_history.begin());
-                    }
-
-                    m_current_sescmd.reset();
-
-                    if (!m_query_queue.empty())
-                    {
-                        RouterSession::clientReply(std::move(packet), down, reply);
-                        return route_stored_query();
-                    }
-                }
-            }
-
-            return RouterSession::clientReply(std::move(packet), down, reply);
-        }
-        else
-        {
-            // Discard response from non-replier backends
-            if (reply.is_complete())
-            {
-                --m_current_sescmd->expected_responses;
-                backend->ack_write();
-            }
-            return true;
-        }
+        return handle_session_command_reply(std::move(packet), backend, reply, down);
     }
 
     // For non-session-command responses, check if this should be ignored
@@ -366,38 +416,10 @@ bool PgRWSplitSession::clientReply(GWBUF&& packet,
     // This check must come after the broadcast handling above.
     if (backend->should_ignore_response())
     {
-        if (reply.is_complete())
-        {
-            backend->ack_write();
-        }
-        return true;
+        return handle_ignored_reply(backend, reply);
     }
 
-    // Suppress auto-replayed ParseComplete / BindComplete responses.
-    // These are single-message packets (5 bytes each). If they are bundled with
-    // other responses (e.g. RowDescription, CommandComplete), strip the
-    // suppressed message and forward the rest so the client does not hang.
-    uint8_t resp_cmd = packet.empty() ? 0 : packet[0];
-    if (m_ext_query_sm.suppress_response(backend, resp_cmd))
-    {
-        if (packet.length() == pg::HEADER_LEN)
-        {
-            return true;
-        }
-        else if (packet.length() > pg::HEADER_LEN)
-        {
-            packet.split(pg::HEADER_LEN);
-            resp_cmd = packet.empty() ? 0 : packet[0];
-        }
-    }
-
-    // Clear extended query state when ReadyForQuery is received.
-    // This indicates the end of an Extended Query batch.
-    if (reply.is_complete() && !m_ext_query_sm.is_idle())
-    {
-        MXB_INFO("Extended query batch complete on '%s'", backend->name());
-        m_ext_query_sm.on_batch_complete();
-    }
+    process_extended_query_response(packet, backend, reply);
 
     return RouterSession::clientReply(std::move(packet), down, reply);
 }
@@ -951,10 +973,6 @@ bool PgRWSplitSession::route_sync(GWBUF&& packet)
 //
 
 
-
-
-
-
 bool PgRWSplitSession::replay_parse_if_needed(const std::string& stmt_name, PgBackend* backend)
 {
     if (!backend || stmt_name.empty())
@@ -1053,5 +1071,3 @@ bool PgRWSplitSession::replay_parse_and_bind(const std::string& portal_name, PgB
 
     return ok;
 }
-
-

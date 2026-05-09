@@ -177,6 +177,27 @@ private:
     // Response handling
     void update_trx_state_from_response(const mxs::Reply& reply);
 
+    /**
+     * Handle a response during an active session command broadcast.
+     */
+    bool handle_session_command_reply(GWBUF&& packet,
+                                      PgBackend* backend,
+                                      const mxs::Reply& reply,
+                                      const mxs::ReplyRoute& down);
+
+    /**
+     * Handle a response that should be ignored (e.g., backlog replay).
+     */
+    bool handle_ignored_reply(PgBackend* backend, const mxs::Reply& reply);
+
+    /**
+     * Post-process an Extended Query response before forwarding to client.
+     * Strips suppressed ParseComplete/BindComplete messages and detects batch completion.
+     */
+    void process_extended_query_response(GWBUF& packet,
+                                         PgBackend* backend,
+                                         const mxs::Reply& reply);
+
     // Backend management
     bool prepare_backend(PgBackend* backend);
     void open_connections();
