@@ -286,6 +286,13 @@ public:
     bool insert_select(int N);
     int  check_maxscale_alive();
 
+    // COPY helpers
+    bool start_copy_maxscale(const std::string& query);
+    bool put_copy_data_maxscale(const std::string& data);
+    bool put_copy_end_maxscale(const std::string& error_msg = "");
+    std::string get_copy_data_maxscale(bool& is_error);
+    bool finish_copy_maxscale();
+
     mxt::TestLogger& logger() const;
 
 private:

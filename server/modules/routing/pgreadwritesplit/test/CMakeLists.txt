@@ -68,6 +68,10 @@ target_include_directories(test_synthetic_response PRIVATE
 # PS Cache Manager tests (now testing ExtQueryStateMachine facade)
 add_executable(test_ps_cache_manager test_ps_cache_manager.cc
     ../pgrwsplit_ext_query_sm.cc
+    ../pgrwsplit_backend_manager.cc
+    ../pgrwsplit_utils.cc
+    ../pgrwsplit_explain.cc
+    ../pgqueryclassifier.cc
 )
 target_link_libraries(test_ps_cache_manager maxscale-common postgresprotocol pgreadwritesplit)
 target_include_directories(test_ps_cache_manager PRIVATE

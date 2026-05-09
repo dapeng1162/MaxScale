@@ -153,6 +153,26 @@ public:
      */
     bool cmd_prepared(const std::string& stmt_name, int nParams, const char* const* params);
 
+    /**
+     * COPY API - Start a COPY operation.
+     *
+     * @param query The COPY query (e.g. "COPY table FROM STDIN")
+     * @return 1 for COPY-IN, -1 for COPY-OUT, 0 on error
+     */
+    int start_copy(const std::string& query);
+
+    /** Send copy data to server (Copy-In). Returns true on success. */
+    bool put_copy_data(const std::string& data);
+
+    /** End Copy-In operation. If error_msg is non-empty, sends CopyFail. Returns true on success. */
+    bool put_copy_end(const std::string& error_msg = "");
+
+    /** Read one chunk of copy data from server (Copy-Out). Returns empty string on end-of-copy. */
+    std::string get_copy_data(bool& is_error);
+
+    /** Finish COPY operation by reading the final result. Returns true on success. */
+    bool finish_copy();
+
 private:
     PGconn*            m_conn {nullptr};
     ConnectionSettings m_settings;

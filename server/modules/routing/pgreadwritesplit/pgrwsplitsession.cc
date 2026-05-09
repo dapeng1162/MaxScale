@@ -65,6 +65,18 @@ bool PgRWSplitSession::routeQuery(GWBUF&& packet)
         return true;
     }
 
+    // If in COPY mode, tunnel all messages to the COPY backend.
+    // This ensures CopyData/CopyDone/CopyFail and any other messages
+    // are routed to the same backend that initiated the COPY.
+    if (is_in_copy_mode())
+    {
+        uint8_t cmd = packet.empty() ? 0 : packet[0];
+        MXB_INFO("COPY mode: tunneling %s to '%s'",
+                 pg::client_command_to_str(cmd),
+                 m_copy_backend->name());
+        return route_to_backend(std::move(packet), m_copy_backend);
+    }
+
     // Get command type
     uint8_t cmd = packet.length() > 0 ? packet[0] : 0;
 
@@ -419,6 +431,26 @@ bool PgRWSplitSession::clientReply(GWBUF&& packet,
         return handle_ignored_reply(backend, reply);
     }
 
+    // COPY mode detection: enter on CopyInResponse/CopyOutResponse
+    if (!is_in_copy_mode())
+    {
+        uint8_t resp_cmd = packet.empty() ? 0 : packet[0];
+        if (resp_cmd == pg::COPY_IN_RESPONSE)
+        {
+            enter_copy_mode(CopyMode::COPY_IN, backend);
+        }
+        else if (resp_cmd == pg::COPY_OUT_RESPONSE)
+        {
+            enter_copy_mode(CopyMode::COPY_OUT, backend);
+        }
+    }
+
+    // COPY mode exit: on ReadyForQuery (is_complete() becomes true)
+    if (is_in_copy_mode() && reply.is_complete())
+    {
+        exit_copy_mode();
+    }
+
     process_extended_query_response(packet, backend, reply);
 
     return RouterSession::clientReply(std::move(packet), down, reply);
@@ -469,6 +501,13 @@ bool PgRWSplitSession::handleError(mxs::ErrorType type,
     if (backend == m_backend_mgr.current_master())
     {
         session_should_close = !handle_master_failure(backend);
+    }
+
+    // Clean up COPY state if the failed backend was the COPY backend
+    if (backend == m_copy_backend)
+    {
+        MXB_INFO("COPY backend '%s' failed, exiting COPY mode", backend->name());
+        exit_copy_mode();
     }
 
     // Clean up mappings so subsequent routing doesn't use the failed backend.
@@ -1070,4 +1109,23 @@ bool PgRWSplitSession::replay_parse_and_bind(const std::string& portal_name, PgB
     }
 
     return ok;
+}
+
+
+void PgRWSplitSession::enter_copy_mode(CopyMode mode, PgBackend* backend)
+{
+    m_copy_mode = mode;
+    m_copy_backend = backend;
+    MXB_INFO("Entered %s mode on backend '%s'",
+             mode == CopyMode::COPY_IN ? "COPY-IN" : "COPY-OUT",
+             backend->name());
+}
+
+void PgRWSplitSession::exit_copy_mode()
+{
+    MXB_INFO("Exited %s mode on backend '%s'",
+             m_copy_mode == CopyMode::COPY_IN ? "COPY-IN" : "COPY-OUT",
+             m_copy_backend ? m_copy_backend->name() : "<null>");
+    m_copy_mode = CopyMode::NONE;
+    m_copy_backend = nullptr;
 }

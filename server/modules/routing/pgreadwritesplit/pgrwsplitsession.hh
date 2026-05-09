@@ -277,6 +277,15 @@ private:
     bool replay_bind_if_needed(const std::string& portal_name, PgBackend* backend);
     bool replay_parse_and_bind(const std::string& portal_name, PgBackend* backend);
 
+    // COPY sub-protocol state tracking
+    enum class CopyMode { NONE, COPY_IN, COPY_OUT };
+    CopyMode   m_copy_mode = CopyMode::NONE;
+    PgBackend* m_copy_backend = nullptr;
+
+    void enter_copy_mode(CopyMode mode, PgBackend* backend);
+    void exit_copy_mode();
+    bool is_in_copy_mode() const { return m_copy_mode != CopyMode::NONE; }
+
     // Configuration reference
     std::shared_ptr<const PgRWSConfig::Values> m_config;
 

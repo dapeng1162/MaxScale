@@ -685,6 +685,216 @@ PGresult* PgSQL::PQexec_with_timeout(const std::string& query)
     PQsetnonblocking(m_conn, 0);
     return result;
 }
+
+int PgSQL::start_copy(const std::string& query)
+{
+    int rval = 0;
+    if (m_conn)
+    {
+        // Use non-blocking send/recv instead of PQexec_with_timeout,
+        // because PQexec blocks until the COPY operation completes.
+        if (PQsendQuery(m_conn, query.c_str()) == 0)
+        {
+            m_errormsg = read_pg_error();
+            return rval;
+        }
+
+        std::chrono::seconds read_limit(m_settings.read_timeout);
+        std::chrono::seconds write_limit(m_settings.write_timeout);
+        auto start = mxb::SteadyClock::now();
+
+        while (PQflush(m_conn) == 1)
+        {
+            if (mxb::SteadyClock::now() - start > write_limit)
+            {
+                m_errormsg = "Sending COPY query to the server timed out.";
+                return rval;
+            }
+            std::this_thread::sleep_for(10ms);
+        }
+
+        start = mxb::SteadyClock::now();
+        PGresult* result = nullptr;
+
+        do
+        {
+            if (PQconsumeInput(m_conn) == 0)
+            {
+                m_errormsg = read_pg_error();
+                return rval;
+            }
+
+            if (PQisBusy(m_conn))
+            {
+                if (mxb::SteadyClock::now() - start > read_limit)
+                {
+                    m_errormsg = "Reading COPY result from the server timed out.";
+                    return rval;
+                }
+                std::this_thread::sleep_for(10ms);
+            }
+            else
+            {
+                result = PQgetResult(m_conn);
+            }
+        }
+        while (!result);
+
+        auto res_status = PQresultStatus(result);
+        if (res_status == PGRES_COPY_IN)
+        {
+            rval = 1;
+            m_errormsg.clear();
+        }
+        else if (res_status == PGRES_COPY_OUT)
+        {
+            rval = -1;
+            m_errormsg.clear();
+        }
+        else if (res_status == PGRES_FATAL_ERROR)
+        {
+            const char* errmsg = PQresultErrorMessage(result);
+            m_errormsg = mxb::string_printf(query_failed, query.c_str(),
+                                            errmsg && *errmsg ? errmsg : read_pg_error().c_str());
+        }
+        else
+        {
+            const char* errmsg = PQresultErrorMessage(result);
+            if (errmsg && *errmsg)
+            {
+                m_errormsg = mxb::string_printf(query_failed, query.c_str(), errmsg);
+            }
+            else
+            {
+                const char* expected = "COPY_IN or COPY_OUT";
+                const char* found = PQresStatus(res_status);
+                m_errormsg = mxb::string_printf(wrong_result_type, query.c_str(), expected, found);
+            }
+        }
+        PQclear(result);
+    }
+    else
+    {
+        m_errormsg = no_connection;
+    }
+    return rval;
+}
+
+bool PgSQL::put_copy_data(const std::string& data)
+{
+    bool rval = false;
+    if (m_conn)
+    {
+        if (PQputCopyData(m_conn, data.data(), static_cast<int>(data.length())) == 1)
+        {
+            rval = true;
+            m_errormsg.clear();
+        }
+        else
+        {
+            m_errormsg = read_pg_error();
+        }
+    }
+    else
+    {
+        m_errormsg = no_connection;
+    }
+    return rval;
+}
+
+bool PgSQL::put_copy_end(const std::string& error_msg)
+{
+    bool rval = false;
+    if (m_conn)
+    {
+        const char* errmsg = error_msg.empty() ? nullptr : error_msg.c_str();
+        if (PQputCopyEnd(m_conn, errmsg) == 1)
+        {
+            rval = true;
+            m_errormsg.clear();
+        }
+        else
+        {
+            m_errormsg = read_pg_error();
+        }
+    }
+    else
+    {
+        m_errormsg = no_connection;
+    }
+    return rval;
+}
+
+std::string PgSQL::get_copy_data(bool& is_error)
+{
+    is_error = false;
+    std::string rval;
+    if (m_conn)
+    {
+        char* buffer = nullptr;
+        int ret = PQgetCopyData(m_conn, &buffer, 0);
+        if (ret > 0 && buffer)
+        {
+            rval.assign(buffer, ret);
+            PQfreemem(buffer);
+        }
+        else if (ret == -2)
+        {
+            is_error = true;
+            m_errormsg = read_pg_error();
+        }
+        // ret == 0: would block (shouldn't happen in blocking mode)
+        // ret == -1: end of copy
+    }
+    else
+    {
+        m_errormsg = no_connection;
+        is_error = true;
+    }
+    return rval;
+}
+
+bool PgSQL::finish_copy()
+{
+    bool rval = false;
+    if (m_conn)
+    {
+        auto result = PQgetResult(m_conn);
+        if (result)
+        {
+            auto res_status = PQresultStatus(result);
+            if (res_status == PGRES_COMMAND_OK)
+            {
+                rval = true;
+                m_errormsg.clear();
+            }
+            else if (res_status == PGRES_FATAL_ERROR)
+            {
+                const char* errmsg = PQresultErrorMessage(result);
+                m_errormsg = std::string(errmsg ? errmsg : "Unknown error");
+            }
+            else
+            {
+                m_errormsg = std::string("Unexpected result status: ") + PQresStatus(res_status);
+            }
+            PQclear(result);
+        }
+        else
+        {
+            m_errormsg = "No result from COPY finish";
+        }
+        // Discard any trailing results
+        while (auto res = PQgetResult(m_conn))
+        {
+            PQclear(res);
+        }
+    }
+    else
+    {
+        m_errormsg = no_connection;
+    }
+    return rval;
+}
 }
 
 namespace

@@ -106,7 +106,7 @@ enum ClientCommand : uint8_t
     COPY_FAIL             = 'f',// CopyFail
     DESCRIBE              = 'D',// Describe
     EXECUTE               = 'E',// Execute
-    FLUSH                 = 'F',// Flush
+    FLUSH                 = 'H',// Flush
     GSS_RESPONSE          = 'p',// GSSResponse
     PARSE                 = 'P',// Parse
     PASSWORD_MESSAGE      = 'p',// PasswordMessage

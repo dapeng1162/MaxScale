@@ -267,6 +267,7 @@ bool will_respond(uint8_t cmd)
     case pg::PARSE:
     case pg::COPY_DATA:
     case pg::COPY_DONE:
+    case pg::COPY_FAIL:
         return false;
 
     default:

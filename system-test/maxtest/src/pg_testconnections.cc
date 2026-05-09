@@ -1116,4 +1116,82 @@ mxt::TestLogger& PGTestConnections::logger() const
     return *m_logger;
 }
 
+bool PGTestConnections::start_copy_maxscale(const std::string& query)
+{
+    if (!m_mxs_conn)
+    {
+        add_failure("start_copy_maxscale: not connected to MaxScale");
+        return false;
+    }
+
+    int dir = m_mxs_conn->start_copy(query);
+    if (dir == 0)
+    {
+        add_failure("start_copy_maxscale failed: %s", m_mxs_conn->error());
+        return false;
+    }
+    return true;
+}
+
+bool PGTestConnections::put_copy_data_maxscale(const std::string& data)
+{
+    if (!m_mxs_conn)
+    {
+        add_failure("put_copy_data_maxscale: not connected to MaxScale");
+        return false;
+    }
+
+    bool ok = m_mxs_conn->put_copy_data(data);
+    if (!ok)
+    {
+        add_failure("put_copy_data_maxscale failed: %s", m_mxs_conn->error());
+    }
+    return ok;
+}
+
+bool PGTestConnections::put_copy_end_maxscale(const std::string& error_msg)
+{
+    if (!m_mxs_conn)
+    {
+        add_failure("put_copy_end_maxscale: not connected to MaxScale");
+        return false;
+    }
+
+    bool ok = m_mxs_conn->put_copy_end(error_msg);
+    if (!ok)
+    {
+        add_failure("put_copy_end_maxscale failed: %s", m_mxs_conn->error());
+    }
+    return ok;
+}
+
+std::string PGTestConnections::get_copy_data_maxscale(bool& is_error)
+{
+    is_error = false;
+    if (!m_mxs_conn)
+    {
+        add_failure("get_copy_data_maxscale: not connected to MaxScale");
+        is_error = true;
+        return {};
+    }
+
+    return m_mxs_conn->get_copy_data(is_error);
+}
+
+bool PGTestConnections::finish_copy_maxscale()
+{
+    if (!m_mxs_conn)
+    {
+        add_failure("finish_copy_maxscale: not connected to MaxScale");
+        return false;
+    }
+
+    bool ok = m_mxs_conn->finish_copy();
+    if (!ok)
+    {
+        add_failure("finish_copy_maxscale failed: %s", m_mxs_conn->error());
+    }
+    return ok;
+}
+
 } // namespace maxtest

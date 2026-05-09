@@ -1114,6 +1114,9 @@ add_test_executable(pg_rwsplit_extended_query.cc pg_rwsplit_extended_query pg_rw
 # PostgreSQL PS Cache auto-replay test
 add_test_executable(pg_rwsplit_ps_cache_replay.cc pg_rwsplit_ps_cache_replay pg_rwsplit_ps_cache_replay LABELS POSTGRESQL)
 
+# PostgreSQL COPY sub-protocol test
+add_test_executable(pg_rwsplit_copy.cc pg_rwsplit_copy pg_rwsplit_basic LABELS POSTGRESQL)
+
 ############################################
 # END: PostgreSQL tests                    #
 ############################################

@@ -836,6 +836,7 @@ GWBUF PgBackendConnection::process_packets(GWBUF& buffer)
             break;
 
         case pg::COPY_IN_RESPONSE:
+        case pg::COPY_OUT_RESPONSE:
             m_reply.set_reply_state(mxs::ReplyState::LOAD_DATA);
             break;
 
