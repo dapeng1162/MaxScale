@@ -123,9 +123,7 @@ bool PgRWSplitSession::route_simple_query(GWBUF&& packet)
                     sql_str.c_str());
     }
 
-    track_temporary_table_lifecycle(packet, routing_ctx->query_type);
-
-    return route_to_backend(std::move(packet), backend);
+    return route_to_backend(std::move(packet), backend, routing_ctx->query_type);
 }
 
 void PgRWSplitSession::track_temporary_table_lifecycle(const GWBUF& packet, uint32_t query_type)
@@ -518,11 +516,17 @@ std::unique_ptr<RoutingContext> PgRWSplitSession::resolve_route(const GWBUF& buf
 
 
 
-bool PgRWSplitSession::route_to_backend(GWBUF&& buffer, PgBackend* backend)
+bool PgRWSplitSession::route_to_backend(GWBUF&& buffer, PgBackend* backend,
+                                          uint32_t query_type, const GWBUF* track_buffer)
 {
     if (!backend)
     {
         return false;
+    }
+
+    if (query_type != 0)
+    {
+        track_temporary_table_lifecycle(track_buffer ? *track_buffer : buffer, query_type);
     }
 
     // Ensure backend is connected
@@ -662,14 +666,6 @@ bool PgRWSplitSession::route_parse(GWBUF&& packet)
             return false;
         }
 
-        if (routing_ctx->temp_buffer)
-        {
-            track_temporary_table_lifecycle(*routing_ctx->temp_buffer, routing_ctx->query_type);
-        }
-        else
-        {
-            track_temporary_table_lifecycle(packet, routing_ctx->query_type);
-        }
     }
 
     auto stmt_name = ExtQueryStateMachine::extract_stmt_name(packet);
@@ -693,7 +689,8 @@ bool PgRWSplitSession::route_parse(GWBUF&& packet)
         }
     }
 
-    return route_to_backend(std::move(packet), backend);
+    return route_to_backend(std::move(packet), backend, routing_ctx->query_type,
+                            routing_ctx->temp_buffer.get());
 }
 
 bool PgRWSplitSession::route_bind(GWBUF&& packet)

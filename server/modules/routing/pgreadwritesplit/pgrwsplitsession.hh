@@ -142,7 +142,8 @@ private:
 
     // Routing methods
     std::unique_ptr<RoutingContext> resolve_route(const GWBUF& buffer, ExplainCtx& ctx);
-    bool route_to_backend(GWBUF&& buffer, PgBackend* backend);
+    bool route_to_backend(GWBUF&& buffer, PgBackend* backend,
+                          uint32_t query_type = 0, const GWBUF* track_buffer = nullptr);
 
     // Simple Query Protocol routing (non-extended query)
     bool route_simple_query(GWBUF&& packet);
