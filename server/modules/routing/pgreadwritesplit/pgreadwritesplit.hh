@@ -240,7 +240,7 @@ public:
     // API functions
     static PgRWSplit* create(SERVICE* service);
 
-    std::shared_ptr<mxs::RouterSession>
+    mxs::RouterSession*
     newSession(MXS_SESSION* session, const mxs::Endpoints& endpoints) override;
 
     json_t* diagnostics() const override;

@@ -10,7 +10,7 @@ namespace pgrwsplit
 
 // Forward declarations
 class BackendManager;
-class PgRWSConfig;
+struct PgRWSConfig;
 
 /**
  * Extended Query Protocol state machine.

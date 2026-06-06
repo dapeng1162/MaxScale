@@ -18,10 +18,11 @@ include_directories(${CMAKE_BINARY_DIR}/sqlite-bld-3110100)
 include_directories(${MARIADB_CONNECTOR_INCLUDE_DIR})
 
 # GCC thinks there is an array-bounds error in sqlite code.
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wno-error=array-bounds -Wno-misleading-indentation -Wno-uninitialized -Wno-implicit-fallthrough -Wno-cast-function-type")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wno-error=array-bounds -Wno-misleading-indentation -Wno-uninitialized -Wno-implicit-fallthrough -Wno-cast-function-type -Wno-string-concatenation")
 
 add_library(pp_sqlite SHARED pp_sqlite.cc pp_sqlite3.c builtin_functions.cc)
 add_dependencies(pp_sqlite maxscale_sqlite)
+target_compile_options(pp_sqlite PRIVATE -Wno-string-concatenation)
 # If you feel a need to add something here, check also the handling of 'enable_maxscale'
 # in sqlite-src-3110100/configure.
 # In configure we have defined SQLITE_OMIT_VIRTUALTABLE, but it cannot be defined here,

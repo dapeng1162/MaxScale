@@ -125,7 +125,7 @@ void PgRWSConfig::populate(MXS_MODULE& module)
     module.specification = &s_specification;
 }
 
-extern "C" MXB_API MXS_MODULE* MXS_CREATE_MODULE()
+extern "C" MXS_MODULE* MXS_CREATE_MODULE()
 {
     static MXS_MODULE info = {
         mxs::MODULE_INFO_VERSION,
@@ -163,15 +163,13 @@ PgRWSplit* PgRWSplit::create(SERVICE* service)
     return new PgRWSplit(service);
 }
 
-std::shared_ptr<mxs::RouterSession>
+mxs::RouterSession*
 PgRWSplit::newSession(MXS_SESSION* session, const mxs::Endpoints& endpoints)
 {
-    std::shared_ptr<mxs::RouterSession> rses;
-
     if (endpoints.empty())
     {
         MXB_ERROR("No backend servers available for pgreadwritesplit");
-        return rses;
+        return nullptr;
     }
 
     // Count masters and slaves
@@ -198,14 +196,14 @@ PgRWSplit::newSession(MXS_SESSION* session, const mxs::Endpoints& endpoints)
     if (n_masters == 0)
     {
         MXB_ERROR("No master server available for pgreadwritesplit");
-        return rses;
+        return nullptr;
     }
 
     MXB_INFO("Creating new pgreadwritesplit session: %zu masters, %zu slaves", n_masters, n_slaves);
 
     try
     {
-        return std::make_shared<PgRWSplitSession>(this, session, endpoints);
+        return new PgRWSplitSession(this, session, endpoints);
     }
     catch (const PgRWSException& e)
     {

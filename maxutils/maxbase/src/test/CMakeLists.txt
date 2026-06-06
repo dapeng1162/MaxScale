@@ -70,7 +70,9 @@ add_test(test_small_vector test_small_vector)
 # std::string. Using std::get_if() or turning on either ASAN or UBSAN appears to
 # make disappear. Disable the warning for this test as it appears to only repeat
 # outside of the build environment and in docker containers.
-target_compile_options(test_small_vector PUBLIC -Wno-stringop-overflow)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+  target_compile_options(test_small_vector PUBLIC -Wno-stringop-overflow)
+endif()
 
 add_executable(test_collector test_collector.cc)
 target_link_libraries(test_collector maxbase)

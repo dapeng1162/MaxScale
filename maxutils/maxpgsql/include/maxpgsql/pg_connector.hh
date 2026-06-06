@@ -29,7 +29,7 @@ class PgSQL final
 {
 public:
     PgSQL() = default;
-    virtual ~PgSQL();
+    ~PgSQL();
     PgSQL(const PgSQL& rhs) = delete;
     PgSQL& operator=(const PgSQL& rhs) = delete;
 

@@ -16,7 +16,9 @@ set(CTEST_BUILD_NAME "${BUILDNAME}")
 set(TEST_DEFINITIONS "" CACHE INTERNAL "")
 
 # GCC12 has problems with false positives in std::regex
-add_definitions(-Wno-maybe-uninitialized)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    add_definitions(-Wno-maybe-uninitialized)
+endif()
 
 # utilities.cmake contains all helper functions and extra tools
 include(utilities.cmake)

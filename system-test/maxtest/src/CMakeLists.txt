@@ -1,3 +1,12 @@
+if(RDKAFKA_INCLUDE_DIR AND EXISTS "${RDKAFKA_INCLUDE_DIR}/librdkafka/rdkafkacpp.h")
+    set(MAXTEST_KAFKA_SRC kafka.cc)
+    set(MAXTEST_KAFKA_LIBS ${RDKAFKA_LIBRARIES})
+else()
+    message(STATUS "librdkafka not found, excluding kafka.cc from maxtest")
+    set(MAXTEST_KAFKA_SRC "")
+    set(MAXTEST_KAFKA_LIBS "")
+endif()
+
 add_library(maxtest SHARED
         big_load.cc
         blob_test.cc
@@ -8,7 +17,7 @@ add_library(maxtest SHARED
         galera_cluster.cc
         generate_sql_mariadb.cc
         generate_sql_postgres.cc
-        kafka.cc
+        ${MAXTEST_KAFKA_SRC}
         log.cc
         mariadb_func.cc
         mariadb_connector.cc
@@ -29,7 +38,7 @@ target_include_directories(maxtest PUBLIC
   ${PostgreSQL_INCLUDE_DIRS})
 
 target_link_libraries(maxtest
-  ${RDKAFKA_LIBRARIES}
+  ${MAXTEST_KAFKA_LIBS}
   cdc_connector
   maxsql
   maxpgsql
