@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="MaxScale epoll worker framework">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#1f78b4"/></marker>
+    <style>
+      .bg{fill:#f7fafc}.title{font:700 42px Arial,Helvetica,sans-serif;fill:#17324d}.sub{font:400 21px Arial,Helvetica,sans-serif;fill:#64748b}.worker{fill:#fff;stroke:#94a3b8;stroke-width:2}.head{fill:#eaf2fb;stroke:#7aa7d9;stroke-width:2}.loop{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2}.code{font:400 24px "Courier New",monospace;fill:#263544}.label{font:700 24px Arial,Helvetica,sans-serif;fill:#17324d}.small{font:400 18px Arial,Helvetica,sans-serif;fill:#475569}.line{stroke:#1f78b4;stroke-width:4;fill:none;marker-end:url(#arrow)}.green{fill:#e6fffb;stroke:#0f8b8d;stroke-width:2}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="900"/>
+  <text x="70" y="92" class="title">高性能 epoll 框架</text>
+  <text x="70" y="128" class="sub">固定数量 RoutingWorker，每个 worker 管理自己的事件循环、DCB、session 和后端连接</text>
+
+  <rect x="600" y="165" width="410" height="72" rx="12" class="green"/>
+  <text x="642" y="211" class="code">epoll_fd = epoll_create(...)</text>
+
+  <g transform="translate(90,305)">
+    <rect x="0" y="0" width="420" height="380" rx="18" class="worker"/>
+    <rect x="60" y="-38" width="300" height="58" rx="10" class="head"/><text x="150" y="0" class="label">Thread 1</text>
+    <rect x="45" y="90" width="330" height="155" rx="10" class="loop"/>
+    <text x="75" y="130" class="code">while (!shutdown)</text>
+    <text x="75" y="166" class="code">{</text>
+    <text x="105" y="202" class="code">epoll_wait(fd,...);</text>
+    <text x="105" y="238" class="code">dispatch_events();</text>
+    <text x="75" y="274" class="code">}</text>
+    <text x="88" y="335" class="small">Client DCBs / Backend DCBs / Sessions</text>
+  </g>
+
+  <g transform="translate(590,305)">
+    <rect x="0" y="0" width="420" height="380" rx="18" class="worker"/>
+    <rect x="60" y="-38" width="300" height="58" rx="10" class="head"/><text x="150" y="0" class="label">Thread 2</text>
+    <rect x="45" y="90" width="330" height="155" rx="10" class="loop"/>
+    <text x="75" y="130" class="code">while (!shutdown)</text>
+    <text x="75" y="166" class="code">{</text>
+    <text x="105" y="202" class="code">epoll_wait(fd,...);</text>
+    <text x="105" y="238" class="code">route_query();</text>
+    <text x="75" y="274" class="code">}</text>
+    <text x="93" y="335" class="small">Parser cache / RouterSession / Filters</text>
+  </g>
+
+  <g transform="translate(1090,305)">
+    <rect x="0" y="0" width="420" height="380" rx="18" class="worker"/>
+    <rect x="60" y="-38" width="300" height="58" rx="10" class="head"/><text x="150" y="0" class="label">Thread N</text>
+    <rect x="45" y="90" width="330" height="155" rx="10" class="loop"/>
+    <text x="75" y="130" class="code">while (!shutdown)</text>
+    <text x="75" y="166" class="code">{</text>
+    <text x="105" y="202" class="code">epoll_wait(fd,...);</text>
+    <text x="105" y="238" class="code">write_replies();</text>
+    <text x="75" y="274" class="code">}</text>
+    <text x="98" y="335" class="small">No one thread per connection model</text>
+  </g>
+
+  <path d="M705 237 C560 260 330 245 245 305" class="line"/>
+  <path d="M805 237 V305" class="line"/>
+  <path d="M905 237 C1065 260 1285 245 1300 305" class="line"/>
+</svg>

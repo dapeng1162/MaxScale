@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="MaxScale for PostgreSQL feature overview">
+  <defs>
+    <style>
+      .bg{fill:#f7fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.head{fill:#17324d}.title{font:700 38px Arial,Helvetica,sans-serif;fill:#17324d}.sub{font:400 20px Arial,Helvetica,sans-serif;fill:#64748b}.th{font:700 24px Arial,Helvetica,sans-serif;fill:#17324d}.td{font:400 22px Arial,Helvetica,sans-serif;fill:#263544}.desc{font:400 20px Arial,Helvetica,sans-serif;fill:#263544}.ok{fill:#0f8b8d}.warn{fill:#d97706}.muted{fill:#64748b}.line{stroke:#d8e2ec;stroke-width:2}.pill{fill:#e6fffb;stroke:#67c7c9;stroke-width:1.5}.pill2{fill:#fff7ed;stroke:#f59e0b;stroke-width:1.5}.pilltext{font:700 18px Arial,Helvetica,sans-serif;fill:#0f6470}.pilltext2{font:700 18px Arial,Helvetica,sans-serif;fill:#a4550a}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="900"/>
+  <rect x="70" y="58" width="1460" height="784" rx="16" class="panel"/>
+  <text x="110" y="116" class="title">MaxScale for PostgreSQL 功能概览</text>
+  <text x="110" y="150" class="sub">统一入口、协议代理、读写分离、连接复用、管控与监控能力</text>
+
+  <rect x="110" y="188" width="1380" height="58" rx="8" fill="#eaf2fb"/>
+  <text x="138" y="226" class="th">能力</text>
+  <text x="470" y="226" class="th">状态</text>
+  <text x="650" y="226" class="th">设计说明</text>
+
+  <g>
+    <line x1="110" y1="246" x2="1490" y2="246" class="line"/>
+    <line x1="430" y1="188" x2="430" y2="806" class="line"/>
+    <line x1="610" y1="188" x2="610" y2="806" class="line"/>
+  </g>
+
+  <g transform="translate(0,270)">
+    <text x="138" y="0" class="td">PostgreSQL 协议代理</text>
+    <rect x="462" y="-24" width="98" height="34" rx="17" class="pill"/><text x="485" y="-1" class="pilltext">GA</text>
+    <text x="650" y="0" class="desc">Listener 使用 PG 协议，处理 Startup、认证和响应。</text>
+    <line x1="110" y1="28" x2="1490" y2="28" class="line"/>
+
+    <text x="138" y="70" class="td">读写分离</text>
+    <rect x="462" y="46" width="98" height="34" rx="17" class="pill"/><text x="485" y="69" class="pilltext">GA</text>
+    <text x="650" y="70" class="desc">写和事务走主库，安全读请求走从库。</text>
+    <line x1="110" y1="98" x2="1490" y2="98" class="line"/>
+
+    <text x="138" y="140" class="td">负载均衡</text>
+    <rect x="462" y="116" width="98" height="34" rx="17" class="pill"/><text x="485" y="139" class="pilltext">GA</text>
+    <text x="650" y="140" class="desc">支持 least_current_operations / least_router_connections。</text>
+    <line x1="110" y1="168" x2="1490" y2="168" class="line"/>
+
+    <text x="138" y="210" class="td">Extended Query</text>
+    <rect x="462" y="186" width="98" height="34" rx="17" class="pill"/><text x="485" y="209" class="pilltext">GA</text>
+    <text x="650" y="210" class="desc">Parse/Bind/Execute 由状态机保持一致路由。</text>
+    <line x1="110" y1="238" x2="1490" y2="238" class="line"/>
+
+    <text x="138" y="280" class="td">Prepared Statement 复用</text>
+    <rect x="462" y="256" width="98" height="34" rx="17" class="pill"/><text x="485" y="279" class="pilltext">GA</text>
+    <text x="650" y="280" class="desc">命名 PS/Portal 可缓存，切换后端时自动 replay。</text>
+    <line x1="110" y1="308" x2="1490" y2="308" class="line"/>
+
+    <text x="138" y="350" class="td">会话状态同步</text>
+    <rect x="462" y="326" width="98" height="34" rx="17" class="pill"/><text x="485" y="349" class="pilltext">GA</text>
+    <text x="650" y="350" class="desc">session write 广播到已用后端，新连接 replay。</text>
+    <line x1="110" y1="378" x2="1490" y2="378" class="line"/>
+
+    <text x="138" y="420" class="td">连接复用与按需建连</text>
+    <rect x="462" y="396" width="98" height="34" rx="17" class="pill"/><text x="485" y="419" class="pilltext">GA</text>
+    <text x="650" y="420" class="desc">Endpoint/Backend 管理建连、释放和状态重放。</text>
+    <line x1="110" y1="448" x2="1490" y2="448" class="line"/>
+
+    <text x="138" y="490" class="td">高可用部署</text>
+    <rect x="462" y="466" width="136" height="34" rx="17" class="pill2"/><text x="480" y="489" class="pilltext2">架构能力</text>
+    <text x="650" y="490" class="desc">多 MaxScale 挂 ELB；后端 HA 由 PG 集群负责。</text>
+  </g>
+</svg>

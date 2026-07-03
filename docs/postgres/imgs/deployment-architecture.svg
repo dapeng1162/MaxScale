@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="MaxScale for PostgreSQL deployment architecture">
+  <defs>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#1f78b4"/></marker>
+    <marker id="arrow-green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#64b547"/></marker>
+    <style>
+      .bg{fill:#f7fafc}.zone{fill:#fff;stroke:#cbd5e1;stroke-width:2}.title{font:700 38px Arial,Helvetica,sans-serif;fill:#17324d}.sub{font:400 20px Arial,Helvetica,sans-serif;fill:#64748b}.label{font:700 24px Arial,Helvetica,sans-serif;fill:#17324d}.small{font:400 18px Arial,Helvetica,sans-serif;fill:#475569}.box{fill:#eaf2fb;stroke:#7aa7d9;stroke-width:2}.mxs{fill:#e6fffb;stroke:#0f8b8d;stroke-width:2}.dbp{fill:#eaf2fb;stroke:#1f78b4;stroke-width:2}.dbr{fill:#f0fdfa;stroke:#0f8b8d;stroke-width:2}.ctrl{fill:#f8fafc;stroke:#94a3b8;stroke-width:2}.data{stroke:#1f78b4;stroke-width:6;fill:none;marker-end:url(#arrow-blue)}.control{stroke:#64b547;stroke-width:4;fill:none;marker-end:url(#arrow-green)}.legend{font:700 20px Arial,Helvetica,sans-serif;fill:#263544}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="900"/>
+  <text x="70" y="82" class="title">部署架构</text>
+  <text x="70" y="118" class="sub">业务连接走数据面，编排、HA、监控和管控走控制面</text>
+  <rect x="70" y="155" width="1030" height="610" rx="18" class="zone"/>
+  <text x="100" y="198" class="label">VPC / 私有网络</text>
+
+  <rect x="125" y="285" width="160" height="250" rx="10" class="box"/>
+  <text x="165" y="330" class="label">App</text>
+  <rect x="155" y="365" width="100" height="48" rx="8" fill="#fff"/><text x="181" y="396" class="small">ECS</text>
+  <rect x="155" y="430" width="100" height="48" rx="8" fill="#fff"/><text x="181" y="461" class="small">ECS</text>
+  <rect x="155" y="495" width="100" height="48" rx="8" fill="#fff"/><text x="181" y="526" class="small">ECS</text>
+
+  <rect x="385" y="312" width="135" height="200" rx="10" fill="#1f78b4"/>
+  <text x="405" y="425" font-family="Arial,Helvetica,sans-serif" font-size="42" font-weight="700" fill="#fff">ELB</text>
+
+  <rect x="625" y="250" width="205" height="345" rx="12" class="mxs"/>
+  <text x="659" y="292" class="label">MaxScale</text>
+  <rect x="660" y="325" width="135" height="56" rx="8" fill="#fff"/><text x="684" y="360" class="small">PG Router 1</text>
+  <rect x="660" y="405" width="135" height="56" rx="8" fill="#fff"/><text x="684" y="440" class="small">PG Router 2</text>
+  <rect x="660" y="485" width="135" height="56" rx="8" fill="#fff"/><text x="684" y="520" class="small">PG Router N</text>
+
+  <rect x="935" y="245" width="125" height="100" rx="12" class="dbp"/>
+  <text x="963" y="288" class="label">RW</text>
+  <text x="951" y="318" class="small">Primary</text>
+  <rect x="935" y="405" width="125" height="100" rx="12" class="dbr"/>
+  <text x="965" y="448" class="label">RO</text>
+  <text x="951" y="478" class="small">Replica</text>
+  <rect x="935" y="565" width="125" height="100" rx="12" class="dbr"/>
+  <text x="965" y="608" class="label">RO</text>
+  <text x="951" y="638" class="small">Replica</text>
+
+  <path d="M285 410 H385" class="data"/>
+  <path d="M520 410 H625" class="data"/>
+  <path d="M830 405 C880 405 885 295 935 295" class="data"/>
+  <path d="M830 420 C880 420 885 455 935 455" class="data"/>
+  <path d="M830 435 C880 435 885 615 935 615" class="data"/>
+
+  <rect x="1190" y="155" width="340" height="610" rx="18" class="zone"/>
+  <text x="1225" y="202" class="label">控制面</text>
+  <rect x="1240" y="260" width="235" height="64" rx="8" class="ctrl"/><text x="1300" y="300" class="label">Workflow</text>
+  <rect x="1240" y="365" width="235" height="64" rx="8" class="ctrl"/><text x="1334" y="405" class="label">HA</text>
+  <rect x="1240" y="470" width="235" height="64" rx="8" class="ctrl"/><text x="1280" y="510" class="label">Resource API</text>
+  <rect x="1240" y="575" width="235" height="64" rx="8" class="ctrl"/><text x="1306" y="615" class="label">Metrics</text>
+
+  <path d="M1358 260 V120 H452 V312" class="control"/>
+  <path d="M1358 365 V120 H728 V250" class="control"/>
+  <path d="M1358 575 V120 H998 V245" class="control"/>
+
+  <line x1="120" y1="825" x2="220" y2="825" class="data"/>
+  <text x="245" y="832" class="legend">Data flow</text>
+  <line x1="470" y1="825" x2="570" y2="825" class="control"/>
+  <text x="595" y="832" class="legend">Control flow</text>
+</svg>

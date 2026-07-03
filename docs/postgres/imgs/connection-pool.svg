@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="MaxScale PostgreSQL connection pool design">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#1f78b4"/></marker>
+    <style>
+      .bg{fill:#f7fafc}.title{font:700 42px Arial,Helvetica,sans-serif;fill:#17324d}.box{fill:#fff;stroke:#94a3b8;stroke-width:2}.blue{fill:#eaf2fb;stroke:#1f78b4;stroke-width:2}.green{fill:#f0fdfa;stroke:#0f8b8d;stroke-width:2}.orange{fill:#fff7ed;stroke:#f59e0b;stroke-width:2}.label{font:700 24px Arial,Helvetica,sans-serif;fill:#17324d}.small{font:400 19px Arial,Helvetica,sans-serif;fill:#475569}.code{font:400 20px "Courier New",monospace;fill:#263544}.flow{stroke:#1f78b4;stroke-width:4;fill:none;marker-end:url(#arrow)}.dash{stroke:#64b547;stroke-width:3;stroke-dasharray:10 8;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="900"/>
+  <text x="70" y="88" class="title">连接池与后端连接复用</text>
+  <rect x="90" y="150" width="330" height="575" rx="20" class="box"/>
+  <text x="145" y="198" class="label">Client Sessions</text>
+  <rect x="135" y="245" width="240" height="70" rx="12" class="blue"/><text x="172" y="288" class="label">Session A</text>
+  <rect x="135" y="345" width="240" height="70" rx="12" class="blue"/><text x="172" y="388" class="label">Session B</text>
+  <rect x="135" y="445" width="240" height="70" rx="12" class="blue"/><text x="172" y="488" class="label">Session C</text>
+  <text x="145" y="600" class="small">每条前端连接持有 RouterSession</text>
+
+  <rect x="520" y="150" width="510" height="575" rx="20" class="box"/>
+  <text x="575" y="198" class="label">PgRWSplitSession Runtime</text>
+  <rect x="575" y="245" width="395" height="80" rx="12" class="green"/><text x="620" y="278" class="label">BackendManager</text><text x="620" y="305" class="small">PgBackend wrappers per endpoint</text>
+  <rect x="575" y="360" width="395" height="80" rx="12" class="orange"/><text x="620" y="393" class="label">Session Command History</text><text x="620" y="420" class="small">SET/LISTEN/PREPARE replay</text>
+  <rect x="575" y="475" width="395" height="80" rx="12" class="orange"/><text x="620" y="508" class="label">PS / Portal Cache</text><text x="620" y="535" class="small">Parse + Bind auto replay</text>
+  <rect x="575" y="590" width="395" height="80" rx="12" class="green"/><text x="620" y="623" class="label">Lazy Connect / Release</text><text x="620" y="650" class="small">按需连接，释放时回到 Endpoint</text>
+
+  <rect x="1135" y="150" width="360" height="575" rx="20" class="box"/>
+  <text x="1195" y="198" class="label">Backend Connections</text>
+  <rect x="1185" y="250" width="250" height="78" rx="12" class="blue"/><text x="1244" y="281" class="label">Primary</text><text x="1230" y="308" class="small">RW connection</text>
+  <rect x="1185" y="390" width="250" height="78" rx="12" class="green"/><text x="1244" y="421" class="label">Replica 1</text><text x="1235" y="448" class="small">RO connection</text>
+  <rect x="1185" y="530" width="250" height="78" rx="12" class="green"/><text x="1244" y="561" class="label">Replica 2</text><text x="1235" y="588" class="small">RO connection</text>
+  <text x="1195" y="675" class="small">Endpoint 负责建连、写入和恢复</text>
+
+  <path d="M375 280 H575" class="flow"/>
+  <path d="M375 380 H575" class="flow"/>
+  <path d="M375 480 H575" class="flow"/>
+  <path d="M970 285 H1185" class="flow"/>
+  <path d="M970 515 C1065 515 1085 430 1185 430" class="dash"/>
+  <path d="M970 630 C1085 650 1110 570 1185 570" class="dash"/>
+  <text x="1078" y="772" class="code">prepare_backend(): connect + replay session state</text>
+</svg>

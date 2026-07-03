@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="PostgreSQL extended query routing state machine">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#1f78b4"/></marker>
+    <style>
+      .bg{fill:#f7fafc}.title{font:700 42px Arial,Helvetica,sans-serif;fill:#17324d}.state{fill:#fff;stroke:#94a3b8;stroke-width:2}.active{fill:#eaf2fb;stroke:#1f78b4;stroke-width:2}.cache{fill:#fff7ed;stroke:#f59e0b;stroke-width:2}.map{fill:#f0fdfa;stroke:#0f8b8d;stroke-width:2}.label{font:700 24px Arial,Helvetica,sans-serif;fill:#17324d}.small{font:400 19px Arial,Helvetica,sans-serif;fill:#475569}.code{font:400 22px "Courier New",monospace;fill:#263544}.flow{stroke:#1f78b4;stroke-width:4;fill:none;marker-end:url(#arrow)}.dash{stroke:#64b547;stroke-width:3;stroke-dasharray:10 8;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="900"/>
+  <text x="70" y="90" class="title">PG Extended Query 处理</text>
+
+  <rect x="95" y="155" width="260" height="110" rx="16" class="state"/><text x="190" y="200" class="label">IDLE</text><text x="133" y="234" class="small">无 active extended batch</text>
+  <rect x="510" y="155" width="330" height="110" rx="16" class="active"/><text x="565" y="200" class="label">IN_EXTENDED_QUERY</text><text x="558" y="234" class="small">pinned backend 固定批次</text>
+  <rect x="995" y="155" width="260" height="110" rx="16" class="state"/><text x="1062" y="200" class="label">READY</text><text x="1032" y="234" class="small">ReadyForQuery 后重置</text>
+  <path d="M355 210 H510" class="flow"/>
+  <path d="M840 210 H995" class="flow"/>
+  <path d="M1125 265 C1125 330 225 330 225 265" class="dash"/>
+
+  <g transform="translate(110,405)">
+    <rect x="0" y="0" width="225" height="82" rx="12" class="active"/><text x="74" y="34" class="label">Parse</text><text x="42" y="63" class="small">分类 SQL，选后端</text>
+    <rect x="275" y="0" width="225" height="82" rx="12" class="active"/><text x="354" y="34" class="label">Bind</text><text x="306" y="63" class="small">绑定 statement</text>
+    <rect x="550" y="0" width="225" height="82" rx="12" class="active"/><text x="622" y="34" class="label">Execute</text><text x="585" y="63" class="small">按 portal 路由</text>
+    <rect x="825" y="0" width="225" height="82" rx="12" class="active"/><text x="880" y="34" class="label">Describe/Close</text><text x="872" y="63" class="small">查/清映射</text>
+    <rect x="1100" y="0" width="225" height="82" rx="12" class="active"/><text x="1162" y="34" class="label">Sync</text><text x="1130" y="63" class="small">等待 ReadyForQuery</text>
+    <path d="M225 41 H275" class="flow"/><path d="M500 41 H550" class="flow"/><path d="M775 41 H825" class="flow"/><path d="M1050 41 H1100" class="flow"/>
+  </g>
+
+  <rect x="145" y="610" width="360" height="145" rx="16" class="map"/>
+  <text x="185" y="652" class="label">Statement / Portal Mapping</text>
+  <text x="185" y="690" class="code">stmt_name  -> backend</text>
+  <text x="185" y="724" class="code">portal_name -> backend</text>
+
+  <rect x="620" y="610" width="360" height="145" rx="16" class="cache"/>
+  <text x="672" y="652" class="label">PS Cache</text>
+  <text x="668" y="690" class="code">Parse packet + target</text>
+  <text x="668" y="724" class="code">Bind packet + stmt</text>
+
+  <rect x="1095" y="610" width="360" height="145" rx="16" class="map"/>
+  <text x="1140" y="652" class="label">Auto Replay</text>
+  <text x="1138" y="690" class="code">replay Parse/Bind</text>
+  <text x="1138" y="724" class="code">suppress Complete</text>
+
+  <path d="M675 487 C600 550 450 590 400 610" class="dash"/>
+  <path d="M795 487 C790 545 800 580 800 610" class="dash"/>
+  <path d="M925 487 C1020 550 1180 590 1275 610" class="dash"/>
+</svg>

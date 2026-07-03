@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="MaxScale PostgreSQL monitoring metrics and sankey flow">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#1f78b4"/></marker>
+    <style>
+      .bg{fill:#f7fafc}.title{font:700 42px Arial,Helvetica,sans-serif;fill:#17324d}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.blue{fill:#eaf2fb;stroke:#1f78b4;stroke-width:2}.green{fill:#f0fdfa;stroke:#0f8b8d;stroke-width:2}.orange{fill:#fff7ed;stroke:#f59e0b;stroke-width:2}.label{font:700 24px Arial,Helvetica,sans-serif;fill:#17324d}.small{font:400 19px Arial,Helvetica,sans-serif;fill:#475569}.metric{font:700 22px Arial,Helvetica,sans-serif;fill:#0f6470}.flow1{stroke:#1f78b4;stroke-width:28;fill:none;stroke-linecap:round;opacity:.75;marker-end:url(#arrow)}.flow2{stroke:#0f8b8d;stroke-width:20;fill:none;stroke-linecap:round;opacity:.75;marker-end:url(#arrow)}.flow3{stroke:#f59e0b;stroke-width:12;fill:none;stroke-linecap:round;opacity:.75;marker-end:url(#arrow)}.ctrl{stroke:#64b547;stroke-width:4;stroke-dasharray:10 8;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="900"/>
+  <text x="70" y="88" class="title">监控与指标设计</text>
+  <rect x="70" y="130" width="930" height="650" rx="22" class="panel"/>
+  <text x="110" y="185" class="label">请求桑基图</text>
+  <rect x="125" y="280" width="170" height="90" rx="14" class="blue"/><text x="167" y="333" class="label">Clients</text>
+  <rect x="415" y="280" width="200" height="90" rx="14" class="green"/><text x="450" y="333" class="label">MaxScale</text>
+  <rect x="750" y="210" width="175" height="80" rx="14" class="blue"/><text x="797" y="260" class="label">RW</text>
+  <rect x="750" y="345" width="175" height="80" rx="14" class="green"/><text x="800" y="395" class="label">RO</text>
+  <rect x="750" y="480" width="175" height="80" rx="14" class="orange"/><text x="788" y="530" class="label">Error</text>
+  <path d="M295 325 C350 325 360 325 415 325" class="flow1"/>
+  <path d="M615 325 C685 305 700 250 750 250" class="flow2"/>
+  <path d="M615 325 C690 340 700 385 750 385" class="flow1"/>
+  <path d="M615 325 C690 390 700 520 750 520" class="flow3"/>
+  <text x="135" y="675" class="small">数据面按 service/router 维度统计 QPS、bytes、前后端耗时和错误分布。</text>
+
+  <rect x="1070" y="130" width="460" height="650" rx="22" class="panel"/>
+  <text x="1110" y="185" class="label">关键 Metrics</text>
+  <g transform="translate(1115,230)">
+    <rect x="0" y="0" width="360" height="58" rx="10" class="green"/><text x="24" y="37" class="metric">QPS / route target counters</text>
+    <rect x="0" y="80" width="360" height="58" rx="10" class="blue"/><text x="24" y="117" class="metric">bytes per sends / receives</text>
+    <rect x="0" y="160" width="360" height="58" rx="10" class="green"/><text x="24" y="197" class="metric">frontend RT / backend RT</text>
+    <rect x="0" y="240" width="360" height="58" rx="10" class="orange"/><text x="24" y="277" class="metric">server state / master / slave</text>
+    <rect x="0" y="320" width="360" height="58" rx="10" class="blue"/><text x="24" y="357" class="metric">CPU / memory / worker load</text>
+    <rect x="0" y="400" width="360" height="58" rx="10" class="orange"/><text x="24" y="437" class="metric">errors / reconnects / failover</text>
+  </g>
+  <rect x="1130" y="690" width="330" height="58" rx="10" class="panel"/><text x="1154" y="727" class="small">REST API / MaxCtrl / External exporter</text>
+  <path d="M915 250 C1020 250 1040 275 1115 275" class="ctrl"/>
+  <path d="M915 385 C1020 385 1040 465 1115 465" class="ctrl"/>
+  <path d="M915 520 C1020 520 1040 625 1115 625" class="ctrl"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="PostgreSQL read write split routing decision">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#1f78b4"/></marker>
+    <style>
+      .bg{fill:#f7fafc}.title{font:700 42px Arial,Helvetica,sans-serif;fill:#17324d}.box{fill:#fff;stroke:#94a3b8;stroke-width:2}.read{fill:#f0fdfa;stroke:#0f8b8d;stroke-width:2}.write{fill:#eaf2fb;stroke:#1f78b4;stroke-width:2}.all{fill:#fff7ed;stroke:#f59e0b;stroke-width:2}.label{font:700 22px Arial,Helvetica,sans-serif;fill:#17324d}.small{font:400 18px Arial,Helvetica,sans-serif;fill:#475569}.flow{stroke:#1f78b4;stroke-width:3;fill:none;marker-end:url(#arrow)}.muted{stroke:#94a3b8;stroke-width:2;fill:none;marker-end:url(#arrow)}.note{font:700 18px Arial,Helvetica,sans-serif;fill:#0f6470}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="900"/>
+  <text x="70" y="88" class="title">读写分离路由决策</text>
+  <rect x="620" y="130" width="360" height="70" rx="12" class="box"/><text x="708" y="173" class="label">SQL / PG packet</text>
+  <rect x="620" y="245" width="360" height="82" rx="12" class="box"/><text x="702" y="280" class="label">Parser + Classifier</text><text x="700" y="308" class="small">Q / Parse 提取 SQL 分类</text>
+  <path d="M800 200 V245" class="flow"/>
+
+  <rect x="140" y="390" width="260" height="88" rx="12" class="write"/><text x="187" y="425" class="label">LockToMasterRule</text><text x="173" y="454" class="small">locked 或 temp table</text>
+  <rect x="460" y="390" width="260" height="88" rx="12" class="write"/><text x="500" y="425" class="label">TransactionRule</text><text x="500" y="454" class="small">RW 事务固定主库</text>
+  <rect x="780" y="390" width="260" height="88" rx="12" class="all"/><text x="825" y="425" class="label">Session Write</text><text x="816" y="454" class="small">SET / LISTEN / PREPARE</text>
+  <rect x="1100" y="390" width="260" height="88" rx="12" class="read"/><text x="1148" y="425" class="label">Read Query</text><text x="1138" y="454" class="small">SELECT / read-only</text>
+
+  <path d="M800 327 C650 350 420 350 270 390" class="flow"/>
+  <path d="M800 327 C720 350 640 350 590 390" class="flow"/>
+  <path d="M800 327 C825 350 880 350 910 390" class="flow"/>
+  <path d="M800 327 C980 350 1180 350 1230 390" class="flow"/>
+
+  <rect x="280" y="610" width="300" height="92" rx="14" class="write"/><text x="362" y="648" class="label">MASTER / RW</text><text x="325" y="677" class="small">写、未知、多语句 session write</text>
+  <rect x="650" y="610" width="300" height="92" rx="14" class="all"/><text x="728" y="648" class="label">ALL IN-USE</text><text x="694" y="677" class="small">广播会话状态命令</text>
+  <rect x="1020" y="610" width="300" height="92" rx="14" class="read"/><text x="1110" y="648" class="label">SLAVE / RO</text><text x="1060" y="677" class="small">按负载选择可连接从库</text>
+
+  <path d="M270 478 C300 545 350 570 430 610" class="flow"/>
+  <path d="M590 478 C555 545 500 570 430 610" class="flow"/>
+  <path d="M910 478 C875 545 820 570 800 610" class="flow"/>
+  <path d="M1230 478 C1220 545 1190 570 1170 610" class="flow"/>
+  <path d="M1170 702 C1050 760 560 760 430 702" class="muted"/>
+  <text x="565" y="805" class="note">从库不可用且 master_accept_reads=true 时，读请求可回退主库；否则失败。</text>
+</svg>
