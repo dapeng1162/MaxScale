@@ -136,4 +136,4 @@ curl -u admin:mariadb http://127.0.0.1:8989/v1/services
 
 - MaxScale 启动失败：先看 `/workspaces/run/mxs/log/maxscale.log`
 - 模块未生效：确认 `.build` 产物已经复制到 `/workspaces/run/mxs/lib/`
-- 协议或路由异常：结合 `analysis/pg_protocol_analysis.md` 与 `analysis/pg_rwsplit_implementation_guide.md` 排查
+- 协议或路由异常：结合 `docs/postgres/pg_protocol_analysis.md` 与 `docs/postgres/pg_rwsplit_implementation_guide.md` 排查

@@ -23,7 +23,7 @@
 
 设计以以下代码/测试面作为兼容基线：
 
-- MaxScale 架构分析：`/workspaces/maxscale/analysis/mxs_core_framework.md`
+- MaxScale 架构分析：`/workspaces/maxscale/docs/analysis/mxs_core_framework.md`
 - Mem0 运行逻辑分析：`/workspaces/mem0/mem0-core-execution-analysis.md`
 - mem0 Python in-process API：`/workspaces/mem0/mem0/memory/main.py`
 - mem0 Python client API：`/workspaces/mem0/mem0/client/main.py`

@@ -24,7 +24,7 @@ namespace pg_sys_catalog
 // All queries involving these tables should be routed to master
 //
 // Based on PostgreSQL 17 system catalog
-// See analysis/pg_system_catalog_analysis.md for full details
+// See docs/postgres/pg_system_catalog_analysis.md for full details
 //
 static const char* SYSTEM_TABLES[] = {
     // Core system catalog tables
@@ -101,7 +101,7 @@ const size_t N_SYSTEM_TABLES = sizeof(SYSTEM_TABLES) / sizeof(SYSTEM_TABLES[0]);
 // These functions perform write operations or have side effects
 // and should cause queries to be routed to master
 //
-// Based on analysis/pg_routing_decision_reference.md
+// Based on docs/postgres/pg_routing_decision_reference.md
 //
 static const char* WRITE_FUNCTIONS[] = {
     //

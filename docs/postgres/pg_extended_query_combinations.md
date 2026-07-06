@@ -1,6 +1,6 @@
 # PostgreSQL Extended Query 消息组合场景分析
 
-> 基于 `analysis/pg_protocol_analysis.md` 与 PostgreSQL 17.9 源码（`src/backend/tcop/postgres.c`、`src/interfaces/libpq/fe-exec.c`、`src/interfaces/libpq/fe-protocol3.c`）联合分析
+> 基于 `docs/postgres/pg_protocol_analysis.md` 与 PostgreSQL 17.9 源码（`src/backend/tcop/postgres.c`、`src/interfaces/libpq/fe-exec.c`、`src/interfaces/libpq/fe-protocol3.c`）联合分析
 
 ---
 

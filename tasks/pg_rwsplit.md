@@ -40,8 +40,8 @@
 1. 需要包含单元测试和集成测试
 
 # 参考
-1. mxs 核心模块的分析 analysis/mxs_core_framework.md
-2. 当前mysql读写分离的分析 analysis/mysql_rwsplit_analysis.md
-3. pg协议的实现分析analysis/pg_protocol_analysis.md，内部源码的是相对地址，实际位置为/workspaces/postgresql-17.9
+1. mxs 核心模块的分析 docs/analysis/mxs_core_framework.md
+2. 当前mysql读写分离的分析 docs/analysis/mysql_rwsplit_analysis.md
+3. pg协议的实现分析docs/postgres/pg_protocol_analysis.md，内部源码的是相对地址，实际位置为/workspaces/postgresql-17.9
 4. pg协议的实现也可以参考当前 server/modules/protocol/Postgres
 5. 当前mysql路由决策信息可以参考 QueryClassifier::update_route_info， RWSplitSession::resolve_route,QueryClassifier::get_route_target, Parser::get_query_info

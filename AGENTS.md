@@ -15,11 +15,11 @@
 
 架构与实现分析入口：
 
-- `analysis/mxs_core_framework.md`
-- `analysis/mysql_rwsplit_analysis.md`
-- `analysis/pg_protocol_analysis.md`
-- `analysis/pg_rwsplit_implementation_guide.md`
-- `analysis/README.md`
+- `docs/analysis/mxs_core_framework.md`
+- `docs/analysis/mysql_rwsplit_analysis.md`
+- `docs/postgres/pg_protocol_analysis.md`
+- `docs/postgres/pg_rwsplit_implementation_guide.md`
+- `docs/analysis/README.md`
 
 ## 2. 工作原则
 

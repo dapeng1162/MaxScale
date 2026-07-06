@@ -113,6 +113,6 @@
     3. 为pgrwsplitsession添加一个简单解析器， 当收到 explain last_route;这个特殊query时，调用explain_last_route，直接返回结果（按照postgresql的协议），这个简单解析器要实现的极致高效，先做简单的token解析，然后判断是否为explain_last_route， 要能够出来空格，以及大小写不敏感；当简单解析器发现不是explain last_route时在走原来的QC和路由流程；
     
     补充：
-    1. pg协议的细节参考 analysis/pg_protocol_analysis.md， 和网页https://www.postgresql.org/docs/current/protocol-message-formats.html，序列化代码可以参考/workspaces/postgresql-17.9/src/backend/tcop 或者/workspaces/postgresql-17.9/src/backend/libpq，如何当前有现成的用现成的；
+    1. pg协议的细节参考 docs/postgres/pg_protocol_analysis.md， 和网页https://www.postgresql.org/docs/current/protocol-message-formats.html，序列化代码可以参考/workspaces/postgresql-17.9/src/backend/tcop 或者/workspaces/postgresql-17.9/src/backend/libpq，如何当前有现成的用现成的；
     2. 测试需要包含，读，写，DDL
     3. 判断是否为 explain last_route， 只针对SimpleQuery(pg::QUERY)
