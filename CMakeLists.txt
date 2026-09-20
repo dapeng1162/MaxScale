@@ -32,6 +32,8 @@ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_SOURCE_DIR}/cmake")
 
 project(MaxScale)
 
+option(WITH_OPENTELEMETRY "Enable mem0wrap OpenTelemetry tracing hooks" OFF)
+
 # Set the installation layout
 include(${CMAKE_SOURCE_DIR}/cmake/install_layout.cmake)
 
@@ -215,7 +217,7 @@ else() # GCC
 endif()
 
 set(CMAKE_C_STANDARD 99)
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 
 # CRTP in config2.hh subclasses redefining the base class virtual to_json()
 # causes a warning. Calling the virtual version with such a subclass would
@@ -238,6 +240,11 @@ include_directories(maxutils/maxsql/include)
 include_directories(maxutils/maxsimd/include)
 
 add_subdirectory(maxutils)
+
+if(BUILD_TESTS)
+  include(cmake/BuildCatch2.cmake)
+endif()
+
 add_subdirectory(server)
 add_subdirectory(include/maxscale)
 add_subdirectory(maxctrl)

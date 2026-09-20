@@ -6,7 +6,8 @@
 # the system has the connector.
 
 ExternalProject_Add(connector-c
-  SOURCE_DIR ${CMAKE_SOURCE_DIR}/mariadb-connector-c/
+  URL ${CMAKE_SOURCE_DIR}/3rd/mariadb-connector-c-3.4.7-src.tar
+  SOURCE_DIR ${CMAKE_BINARY_DIR}/mariadb-connector-c/
   CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${CMAKE_BINARY_DIR}/connector-c/install -DWITH_UNIT_TESTS=N -DWITH_CURL=N -DWITH_EXTERNAL_ZLIB=Y
   BINARY_DIR ${CMAKE_BINARY_DIR}/connector-c
   INSTALL_DIR ${CMAKE_BINARY_DIR}/connector-c/install

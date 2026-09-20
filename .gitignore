@@ -39,6 +39,7 @@ depend.mk
 
 # CMake directories
 build/
+.build/
 CMakeFiles/*
 */CMakeFiles/*
 */*/CMakeFiles/*
@@ -78,3 +79,15 @@ TAGS
 /.cache/
 .clangd
 compile_commands.json
+.claude/
+jira/
+.claude/settings.local.json
+.devcontainer/devcontainer.json
+TODO.txt
+./tmp/
+tmp/
+.build_nopg
+.codex/config.toml
+.serena/
+.build-run2/
+secerts/

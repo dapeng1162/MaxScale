@@ -7,7 +7,7 @@
 # SQLITE_VERSION - Library version
 
 find_path(SQLITE_INCLUDE_DIR sqlite3.h)
-find_library(SQLITE_LIBRARIES NAMES libsqlite3.so)
+find_library(SQLITE_LIBRARIES NAMES sqlite3)
 
 if (SQLITE_INCLUDE_DIR AND SQLITE_LIBRARIES)
 
