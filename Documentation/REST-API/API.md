@@ -140,6 +140,10 @@ the [JSON API](http://jsonapi.org/format/) specification.
 - [users](Resources-User.md)
 - [sql](Resources-SQL.md)
 
+Module-specific REST API usage examples:
+
+- [mem0wrap runtime configuration](Mem0wrap.md)
+
 In addition to the named resources, the REST API will respond with a HTTP 200 OK
 response to GET requests on the root resource (`/`) as well as the namespace
 root resource (`/v1/`). These can be used for HTTP health checks to determine

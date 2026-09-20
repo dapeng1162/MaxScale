@@ -39,6 +39,7 @@ These tutorials are for specific use cases and module combinations.
  - [Connection Routing Tutorial](Tutorials/Connection-Routing-Tutorial.md)
  - [Filter Tutorial](Tutorials/Filter-Tutorial.md)
  - [MariaDB Monitor Failover Tutorial](Tutorials/MariaDB-Monitor-Failover.md)
+ - [Mem0wrap Native Process Tutorial](Tutorials/Mem0wrap-Tutorial.md)
  - [Read Write Splitting Tutorial](Tutorials/Read-Write-Splitting-Tutorial.md)
  - [Simple Schema Sharding Tutorial](Tutorials/Simple-Sharding-Tutorial.md)
 
@@ -57,10 +58,12 @@ of their use.
  - [Cat](Routers/Cat.md)
  - [KafkaCDC](Routers/KafkaCDC.md)
  - [KafkaImporter](Routers/KafkaImporter.md)
+ - [Mem0wrap](Routers/Mem0wrap.md)
  - [MirrorRouter](Routers/Mirror.md)
  - [Read Connection Router](Routers/ReadConnRoute.md)
  - [Read Write Split](Routers/ReadWriteSplit.md)
  - [Schemarouter](Routers/SchemaRouter.md)
+ - [Simple-Sharding](Routers/Simple-Sharding.md)
  - [SmartRouter](Routers/SmartRouter.md)
 
 The following routers are only available in MaxScale Enterprise.
@@ -109,6 +112,7 @@ Documentation for MaxScale protocol modules.
  - [MariaDB](Protocols/MariaDB.md)
  - [Change Data Capture (CDC) Protocol](Protocols/CDC.md)
  - [Change Data Capture (CDC) Users](Protocols/CDC_users.md)
+ - [Mem0 Protocol](Protocols/Mem0.md)
  - [NoSQL](Protocols/NoSQL.md)
 
 The MaxScale CDC Connector provides a C++ API for consuming data from a CDC system.
