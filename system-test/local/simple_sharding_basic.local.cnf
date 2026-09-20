@@ -1,0 +1,19 @@
+[maxscale1]
+type=maxscale
+location=local
+ip4=127.0.0.1
+hostname=localhost
+cnf_path=/workspaces/maxscale/.build/maxscale.simple_sharding_basic.cnf
+homedir=/workspaces/run2
+mariadb_username=maxskysql
+mariadb_password=skysql
+rwsplit_port=4018
+rcrmaster_port=4018
+rcrslave_port=4019
+start_cmd=/workspaces/run2/bin/maxscale
+stop_cmd=sh -c 'pkill -x maxscale >/dev/null 2>&1 || true'
+restart_cmd=sh -c 'pkill -x maxscale >/dev/null 2>&1 || true'
+reset_cmd=true
+maxctrl_cmd=/workspaces/run2/bin/maxctrl
+mxs_logdir=/workspaces/maxscale/.build/LOGS_LOCAL
+log_storage_dir=/workspaces/maxscale/.build/LOGS_LOCAL

@@ -126,9 +126,13 @@ json_t* SchemaRouter::diagnostics() const
     return rval;
 }
 
-static const uint64_t CAPABILITIES = RCAP_TYPE_STMT_INPUT | RCAP_TYPE_RUNTIME_CONFIG
-    | RCAP_TYPE_REQUEST_TRACKING | RCAP_TYPE_QUERY_CLASSIFICATION | RCAP_TYPE_SESCMD_HISTORY
-    | RCAP_TYPE_OLD_PROTOCOL | RCAP_TYPE_AUTH_ALL_SERVERS;
+static const uint64_t CAPABILITIES = static_cast<uint64_t>(RCAP_TYPE_STMT_INPUT)
+    | static_cast<uint64_t>(RCAP_TYPE_RUNTIME_CONFIG)
+    | static_cast<uint64_t>(RCAP_TYPE_REQUEST_TRACKING)
+    | static_cast<uint64_t>(RCAP_TYPE_QUERY_CLASSIFICATION)
+    | static_cast<uint64_t>(RCAP_TYPE_SESCMD_HISTORY)
+    | static_cast<uint64_t>(RCAP_TYPE_OLD_PROTOCOL)
+    | static_cast<uint64_t>(RCAP_TYPE_AUTH_ALL_SERVERS);
 
 uint64_t SchemaRouter::getCapabilities() const
 {
