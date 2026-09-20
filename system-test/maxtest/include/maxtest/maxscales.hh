@@ -18,6 +18,7 @@
 
 #include <chrono>
 #include <functional>
+#include <map>
 #include <string>
 #include <thread>
 #include <vector>
@@ -238,6 +239,10 @@ public:
     const std::string& cnf_path() const;
     const std::string& user_name() const;
     const std::string& password() const;
+    const std::map<std::string, std::string>& template_variables() const
+    {
+        return m_template_variables;
+    }
 
     /**
      * @brief ConnectMaxscale   Opens connections to RWSplit, ReadConn master and ReadConn slave Maxscale
@@ -581,6 +586,7 @@ private:
     std::string m_password;         /**< Password to access backend nodes */
     std::string m_cnf_path;         /**< Maxscale configuration file path */
     std::string m_local_maxctrl;    /**< Path to MaxCtrl */
+    std::map<std::string, std::string> m_template_variables;
 
     std::string m_log_dir {"/var/log/maxscale"};/**< Where is MaxScale writing its logs */
     std::string m_log_storage_dir;              /**< Where to store logs from this MaxScale after test */

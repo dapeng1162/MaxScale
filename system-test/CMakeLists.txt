@@ -21,6 +21,10 @@ add_definitions(-Wno-maybe-uninitialized)
 # utilities.cmake contains all helper functions and extra tools
 include(utilities.cmake)
 
+# Set BUILD_RPATH for tests to find libmaxtest.so in build directory
+set(CMAKE_BUILD_RPATH "${CMAKE_CURRENT_BINARY_DIR}/maxtest/src")
+set(CMAKE_BUILD_WITH_INSTALL_RPATH FALSE)
+
 include_directories(maxtest/include)
 # Include the CDC connector headers
 include_directories(${CMAKE_SOURCE_DIR}/connectors/cdc-connector)
@@ -1105,6 +1109,35 @@ add_test_executable_ex(NAME admin_hosts SOURCE admin_hosts.cc CONFIG admin_hosts
 # END: Galera tests                        #
 ############################################
 
+
+############################################
+# BEGIN: PostgreSQL tests                  #
+############################################
+
+# PostgreSQL Read/Write Split basic test
+add_test_executable(pg_rwsplit_basic.cc pg_rwsplit_basic pg_rwsplit_basic LABELS POSTGRESQL)
+
+# PostgreSQL Read/Write Split explain_last_route test
+add_test_executable(pg_rwsplit_explain_last_route.cc pg_rwsplit_explain_last_route pg_rwsplit_explain_last_route LABELS POSTGRESQL)
+
+# PostgreSQL Read/Write Split master failure test (with persistpoolmax=0)
+add_test_executable(pg_rwsplit_master_failure.cc pg_rwsplit_master_failure pg_rwsplit_master_failure LABELS POSTGRESQL)
+
+# PostgreSQL simple-sharding fixed-backend integration test
+add_test_executable(simple_sharding_basic.cc simple_sharding_basic simple_sharding_basic
+                    LABELS LIGHT simple-sharding POSTGRESQL)
+set_tests_properties(simple_sharding_basic PROPERTIES
+                     ENVIRONMENT "local_test_config=${CMAKE_SOURCE_DIR}/system-test/local/simple_sharding_basic.local.cnf")
+
+# mem0wrap active runtime smoke tests
+add_test_executable(mem0wrap_sdk_memory_client.cc mem0wrap_sdk_memory_client mem0wrap_sdk_memory_client LABELS LIGHT mem0 mem0wrap POSTGRESQL)
+set_tests_properties(mem0wrap_sdk_memory_client PROPERTIES ENVIRONMENT "local_test_config=${CMAKE_SOURCE_DIR}/system-test/local/mem0wrap_sdk_memory_client.local.cnf")
+add_test_executable(mem0wrap_ab_add_infer_false.cc mem0wrap_ab_add_infer_false mem0wrap_ab_add_infer_false LABELS LIGHT mem0 mem0wrap POSTGRESQL)
+set_tests_properties(mem0wrap_ab_add_infer_false PROPERTIES ENVIRONMENT "local_test_config=${CMAKE_SOURCE_DIR}/system-test/local/mem0wrap_ab_add_infer_false.local.cnf")
+
+############################################
+# END: PostgreSQL tests                    #
+############################################
 
 ##############################################
 # BEGIN: DUMMY test to create GUI demo setup #

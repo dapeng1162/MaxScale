@@ -136,6 +136,22 @@ bool MaxScale::setup(const mxb::ini::map_result::Configuration::value_type& conf
             ports[1] = readconn_master_port;
             ports[2] = readconn_slave_port;
             set_log_dir(std::move(log_dir));
+            m_template_variables.clear();
+            for (const auto& key : {"mem0_llm_base_url",
+                                    "mem0_llm_api_key",
+                                    "mem0_llm_model",
+                                    "mem0_embedding_base_url",
+                                    "mem0_embedding_api_key",
+                                    "mem0_embedding_model",
+                                    "mem0_provider_connect_timeout",
+                                    "mem0_provider_timeout"})
+            {
+                auto it = cnf.key_values.find(key);
+                if (it != cnf.key_values.end())
+                {
+                    m_template_variables[key] = it->second.value;
+                }
+            }
             m_vmnode = std::move(new_node);
             rval = true;
         }

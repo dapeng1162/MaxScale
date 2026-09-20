@@ -779,6 +779,11 @@ port=4006)";
         replace_text(ssl_files_ph, ssl_cert_files);
     }
 
+    for (const auto& [key, value] : mxs.template_variables())
+    {
+        replace_text(mxb::string_printf("###%s###", key.c_str()), value);
+    }
+
     MariaDBCluster* clusters[] = {repl, galera};
     for (auto cluster : clusters)
     {

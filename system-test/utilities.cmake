@@ -49,6 +49,10 @@ function(add_test_executable source name template labels)
   add_template(${name} ${template} "${labels}")
   add_executable(${name} ${source})
   target_link_libraries(${name} maxtest)
+  # Set RPATH for build directory to find libmaxtest.so
+  set_target_properties(${name} PROPERTIES
+      BUILD_RPATH "${CMAKE_CURRENT_BINARY_DIR}/maxtest/src"
+  )
   add_test(NAME ${name} COMMAND ${CMAKE_CURRENT_BINARY_DIR}/${name} ${name} WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
   add_test_properties(${name} ${labels})
 endfunction()
@@ -58,6 +62,10 @@ function(add_test_executable_notest source name template)
   add_template(${name} ${template} "${ARGN}")
   add_executable(${name} ${source})
   target_link_libraries(${name} maxtest)
+  # Set RPATH for build directory to find libmaxtest.so
+  set_target_properties(${name} PROPERTIES
+      BUILD_RPATH "${CMAKE_CURRENT_BINARY_DIR}/maxtest/src"
+  )
 endfunction()
 
 # Add a test which uses another test as the executable
@@ -241,7 +249,7 @@ endif()
 
 find_program(HAVE_PHP php)
 if (NOT HAVE_PHP)
-  message(FATAL_ERROR "Could not find php. Add -DHAVE_PHP=Y to CMake invocation ignore this.")
+  message(FATAL_ERROR "Could not find php. Add -DHAVE_PHP=Y to CMake invocation to ignore this.")
 endif()
 
 find_package(CURL REQUIRED)

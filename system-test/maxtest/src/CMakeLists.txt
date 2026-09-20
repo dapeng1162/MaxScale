@@ -16,6 +16,7 @@ add_library(maxtest SHARED
         maxrest.cc
         maxscales.cc
         nodes.cc
+        pg_testconnections.cc
         replication_cluster.cc
         sql_t1.cc
         tcp_connection.cc
@@ -23,9 +24,15 @@ add_library(maxtest SHARED
         cdc_connector.cc
         ${CMAKE_CURRENT_BINARY_DIR}/test_info.cc)
 
+target_include_directories(maxtest PUBLIC
+  ${CMAKE_SOURCE_DIR}/system-test/maxtest/include
+  ${CMAKE_SOURCE_DIR}/maxutils/maxpgsql/include
+  ${PostgreSQL_INCLUDE_DIRS})
+
 target_link_libraries(maxtest
   ${RDKAFKA_LIBRARIES}
   maxsql
+  maxpgsql
   maxbase
   pthread
   crypt
@@ -33,7 +40,11 @@ target_link_libraries(maxtest
   z
   rt
   m)
-set_target_properties(maxtest PROPERTIES VERSION "1.0.0" LINK_FLAGS -Wl,-z,defs)
+set_target_properties(maxtest PROPERTIES
+    VERSION "1.0.0"
+    LINK_FLAGS -Wl,-z,defs
+    BUILD_RPATH "${CMAKE_CURRENT_BINARY_DIR}"
+)
 install(TARGETS maxtest DESTINATION system-test)
 
 if (FORCE_BUNDLE)
