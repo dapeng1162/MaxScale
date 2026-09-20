@@ -12,6 +12,7 @@
  */
 
 #include "pp_pg_query.hh"
+#include <algorithm>
 #include <maxsimd/canonical.hh>
 #include <maxsimd/multistmt.hh>
 #include <maxscale/buffer.hh>
@@ -19,6 +20,7 @@
 #include <maxscale/parser.hh>
 #include "../../protocol/Postgres/pgparser.hh"
 #include "pgutils.hh"
+#include "pg_sys_catalog.hh"
 
 using namespace std;
 using mxs::Parser;
@@ -86,7 +88,7 @@ public:
 
         MemoryContext context = pg_query_enter_memory_context();
 
-        PgQueryInternalParsetreeAndError result = pg_query_raw_parse(string{sql}.c_str());
+        PgQueryInternalParsetreeAndError result = pg_query_raw_parse(string{sql}.c_str(), PG_QUERY_PARSE_DEFAULT);
 
         if (result.tree)
         {
@@ -118,6 +120,15 @@ public:
         for (Node* pNode : pgu::NodeList(&list))
         {
             analyze(*pNode);
+        }
+
+        // If needed, collect table names and function information using walker
+        if ((m_collect & (Parser::COLLECT_TABLES | Parser::COLLECT_FUNCTIONS)) != 0)
+        {
+            for (Node* pNode : pgu::NodeList(&list))
+            {
+                walker_impl(pNode);
+            }
         }
     }
 
@@ -273,6 +284,25 @@ public:
 
         case T_GrantRoleStmt:
             analyze(pgu::cast<const GrantRoleStmt&>(x));
+            break;
+
+        case T_InsertStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_INSERT;
+            break;
+
+        case T_UpdateStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_UPDATE;
+            break;
+
+        case T_DeleteStmt:
+            m_type_mask |= sql::TYPE_WRITE;
+            m_op = sql::OP_DELETE;
+            break;
+
+        case T_TransactionStmt:
+            analyze(pgu::cast<const TransactionStmt&>(x));
             break;
 
         default:
@@ -482,9 +512,8 @@ public:
 
     void get_function_info(const Parser::FunctionInfo** ppInfos, size_t* pnInfos) const
     {
-        MXB_ERROR("Not implemented yet: %s", __func__);
-        *ppInfos = nullptr;
-        *pnInfos = 0;
+        *ppInfos = m_function_infos.empty() ? nullptr : &m_function_infos[0];
+        *pnInfos = m_function_infos.size();
     }
 
     Parser::KillInfo get_kill_info() const
@@ -512,8 +541,7 @@ public:
 
     Parser::TableNames get_table_names() const
     {
-        MXB_ERROR("Not implemented yet: %s", __func__);
-        return Parser::TableNames {};
+        return m_table_names;
     }
 
     Parser::StmtResult get_stmt_result() const
@@ -552,6 +580,533 @@ private:
         maxsimd::get_canonical(&s);
 
         return s;
+    }
+
+    // Walker implementation - statement-level entry points
+    void walker_impl(Node* node)
+    {
+        if (!node)
+        {
+            return;
+        }
+
+        switch (node->type)
+        {
+        case T_RawStmt:
+            {
+                auto* raw = reinterpret_cast<RawStmt*>(node);
+                if (raw->stmt)
+                {
+                    walker_impl(raw->stmt);
+                }
+            }
+            break;
+
+        case T_SelectStmt:
+            walk_select_stmt(reinterpret_cast<SelectStmt*>(node));
+            break;
+
+        case T_InsertStmt:
+            walk_insert_stmt(reinterpret_cast<InsertStmt*>(node));
+            break;
+
+        case T_UpdateStmt:
+            walk_update_stmt(reinterpret_cast<UpdateStmt*>(node));
+            break;
+
+        case T_DeleteStmt:
+            walk_delete_stmt(reinterpret_cast<DeleteStmt*>(node));
+            break;
+
+        case T_CreateStmt:
+            walk_create_stmt(reinterpret_cast<CreateStmt*>(node));
+            break;
+
+        case T_CreateTableAsStmt:
+            walk_create_table_as_stmt(reinterpret_cast<CreateTableAsStmt*>(node));
+            break;
+
+        default:
+            // For other node types, try to walk expressions
+            walk_expression(node);
+            break;
+        }
+    }
+
+    void walk_select_stmt(SelectStmt* stmt)
+    {
+        if (!stmt)
+        {
+            return;
+        }
+
+        // fromClause contains RangeVar nodes (tables)
+        if (stmt->fromClause)
+        {
+            for (Node* n : pgu::NodeList(stmt->fromClause))
+            {
+                walk_expression(n);
+            }
+        }
+
+        // targetList contains expressions (may include FuncCall)
+        if (stmt->targetList)
+        {
+            for (Node* n : pgu::NodeList(stmt->targetList))
+            {
+                walk_expression(n);
+            }
+        }
+
+        // whereClause
+        if (stmt->whereClause)
+        {
+            walk_expression(stmt->whereClause);
+        }
+
+        // groupClause
+        if (stmt->groupClause)
+        {
+            for (Node* n : pgu::NodeList(stmt->groupClause))
+            {
+                walk_expression(n);
+            }
+        }
+
+        // havingClause
+        if (stmt->havingClause)
+        {
+            walk_expression(stmt->havingClause);
+        }
+
+        // sortClause
+        if (stmt->sortClause)
+        {
+            for (Node* n : pgu::NodeList(stmt->sortClause))
+            {
+                walk_expression(n);
+            }
+        }
+
+        // limitOffset/limitCount
+        if (stmt->limitOffset)
+        {
+            walk_expression(stmt->limitOffset);
+        }
+        if (stmt->limitCount)
+        {
+            walk_expression(stmt->limitCount);
+        }
+
+        // larg and rarg for set operations (UNION, INTERSECT, EXCEPT)
+        if (stmt->larg)
+        {
+            walker_impl(reinterpret_cast<Node*>(stmt->larg));
+        }
+        if (stmt->rarg)
+        {
+            walker_impl(reinterpret_cast<Node*>(stmt->rarg));
+        }
+    }
+
+    // Walk expression nodes (used by SELECT, INSERT, UPDATE, DELETE)
+    void walk_expression(Node* node)
+    {
+        if (!node)
+        {
+            return;
+        }
+
+        switch (node->type)
+        {
+        case T_RangeVar:
+            {
+                auto* tab = reinterpret_cast<RangeVar*>(node);
+                update_table_name(tab->schemaname, tab->relname);
+            }
+            break;
+
+        case T_FuncCall:
+            {
+                auto* func = reinterpret_cast<FuncCall*>(node);
+                update_func_name_from_func_call(func);
+                // Walk function arguments
+                if (func->args)
+                {
+                    for (Node* n : pgu::NodeList(func->args))
+                    {
+                        walk_expression(n);
+                    }
+                }
+            }
+            break;
+
+        case T_ResTarget:
+            {
+                auto* rt = reinterpret_cast<ResTarget*>(node);
+                if (rt->val)
+                {
+                    walk_expression(rt->val);
+                }
+            }
+            break;
+
+        case T_A_Expr:
+            {
+                auto* expr = reinterpret_cast<A_Expr*>(node);
+                if (expr->lexpr)
+                {
+                    walk_expression(expr->lexpr);
+                }
+                if (expr->rexpr)
+                {
+                    walk_expression(expr->rexpr);
+                }
+            }
+            break;
+
+        case T_ColumnRef:
+            // ColumnRef doesn't contain table/function info
+            break;
+
+        case T_A_Const:
+            // Constants don't contain table/function info
+            break;
+
+        case T_SelectStmt:
+            walk_select_stmt(reinterpret_cast<SelectStmt*>(node));
+            break;
+
+        case T_JoinExpr:
+            {
+                auto* join = reinterpret_cast<JoinExpr*>(node);
+                if (join->larg)
+                {
+                    walk_expression(join->larg);
+                }
+                if (join->rarg)
+                {
+                    walk_expression(join->rarg);
+                }
+                if (join->quals)
+                {
+                    walk_expression(join->quals);
+                }
+            }
+            break;
+
+        case T_SortBy:
+            {
+                auto* sort = reinterpret_cast<SortBy*>(node);
+                if (sort->node)
+                {
+                    walk_expression(sort->node);
+                }
+            }
+            break;
+
+        case T_BoolExpr:
+            {
+                auto* bexpr = reinterpret_cast<BoolExpr*>(node);
+                if (bexpr->args)
+                {
+                    for (Node* n : pgu::NodeList(bexpr->args))
+                    {
+                        walk_expression(n);
+                    }
+                }
+            }
+            break;
+
+        case T_TypeCast:
+            {
+                auto* tc = reinterpret_cast<TypeCast*>(node);
+                if (tc->arg)
+                {
+                    walk_expression(tc->arg);
+                }
+            }
+            break;
+
+        case T_TypeName:
+            // Type names don't contain table/function info
+            break;
+
+        default:
+            // For unknown node types, log and skip
+            MXB_WARNING("walk_expression: unhandled node type %d", node->type);
+            break;
+        }
+    }
+
+    void walk_insert_stmt(InsertStmt* stmt)
+    {
+        if (!stmt)
+        {
+            return;
+        }
+
+        // relation is the target table
+        if (stmt->relation)
+        {
+            update_table_name(stmt->relation->schemaname, stmt->relation->relname);
+        }
+
+        // selectStmt is the source (could be SELECT or VALUES)
+        if (stmt->selectStmt)
+        {
+            walker_impl(stmt->selectStmt);
+        }
+
+        // returningList
+        if (stmt->returningList)
+        {
+            for (Node* n : pgu::NodeList(stmt->returningList))
+            {
+                walk_expression(n);
+            }
+        }
+    }
+
+    void walk_update_stmt(UpdateStmt* stmt)
+    {
+        if (!stmt)
+        {
+            return;
+        }
+
+        // relation is the target table
+        if (stmt->relation)
+        {
+            update_table_name(stmt->relation->schemaname, stmt->relation->relname);
+        }
+
+        // fromClause contains additional tables
+        if (stmt->fromClause)
+        {
+            for (Node* n : pgu::NodeList(stmt->fromClause))
+            {
+                walk_expression(n);
+            }
+        }
+
+        // targetList contains ResTarget nodes (may include FuncCall)
+        if (stmt->targetList)
+        {
+            for (Node* n : pgu::NodeList(stmt->targetList))
+            {
+                walk_expression(n);
+            }
+        }
+
+        // whereClause
+        if (stmt->whereClause)
+        {
+            walk_expression(stmt->whereClause);
+        }
+
+        // returningList
+        if (stmt->returningList)
+        {
+            for (Node* n : pgu::NodeList(stmt->returningList))
+            {
+                walk_expression(n);
+            }
+        }
+    }
+
+    void walk_delete_stmt(DeleteStmt* stmt)
+    {
+        if (!stmt)
+        {
+            return;
+        }
+
+        // relation is the target table
+        if (stmt->relation)
+        {
+            update_table_name(stmt->relation->schemaname, stmt->relation->relname);
+        }
+
+        // usingClause contains additional tables
+        if (stmt->usingClause)
+        {
+            for (Node* n : pgu::NodeList(stmt->usingClause))
+            {
+                walk_expression(n);
+            }
+        }
+
+        // whereClause
+        if (stmt->whereClause)
+        {
+            walk_expression(stmt->whereClause);
+        }
+
+        // returningList
+        if (stmt->returningList)
+        {
+            for (Node* n : pgu::NodeList(stmt->returningList))
+            {
+                walk_expression(n);
+            }
+        }
+    }
+
+    void walk_create_stmt(CreateStmt* stmt)
+    {
+        if (!stmt)
+        {
+            return;
+        }
+
+        // relation is the table being created
+        if (stmt->relation)
+        {
+            update_table_name(stmt->relation->schemaname, stmt->relation->relname);
+        }
+    }
+
+    void walk_create_table_as_stmt(CreateTableAsStmt* stmt)
+    {
+        if (!stmt)
+        {
+            return;
+        }
+
+        // relation is the table being created
+        if (stmt->into && stmt->into->rel)
+        {
+            update_table_name(stmt->into->rel->schemaname, stmt->into->rel->relname);
+        }
+
+        // query is the source SELECT
+        if (stmt->query)
+        {
+            walker_impl(stmt->query);
+        }
+    }
+
+    void update_table_name(const char* schemaname, const char* relname)
+    {
+        if (!relname)
+        {
+            return;
+        }
+
+        string_view db = schemaname ? get_string_view(schemaname) : string_view{};
+        string_view table = get_string_view(relname);
+
+        // Check if already exists
+        auto it = std::find_if(m_table_names.begin(), m_table_names.end(),
+                               [&](const Parser::TableName& tn) {
+                                   return tn.db == db && tn.table == table;
+                               });
+
+        if (it == m_table_names.end())
+        {
+            Parser::TableName tn;
+            tn.db = db;
+            tn.table = table;
+            m_table_names.push_back(tn);
+        }
+
+        // Check if this is a system table
+        // All queries involving system tables should be routed to master
+        if (pg_sys_catalog::is_system_table(relname))
+        {
+            m_type_mask |= sql::TYPE_WRITE;
+        }
+    }
+
+    void update_func_name_from_func_call(FuncCall* func)
+    {
+        if (!func || !func->funcname || list_length(func->funcname) == 0)
+        {
+            return;
+        }
+
+        // funcname is a list of Value/String nodes
+        // For "schema.func", it contains [schema, func]
+        // For "func", it contains [func]
+        Node* last_name_node = nullptr;
+
+        // Get the last element which is the actual function name
+        for (Node* pNode : pgu::NodeList(func->funcname))
+        {
+            last_name_node = pNode;
+        }
+
+        if (last_name_node && IsA(last_name_node, String))
+        {
+            char* funcname = strVal(last_name_node);
+            update_func_name(funcname);
+        }
+    }
+
+    void update_func_name(const char* funcname)
+    {
+        if (!funcname)
+        {
+            return;
+        }
+
+        string_view name = get_string_view(funcname);
+
+        // Check if already exists
+        auto it = std::find_if(m_function_infos.begin(), m_function_infos.end(),
+                               [&](const Parser::FunctionInfo& fi) {
+                                   return fi.name == name;
+                               });
+
+        if (it == m_function_infos.end())
+        {
+            Parser::FunctionInfo fi;
+            fi.name = name;
+            fi.fields = nullptr;
+            fi.n_fields = 0;
+            m_function_infos.push_back(fi);
+        }
+
+        // Check if this is a write operation function
+        // Blacklist approach: only known write functions cause routing to master
+        if (pg_sys_catalog::is_write_function(funcname))
+        {
+            m_type_mask |= sql::TYPE_WRITE;
+        }
+    }
+
+    string_view get_string_view(const char* needle)
+    {
+        size_t n = strlen(needle);
+
+        // First try to find in canonical (case-sensitive)
+        auto pos = m_canonical.find(needle);
+        if (pos != string::npos)
+        {
+            return string_view(m_canonical.data() + pos, n);
+        }
+
+        // Try case-insensitive search
+        const char* pMatch = strcasestr(m_canonical.c_str(), needle);
+        if (pMatch)
+        {
+            return string_view(pMatch, n);
+        }
+
+        // Check scratch buffers
+        string_view needle_sv(needle, n);
+        for (const auto& buf : m_scratch_buffers)
+        {
+            if (string_view(buf.data(), buf.size()) == needle_sv)
+            {
+                return string_view(buf.data(), n);
+            }
+        }
+
+        // Add to scratch buffer
+        m_scratch_buffers.emplace_back(needle, needle + n);
+        return string_view(m_scratch_buffers.back().data(), n);
     }
 
     static bool is_query_parsed(const GWBUF& query, uint32_t collect)
@@ -616,6 +1171,10 @@ private:
     int32_t        m_collected  {0};
     int32_t        m_collect    {0};
     bool           m_multi_stmt {false};
+    vector<Parser::TableName>    m_table_names;
+    vector<string_view>          m_database_names;
+    vector<Parser::FunctionInfo> m_function_infos;
+    vector<vector<char>>         m_scratch_buffers;
 };
 
 /*
@@ -707,7 +1266,9 @@ public:
 
     uint32_t get_type_mask(const GWBUF& query) const override
     {
-        return get_info(query)->get_type_mask();
+        // Request table and function collection to enable system table and
+        // write function detection for routing decisions
+        return get_info(query, Parser::COLLECT_TABLES | Parser::COLLECT_FUNCTIONS)->get_type_mask();
     }
 
     bool relates_to_previous(const GWBUF& query) const override
@@ -840,6 +1401,8 @@ int32_t module_process_init(void)
 {
     mxb_assert(!this_unit.initialized);
 
+    pg_sys_catalog::init();
+
     this_unit.initialized = true;
 
     return 0;
@@ -848,6 +1411,8 @@ int32_t module_process_init(void)
 void module_process_finish(void)
 {
     mxb_assert(this_unit.initialized);
+
+    pg_sys_catalog::finish();
 
     this_unit.initialized = false;
 }
