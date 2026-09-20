@@ -19,7 +19,6 @@
 #include <map>
 #include <unordered_map>
 #include <utility>
-#include <thread>
 #include <curl/curl.h>
 #include <maxbase/assert.hh>
 #include <maxbase/string.hh>
@@ -185,7 +184,7 @@ CURL* get_easy_curl(CurlOp op,
         }
         else if (op == CurlOp::POST)
         {
-            checked_curl_setopt(pCurl, CURLOPT_CUSTOMREQUEST, "POST");
+            checked_curl_setopt(pCurl, CURLOPT_POST, 1L);
         }
 
         if (!config.ssl_verifypeer)
@@ -215,10 +214,18 @@ CURL* get_easy_curl(CurlOp op,
 
         if (pRcd && pRcd->body.size() != 0)
         {
-            checked_curl_setopt(pCurl, CURLOPT_UPLOAD, 1L);
-            checked_curl_setopt(pCurl, CURLOPT_READFUNCTION, read_callback);
-            checked_curl_setopt(pCurl, CURLOPT_READDATA, pRcd);
-            checked_curl_setopt(pCurl, CURLOPT_INFILESIZE_LARGE, (curl_off_t)pRcd->body.size());
+            if (op == CurlOp::POST)
+            {
+                checked_curl_setopt(pCurl, CURLOPT_POSTFIELDS, pRcd->body.c_str());
+                checked_curl_setopt(pCurl, CURLOPT_POSTFIELDSIZE_LARGE, (curl_off_t)pRcd->body.size());
+            }
+            else
+            {
+                checked_curl_setopt(pCurl, CURLOPT_UPLOAD, 1L);
+                checked_curl_setopt(pCurl, CURLOPT_READFUNCTION, read_callback);
+                checked_curl_setopt(pCurl, CURLOPT_READDATA, pRcd);
+                checked_curl_setopt(pCurl, CURLOPT_INFILESIZE_LARGE, (curl_off_t)pRcd->body.size());
+            }
         }
 
         if (!user.empty() && !password.empty())
@@ -608,6 +615,10 @@ bool init()
             rv = false;
         }
     }
+    else
+    {
+        ++this_unit.nInits;
+    }
 
     return rv;
 }
@@ -727,6 +738,14 @@ Async put_async(const std::vector<std::string>& urls,
                 const Config& config)
 {
     return create_async(CurlOp::PUT, urls, body, user, password, config);
+}
+
+Async post_async(const std::vector<std::string>& urls,
+                 const std::string& body,
+                 const std::string& user, const std::string& password,
+                 const Config& config)
+{
+    return create_async(CurlOp::POST, urls, body, user, password, config);
 }
 
 namespace

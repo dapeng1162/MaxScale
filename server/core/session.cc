@@ -1501,6 +1501,13 @@ bool Session::clientReply(GWBUF&& buffer, const mxs::ReplyRoute& down, const mxs
 
     bool rv = m_tail->clientReply(std::move(buffer), down, reply);
 
+    if (!response.buffer.empty())
+    {
+        // Asynchronous router workflows can short-circuit from a backend reply
+        // callback after routeQuery() has already returned.
+        deliver_response();
+    }
+
     if (m_suspend && is_idle() && (!is_in_trx() || is_trx_ending()))
     {
         mxb_assert(is_enabled());

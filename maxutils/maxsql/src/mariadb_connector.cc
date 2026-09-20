@@ -251,10 +251,8 @@ bool MariaDB::open(const std::string& host, int port, const std::string& db)
     }
 
     bool ssl_enabled = m_settings.ssl.enabled;
-    if (ssl_enabled)
-    {
-        set_ssl_config(newconn, m_settings.ssl);
-    }
+    // Always apply TLS options so Connector-C does not inherit SSL/default-file behavior.
+    set_ssl_config(newconn, m_settings.ssl);
 
     if (!m_settings.local_address.empty())
     {
@@ -961,6 +959,18 @@ void MariaDBQueryResult::prepare_fields_info()
 
 void set_ssl_config(MYSQL* conn, const mxb::SSLConfig& ssl)
 {
+    my_bool ssl_enforce = ssl.enabled ? 1 : 0;
+    mysql_optionsv(conn, MYSQL_OPT_SSL_ENFORCE, &ssl_enforce);
+
+    // Host verification requires certificate verification as a prerequisite.
+    my_bool verify_server_cert = (ssl.verify_peer || ssl.verify_host) ? 1 : 0;
+    mysql_optionsv(conn, MYSQL_OPT_SSL_VERIFY_SERVER_CERT, &verify_server_cert);
+
+    if (!ssl.enabled)
+    {
+        return;
+    }
+
     // If an option is empty, a null-pointer should be given to mysql_ssl_set.
     const char* ssl_key = ssl.key.empty() ? nullptr : ssl.key.c_str();
     const char* ssl_cert = ssl.cert.empty() ? nullptr : ssl.cert.c_str();
@@ -995,12 +1005,6 @@ void set_ssl_config(MYSQL* conn, const mxb::SSLConfig& ssl)
         }
 
         mysql_optionsv(conn, MARIADB_OPT_TLS_VERSION, ssl_version_str.c_str());
-    }
-
-    if (ssl.verify_peer && ssl.verify_host)
-    {
-        my_bool verify = 1;
-        mysql_optionsv(conn, MYSQL_OPT_SSL_VERIFY_SERVER_CERT, &verify);
     }
 
     if (!ssl.crl.empty())

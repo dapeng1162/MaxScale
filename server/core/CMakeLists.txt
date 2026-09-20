@@ -22,6 +22,7 @@ add_library(maxscale-common SHARED
   httpresponse.cc
   http_sql.cc
   indexedstorage.cc
+  ipc.cc
   json.cc
   json_api.cc
   jwt.cc
@@ -36,7 +37,9 @@ add_library(maxscale-common SHARED
   monitor.cc
   monitormanager.cc
   monitorserver.cc
+  otel.cc
   parser.cc
+  instrumentation.cc
   profiler.cc
   queryclassifier.cc
   resource.cc
@@ -61,6 +64,7 @@ add_library(maxscale-common SHARED
   utils.cc
   websocket.cc
   response_distribution.cc
+  native_http/native_http_client.cc
   )
 
 target_link_libraries(maxscale-common
@@ -90,6 +94,7 @@ target_link_libraries(maxscale-common
 )
 
 set_target_properties(maxscale-common PROPERTIES LINK_FLAGS -Wl,--exclude-libs=libmariadbclient.a)
+target_include_directories(maxscale-common PUBLIC ${CMAKE_SOURCE_DIR}/server/core)
 
 if (BUILD_KMIP_KEY_MANAGER AND BUNDLE)
   include(${CMAKE_SOURCE_DIR}/cmake/BuildLibKMIP.cmake)
@@ -122,6 +127,17 @@ if (HAVE_LIBDL)
   # libdl just exposes libc functionality on most systems.  This means that if
   # we can't find it, it's likely that libc already exposes the symbols.
   target_link_libraries(maxscale-common dl)
+endif()
+
+if (WITH_OPENTELEMETRY)
+  find_package(opentelemetry-cpp CONFIG REQUIRED)
+  target_compile_definitions(maxscale-common PRIVATE MXS_HAVE_OPENTELEMETRY=1)
+  target_link_libraries(maxscale-common
+    opentelemetry-cpp::api
+    opentelemetry-cpp::trace
+    opentelemetry-cpp::resources
+    opentelemetry-cpp::otlp_http_exporter
+  )
 endif()
 
 # Using initial-exec instead of the default global-dynamic tls-model

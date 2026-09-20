@@ -34,6 +34,7 @@
 #include <fstream>
 #include <functional>
 #include <map>
+#include <mutex>
 #include <numeric>
 #include <set>
 #include <string>
@@ -2209,6 +2210,80 @@ std::string get_section_type(const maxbase::ini::map_result::ConfigSection& sect
     return it != section.key_values.end() ? it->second.value : std::string {};
 }
 
+struct IncludeSection
+{
+    ConfigSection::SourceType source_type;
+    mxs::ConfigParameters     parameters;
+};
+
+std::mutex s_include_sections_lock;
+std::map<std::string, IncludeSection> s_include_sections;
+
+mxs::ConfigParameters params_from_raw_section(const maxbase::ini::map_result::ConfigSection& section)
+{
+    mxs::ConfigParameters rval;
+
+    for (const auto& kv : section.key_values)
+    {
+        rval.set(kv.first, kv.second.value);
+    }
+
+    return rval;
+}
+
+bool include_section_can_be_replaced(ConfigSection::SourceType old_type, ConfigSection::SourceType new_type)
+{
+    using Type = ConfigSection::SourceType;
+    return (old_type == Type::MAIN || old_type == Type::ADDITIONAL) && new_type == Type::RUNTIME;
+}
+
+void register_include_sections(ConfigSection::SourceType source_type,
+                               const mxb::ini::map_result::Configuration& raw_input)
+{
+    std::lock_guard guard(s_include_sections_lock);
+
+    for (const auto& [header, section] : raw_input)
+    {
+        if (get_section_type(section) == CN_INCLUDE)
+        {
+            auto params = params_from_raw_section(section);
+            auto it = s_include_sections.find(header);
+
+            if (it == s_include_sections.end())
+            {
+                s_include_sections.emplace(header, IncludeSection {source_type, std::move(params)});
+            }
+            else if (include_section_can_be_replaced(it->second.source_type, source_type))
+            {
+                it->second = IncludeSection {source_type, std::move(params)};
+            }
+        }
+    }
+}
+
+void erase_value_referenced_include_sections(const mxb::ini::map_result::Configuration& input,
+                                             std::set<std::string>* include_sections)
+{
+    for (const auto& [header, section] : input)
+    {
+        if (get_section_type(section) != CN_INCLUDE)
+        {
+            for (const auto& [key, entry] : section.key_values)
+            {
+                auto value = mxb::trimmed_copy(entry.value);
+                if (!value.empty() && value.front() != '{')
+                {
+                    auto values = mxb::strtok(value, ",");
+                    for (auto& token : values)
+                    {
+                        include_sections->erase(mxb::trimmed_copy(token));
+                    }
+                }
+            }
+        }
+    }
+}
+
 std::pair<int, mxb::ini::map_result::Configuration>
 process_includes(const mxb::ini::map_result::Configuration& input)
 {
@@ -2306,6 +2381,8 @@ process_includes(const mxb::ini::map_result::Configuration& input)
         }
     }
 
+    erase_value_referenced_include_sections(input, &include_sections);
+
     if (!include_sections.empty())
     {
         MXB_WARNING("The following 'include' sections were not used: %s",
@@ -2314,6 +2391,28 @@ process_includes(const mxb::ini::map_result::Configuration& input)
 
     return std::make_pair(errors, processed_input);
 }
+}
+
+void config_clear_include_section_registry()
+{
+    std::lock_guard guard(s_include_sections_lock);
+    s_include_sections.clear();
+}
+
+bool config_get_include_section_params(const std::string& name, mxs::ConfigParameters* out)
+{
+    std::lock_guard guard(s_include_sections_lock);
+    auto it = s_include_sections.find(name);
+    if (it != s_include_sections.end())
+    {
+        if (out)
+        {
+            *out = it->second.parameters;
+        }
+        return true;
+    }
+
+    return false;
 }
 
 bool config_add_to_context(const std::string& source_file, ConfigSection::SourceType source_type,
@@ -2335,6 +2434,7 @@ bool config_add_to_context(const std::string& source_file, ConfigSection::Source
         return "";
     };
 
+    register_include_sections(source_type, raw_input);
     auto [errors, input] = process_includes(raw_input);
 
     for (const auto& section : input)
@@ -2711,6 +2811,8 @@ bool config_load(const string& main_cfg_file,
 {
     using Type = ConfigSection::SourceType;
     bool success = false;
+
+    config_clear_include_section_registry();
 
     if (config_add_to_context(main_cfg_file, Type::MAIN, main_cfg_in, output))
     {

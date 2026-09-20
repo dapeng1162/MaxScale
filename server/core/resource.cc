@@ -32,6 +32,10 @@
 #include <maxscale/protocol/mariadb/mysql.hh>
 #include <maxscale/routingworker.hh>
 
+#ifdef SS_DEBUG
+#include <maxscale/instrumentation.hh>
+#endif
+
 #include "internal/admin.hh"
 #include "internal/adminusers.hh"
 #include "internal/config.hh"
@@ -246,6 +250,11 @@ bool Resource::matching_variable_path(const string& path, const string& target) 
             {
                 rval = true;
             }
+        }
+        else if (path == ":knob")
+        {
+            // Knob names can be any non-empty string
+            rval = !target.empty();
         }
     }
     else if (path == "?")
@@ -1225,6 +1234,184 @@ HttpResponse cb_debug_hang(const HttpRequest& request)
 
     return HttpResponse(MHD_HTTP_OK);
 }
+
+// Instrumentation API - Knobs for controlling debug/test behavior
+
+/**
+ * @brief Helper to convert KnobValue to JSON
+ */
+static json_t* knob_value_to_json(const maxscale::KnobValue& value)
+{
+    return std::visit([](auto&& arg) -> json_t* {
+        using T = std::decay_t<decltype(arg)>;
+        if constexpr (std::is_same_v<T, bool>) {
+            return json_boolean(arg);
+        } else if constexpr (std::is_same_v<T, int64_t>) {
+            return json_integer(arg);
+        } else if constexpr (std::is_same_v<T, std::string>) {
+            return json_string(arg.c_str());
+        }
+        return json_null();
+    }, value);
+}
+
+/**
+ * @brief Helper to get type string from KnobValue
+ */
+static const char* knob_type_to_string(const maxscale::KnobValue& value)
+{
+    return std::visit([](auto&& arg) -> const char* {
+        using T = std::decay_t<decltype(arg)>;
+        if constexpr (std::is_same_v<T, bool>) {
+            return "bool";
+        } else if constexpr (std::is_same_v<T, int64_t>) {
+            return "int";
+        } else if constexpr (std::is_same_v<T, std::string>) {
+            return "string";
+        }
+        return "unknown";
+    }, value);
+}
+
+/**
+ * @brief Get all knob states
+ * GET /v1/maxscale/debug/knobs
+ */
+HttpResponse cb_debug_get_all_knobs(const HttpRequest& request)
+{
+    auto* inst = maxscale::Instrumentation::get();
+    auto knobs = inst->get_all();
+
+    json_t* arr = json_array();
+    for (const auto& [name, value] : knobs) {
+        json_t* obj = json_object();
+        json_object_set_new(obj, "id", json_string(name.c_str()));
+        json_object_set_new(obj, "type", json_string("knobs"));
+        json_t* attrs = json_object();
+        json_object_set_new(attrs, "name", json_string(name.c_str()));
+        json_object_set_new(attrs, "value_type", json_string(knob_type_to_string(value)));
+        json_object_set_new(attrs, "value", knob_value_to_json(value));
+        json_object_set_new(obj, "attributes", attrs);
+        json_array_append_new(arr, obj);
+    }
+
+    return HttpResponse(MHD_HTTP_OK, mxs_json_resource(request.host(), "maxscale/debug/knobs", arr));
+}
+
+/**
+ * @brief Get specific knob state
+ * GET /v1/maxscale/debug/knobs/:knob
+ */
+HttpResponse cb_debug_get_knob(const HttpRequest& request)
+{
+    auto name = request.uri_part(3);  // knobs/:knob
+    auto* inst = maxscale::Instrumentation::get();
+
+    auto* value = inst->get(name);
+    if (!value) {
+        json_t* err = mxs_json_error("Knob '%s' not found", name.c_str());
+        return HttpResponse(MHD_HTTP_NOT_FOUND, err);
+    }
+
+    json_t* obj = json_object();
+    json_object_set_new(obj, "id", json_string(name.c_str()));
+    json_object_set_new(obj, "type", json_string("knobs"));
+    json_t* attrs = json_object();
+    json_object_set_new(attrs, "name", json_string(name.c_str()));
+    json_object_set_new(attrs, "value_type", json_string(knob_type_to_string(*value)));
+    json_object_set_new(attrs, "value", knob_value_to_json(*value));
+    json_object_set_new(obj, "attributes", attrs);
+
+    std::string self = std::string("maxscale/debug/knobs/") + name;
+    return HttpResponse(MHD_HTTP_OK, mxs_json_resource(request.host(), self.c_str(), obj));
+}
+
+/**
+ * @brief Set knob value
+ * PUT /v1/maxscale/debug/knobs/:knob
+ * Body: { "value": bool/int/string }
+ */
+HttpResponse cb_debug_set_knob(const HttpRequest& request)
+{
+    auto name = request.uri_part(3);  // knobs/:knob
+    json_t* json = request.get_json();
+
+    if (!json) {
+        return HttpResponse(MHD_HTTP_BAD_REQUEST, mxs_json_error("Missing request body"));
+    }
+
+    json_t* value_json = json_object_get(json, "value");
+    if (!value_json) {
+        // Backward compatibility: try "enabled" for bool
+        value_json = json_object_get(json, "enabled");
+        if (!value_json) {
+            return HttpResponse(MHD_HTTP_BAD_REQUEST,
+                                mxs_json_error("Request body must contain 'value' field"));
+        }
+    }
+
+    auto* inst = maxscale::Instrumentation::get();
+    maxscale::KnobValue new_value{false};
+    std::string value_type = "bool";
+
+    if (json_is_boolean(value_json)) {
+        new_value = json_boolean_value(value_json);
+        value_type = "bool";
+    } else if (json_is_integer(value_json)) {
+        new_value = (int64_t)json_integer_value(value_json);
+        value_type = "int";
+    } else if (json_is_string(value_json)) {
+        new_value = std::string(json_string_value(value_json));
+        value_type = "string";
+    } else {
+        return HttpResponse(MHD_HTTP_BAD_REQUEST,
+                            mxs_json_error("Value must be bool, int, or string"));
+    }
+
+    // Get old value for response
+    std::string old_value_str = "null";
+    const char* old_value_type = "null";
+    if (auto* old = inst->get(name)) {
+        old_value_type = knob_type_to_string(*old);
+        json_t* old_json = knob_value_to_json(*old);
+        if (json_is_string(old_json)) {
+            old_value_str = json_string_value(old_json);
+        }
+        json_decref(old_json);
+    }
+
+    inst->set(name, new_value);
+
+    json_t* obj = json_object();
+    json_object_set_new(obj, "id", json_string(name.c_str()));
+    json_object_set_new(obj, "type", json_string("knobs"));
+    json_t* attrs = json_object();
+    json_object_set_new(attrs, "name", json_string(name.c_str()));
+    json_object_set_new(attrs, "value_type", json_string(value_type.c_str()));
+    json_object_set_new(attrs, "value", knob_value_to_json(new_value));
+    json_object_set_new(attrs, "previous_value_type", json_string(old_value_type));
+    json_object_set_new(obj, "attributes", attrs);
+
+    std::string self = std::string("maxscale/debug/knobs/") + name;
+    return HttpResponse(MHD_HTTP_OK, mxs_json_resource(request.host(), self.c_str(), obj));
+}
+
+/**
+ * @brief Delete a knob
+ * DELETE /v1/maxscale/debug/knobs/:knob
+ */
+HttpResponse cb_debug_delete_knob(const HttpRequest& request)
+{
+    auto name = request.uri_part(3);  // knobs/:knob
+    auto* inst = maxscale::Instrumentation::get();
+
+    if (!inst->remove(name)) {
+        json_t* err = mxs_json_error("Knob '%s' not found", name.c_str());
+        return HttpResponse(MHD_HTTP_NOT_FOUND, err);
+    }
+
+    return HttpResponse(MHD_HTTP_NO_CONTENT);
+}
 #endif
 
 HttpResponse cb_create_user(const HttpRequest& request)
@@ -1673,6 +1860,12 @@ public:
         // accidentally called in the released binaries.
 #ifdef SS_DEBUG
         m_get.emplace_back(cb_debug_hang, "maxscale", "debug", "hang");
+
+        /** Instrumentation API - Knobs for controlling debug/test behavior */
+        m_get.emplace_back(cb_debug_get_all_knobs, "maxscale", "debug", "knobs");
+        m_get.emplace_back(cb_debug_get_knob, "maxscale", "debug", "knobs", ":knob");
+        m_put.emplace_back(REQ_BODY, cb_debug_set_knob, "maxscale", "debug", "knobs", ":knob");
+        m_delete.emplace_back(cb_debug_delete_knob, "maxscale", "debug", "knobs", ":knob");
 #endif
 
         /** Create new resources */

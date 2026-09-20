@@ -183,6 +183,21 @@ bool config_add_to_context(const std::string& type, ConfigSection::SourceType so
                            const mxb::ini::map_result::Configuration& input, ConfigSectionMap& output);
 
 /**
+ * Clear the private registry of raw include sections.
+ */
+void config_clear_include_section_registry();
+
+/**
+ * Look up an unmerged [type=include] section from the currently loaded configuration.
+ *
+ * @param name Section name
+ * @param out  Destination for parameters if the section exists
+ *
+ * @return True if the include section exists
+ */
+bool config_get_include_section_params(const std::string& name, mxs::ConfigParameters* out);
+
+/**
  * Unmasks passwords when constructed, restores the old value when the object is destroyed. Use this in
  * code that uses the JSON generated from a mxs::config::Configuration to configure something else.
  */

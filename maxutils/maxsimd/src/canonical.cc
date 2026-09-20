@@ -394,7 +394,7 @@ std::string canonical_args_to_sql(std::string_view canonical, const CanonicalArg
     // The question marks do not need to be taken into account so we can subtract the size of the arguments
     // from the canonical length to get it.
     size_t total_bytes =
-        std::accumulate(args.begin(), args.end(), canonical.size() - args.size(), [](auto& acc, auto& arg){
+        std::accumulate(args.begin(), args.end(), canonical.size() - args.size(), [](auto acc, auto& arg){
         return acc + arg.value.size();
     });
 

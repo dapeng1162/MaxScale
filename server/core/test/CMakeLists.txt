@@ -8,6 +8,27 @@ add_executable(test_event test_event.cc)
 add_executable(test_filter test_filter.cc)
 add_executable(test_hint test_hint.cc)
 add_executable(test_http test_http.cc)
+mxs_add_catch2_test(test_ipc
+  SOURCES
+    test_ipc.cc
+  LIBS
+    maxscale-common
+  INCLUDES
+    ${CMAKE_SOURCE_DIR}/server/core
+)
+set_target_properties(test_ipc PROPERTIES
+  BUILD_WITH_INSTALL_RPATH OFF
+  BUILD_RPATH "${CMAKE_BINARY_DIR}/server/core"
+)
+add_executable(test_native_http_client test_native_http_client.cc)
+mxs_add_catch2_test(test_native_http_protocol
+  SOURCES
+    test_native_http_protocol.cc
+  LIBS
+    maxscale-common
+  INCLUDES
+    ${CMAKE_SOURCE_DIR}/server/core
+)
 add_executable(test_json test_json.cc)
 add_executable(test_local_address test_local_address.cc)
 add_executable(test_log test_log.cc)
@@ -33,6 +54,7 @@ target_link_libraries(test_event maxscale-common)
 target_link_libraries(test_filter maxscale-common)
 target_link_libraries(test_hint maxscale-common)
 target_link_libraries(test_http maxscale-common)
+target_link_libraries(test_native_http_client maxscale-common)
 target_link_libraries(test_json maxscale-common)
 target_link_libraries(test_local_address maxscale-common)
 target_link_libraries(test_log maxscale-common)
@@ -56,6 +78,7 @@ add_test(test_event test_event)
 add_test(test_filter test_filter)
 add_test(test_hint test_hint)
 add_test(test_http test_http)
+add_test(test_native_http_client test_native_http_client)
 add_test(test_json test_json)
 add_test(test_log test_log)
 add_test(NAME test_logorder COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/logorder.sh  200 0 1000 ${CMAKE_CURRENT_BINARY_DIR}/logorder.log)

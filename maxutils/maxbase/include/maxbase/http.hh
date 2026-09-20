@@ -525,5 +525,28 @@ inline Async put_async(const std::vector<std::string>& urls,
 {
     return put_async(urls, body, "", "", config);
 }
+
+/**
+ * Do a HTTP POST, asynchronously.
+ *
+ * @param urls      The URLs to POST.
+ * @param body      The body.
+ * @param user      Username to use (optional).
+ * @param password  Password to use (optional).
+ * @param config    The config to use (optional).
+ *
+ * @return An Async instance using which the operation can be performed.
+ */
+Async post_async(const std::vector<std::string>& urls,
+                 const std::string& body,
+                 const std::string& user, const std::string& password,
+                 const Config& config = Config());
+
+inline Async post_async(const std::vector<std::string>& urls,
+                        const std::string& body,
+                        const Config& config = Config())
+{
+    return post_async(urls, body, "", "", config);
+}
 }
 }

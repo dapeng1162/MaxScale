@@ -37,10 +37,8 @@ MYSQL* mxs_mysql_real_connect(MYSQL* con, const char* address, int port,
                               const char* user, const char* passwd,
                               const mxb::SSLConfig& ssl, unsigned long flags)
 {
-    if (ssl.enabled)
-    {
-        mxq::set_ssl_config(con, ssl);
-    }
+    // Always apply TLS options so Connector-C won't inherit defaults from external config files.
+    mxq::set_ssl_config(con, ssl);
 
     const auto& local_address = mxs::Config::get().local_address;
 
