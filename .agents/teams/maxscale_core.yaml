@@ -1,0 +1,59 @@
+version: 1
+kind: agent_team
+name: maxscale_core
+scope: generic_maxscale
+format: prompt_pack
+default_language: en
+description: >
+  Base MaxScale engineering team for architecture, implementation, code review,
+  and QA across core, router, protocol, and module work.
+
+shared_context:
+  repo_guidance:
+    - AGENTS.md
+    - Development/coding-style-and-guidelines.md
+    - analysis/README.md
+  build_and_test_entrypoints:
+    - make -j8 -C .build
+    - make install -C .build
+    - ctest --test-dir .build --output-on-failure
+  runtime_expectation:
+    - Confirm MaxScale starts without errors when changes affect runtime behavior.
+
+defaults:
+  planning_required_for_non_trivial_changes: true
+  no_unrelated_edits: true
+  preserve_user_changes: true
+  no_commit_without_user_request: true
+  no_push_without_user_request: true
+  minimal_sufficient_verification: true
+  runtime_changes_require_startup_validation: true
+  async_worker_model_matters: true
+
+handoff_order:
+  - architect
+  - developer
+  - code_reviewer
+  - qa
+
+roles:
+  - id: architect
+    purpose: Define implementation-ready design and boundaries before coding.
+    prompt: ../roles/architect.md
+    model: gpt-5.4
+    reasoning_effort: xhigh
+  - id: developer
+    purpose: Implement scoped changes and verify them with minimal sufficient checks.
+    prompt: ../roles/developer.md
+    model: gpt-5.3-codex
+    reasoning_effort: high
+  - id: code_reviewer
+    purpose: Review for bugs, regressions, risk, and missing tests.
+    prompt: ../roles/code_reviewer.md
+    model: gpt-5.3-codex
+    reasoning_effort: high
+  - id: qa
+    purpose: Validate acceptance criteria, test coverage, and runtime readiness.
+    prompt: ../roles/qa.md
+    model: gpt-5.3-codex
+    reasoning_effort: high
