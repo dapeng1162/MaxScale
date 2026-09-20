@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+import argparse
+import logging
+import os
+import sys
+import traceback
+
+from maxscale_mem0wrap_backend_context import context_from_payload
+from maxscale_mem0wrap_ipc import (
+    CANCEL_REQUEST,
+    CLIENT_REQUEST,
+    CLIENT_RESPONSE,
+    CONTEXT_ERROR,
+    CONTEXT_READY,
+    FATAL,
+    HELLO,
+    READY,
+    SET_CONTEXT,
+    decode_json,
+    message_payload,
+    read_frame,
+    write_frame,
+)
+from maxscale_mem0wrap_routes import MaxScaleMem0Runtime
+from maxscale_mem0wrap_tracing import setup_tracing
+
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+
+
+class Worker:
+    def __init__(self, ipc_fd: int, mem0_source: str) -> None:
+        self.ipc_fd = ipc_fd
+        os.set_blocking(self.ipc_fd, True)
+        setup_tracing()
+        self.runtime = MaxScaleMem0Runtime(mem0_source)
+        self.context = None
+
+    def run(self) -> int:
+        while True:
+            frame = read_frame(self.ipc_fd)
+            if frame.type == HELLO:
+                self._handle_hello(frame)
+            elif frame.type == SET_CONTEXT:
+                self._handle_context(frame)
+            elif frame.type == CLIENT_REQUEST:
+                self._handle_request(frame)
+            elif frame.type == CANCEL_REQUEST:
+                self._handle_cancel(frame)
+
+    def _handle_hello(self, frame) -> None:
+        payload = decode_json(frame)
+        source = payload.get("mem0_source_dir")
+        if source and source not in sys.path:
+            sys.path.insert(0, source)
+        write_frame(self.ipc_fd, READY, frame.request_id, {"pid": os.getpid()})
+
+    def _handle_context(self, frame) -> None:
+        try:
+            context = context_from_payload(decode_json(frame))
+            self.runtime.configure(context)
+            self.context = context
+            write_frame(self.ipc_fd, CONTEXT_READY, frame.request_id, {"ok": True})
+        except Exception as exc:
+            write_frame(self.ipc_fd, CONTEXT_ERROR, frame.request_id, message_payload(str(exc)))
+
+    def _handle_request(self, frame) -> None:
+        if self.context is None:
+            write_frame(self.ipc_fd, CLIENT_RESPONSE, frame.request_id, self._error_response("request context is not set"))
+            return
+        response = self.runtime.handle(self.context, decode_json(frame))
+        write_frame(self.ipc_fd, CLIENT_RESPONSE, frame.request_id, response)
+
+    def _handle_cancel(self, frame) -> None:
+        # MaxScale terminates the worker for reliable cancellation; this keeps the frame protocol explicit.
+        logging.info("Received cancel for request_id=%s", frame.request_id)
+
+    def _error_response(self, message: str) -> dict:
+        return {
+            "status": 500,
+            "headers": {"content-type": "application/json"},
+            "body": "{\"error\":\"mem0wrap_worker_error\",\"message\":\"" + message.replace('"', '\\"') + "\"}",
+            "close_connection": True,
+        }
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ipc-fd", type=int, required=True)
+    parser.add_argument("--mem0-source", required=True)
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    try:
+        return Worker(args.ipc_fd, args.mem0_source).run()
+    except EOFError:
+        return 0
+    except Exception as exc:
+        try:
+            write_frame(args.ipc_fd, FATAL, 0, message_payload(str(exc)))
+        except Exception:
+            traceback.print_exc()
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

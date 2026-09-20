@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mem0wrap 平台化接入架构设计</title>
+  <style>
+    :root {
+      --bg: #f7f9fb;
+      --paper: #ffffff;
+      --ink: #18212f;
+      --muted: #5d6b7c;
+      --line: #d9e1ea;
+      --line-strong: #b8c6d6;
+      --blue: #2468d8;
+      --blue-soft: #e7f0ff;
+      --green: #167a5b;
+      --green-soft: #e5f5ef;
+      --amber: #aa6500;
+      --amber-soft: #fff2d8;
+      --red: #a84646;
+      --red-soft: #fde9e9;
+      --violet: #6a4bc3;
+      --violet-soft: #efeafb;
+      --shadow: 0 10px 30px rgba(24, 33, 47, 0.08);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC",
+                   "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eef6f3 48%, #eef3ff 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 56px 28px 42px;
+    }
+
+    .hero-inner,
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.18;
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 880px;
+      font-size: clamp(34px, 5vw, 58px);
+      color: #102033;
+    }
+
+    h2 {
+      font-size: clamp(26px, 3vw, 36px);
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      max-width: 880px;
+      color: var(--muted);
+      font-size: 18px;
+      margin: 22px 0 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .meta {
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(184, 198, 214, 0.7);
+      border-radius: 8px;
+      padding: 14px 16px;
+      min-height: 94px;
+    }
+
+    .meta b {
+      display: block;
+      color: #152238;
+      margin-bottom: 5px;
+    }
+
+    .meta span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    main {
+      padding: 34px 28px 72px;
+    }
+
+    section {
+      margin-top: 28px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 30px;
+    }
+
+    .section-kicker {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .summary-grid,
+    .three-grid,
+    .two-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .summary-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .three-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .two-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      background: #ffffff;
+    }
+
+    .item strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #172236;
+      font-size: 16px;
+    }
+
+    .item p,
+    .item li,
+    .note,
+    .fig-caption {
+      color: var(--muted);
+    }
+
+    .item p {
+      margin: 0;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: #30445e;
+      background: #fbfdff;
+      padding: 3px 10px;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .pill.green {
+      border-color: #9ed2bf;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .pill.blue {
+      border-color: #a9c5f5;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .pill.amber {
+      border-color: #e5c27c;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .pill.violet {
+      border-color: #c5b8ed;
+      background: var(--violet-soft);
+      color: var(--violet);
+    }
+
+    figure {
+      margin: 22px 0 6px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fbfdff;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      font-family: inherit;
+    }
+
+    .fig-caption {
+      padding: 12px 16px 14px;
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+      font-size: 14px;
+    }
+
+    .flow-list {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+      counter-reset: step;
+    }
+
+    .flow-list .step {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px 16px 16px;
+      background: #ffffff;
+      min-height: 170px;
+    }
+
+    .flow-list .step::before {
+      counter-increment: step;
+      content: counter(step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .step b {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-table th {
+      background: #eef4fb;
+      color: #172236;
+      font-weight: 750;
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .compare-table td {
+      color: var(--muted);
+    }
+
+    code,
+    pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    code {
+      color: #1d4d8f;
+      background: #edf4ff;
+      border: 1px solid #d6e5fb;
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-size: 0.92em;
+    }
+
+    pre {
+      overflow: auto;
+      background: #121b29;
+      color: #e8eef7;
+      border-radius: 8px;
+      padding: 18px;
+      line-height: 1.5;
+      font-size: 13px;
+    }
+
+    pre code {
+      color: inherit;
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid #e5c27c;
+      background: var(--amber-soft);
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .toc a {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      color: #30445e;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid #a5d7c5;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 940px) {
+      .meta-grid,
+      .summary-grid,
+      .three-grid,
+      .two-grid,
+      .flow-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero,
+      main {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      section {
+        padding: 22px 18px;
+      }
+
+      .meta-grid,
+      .summary-grid,
+      .three-grid,
+      .two-grid,
+      .flow-list {
+        grid-template-columns: 1fr;
+      }
+
+      .compare-table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">MariaDB MaxScale / mem0wrap</div>
+      <h1>mem0wrap 平台化接入架构设计</h1>
+      <p class="lead">
+        本文档面向产品、架构和交付沟通，基于当前 MaxScale 代码与
+        <a href="mem0-platform-native-process-design.md">mem0-platform-native-process-design.md</a>
+        重新整理 mem0wrap 的现状架构和使用方式。重点说明“当前是什么、怎么用、为什么轻”，不展开逐行实现细节。
+      </p>
+      <div class="meta-grid">
+        <div class="meta">
+          <b>数据面核心</b>
+          <span>MaxScale 负责协议入口、sharding 路由和 Mem0 backend 进程池生命周期。</span>
+        </div>
+        <div class="meta">
+          <b>路由策略</b>
+          <span>显式 topology 路由表，避免扩容时对存量 key 重新散列。</span>
+        </div>
+        <div class="meta">
+          <b>文档日期</b>
+          <span>2026-04-27，按当前仓库代码与设计文档整理。</span>
+        </div>
+      </div>
+      <nav class="toc" aria-label="目录">
+        <a href="#goals">目标</a>
+        <a href="#architecture">当前架构</a>
+        <a href="#usage">使用方式</a>
+        <a href="#migration">共享到独享</a>
+        <a href="#comparison">友商对比</a>
+        <a href="#boundaries">边界</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="goals">
+      <div class="section-kicker">Design Intent</div>
+      <h2>设计目标</h2>
+      <p>
+        mem0wrap 的目标不是在 C++ 中重新实现一套完整 mem0 业务逻辑，而是在 MaxScale 内提供一个可管控、可路由、可横向扩展的
+        mem0 平台入口。MaxScale 保留自己擅长的数据面能力：协议接入、拓扑切换、后端生命周期、运行时配置和可观测性；mem0 的
+        记忆提取、搜索、更新等业务语义由原生 Python mem0 core 承担。
+      </p>
+
+      <div class="summary-grid">
+        <div class="item">
+          <strong>低跳数数据面</strong>
+          <p>请求进入 MaxScale 后直接路由到目标数据库 shard，避免额外 mem0 server 层和分布式 SQL 中间层。</p>
+        </div>
+        <div class="item">
+          <strong>显式路由表</strong>
+          <p>管控面决定每个 shard 放哪些实例和 API key，早期可以很少 shard 起步，后续按租户规模迁移。</p>
+        </div>
+        <div class="item">
+          <strong>共享与独享并存</strong>
+          <p>小租户共享物理 shard；重点租户可以迁到只服务单个 API key 的独享 shard。</p>
+        </div>
+        <div class="item">
+          <strong>双协议入口</strong>
+          <p>mem0 HTTPS 入口和数据库协议入口共享同一套 topology 规则，分别承载语义记忆和结构化访问。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="section-kicker">Runtime Architecture</div>
+      <h2>当前整体架构</h2>
+      <p>
+        当前代码中已经新增 <code>mem0protocol</code> client protocol 和 <code>mem0wrap</code> router。
+        <code>mem0protocol</code> 作为 MaxScale service 的前端 protocol 接收 HTTPS mem0 platform 风格请求，校验
+        <code>Authorization: Token hmac-sha256:&lt;64 lower hex&gt;-&lt;16 id&gt;</code> 的格式，并把请求封装成 MaxScale
+        内部 envelope；<code>mem0wrap</code> 位于 sharding 路由层，查 topology，选择 shard 的唯一 running master，再把租户上下文下发给
+        service-level Mem0 backend process pool。Mem0 backend 进程同时承担 mem0 core 运行时和后端数据库连接池职责，并与目标 PostgreSQL
+        shard 保持长连接。数据库协议 service 采用对称的 MaxScale service 结构：前端 protocol 接收 MySQL / PostgreSQL 访问，
+        同样经过 sharding 路由后进入后端 DB 连接池。
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 1180 860" role="img" aria-label="mem0wrap 当前整体架构图">
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L0,6 L9,3 z" fill="#506176"></path>
+            </marker>
+            <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L0,6 L9,3 z" fill="#2468d8"></path>
+            </marker>
+            <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#18212f" flood-opacity="0.10"></feDropShadow>
+            </filter>
+            <style>
+              .box { fill:#fff; stroke:#b8c6d6; stroke-width:1.4; rx:8; filter:url(#soft-shadow); }
+              .lane { fill:#f6f9fc; stroke:#ccd7e4; stroke-width:1.2; rx:8; }
+              .bluebox { fill:#e7f0ff; stroke:#8fb1eb; stroke-width:1.3; rx:8; }
+              .greenbox { fill:#e5f5ef; stroke:#8bc8b2; stroke-width:1.3; rx:8; }
+              .amberbox { fill:#fff2d8; stroke:#e0bb75; stroke-width:1.3; rx:8; }
+              .violetbox { fill:#efeafb; stroke:#b8a7e8; stroke-width:1.3; rx:8; }
+              .title { font-size:22px; font-weight:800; fill:#172236; }
+              .label { font-size:15px; font-weight:720; fill:#172236; }
+              .smalltxt { font-size:12.5px; fill:#5d6b7c; }
+              .tinytxt { font-size:9px; fill:#5d6b7c; }
+              .muted { font-size:13px; fill:#5d6b7c; }
+              .arrow { stroke:#506176; stroke-width:2; fill:none; marker-end:url(#arrow); }
+              .arrow-blue { stroke:#2468d8; stroke-width:2.4; fill:none; marker-end:url(#arrow-blue); }
+              .dbtop { fill:#1f6b9c; stroke:#164d70; stroke-width:1.2; }
+              .dbbody { fill:#2d85bd; stroke:#164d70; stroke-width:1.2; }
+              .replica-top { fill:#208554; stroke:#16603d; stroke-width:1.2; }
+              .replica-body { fill:#32a66e; stroke:#16603d; stroke-width:1.2; }
+            </style>
+          </defs>
+
+          <rect x="30" y="24" width="1120" height="146" class="lane"></rect>
+          <text x="50" y="56" class="title">用户 AI 应用</text>
+          <rect x="72" y="84" width="150" height="44" class="bluebox"></rect>
+          <text x="147" y="111" text-anchor="middle" class="label">mem0 SDK</text>
+          <rect x="266" y="84" width="160" height="44" class="bluebox"></rect>
+          <text x="346" y="111" text-anchor="middle" class="label">mem0 API</text>
+          <rect x="760" y="84" width="150" height="44" class="violetbox"></rect>
+          <text x="835" y="111" text-anchor="middle" class="label">MySQL Client</text>
+          <rect x="954" y="84" width="160" height="44" class="violetbox"></rect>
+          <text x="1034" y="111" text-anchor="middle" class="label">ORM / PG</text>
+          <text x="760" y="146" class="smalltxt">数据库协议入口与 mem0 API 入口共享 topology。</text>
+
+          <rect x="50" y="204" width="1080" height="48" class="amberbox"></rect>
+          <text x="590" y="235" text-anchor="middle" class="title">ELB / 四层负载均衡</text>
+
+          <rect x="214" y="292" width="752" height="316" class="lane"></rect>
+          <text x="234" y="326" class="title">MaxScale proxy 集群</text>
+
+          <rect x="250" y="346" width="320" height="232" class="box"></rect>
+          <text x="410" y="374" text-anchor="middle" class="label">MaxScale Service：mem0-rest-service</text>
+          <rect x="280" y="394" width="260" height="36" class="greenbox"></rect>
+          <text x="410" y="417" text-anchor="middle" class="smalltxt">前端 protocol：mem0protocol</text>
+          <rect x="280" y="444" width="260" height="38" class="greenbox"></rect>
+          <text x="410" y="468" text-anchor="middle" class="smalltxt">sharding 路由：mem0wrap</text>
+          <rect x="280" y="496" width="260" height="78" class="greenbox"></rect>
+          <text x="410" y="514" text-anchor="middle" class="smalltxt">backend：Mem0 进程池</text>
+          <rect x="292" y="520" width="30" height="48" class="box"></rect>
+          <text x="307" y="544" text-anchor="middle" class="tinytxt" transform="rotate(-90 307 544)">mem0 core</text>
+          <text x="307" y="573" text-anchor="middle" class="tinytxt">s1</text>
+          <rect x="326" y="520" width="30" height="48" class="box"></rect>
+          <text x="341" y="544" text-anchor="middle" class="tinytxt" transform="rotate(-90 341 544)">mem0 core</text>
+          <text x="341" y="573" text-anchor="middle" class="tinytxt">s1</text>
+          <rect x="366" y="520" width="30" height="48" class="box"></rect>
+          <text x="381" y="544" text-anchor="middle" class="tinytxt" transform="rotate(-90 381 544)">mem0 core</text>
+          <text x="381" y="573" text-anchor="middle" class="tinytxt">s2</text>
+          <rect x="406" y="520" width="30" height="48" class="box"></rect>
+          <text x="421" y="544" text-anchor="middle" class="tinytxt" transform="rotate(-90 421 544)">mem0 core</text>
+          <text x="421" y="573" text-anchor="middle" class="tinytxt">s3</text>
+          <rect x="440" y="520" width="30" height="48" class="box"></rect>
+          <text x="455" y="544" text-anchor="middle" class="tinytxt" transform="rotate(-90 455 544)">mem0 core</text>
+          <text x="455" y="573" text-anchor="middle" class="tinytxt">s3</text>
+          <rect x="480" y="520" width="30" height="48" class="box"></rect>
+          <text x="495" y="544" text-anchor="middle" class="tinytxt" transform="rotate(-90 495 544)">mem0 core</text>
+          <text x="495" y="573" text-anchor="middle" class="tinytxt">s4</text>
+
+          <rect x="610" y="346" width="320" height="232" class="box"></rect>
+          <text x="770" y="374" text-anchor="middle" class="label">MaxScale Service：db-protocol-service</text>
+          <rect x="640" y="394" width="260" height="36" class="violetbox"></rect>
+          <text x="770" y="417" text-anchor="middle" class="smalltxt">前端 protocol：MySQL / PG</text>
+          <rect x="640" y="444" width="260" height="38" class="violetbox"></rect>
+          <text x="770" y="468" text-anchor="middle" class="smalltxt">sharding 路由：同 topology</text>
+          <rect x="640" y="496" width="260" height="64" class="violetbox"></rect>
+          <text x="770" y="521" text-anchor="middle" class="smalltxt">backend：DB 连接池</text>
+          <text x="770" y="540" text-anchor="middle" class="smalltxt">schema / database 隔离</text>
+
+          <rect x="34" y="366" width="154" height="168" class="box"></rect>
+          <text x="111" y="396" text-anchor="middle" class="label">大模型服务</text>
+          <rect x="60" y="418" width="102" height="28" class="bluebox"></rect>
+          <text x="111" y="437" text-anchor="middle" class="smalltxt">LLM</text>
+          <rect x="60" y="456" width="102" height="28" class="bluebox"></rect>
+          <text x="111" y="475" text-anchor="middle" class="smalltxt">Embedding</text>
+          <rect x="60" y="494" width="102" height="28" class="bluebox"></rect>
+          <text x="111" y="513" text-anchor="middle" class="smalltxt">Rerank</text>
+
+          <rect x="996" y="366" width="150" height="168" class="box"></rect>
+          <text x="1071" y="430" text-anchor="middle" class="title">管控面</text>
+          <text x="1071" y="462" text-anchor="middle" class="smalltxt">实例 / API key</text>
+          <text x="1071" y="482" text-anchor="middle" class="smalltxt">topology meta</text>
+
+          <rect x="110" y="660" width="960" height="162" class="lane"></rect>
+          <text x="134" y="690" class="title">DB shard 分组</text>
+          <g transform="translate(150,712)">
+            <rect x="0" y="0" width="138" height="86" class="box"></rect>
+            <text x="69" y="24" text-anchor="middle" class="label">shard 1</text>
+            <ellipse cx="50" cy="40" rx="34" ry="10" class="dbtop"></ellipse>
+            <rect x="16" y="40" width="68" height="36" class="dbbody"></rect>
+            <ellipse cx="50" cy="76" rx="34" ry="10" class="dbbody"></ellipse>
+            <text x="50" y="59" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">user_1</text>
+            <ellipse cx="106" cy="48" rx="22" ry="7" class="replica-top"></ellipse>
+            <rect x="84" y="48" width="44" height="26" class="replica-body"></rect>
+            <ellipse cx="106" cy="74" rx="22" ry="7" class="replica-body"></ellipse>
+          </g>
+          <g transform="translate(332,712)">
+            <rect x="0" y="0" width="138" height="86" class="box"></rect>
+            <text x="69" y="24" text-anchor="middle" class="label">shard 2</text>
+            <ellipse cx="50" cy="40" rx="34" ry="10" class="dbtop"></ellipse>
+            <rect x="16" y="40" width="68" height="36" class="dbbody"></rect>
+            <ellipse cx="50" cy="76" rx="34" ry="10" class="dbbody"></ellipse>
+            <text x="50" y="56" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">user_3</text>
+            <text x="50" y="69" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">user_4</text>
+            <ellipse cx="106" cy="48" rx="22" ry="7" class="replica-top"></ellipse>
+            <rect x="84" y="48" width="44" height="26" class="replica-body"></rect>
+            <ellipse cx="106" cy="74" rx="22" ry="7" class="replica-body"></ellipse>
+          </g>
+          <g transform="translate(514,712)">
+            <rect x="0" y="0" width="138" height="86" class="box"></rect>
+            <text x="69" y="24" text-anchor="middle" class="label">shard 3</text>
+            <ellipse cx="50" cy="40" rx="34" ry="10" class="dbtop"></ellipse>
+            <rect x="16" y="40" width="68" height="36" class="dbbody"></rect>
+            <ellipse cx="50" cy="76" rx="34" ry="10" class="dbbody"></ellipse>
+            <text x="50" y="56" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">user_5</text>
+            <text x="50" y="69" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">user_6</text>
+            <ellipse cx="106" cy="48" rx="22" ry="7" class="replica-top"></ellipse>
+            <rect x="84" y="48" width="44" height="26" class="replica-body"></rect>
+            <ellipse cx="106" cy="74" rx="22" ry="7" class="replica-body"></ellipse>
+          </g>
+          <g transform="translate(696,712)">
+            <rect x="0" y="0" width="138" height="86" class="box"></rect>
+            <text x="69" y="24" text-anchor="middle" class="label">shard 4</text>
+            <ellipse cx="50" cy="40" rx="34" ry="10" class="dbtop"></ellipse>
+            <rect x="16" y="40" width="68" height="36" class="dbbody"></rect>
+            <ellipse cx="50" cy="76" rx="34" ry="10" class="dbbody"></ellipse>
+            <text x="50" y="56" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">user_7</text>
+            <text x="50" y="69" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">user_8</text>
+            <ellipse cx="106" cy="48" rx="22" ry="7" class="replica-top"></ellipse>
+            <rect x="84" y="48" width="44" height="26" class="replica-body"></rect>
+            <ellipse cx="106" cy="74" rx="22" ry="7" class="replica-body"></ellipse>
+          </g>
+          <g transform="translate(878,712)">
+            <rect x="0" y="0" width="138" height="86" class="box"></rect>
+            <text x="69" y="24" text-anchor="middle" class="label">shard 5</text>
+            <ellipse cx="50" cy="40" rx="34" ry="10" class="dbtop"></ellipse>
+            <rect x="16" y="40" width="68" height="36" class="dbbody"></rect>
+            <ellipse cx="50" cy="76" rx="34" ry="10" class="dbbody"></ellipse>
+            <text x="50" y="59" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">user_9</text>
+            <ellipse cx="106" cy="48" rx="22" ry="7" class="replica-top"></ellipse>
+            <rect x="84" y="48" width="44" height="26" class="replica-body"></rect>
+            <ellipse cx="106" cy="74" rx="22" ry="7" class="replica-body"></ellipse>
+          </g>
+
+          <path d="M147 128 L147 204" class="arrow-blue"></path>
+          <path d="M346 128 L346 204" class="arrow-blue"></path>
+          <path d="M835 128 L835 204" class="arrow-blue"></path>
+          <path d="M1034 128 L1034 204" class="arrow-blue"></path>
+          <path d="M147 252 L385 394" class="arrow-blue"></path>
+          <path d="M346 252 L435 394" class="arrow-blue"></path>
+          <path d="M835 252 L745 394" class="arrow-blue"></path>
+          <path d="M1034 252 L795 394" class="arrow-blue"></path>
+          <path d="M410 430 L410 444" class="arrow-blue"></path>
+          <path d="M410 482 L410 496" class="arrow-blue"></path>
+          <path d="M770 430 L770 444" class="arrow-blue"></path>
+          <path d="M770 482 L770 496" class="arrow-blue"></path>
+          <path d="M280 528 L188 450" class="arrow"></path>
+          <path d="M996 452 L966 452" class="arrow-blue"></path>
+          <text x="878" y="438" class="muted">topology meta</text>
+          <path d="M410 560 L410 660" class="arrow-blue"></path>
+          <path d="M770 560 L770 660" class="arrow-blue"></path>
+          <text x="506" y="625" class="muted">长连接 / endpoint 复用</text>
+        </svg>
+        <figcaption class="fig-caption">
+          图 1：mem0 SDK 和 mem0 API 都进入 mem0-rest-service 的前端 protocol；MySQL Client 和 ORM/PG 进入对称的
+          db-protocol-service。两个 service 都按 MaxScale 数据面分为前端 protocol、sharding 路由和 backend 三层；
+          管控面面向整个 MaxScale proxy 集群下发 topology meta；Mem0 backend 进程池包含多个竖向 mem0 core slot，
+          可按 shard 复用，同一 shard 也可以拥有多个 core；这些 core 维护到 DB shard 的长连接 / 连接池。
+        </figcaption>
+      </figure>
+
+      <div class="three-grid">
+        <div class="item">
+          <strong>mem0protocol</strong>
+          <p>专用 HTTPS protocol module，负责 HTTP/1.1 解析、header/body 限制、token 格式校验、keep-alive 内 API key 一致性校验。</p>
+        </div>
+        <div class="item">
+          <strong>mem0wrap router</strong>
+          <p>通过 topology 查找 shard，选择唯一 running master，构造 database、tenant schema、tenant role 和 provider 配置。</p>
+        </div>
+        <div class="item">
+          <strong>Mem0 backend 进程池</strong>
+          <p>由 service-level BackendPool 管理生命周期；worker backend 加载 vendored mem0 core，并维护到 PostgreSQL shard 的连接池。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="usage">
+      <div class="section-kicker">How To Use</div>
+      <h2>使用方式</h2>
+      <p>
+        使用入口由外部管控面统一创建逻辑实例。管控面负责 API key 生成、HMAC 计算、去重、租户存储准备和 topology 写入；
+        MaxScale 数据面只接收已经生成好的 hash token，并按 topology 路由。
+      </p>
+
+      <div class="flow-list">
+        <div class="step">
+          <b>创建逻辑实例</b>
+          <span>用户或 agent skill 调用管控 API，创建一个 mem0 逻辑实例，可先走免费试用实例。</span>
+        </div>
+        <div class="step">
+          <b>分配 shard</b>
+          <span>管控面选择共享 shard 或独享 shard，并准备 PostgreSQL schema/role 或 MySQL database。</span>
+        </div>
+        <div class="step">
+          <b>返回凭据</b>
+          <span>返回 API key、backend instance id、数据库连接地址、用户名和密码。</span>
+        </div>
+        <div class="step">
+          <b>更新 topology</b>
+          <span>把 API key hash 写入 shard 路由表，递增 generation，发布到 MaxScale。</span>
+        </div>
+        <div class="step">
+          <b>客户端访问</b>
+          <span>应用通过 mem0 SDK/API 或数据库协议访问 MaxScale，两类入口复用相同 topology 路由。</span>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>实例与数据库对象的对应关系：</strong>
+        对 PostgreSQL，<code>backend_instance_id</code> 和数据库连接地址最终映射到某个 shard database 内的一个 tenant
+        schema；对 MySQL，等价抽象是一个 database。这个映射由管控面维护，数据面只接收可执行的连接上下文。
+      </div>
+
+      <h3>Python MemoryClient 示例</h3>
+      <pre><code>from mem0 import MemoryClient
+
+api_key = (
+    "hmac-sha256:"
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    "-tenant0000000001"
+)
+
+client = MemoryClient(
+    api_key=api_key,
+    host="https://127.0.0.1:8443",
+)
+
+result = client.add(
+    "Remember I like pizza",
+    user_id="alice",
+    infer=False,
+    metadata={"source": "tutorial"},
+)
+
+print(result)</code></pre>
+
+      <h3>Agent skill 入口</h3>
+      <p>
+        agent skill 的职责是把“创建实例、写入配置、验证可用、交付连接信息”做成一条自动化流程。建议流程是：先创建免费实例，
+        免费期按管控面策略配置，例如 7 天试用；到期前后都允许续费，形成“先用后买”的体验。
+      </p>
+
+      <div class="three-grid">
+        <div class="item">
+          <strong>触发场景</strong>
+          <p>用户表达“安装长期记忆”“配置 agent memory”“记忆不工作”“需要向量搜索”等意图时，由 skill 接管开通、配置和排障。</p>
+        </div>
+        <div class="item">
+          <strong>交付能力</strong>
+          <p>开启自动记忆捕获、自动记忆召回和向量检索；用户继续通过自己的逻辑实例掌控数据和连接凭据。</p>
+        </div>
+        <div class="item">
+          <strong>接入方式</strong>
+          <p>支持快速创建免费后端实例，也支持接入已有后端实例；最终统一生成 API key、服务地址和数据库连接信息。</p>
+        </div>
+      </div>
+
+      <div class="flow-list">
+        <div class="step">
+          <b>确认模式</b>
+          <span>询问用户选择“快速试用”还是“已有实例”，并收集服务地址、端口、用户名、密码、实例名和模型 API key。</span>
+        </div>
+        <div class="step">
+          <b>准备资源</b>
+          <span>创建或复用后端实例，验证连通性，准备实例数据库对象，并把 API key hash 写入管控侧路由配置。</span>
+        </div>
+        <div class="step">
+          <b>写入配置</b>
+          <span>安装或启用记忆插件，填入服务地址、API key、embedding/LLM 模型、维度和自动捕获/召回开关。</span>
+        </div>
+        <div class="step">
+          <b>重启验证</b>
+          <span>重启 agent gateway，检查日志中插件加载和初始化状态，再发送一条测试消息触发记忆捕获。</span>
+        </div>
+        <div class="step">
+          <b>交付结果</b>
+          <span>返回结构化 handoff：已启用能力、连接信息、续费/过期说明、恢复方式和备份建议。</span>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>验收项</th>
+            <th>通过标准</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>后端实例</td>
+            <td>实例可连接，目标 database/schema 已创建，MaxScale topology 已发布。</td>
+          </tr>
+          <tr>
+            <td>模型凭据</td>
+            <td>embedding 与 LLM API key 通过探活请求，模型维度与存储表定义一致。</td>
+          </tr>
+          <tr>
+            <td>插件配置</td>
+            <td>记忆插件已安装或启用，自动捕获与自动召回配置写入 agent 配置文件。</td>
+          </tr>
+          <tr>
+            <td>端到端验证</td>
+            <td>测试消息能写入一条记忆，随后可通过 search 或 get_all 读回。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="migration">
+      <div class="section-kicker">Tenant Mobility</div>
+      <h2>从共享实例迁移到独享实例</h2>
+      <p>
+        路由表 sharding 的价值在于迁移可由管控面定向完成：某个高价值或高负载 API key 不需要触发全局重分布，只要把它从共享
+        shard 的 <code>key_hashes</code> 移到一个独享 shard，并完成数据迁移与 topology 发布即可。
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 1120 440" role="img" aria-label="共享实例迁移为独享实例图">
+          <defs>
+            <marker id="move-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L0,6 L9,3 z" fill="#167a5b"></path>
+            </marker>
+            <style>
+              .mig-box { fill:#fff; stroke:#b8c6d6; stroke-width:1.4; rx:8; }
+              .mig-shared { fill:#e7f0ff; stroke:#8fb1eb; stroke-width:1.4; rx:8; }
+              .mig-dedicated { fill:#e5f5ef; stroke:#8bc8b2; stroke-width:1.4; rx:8; }
+              .mig-step { fill:#fff2d8; stroke:#e0bb75; stroke-width:1.4; rx:8; }
+              .mig-line { stroke:#167a5b; stroke-width:2.6; fill:none; marker-end:url(#move-arrow); }
+              .mig-title { font-size:20px; font-weight:800; fill:#172236; }
+              .mig-label { font-size:15px; font-weight:720; fill:#172236; }
+              .mig-text { font-size:13px; fill:#5d6b7c; }
+              .mig-code { font-size:12px; fill:#24528f; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+            </style>
+          </defs>
+
+          <rect x="46" y="62" width="290" height="256" class="mig-shared"></rect>
+          <text x="191" y="98" text-anchor="middle" class="mig-title">共享 shard</text>
+          <rect x="82" y="130" width="220" height="42" class="mig-box"></rect>
+          <text x="192" y="156" text-anchor="middle" class="mig-code">key_hash: tenant0000000001</text>
+          <rect x="82" y="184" width="220" height="42" class="mig-box"></rect>
+          <text x="192" y="210" text-anchor="middle" class="mig-code">key_hash: tenant0000000002</text>
+          <rect x="82" y="238" width="220" height="42" class="mig-box"></rect>
+          <text x="192" y="264" text-anchor="middle" class="mig-code">key_hash: tenant0000000003</text>
+
+          <rect x="420" y="72" width="280" height="236" class="mig-step"></rect>
+          <text x="560" y="106" text-anchor="middle" class="mig-title">管控迁移流程</text>
+          <text x="458" y="146" class="mig-text">1. 创建独享 shard 与数据库对象</text>
+          <text x="458" y="176" class="mig-text">2. 复制 tenant schema / database 数据</text>
+          <text x="458" y="206" class="mig-text">3. 生成新 topology generation</text>
+          <text x="458" y="236" class="mig-text">4. PATCH MaxScale service</text>
+          <text x="458" y="266" class="mig-text">5. 观察流量后回收旧对象</text>
+
+          <rect x="786" y="62" width="288" height="256" class="mig-dedicated"></rect>
+          <text x="930" y="98" text-anchor="middle" class="mig-title">独享 shard</text>
+          <rect x="826" y="142" width="208" height="58" class="mig-box"></rect>
+          <text x="930" y="167" text-anchor="middle" class="mig-code">key_hash: tenant0000000002</text>
+          <text x="930" y="188" text-anchor="middle" class="mig-text">只服务一个逻辑实例</text>
+          <rect x="826" y="224" width="208" height="50" class="mig-box"></rect>
+          <text x="930" y="255" text-anchor="middle" class="mig-text">独立主备 / 独立容量</text>
+
+          <path d="M302 205 C384 205 372 176 420 176" class="mig-line"></path>
+          <path d="M700 176 C752 176 752 171 826 171" class="mig-line"></path>
+        </svg>
+        <figcaption class="fig-caption">
+          图 2：共享到独享迁移是路由表级操作。真实生产流程需要配套数据复制、双写或停写窗口、校验与回滚策略；当前代码提供 topology 切换基础。
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="comparison">
+      <div class="section-kicker">Competitive View</div>
+      <h2>友商参考对比</h2>
+      <p>
+        友商公开参考包括微信文章
+        <a href="https://mp.weixin.qq.com/s/4fzcHWXPBEg8vU7I0EIzsg">https://mp.weixin.qq.com/s/4fzcHWXPBEg8vU7I0EIzsg</a>
+        和阿里云开发者社区文章
+        <a href="https://developer.aliyun.com/article/1725199">《千问背后的记忆引擎：PolarDB-X Mem8》</a>。
+        CN / DN 分层参考 PolarDB-X 官方
+        <a href="https://help.aliyun.com/zh/polardb/polardb-for-xscale/architecture-6">技术架构</a>：
+        CN 是分布式 SQL 引擎，DN 是数据存储节点。
+        当前环境访问微信文章会进入验证页；阿里云文章可正常读取，文中架构图展示了 PolarDB-X Mem0 的双通道形态：Mem0 API
+        通道先进入网关层，再进入 Mem0 托管服务层；MySQL 协议通道经 ELB 进入 PolarDB-X CN，再访问结构化数据层。
+      </p>
+
+      <div class="three-grid">
+        <div class="item">
+          <strong>通道 A：Mem0 API</strong>
+          <p>语义记忆通过 mem0 SDK 或 REST API 进入 API Gateway / 负载均衡，再进入由多个 Mem0 Core 副本组成的 Mem0 Server 集群。</p>
+        </div>
+        <div class="item">
+          <strong>通道 B：MySQL 协议</strong>
+          <p>结构化业务数据通过 MySQL Client 或 ORM 经 ELB 进入 PolarDB-X CN，再落到对应的 InnoDB 引擎能力。</p>
+        </div>
+        <div class="item">
+          <strong>统一存储后端</strong>
+          <p>文章中的架构图把语义记忆落到 SEARCH 引擎，把结构化数据落到 InnoDB 引擎，二者共享 PolarDB-X 存储层。</p>
+        </div>
+      </div>
+
+      <figure>
+        <svg viewBox="0 0 1120 930" role="img" aria-label="友商和 mem0wrap 数据面分层对比图">
+          <defs>
+            <marker id="cmp-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L0,6 L9,3 z" fill="#506176"></path>
+            </marker>
+            <marker id="cmp-arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L0,6 L9,3 z" fill="#167a5b"></path>
+            </marker>
+            <style>
+              .cmp-panel { fill:#fff; stroke:#b8c6d6; stroke-width:1.4; rx:8; }
+              .cmp-competitor { fill:#fde9e9; stroke:#dfa4a4; stroke-width:1.4; rx:8; }
+              .cmp-ours { fill:#e5f5ef; stroke:#8bc8b2; stroke-width:1.4; rx:8; }
+              .cmp-neutral { fill:#f6f9fc; stroke:#ccd7e4; stroke-width:1.4; rx:8; }
+              .cmp-layer { fill:#eef4fb; stroke:#b8c6d6; stroke-width:1.2; rx:8; }
+              .cmp-storage { fill:#fff2d8; stroke:#e0bb75; stroke-width:1.4; rx:8; }
+              .cmp-model { fill:#efeafb; stroke:#b8a7e8; stroke-width:1.4; rx:8; }
+              .cmp-line { stroke:#506176; stroke-width:2.2; fill:none; marker-end:url(#cmp-arrow); }
+              .cmp-line-green { stroke:#167a5b; stroke-width:2.6; fill:none; marker-end:url(#cmp-arrow-green); }
+              .cmp-title { font-size:20px; font-weight:800; fill:#172236; }
+              .cmp-label { font-size:14px; font-weight:720; fill:#172236; }
+              .cmp-text { font-size:12.5px; fill:#5d6b7c; }
+              .cmp-layer-label { font-size:12px; font-weight:800; fill:#4c5f76; }
+            </style>
+          </defs>
+
+          <rect x="40" y="34" width="1040" height="690" class="cmp-panel"></rect>
+          <text x="62" y="68" class="cmp-title">友商路径：按公开架构图重绘，并补充 ELB 与 CN/DN 分层</text>
+
+          <rect x="72" y="92" width="976" height="86" class="cmp-layer"></rect>
+          <text x="92" y="118" class="cmp-layer-label">用户 AI 应用层</text>
+          <rect x="120" y="128" width="390" height="34" class="cmp-neutral"></rect>
+          <text x="315" y="150" text-anchor="middle" class="cmp-label">通道 A：mem0 SDK / REST API</text>
+          <rect x="610" y="128" width="390" height="34" class="cmp-neutral"></rect>
+          <text x="805" y="150" text-anchor="middle" class="cmp-label">通道 B：MySQL Client / ORM 框架</text>
+
+          <rect x="72" y="206" width="976" height="42" class="cmp-neutral"></rect>
+          <text x="560" y="232" text-anchor="middle" class="cmp-label">ELB / 四层负载均衡</text>
+
+          <rect x="292" y="268" width="404" height="46" class="cmp-neutral"></rect>
+          <text x="494" y="296" text-anchor="middle" class="cmp-label">API Gateway / 负载均衡 / Token 认证</text>
+
+          <rect x="72" y="336" width="176" height="206" class="cmp-model"></rect>
+          <text x="96" y="362" class="cmp-layer-label">百炼模型服务</text>
+          <rect x="104" y="382" width="112" height="34" class="cmp-panel"></rect>
+          <text x="160" y="404" text-anchor="middle" class="cmp-label">LLM</text>
+          <rect x="104" y="434" width="112" height="34" class="cmp-panel"></rect>
+          <text x="160" y="456" text-anchor="middle" class="cmp-label">Embed</text>
+          <rect x="104" y="486" width="112" height="34" class="cmp-panel"></rect>
+          <text x="160" y="508" text-anchor="middle" class="cmp-label">ReRank</text>
+
+          <rect x="292" y="336" width="404" height="214" class="cmp-competitor"></rect>
+          <text x="316" y="362" class="cmp-layer-label">PolarDB-X Mem0 托管服务层</text>
+          <rect x="320" y="382" width="348" height="144" class="cmp-panel"></rect>
+          <text x="494" y="407" text-anchor="middle" class="cmp-label">Mem0 Server 集群（多副本）</text>
+          <rect x="336" y="424" width="94" height="84" class="cmp-neutral"></rect>
+          <text x="383" y="444" text-anchor="middle" class="cmp-label">Mem0 Core</text>
+          <text x="383" y="462" text-anchor="middle" class="cmp-text">副本 1</text>
+          <rect x="348" y="472" width="70" height="18" class="cmp-panel"></rect>
+          <text x="383" y="485" text-anchor="middle" class="cmp-text">记忆提取</text>
+          <rect x="348" y="492" width="70" height="18" class="cmp-panel"></rect>
+          <text x="383" y="505" text-anchor="middle" class="cmp-text">向量搜索</text>
+          <rect x="451" y="424" width="94" height="84" class="cmp-neutral"></rect>
+          <text x="498" y="444" text-anchor="middle" class="cmp-label">Mem0 Core</text>
+          <text x="498" y="462" text-anchor="middle" class="cmp-text">副本 2</text>
+          <rect x="463" y="472" width="70" height="18" class="cmp-panel"></rect>
+          <text x="498" y="485" text-anchor="middle" class="cmp-text">记忆提取</text>
+          <rect x="463" y="492" width="70" height="18" class="cmp-panel"></rect>
+          <text x="498" y="505" text-anchor="middle" class="cmp-text">向量搜索</text>
+          <rect x="566" y="424" width="94" height="84" class="cmp-neutral"></rect>
+          <text x="613" y="444" text-anchor="middle" class="cmp-label">Mem0 Core</text>
+          <text x="613" y="462" text-anchor="middle" class="cmp-text">副本 N</text>
+          <rect x="578" y="472" width="70" height="18" class="cmp-panel"></rect>
+          <text x="613" y="485" text-anchor="middle" class="cmp-text">记忆提取</text>
+          <rect x="578" y="492" width="70" height="18" class="cmp-panel"></rect>
+          <text x="613" y="505" text-anchor="middle" class="cmp-text">向量搜索</text>
+
+          <rect x="292" y="574" width="756" height="58" class="cmp-competitor"></rect>
+          <text x="316" y="598" class="cmp-layer-label">PolarDB-X CN 层 / Compute Node</text>
+          <rect x="496" y="592" width="340" height="28" class="cmp-panel"></rect>
+          <text x="666" y="611" text-anchor="middle" class="cmp-label">SQL 引擎 / 路由 / 分布式事务协调</text>
+
+          <rect x="292" y="654" width="756" height="58" class="cmp-storage"></rect>
+          <text x="316" y="678" class="cmp-layer-label">PolarDB-X DN 层 / Data Node</text>
+          <rect x="420" y="672" width="214" height="28" class="cmp-panel"></rect>
+          <text x="527" y="691" text-anchor="middle" class="cmp-label">SEARCH 引擎</text>
+          <rect x="742" y="672" width="214" height="28" class="cmp-panel"></rect>
+          <text x="849" y="691" text-anchor="middle" class="cmp-label">InnoDB 引擎</text>
+
+          <path d="M315 162 L315 206" class="cmp-line"></path>
+          <path d="M805 162 L805 206" class="cmp-line"></path>
+          <path d="M315 248 L494 268" class="cmp-line"></path>
+          <path d="M805 248 L805 574" class="cmp-line"></path>
+          <path d="M494 314 L494 382" class="cmp-line"></path>
+          <path d="M336 466 L248 439" class="cmp-line"></path>
+          <path d="M494 526 L666 592" class="cmp-line"></path>
+          <path d="M666 620 L527 672" class="cmp-line"></path>
+          <path d="M666 620 L849 672" class="cmp-line"></path>
+
+          <rect x="40" y="760" width="1040" height="128" class="cmp-panel"></rect>
+          <text x="62" y="794" class="cmp-title">mem0wrap 路径：ELB -> MaxScale -> DB shard</text>
+          <rect x="132" y="822" width="112" height="48" class="cmp-neutral"></rect>
+          <text x="188" y="851" text-anchor="middle" class="cmp-label">ELB</text>
+          <rect x="350" y="822" width="164" height="48" class="cmp-ours"></rect>
+          <text x="432" y="851" text-anchor="middle" class="cmp-label">MaxScale</text>
+          <rect x="640" y="822" width="164" height="48" class="cmp-ours"></rect>
+          <text x="722" y="851" text-anchor="middle" class="cmp-label">DB shard</text>
+          <text x="876" y="842" class="cmp-text">数据面组件更少</text>
+          <text x="876" y="860" class="cmp-text">租户映射集中在 topology</text>
+          <path d="M244 846 L350 846" class="cmp-line-green"></path>
+          <path d="M514 846 L640 846" class="cmp-line-green"></path>
+        </svg>
+        <figcaption class="fig-caption">
+          图 3：基于阿里云开发者文章中的友商架构图重绘：API Gateway 位于托管服务层上方；
+          Mem0 Server 集群内包含多个 Mem0 Core 副本，每个 Core 内聚记忆提取和向量搜索能力，并与左侧百炼 LLM / Embed / ReRank 交互。
+          Core 向下连接 PolarDB-X CN，CN 再访问 DN 层的 SEARCH / InnoDB；mem0wrap 则把数据面压缩为 ELB 后进入
+          MaxScale，再直达目标 DB shard。
+        </figcaption>
+      </figure>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>友商方案抽象</th>
+            <th>mem0wrap 方案</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>数据面层级</td>
+            <td>Mem0 API 通道经过 ELB、API Gateway / 负载均衡、Mem0 Server 集群、CN 层再到 DN 层；MySQL 通道经过 ELB、CN 层再到 DN 层。</td>
+            <td>ELB 后进入 MaxScale，MaxScale 按路由表直达目标 DB shard。</td>
+          </tr>
+          <tr>
+            <td>数据库基础</td>
+            <td>基于 PolarDB-X 分布式数据库，CN 承担 SQL/路由/检索协调，DN 承载 SEARCH 与 InnoDB 数据节点能力。</td>
+            <td>基于显式 shard 路由，节点间依赖低，迁移和容量规划由管控面掌握。</td>
+          </tr>
+          <tr>
+            <td>双通道能力</td>
+            <td>Mem0 API 管理语义记忆，MySQL 协议承载结构化业务数据，共享同一 PolarDB-X 存储后端。</td>
+            <td>mem0 HTTPS 入口和数据库协议入口对称接入 MaxScale service，并复用同一 topology 规则。</td>
+          </tr>
+          <tr>
+            <td>扩展方式</td>
+            <td>依赖托管服务层弹性，以及分布式数据库体系内 CN/DN、SEARCH/InnoDB 的扩展与协调。</td>
+            <td>新增 shard 或独享 shard，把 API key hash 定向放入路由表。</td>
+          </tr>
+          <tr>
+            <td>租户升级</td>
+            <td>通常沿用原集群资源池内扩容。</td>
+            <td>可把单个逻辑实例从共享 shard 迁移到独享 shard，隔离容量与故障域。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="boundaries">
+      <div class="section-kicker">Implementation Boundary</div>
+      <h2>当前边界和后续补齐点</h2>
+      <div class="two-grid">
+        <div class="item">
+          <strong>数据面已经具备</strong>
+          <ul>
+            <li><code>mem0protocol</code> HTTPS 入口和 token 格式校验。</li>
+            <li><code>mem0wrap</code> topology lookup、shard database、tenant schema/role 派生。</li>
+            <li>基于 monitor 状态选择 shard 内唯一 running master。</li>
+            <li>service-level <code>BackendPool</code> 管理 Mem0 backend worker 复用、队列、失败替换和 idle 回收。</li>
+            <li>worker backend 加载 vendored mem0 v2.0.1 与 PostgreSQL storage adapter。</li>
+          </ul>
+        </div>
+        <div class="item">
+          <strong>当前不在 MaxScale 数据面内</strong>
+          <ul>
+            <li>原始 <code>sk-*</code> API key 生成、保存、去重和 HMAC 计算。</li>
+            <li>API key active/inactive catalog 与完整管控 API。</li>
+            <li>tenant schema/role/table/index bootstrap 与旧数据迁移。</li>
+            <li>MySQL database 形态的产品化 bootstrap、迁移工具和权限模板。</li>
+            <li>真实端到端 system test、catalog reload、drain、cancel 和 health check。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pill-row">
+        <span class="pill green">协议层只做格式校验</span>
+        <span class="pill blue">路由层做 topology 决策</span>
+        <span class="pill amber">管控面负责实例生命周期</span>
+        <span class="pill violet">worker 负责 mem0 业务语义</span>
+      </div>
+
+      <h3>相关代码和文档</h3>
+      <div class="three-grid">
+        <div class="item">
+          <strong>协议模块</strong>
+          <p><code>server/modules/protocol/Mem0/</code>，尤其是 <code>mem0protocol.cc</code> 和 <code>mem0_http_parser.cc</code>。</p>
+        </div>
+        <div class="item">
+          <strong>路由模块</strong>
+          <p><code>server/modules/routing/mem0wrap/</code>，尤其是 <code>mem0wrap_topology.cc</code>、<code>mem0wrap_session.cc</code> 和 BackendPool。</p>
+        </div>
+        <div class="item">
+          <strong>用户文档</strong>
+          <p>
+            <a href="../Documentation/Tutorials/Mem0wrap-Tutorial.md">Mem0wrap Tutorial</a>、
+            <a href="../Documentation/Routers/Mem0wrap.md">Mem0wrap Router</a>、
+            <a href="../Documentation/Protocols/Mem0.md">Mem0 Protocol</a>。
+          </p>
+        </div>
+      </div>
+
+      <p class="small">
+        注：本文档是设计沟通稿，不替代模块参考文档。部署参数、错误码和完整配置以仓库中的正式 Markdown 文档为准。
+      </p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,162 @@
+--- a/mem0/llms/openai.py
++++ b/mem0/llms/openai.py
+@@ -1,6 +1,7 @@
+ import json
+ import logging
+ import os
++from contextlib import contextmanager
+ from typing import Dict, List, Optional, Union
+ 
+ from openai import OpenAI
+@@ -11,6 +12,50 @@
+ from mem0.memory.utils import extract_json
+ 
+ 
++try:
++    from maxscale_mem0wrap_tracing import start_span
++except Exception:
++    @contextmanager
++    def start_span(*args, **kwargs):
++        yield None
++
++
++def _apply_deepseek_v4_thinking(params, base_url):
++    model = str(params.get("model") or "").lower()
++    if "api.deepseek.com" not in str(base_url or "").lower() or not model.startswith("deepseek-v4-"):
++        return
++
++    thinking_type = os.environ.get("MEM0WRAP_DEEPSEEK_THINKING", os.environ.get("DEEPSEEK_THINKING", ""))
++    thinking_type = thinking_type.strip().lower()
++    if thinking_type not in {"enabled", "disabled"}:
++        return
++
++    extra_body = params.get("extra_body") if isinstance(params.get("extra_body"), dict) else {}
++    extra_body = dict(extra_body)
++    extra_body["thinking"] = {"type": thinking_type}
++    params["extra_body"] = extra_body
++
++
++def _thinking_type(params):
++    extra_body = params.get("extra_body") if isinstance(params.get("extra_body"), dict) else {}
++    thinking = extra_body.get("thinking") if isinstance(extra_body.get("thinking"), dict) else {}
++    return thinking.get("type")
++
++
++def _set_response_usage(span, response):
++    if span is None:
++        return
++    usage = getattr(response, "usage", None)
++    for attr_name, otel_name in (
++        ("prompt_tokens", "gen_ai.usage.input_tokens"),
++        ("completion_tokens", "gen_ai.usage.output_tokens"),
++        ("total_tokens", "gen_ai.usage.total_tokens"),
++    ):
++        value = getattr(usage, attr_name, None)
++        if value is not None:
++            span.set_attribute(otel_name, value)
++
++
+ class OpenAILLM(LLMBase):
+     def __init__(self, config: Optional[Union[BaseLlmConfig, OpenAIConfig, Dict]] = None):
+         # Convert to OpenAIConfig if needed
+@@ -102,43 +147,64 @@
+         Returns:
+             json: The generated response.
+         """
+-        params = self._get_supported_params(messages=messages, **kwargs)
+-        
+-        params.update({
+-            "model": self.config.model,
+-            "messages": messages,
+-        })
+-
+-        if os.getenv("OPENROUTER_API_KEY"):
+-            openrouter_params = {}
+-            if self.config.models:
+-                openrouter_params["models"] = self.config.models
+-                openrouter_params["route"] = self.config.route
+-                params.pop("model")
+-
+-            if self.config.site_url and self.config.app_name:
+-                extra_headers = {
+-                    "HTTP-Referer": self.config.site_url,
+-                    "X-Title": self.config.app_name,
+-                }
+-                openrouter_params["extra_headers"] = extra_headers
++        with start_span(
++            "mem0.llm.openai.prepare_params",
++            attributes={
++                "gen_ai.request.model": self.config.model,
++                "gen_ai.request.message_count": len(messages or []),
++                "gen_ai.request.has_tools": bool(tools),
++                "gen_ai.request.has_response_format": bool(response_format),
++            },
++        ):
++            params = self._get_supported_params(messages=messages, **kwargs)
++
++            params.update({
++                "model": self.config.model,
++                "messages": messages,
++            })
++
++            if os.getenv("OPENROUTER_API_KEY"):
++                openrouter_params = {}
++                if self.config.models:
++                    openrouter_params["models"] = self.config.models
++                    openrouter_params["route"] = self.config.route
++                    params.pop("model")
++
++                if self.config.site_url and self.config.app_name:
++                    extra_headers = {
++                        "HTTP-Referer": self.config.site_url,
++                        "X-Title": self.config.app_name,
++                    }
++                    openrouter_params["extra_headers"] = extra_headers
++
++                params.update(**openrouter_params)
++
++            else:
++                # Only send OpenAI-specific parameters when the user has explicitly
++                # configured them. OpenAI-compatible backends (Gemini, Groq, vLLM, etc.)
++                # reject unknown fields, so `store` must be opt-in, not opt-out.
++                if self.config.store is not None:
++                    params["store"] = self.config.store
++
++            if response_format:
++                params["response_format"] = response_format
++            if tools:  # TODO: Remove tools if no issues found with new memory addition logic
++                params["tools"] = tools
++                params["tool_choice"] = tool_choice
++            _apply_deepseek_v4_thinking(params, getattr(self.client, "base_url", self.config.openai_base_url))
++
++        with start_span(
++            "mem0.llm.openai.create",
++            attributes={
++                "gen_ai.request.model": params.get("model"),
++                "gen_ai.request.thinking_type": _thinking_type(params) or "",
++            },
++        ) as span:
++            response = self.client.chat.completions.create(**params)
++            _set_response_usage(span, response)
+ 
+-            params.update(**openrouter_params)
+-        
+-        else:
+-            # Only send OpenAI-specific parameters when the user has explicitly
+-            # configured them. OpenAI-compatible backends (Gemini, Groq, vLLM, etc.)
+-            # reject unknown fields, so `store` must be opt-in, not opt-out.
+-            if self.config.store is not None:
+-                params["store"] = self.config.store
+-
+-        if response_format:
+-            params["response_format"] = response_format
+-        if tools:  # TODO: Remove tools if no issues found with new memory addition logic
+-            params["tools"] = tools
+-            params["tool_choice"] = tool_choice
+-        response = self.client.chat.completions.create(**params)
+-        parsed_response = self._parse_response(response, tools)
++        with start_span("mem0.llm.openai.parse_response"):
++            parsed_response = self._parse_response(response, tools)
+         if self.config.response_callback:
+             try:
+                 self.config.response_callback(self, response, params)

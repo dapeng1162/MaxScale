@@ -1,0 +1,25 @@
+[maxscale1]
+type=maxscale
+location=local
+ip4=127.0.0.1
+hostname=localhost
+cnf_path=/workspaces/maxscale/.build/maxscale.mem0wrap_ab_add_infer_false.cnf
+homedir=/workspaces/run/mxs
+mariadb_username=maxskysql
+mariadb_password=skysql
+rwsplit_port=4006
+rcrmaster_port=4008
+rcrslave_port=4009
+start_cmd=env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY -u all_proxy -u ALL_PROXY /workspaces/run/mxs/bin/maxscale
+stop_cmd=sh -c 'pkill -x maxscale >/dev/null 2>&1 || true'
+restart_cmd=sh -c 'pkill -x maxscale >/dev/null 2>&1 || true'
+reset_cmd=true
+maxctrl_cmd=/workspaces/run/mxs/bin/maxctrl
+mxs_logdir=/workspaces/maxscale/.build/LOGS_LOCAL
+log_storage_dir=/workspaces/maxscale/.build/LOGS_LOCAL
+mem0_llm_base_url=http://127.0.0.1:18481
+mem0_llm_api_key=dummy
+mem0_llm_model=fake-chat
+mem0_embedding_base_url=http://127.0.0.1:18481
+mem0_embedding_api_key=dummy
+mem0_embedding_model=fake-embedding

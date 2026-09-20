@@ -10,5 +10,6 @@ if(BUILD_NOSQL)
 endif()
 
 if(BUILD_POSTGRES)
+  add_subdirectory(Mem0)
   add_subdirectory(Postgres)
 endif()

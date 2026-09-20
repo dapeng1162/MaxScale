@@ -211,6 +211,60 @@ const service_fields = [
   },
 ];
 
+const mem0wrap_topology_server_fields = [
+  {
+    name: "Shard",
+    description: "Shard identifier",
+  },
+  {
+    name: "Database",
+    description: "Shard database",
+  },
+  {
+    name: "Routing",
+    description: "Current shard routing status",
+  },
+  {
+    name: "Current Master",
+    description: "Current routable master server",
+  },
+  {
+    name: "Server",
+    description: "Server name",
+  },
+  {
+    name: "Address",
+    description: "Server address",
+  },
+  {
+    name: "Port",
+    description: "Server port",
+  },
+  {
+    name: "State",
+    description: "Server state",
+  },
+];
+
+const mem0wrap_topology_route_fields = [
+  {
+    name: "API Key Hash",
+    description: "Configured API key hash",
+  },
+  {
+    name: "Shard",
+    description: "Shard identifier",
+  },
+  {
+    name: "Tenant Schema",
+    description: "Tenant schema derived from the key hash",
+  },
+  {
+    name: "Tenant Role",
+    description: "Tenant role derived from the key hash",
+  },
+];
+
 const monitor_fields = [
   {
     name: "Monitor",
@@ -744,6 +798,41 @@ const show_dbusers_fields = [
   },
 ];
 
+function formatMem0wrapTopology(meta) {
+  var server_rows = [];
+  var route_rows = [];
+
+  for (var shard of meta.shards || []) {
+    for (var server of shard.servers || []) {
+      server_rows.push([
+        shard.id,
+        shard.database,
+        shard.routing_status,
+        shard.current_master || "",
+        server.name,
+        server.address,
+        server.port,
+        server.state,
+      ]);
+    }
+
+    for (var route of shard.routes || []) {
+      route_rows.push([
+        route.api_key_hash,
+        shard.id,
+        route.tenant_schema,
+        route.tenant_role,
+      ]);
+    }
+  }
+
+  return (
+    rawCollectionAsTable(server_rows, mem0wrap_topology_server_fields) +
+    "\n" +
+    rawCollectionAsTable(route_rows, mem0wrap_topology_route_fields)
+  );
+}
+
 exports.command = "show <command>";
 exports.desc = "Show objects";
 exports.handler = function () {};
@@ -799,22 +888,34 @@ exports.builder = function (yargs) {
       }
     )
     .command(
-      "service <service>",
+      "service <service> [view]",
       "Show service",
       function (yargs) {
         return yargs
+          .positional("view", {
+            describe: "Optional service-specific view",
+            choices: ["topology"],
+          })
           .epilog(
             "Show detailed information about a service. The `Parameters` " +
               "field contains the currently configured parameters for this " +
               "service. See `--help alter service` for more details about altering " +
               "service parameters." +
-              fieldDescriptions(service_fields)
+              fieldDescriptions(service_fields) +
+              fieldDescriptions(mem0wrap_topology_server_fields) +
+              fieldDescriptions(mem0wrap_topology_route_fields)
           )
           .wrap(null)
-          .usage("Usage: show service <service>");
+          .usage("Usage: show service <service> [topology]");
       },
       function (argv) {
         maxctrl(argv, function (host) {
+          if (argv.view == "topology") {
+            return getJson(host, "maxscale/modules/mem0wrap/topology?" + encodeURIComponent(argv.service)).then((res) => {
+              return formatMem0wrapTopology(res.meta);
+            });
+          }
+
           return getResource(host, "services/" + argv.service, service_fields);
         });
       }
