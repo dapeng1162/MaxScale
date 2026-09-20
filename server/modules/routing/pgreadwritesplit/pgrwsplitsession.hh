@@ -1,0 +1,202 @@
+/*
+ * Copyright (c) 2024 MariaDB plc
+ *
+ * Use of this software is governed by the Business Source License included
+ * in the LICENSE.TXT file and at www.mariadb.com/bsl11.
+ *
+ * Change Date: 2027-04-10
+ *
+ * On the date above, in accordance with the Business Source License, use
+ * of this software will be governed by version 2 or later of the General
+ * Public License.
+ */
+#pragma once
+
+#include "pgreadwritesplit.hh"
+#include "pgqueryclassifier.hh"
+#include "pgtrxtracker.hh"
+#include "pgrwsplit_rules.hh"
+#include "pgrwsplit_utils.hh"
+
+#include <maxscale/backend.hh>
+#undef MXB_MODULE_NAME
+#include "postgresprotocol.hh"
+#undef MXB_MODULE_NAME
+#define MXB_MODULE_NAME "pgreadwritesplit"
+#include <maxbase/stopwatch.hh>
+#include <deque>
+#include <map>
+#include <memory>
+#include <unordered_map>
+
+namespace pgrwsplit
+{
+
+// Forward declarations
+class PgBackend;
+
+// Backend connection wrapper
+class PgBackend : public mxs::Backend
+{
+public:
+    PgBackend(mxs::Endpoint* endpoint)
+        : mxs::Backend(endpoint)
+    {
+    }
+};
+
+using PgBackends = std::vector<std::unique_ptr<PgBackend>>;
+using PPgBackends = std::vector<PgBackend*>;
+
+/**
+ * Session class for pgreadwritesplit router
+ */
+class PgRWSplitSession : public mxs::RouterSession
+{
+    PgRWSplitSession(const PgRWSplitSession&) = delete;
+    PgRWSplitSession& operator=(const PgRWSplitSession&) = delete;
+
+public:
+    PgRWSplitSession(PgRWSplit* instance,
+                     MXS_SESSION* session,
+                     const mxs::Endpoints& endpoints);
+    ~PgRWSplitSession();
+
+    // RouterSession interface
+    bool routeQuery(GWBUF&& packet) override;
+    bool clientReply(GWBUF&& packet, const mxs::ReplyRoute& down, const mxs::Reply& reply) override;
+    bool handleError(mxs::ErrorType type,
+                     const std::string& message,
+                     mxs::Endpoint* pProblem,
+                     const mxs::Reply& reply) override;
+    void endpointConnReleased(mxs::Endpoint* down) override;
+
+    // Get the current transaction tracker
+    PgTrxTracker& trx_tracker()
+    {
+        return m_trx_tracker;
+    }
+
+    const PgTrxTracker& trx_tracker() const
+    {
+        return m_trx_tracker;
+    }
+
+    // Get query classifier
+    PgQueryClassifier& query_classifier()
+    {
+        return m_query_classifier;
+    }
+
+    const PgQueryClassifier& query_classifier() const
+    {
+        return m_query_classifier;
+    }
+
+    // Get the current master backend
+    PgBackend* current_master() const
+    {
+        return m_current_master;
+    }
+
+    // Check if session is locked to master
+    bool is_locked_to_master() const
+    {
+        return m_locked_to_master || m_has_tmp_tables;
+    }
+
+    // Check if session has temporary tables
+    bool has_tmp_tables() const
+    {
+        return m_has_tmp_tables;
+    }
+
+    // Check if explain route is enabled
+    bool is_explain_route_enabled() const
+    {
+        return m_enable_explain_route;
+    }
+
+    // Set explain route enabled state
+    void set_explain_route_enabled(bool enabled)
+    {
+        m_enable_explain_route = enabled;
+    }
+
+    // Send response to client (public wrapper for clientReply)
+    inline void send_response(GWBUF&& buffer, const mxs::ReplyRoute& route, const mxs::Reply& reply)
+    {
+        RouterSession::clientReply(std::move(buffer), route, reply);
+    }
+
+    // Lock session to master
+    void lock_to_master(std::string_view reason);
+
+    // Get explain output for last route
+    json_t* explain_last_route() const;
+
+private:
+    // Friend declaration for ExplainCtx to access private members
+    friend class ExplainCtx;
+
+    // Routing methods
+    std::unique_ptr<RoutingContext> resolve_route(const GWBUF& buffer, ExplainCtx& ctx);
+    PgBackend* select_backend(uint8_t target, ExplainCtx& ctx);
+    PgBackend* select_master();
+    PgBackend* select_slave();
+    bool route_to_backend(GWBUF&& buffer, PgBackend* backend);
+
+
+
+    // Response handling
+    void update_trx_state_from_response(const mxs::Reply& reply);
+
+    // Backend management
+    PgBackend* get_backend_by_endpoint(mxs::Endpoint* ep);
+    void close_backend(PgBackend* backend);
+    bool prepare_backend(PgBackend* backend);
+    void open_connections();
+
+    // Error handling
+    void handle_backend_error(PgBackend* backend, const std::string& message);
+
+    // Generate detailed error message for master routing failure
+    std::string get_master_routing_failure(bool found, PgBackend* old_master, PgBackend* curr_master) const;
+
+    // Statistics
+    void update_statistics(uint8_t target);
+
+    // Connection state
+    PgRWSplit*       m_router;
+    PgBackends       m_backends;
+    PPgBackends      m_raw_backends;
+    PgBackend*       m_current_master = nullptr;
+
+    // State tracking
+    PgTrxTracker     m_trx_tracker;
+    PgQueryClassifier m_query_classifier;
+
+    // Routing state
+    bool             m_locked_to_master = false;
+    bool             m_has_tmp_tables = false;
+    bool             m_enable_explain_route = false;  // Default: explain route disabled
+    std::string      m_lock_reason;
+    uint8_t          m_last_target = TARGET_UNDEFINED;
+    PgBackend*       m_last_backend = nullptr;
+
+    // Decision log for explain
+    mutable std::vector<std::string> m_decision_log;
+    mutable std::string m_last_query;
+
+    // Statistics
+    mxb::StopWatch   m_session_timer;
+    int64_t          m_session_queries = 0;
+
+    // Configuration reference
+    std::shared_ptr<const PgRWSConfig::Values> m_config;
+
+    // Grant access to explain functions
+    friend json_t* explain_last_route(PgRWSplitSession* session);
+};
+
+} // namespace pgrwsplit

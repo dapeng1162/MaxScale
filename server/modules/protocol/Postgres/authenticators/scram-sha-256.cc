@@ -15,6 +15,7 @@
 #include <openssl/rand.h>
 #include <openssl/hmac.h>
 #include <maxbase/format.hh>
+#include <maxscale/protocol/postgresql/scram.hh>
 #include <maxscale/utils.hh>
 #include "../pgprotocoldata.hh"
 
@@ -596,9 +597,41 @@ std::optional<GWBUF> ScramBackendAuth::handle_sasl_continue(const GWBUF& input, 
         }
         else
         {
-            // The salt and iteration count are not needed since we don't have real client password.
-            // Just assume the ClientKey received from the original client is calculated using the
-            // same parameters. Can't do anything if it's not, in any case.
+            auto& token_storage = session.auth_data().client_token;
+            if (token_storage.size() != 3 * SHA256_DIGEST_LENGTH)
+            {
+                const auto& password = session.auth_data().user_entry.authid_entry.password;
+                if (password.empty())
+                {
+                    MXB_ERROR("SCRAM backend authentication requires a configured password.");
+                    return rval;
+                }
+
+                if (iter.substr(2) != std::to_string(pg::SCRAM_ITER_COUNT))
+                {
+                    MXB_ERROR("Unsupported SCRAM iteration count '%.*s'.",
+                              int(iter.length() - 2), iter.data() + 2);
+                    return rval;
+                }
+
+                auto salt_bytes = mxs::from_base64(salt.substr(2));
+                if (salt_bytes.size() != pg::SCRAM_SALT_SIZE)
+                {
+                    MXB_ERROR("Invalid SCRAM salt received from backend.");
+                    return rval;
+                }
+
+                pg::ScramSalt salt_bin {};
+                memcpy(salt_bin.data(), salt_bytes.data(), salt_bin.size());
+                auto secrets = pg::get_scram_secrets(password, salt_bin);
+
+                token_storage.resize(3 * SHA256_DIGEST_LENGTH);
+                auto* dest = token_storage.data();
+                dest = static_cast<uint8_t*>(mempcpy(dest, secrets.client_key.data(), secrets.client_key.size()));
+                dest = static_cast<uint8_t*>(mempcpy(dest, secrets.stored_key.data(), secrets.stored_key.size()));
+                memcpy(dest, secrets.server_key.data(), secrets.server_key.size());
+            }
+
             rval = create_scram_proof(full_nonce, sasl_data, session);
         }
     }

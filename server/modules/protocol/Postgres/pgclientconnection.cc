@@ -873,10 +873,12 @@ void PgClientConnection::record_parse_for_history(GWBUF& buffer)
 
 void PgClientConnection::handle_response(SimpleRequest&& req, const mxs::Reply& reply)
 {
-    if (auto trx_state = reply.get_variable(pg::TRX_STATE_VARIABLE); !trx_state.empty())
+    // Use efficient trx_state() getter - PostgreSQL specific
+    // MySQL uses server_status() with SERVER_STATUS_IN_TRANS flag instead.
+    if (char trx_state = reply.trx_state(); trx_state != 0)
     {
         // If the value is anything other than 'I', a transaction is open.
-        m_protocol_data->set_in_trx(trx_state[0] != 'I');
+        m_protocol_data->set_in_trx(trx_state != 'I');
     }
 }
 

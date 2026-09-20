@@ -132,8 +132,25 @@ bool PgParser::Helper::is_query(const GWBUF& packet) const
 
 mxs::Parser::QueryInfo PgParser::Helper::get_query_info(const GWBUF& packet) const
 {
-    mxb_assert_message(!true, "TODO: Implement this");
-    return QueryInfo{};
+    QueryInfo rval;
+    uint32_t len = packet.length();
+    rval.empty = len == pg::HEADER_LEN;
+
+    if (!rval.empty && len > 0)
+    {
+        uint8_t cmd = packet[0];
+        rval.command = cmd;
+        rval.query = (cmd == pg::QUERY);
+        rval.prepare = (cmd == pg::PARSE);
+        rval.multi_part_packet = false;  // PostgreSQL doesn't have multi-part packets like MySQL
+
+        // Get type mask from packet type
+        auto [type_mask, status] = get_packet_type_mask(packet);
+        rval.type_mask = type_mask;
+        rval.type_mask_status = status;
+    }
+
+    return rval;
 }
 
 PgParser::PgParser(std::unique_ptr<Parser> sParser)

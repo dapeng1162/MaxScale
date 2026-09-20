@@ -14,6 +14,7 @@
 #pragma once
 
 #include "postgresprotocol.hh"
+#include "pgresultsetoutput.hh"
 #include "pgprotocoldata.hh"
 #include <maxscale/protocol2.hh>
 #include <deque>
@@ -138,4 +139,5 @@ private:
     // placed into the pool and freed when it's taken out of it.
     using ClientIdentity = std::tuple<std::string, std::string>;
     std::unique_ptr<ClientIdentity> m_identity;
+    PgResultsetOutput               m_resultset_output;
 };

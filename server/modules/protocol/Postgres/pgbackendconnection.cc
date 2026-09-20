@@ -12,7 +12,9 @@
  */
 
 #include "pgbackendconnection.hh"
+
 #include <maxscale/server.hh>
+#include <maxscale/routing.hh>
 
 namespace
 {
@@ -272,6 +274,7 @@ void PgBackendConnection::handle_error(const std::string& error, mxs::ErrorType 
     // Release the subscription before calling handleError. This prevents the callback from being called while
     // the DCB is in the zombie queue.
     m_subscriber.reset();
+    m_resultset_output.clear();
 
     m_upstream->handleError(type, error, nullptr, m_reply);
     m_state = State::FAILED;
@@ -527,6 +530,7 @@ void PgBackendConnection::track_query(const GWBUF& buffer)
 void PgBackendConnection::start_tracking(const TrackedQuery& query)
 {
     m_reply.clear();
+    m_resultset_output.clear();
     m_reply.set_reply_state(mxs::ReplyState::START);
     m_reply.set_command(query.command);
     m_reply.add_upload_bytes(query.size);
@@ -672,14 +676,24 @@ GWBUF PgBackendConnection::read_complete_packets()
 bool PgBackendConnection::handle_routing()
 {
     bool keep_going = false;
+    const bool collect_resultset = rcap_type_required(m_session->capabilities(), RCAP_TYPE_RESULTSET_OUTPUT);
 
     if (GWBUF complete_packets = read_complete_packets())
     {
+        GWBUF routed_packets = m_resultset_output.route_buffer(std::move(complete_packets),
+                                                               collect_resultset,
+                                                               m_reply.is_complete());
+        if (!routed_packets)
+        {
+            return false;
+        }
+
         mxs::ReplyRoute down;
-        bool reply_ok = m_upstream->clientReply(std::move(complete_packets), down, m_reply);
+        bool reply_ok = m_upstream->clientReply(std::move(routed_packets), down, m_reply);
 
         if (!reply_ok)
         {
+            m_resultset_output.clear();
             MXB_INFO("Routing the reply from '%s' failed, closing session.", m_dcb->server()->name());
             m_session->kill();
         }
@@ -779,8 +793,9 @@ GWBUF PgBackendConnection::process_packets(GWBUF& buffer)
 
         case pg::READY_FOR_QUERY:
             mxb_assert(len == 5);
-            m_reply.set_variable(pg::TRX_STATE_VARIABLE,
-                                 std::string_view {reinterpret_cast<const char*>(it + pg::HEADER_LEN), 1});
+            // Set transaction state directly using efficient char field
+            // 'I' = Idle, 'T' = In transaction, 'E' = Failed transaction
+            m_reply.set_trx_state(static_cast<char>(it[pg::HEADER_LEN]));
 
             // Result complete, the next result will be delivered in a separate clientReply call.
             m_reply.set_reply_state(mxs::ReplyState::DONE);

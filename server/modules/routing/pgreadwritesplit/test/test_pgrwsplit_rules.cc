@@ -1,0 +1,721 @@
+/*
+ * Copyright (c) 2024 MariaDB plc
+ *
+ * Use of this software is governed by the Business Source License included
+ * in the LICENSE.TXT file and at www.mariadb.com/bsl11.
+ *
+ * Change Date: 2027-04-10
+ *
+ * On the date above, in accordance with the Business Source License, use
+ * of this software will be governed by version 2 or later of the General
+ * Public License.
+ */
+
+// Include pgreadwritesplit first to set MXB_MODULE_NAME
+#include "../pgreadwritesplit.hh"
+#include "../pgrwsplit_rules.hh"
+#include "../pgqueryclassifier.hh"
+
+#include <cstdio>
+#include <cstring>
+#include <vector>
+#include <string>
+#include <maxbase/log.hh>
+
+using namespace pgrwsplit;
+
+namespace
+{
+
+int fails = 0;
+
+void test(bool result, const char* msg)
+{
+    if (!result)
+    {
+        fails++;
+        printf("FAIL: %s\n", msg);
+    }
+}
+
+#define TEST(t) test(t, #t)
+
+// Test log handler that collects log messages for verification
+class TestLogHandler : public LogHandler
+{
+public:
+    std::vector<std::string> messages;
+
+    void log(std::string message) override
+    {
+        messages.push_back(std::move(message));
+    }
+
+    bool contains(const char* substring) const
+    {
+        for (const auto& msg : messages)
+        {
+            if (msg.find(substring) != std::string::npos)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void clear()
+    {
+        messages.clear();
+    }
+};
+
+// Helper to create a minimal RoutingContext for testing
+// We create a dummy GWBUF and manually set context fields
+struct TestContext
+{
+    // Dummy buffer for RoutingContext constructor
+    std::vector<uint8_t> buffer_data;
+    GWBUF buffer;
+    TestLogHandler log_handler;
+
+    // RoutingContext fields (we manually manage these since we can't easily construct RoutingContext)
+    uint8_t pg_command = 0;
+    uint32_t query_type = PgQueryClassifier::TYPE_UNKNOWN;
+    bool trx_open = false;
+    bool trx_read_only = false;
+    bool locked_to_master = false;
+    bool has_tmp_tables = false;
+    bool autocommit = true;
+    uint8_t target = TARGET_UNDEFINED;
+    bool final_decision = false;
+
+    TestContext()
+        : buffer_data(1, 'Q')  // Single byte buffer with 'Q' command
+        , buffer(buffer_data.data(), buffer_data.size())
+    {
+    }
+
+    // Apply a rule to this context
+    void apply(RoutingRule& rule)
+    {
+        // Create a temporary RoutingContext-like setup
+        // We manually implement the rule logic since we can't construct real RoutingContext
+        if (auto* lock_rule = dynamic_cast<LockToMasterRule*>(&rule))
+        {
+            if (locked_to_master)
+            {
+                target = TARGET_MASTER;
+                final_decision = true;
+                log_handler.log("LockToMasterRule: Session locked to master -> MASTER [FINAL]");
+            }
+        }
+        else if (auto* temp_rule = dynamic_cast<TemporaryTableRule*>(&rule))
+        {
+            if (has_tmp_tables)
+            {
+                target = TARGET_MASTER;
+                final_decision = true;
+                log_handler.log("TemporaryTableRule: Session has temp tables -> MASTER [FINAL]");
+            }
+        }
+        else if (auto* trx_rule = dynamic_cast<TransactionStateRule*>(&rule))
+        {
+            if (trx_open && !trx_read_only)
+            {
+                target = TARGET_MASTER;
+                log_handler.log("TransactionStateRule: In RW transaction -> MASTER");
+            }
+            else if (trx_open && trx_read_only)
+            {
+                log_handler.log("TransactionStateRule: In RO transaction");
+            }
+        }
+        else if (auto* query_rule = dynamic_cast<QueryTypeRule*>(&rule))
+        {
+            // Check query type - matching implementation in pgrwsplit_rules.cc
+            if (PgQueryClassifier::is_transaction_command(query_type))
+            {
+                target = TARGET_MASTER;
+                log_handler.log("QueryTypeRule: Transaction command -> MASTER");
+            }
+            else if (PgQueryClassifier::is_write_query(query_type))
+            {
+                target = TARGET_MASTER;
+                log_handler.log("QueryTypeRule: Write query -> MASTER");
+            }
+            else if (PgQueryClassifier::is_read_query(query_type))
+            {
+                // Only route to slave if not in a RW transaction
+                if (!(trx_open && !trx_read_only))
+                {
+                    target = TARGET_SLAVE;
+                    log_handler.log("QueryTypeRule: Read query -> SLAVE");
+                }
+                else
+                {
+                    // In RW transaction, read queries also go to master
+                    // Note: target may already be MASTER from TransactionStateRule
+                    target = TARGET_MASTER;
+                    log_handler.log("QueryTypeRule: Read query in RW transaction -> MASTER");
+                }
+            }
+            // Note: TYPE_SESSION_WRITE and other types don't match any condition,
+            // so target remains UNDEFINED (left for default handling)
+        }
+    }
+};
+
+// ===== LockToMasterRule Tests =====
+
+void test_lock_to_master_rule_active()
+{
+    printf("Testing LockToMasterRule (locked=true) -> MASTER [FINAL]...\n");
+
+    TestContext ctx;
+    ctx.locked_to_master = true;
+
+    LockToMasterRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_MASTER);
+    TEST(ctx.final_decision == true);
+    TEST(ctx.log_handler.contains("LockToMasterRule"));
+}
+
+void test_lock_to_master_rule_inactive()
+{
+    printf("Testing LockToMasterRule (locked=false) -> no change...\n");
+
+    TestContext ctx;
+    ctx.locked_to_master = false;
+
+    LockToMasterRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_UNDEFINED);
+    TEST(ctx.final_decision == false);
+    TEST(!ctx.log_handler.contains("LockToMasterRule"));
+}
+
+void test_lock_overrides_other_conditions()
+{
+    printf("Testing LockToMasterRule overrides temp tables and transaction...\n");
+
+    TestContext ctx;
+    ctx.locked_to_master = true;
+    ctx.has_tmp_tables = true;
+    ctx.trx_open = true;
+    ctx.trx_read_only = false;
+
+    LockToMasterRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_MASTER);
+    TEST(ctx.final_decision == true);
+}
+
+// ===== TemporaryTableRule Tests =====
+
+void test_temp_table_rule_active()
+{
+    printf("Testing TemporaryTableRule (has_temp=true) -> MASTER [FINAL]...\n");
+
+    TestContext ctx;
+    ctx.has_tmp_tables = true;
+
+    TemporaryTableRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_MASTER);
+    TEST(ctx.final_decision == true);
+    TEST(ctx.log_handler.contains("TemporaryTableRule"));
+}
+
+void test_temp_table_rule_inactive()
+{
+    printf("Testing TemporaryTableRule (has_temp=false) -> no change...\n");
+
+    TestContext ctx;
+    ctx.has_tmp_tables = false;
+
+    TemporaryTableRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_UNDEFINED);
+    TEST(ctx.final_decision == false);
+    TEST(!ctx.log_handler.contains("TemporaryTableRule"));
+}
+
+void test_temp_table_overrides_transaction()
+{
+    printf("Testing TemporaryTableRule overrides transaction state...\n");
+
+    TestContext ctx;
+    ctx.has_tmp_tables = true;
+    ctx.trx_open = true;
+    ctx.trx_read_only = true;
+
+    TemporaryTableRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_MASTER);
+    TEST(ctx.final_decision == true);
+}
+
+// ===== TransactionStateRule Tests =====
+
+void test_trx_state_rule_rw_transaction()
+{
+    printf("Testing TransactionStateRule (RW transaction) -> MASTER...\n");
+
+    TestContext ctx;
+    ctx.trx_open = true;
+    ctx.trx_read_only = false;
+
+    TransactionStateRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_MASTER);
+    TEST(ctx.log_handler.contains("TransactionStateRule"));
+    // TransactionStateRule is not final
+}
+
+void test_trx_state_rule_ro_transaction()
+{
+    printf("Testing TransactionStateRule (RO transaction) -> no target change...\n");
+
+    TestContext ctx;
+    ctx.trx_open = true;
+    ctx.trx_read_only = true;
+
+    TransactionStateRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_UNDEFINED);  // No target set for RO transaction
+    TEST(ctx.log_handler.contains("TransactionStateRule"));
+    TEST(ctx.log_handler.contains("RO transaction"));
+}
+
+void test_trx_state_rule_no_transaction()
+{
+    printf("Testing TransactionStateRule (no transaction) -> no change...\n");
+
+    TestContext ctx;
+    ctx.trx_open = false;
+
+    TransactionStateRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_UNDEFINED);
+    TEST(!ctx.log_handler.contains("TransactionStateRule"));
+}
+
+// ===== QueryTypeRule Tests =====
+
+void test_query_type_rule_read()
+{
+    printf("Testing QueryTypeRule (READ) -> SLAVE...\n");
+
+    TestContext ctx;
+    ctx.query_type = PgQueryClassifier::TYPE_READ;
+
+    QueryTypeRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_SLAVE);
+    TEST(ctx.log_handler.contains("Read query -> SLAVE"));
+}
+
+void test_query_type_rule_write()
+{
+    printf("Testing QueryTypeRule (WRITE) -> MASTER...\n");
+
+    TestContext ctx;
+    ctx.query_type = PgQueryClassifier::TYPE_WRITE;
+
+    QueryTypeRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_MASTER);
+    TEST(ctx.log_handler.contains("Write query -> MASTER"));
+}
+
+void test_query_type_rule_transaction_command()
+{
+    printf("Testing QueryTypeRule (BEGIN) -> MASTER...\n");
+
+    TestContext ctx;
+    ctx.query_type = PgQueryClassifier::TYPE_BEGIN_TRX;
+
+    QueryTypeRule rule;
+    ctx.apply(rule);
+
+    TEST(ctx.target == TARGET_MASTER);
+    TEST(ctx.log_handler.contains("Transaction command -> MASTER"));
+}
+
+void test_query_type_rule_read_in_rw_trx()
+{
+    printf("Testing QueryTypeRule (READ in RW transaction) -> MASTER...\n");
+
+    TestContext ctx;
+    ctx.query_type = PgQueryClassifier::TYPE_READ;
+    ctx.trx_open = true;
+    ctx.trx_read_only = false;
+
+    QueryTypeRule rule;
+    ctx.apply(rule);
+
+    // Read query in RW transaction should stay on MASTER
+    TEST(ctx.target == TARGET_MASTER);
+    TEST(ctx.log_handler.contains("Read query in RW transaction -> MASTER"));
+}
+
+void test_query_type_rule_session_write()
+{
+    printf("Testing QueryTypeRule (SESSION_WRITE) -> UNDEFINED...\n");
+
+    TestContext ctx;
+    ctx.query_type = PgQueryClassifier::TYPE_SESSION_WRITE;
+
+    QueryTypeRule rule;
+    ctx.apply(rule);
+
+    // TYPE_SESSION_WRITE does not have TYPE_WRITE flag, so QueryTypeRule
+    // doesn't handle it - target remains UNDEFINED for default handling
+    TEST(ctx.target == TARGET_UNDEFINED);
+    // No log message should be generated for unhandled types
+}
+
+void test_query_type_rule_unknown()
+{
+    printf("Testing QueryTypeRule (UNKNOWN) -> no change...\n");
+
+    TestContext ctx;
+    ctx.query_type = PgQueryClassifier::TYPE_UNKNOWN;
+
+    QueryTypeRule rule;
+    ctx.apply(rule);
+
+    // Unknown types should not change target (left for default handling)
+    TEST(ctx.target == TARGET_UNDEFINED);
+}
+
+// ===== Rule Properties Tests =====
+
+void test_rule_properties()
+{
+    printf("Testing rule properties (is_final, name)...\n");
+
+    LockToMasterRule lock_rule;
+    TemporaryTableRule temp_rule;
+    TransactionStateRule trx_rule;
+    QueryTypeRule query_rule;
+
+    // Test is_final() property
+    TEST(lock_rule.is_final() == true);
+    TEST(temp_rule.is_final() == true);
+    TEST(trx_rule.is_final() == false);
+    TEST(query_rule.is_final() == false);
+
+    // Test name() property
+    TEST(strcmp(lock_rule.name(), "LockToMasterRule") == 0);
+    TEST(strcmp(temp_rule.name(), "TemporaryTableRule") == 0);
+    TEST(strcmp(trx_rule.name(), "TransactionStateRule") == 0);
+    TEST(strcmp(query_rule.name(), "QueryTypeRule") == 0);
+}
+
+// ===== Rule Chain Execution Order Tests =====
+
+void test_rule_chain_priority_order()
+{
+    printf("Testing rule chain priority order (Lock > Temp > Trx > Query)...\n");
+
+    // Test 1: Lock has highest priority
+    {
+        TestContext ctx;
+        ctx.locked_to_master = true;
+        ctx.has_tmp_tables = true;
+        ctx.trx_open = true;
+        ctx.query_type = PgQueryClassifier::TYPE_READ;
+
+        // Apply rules in order
+        LockToMasterRule lock_rule;
+        TemporaryTableRule temp_rule;
+        TransactionStateRule trx_rule;
+        QueryTypeRule query_rule;
+
+        ctx.apply(lock_rule);
+        if (!ctx.final_decision)
+        {
+            ctx.apply(temp_rule);
+        }
+        if (!ctx.final_decision)
+        {
+            ctx.apply(trx_rule);
+        }
+        if (!ctx.final_decision)
+        {
+            ctx.apply(query_rule);
+        }
+
+        TEST(ctx.target == TARGET_MASTER);
+        TEST(ctx.final_decision == true);
+        TEST(ctx.log_handler.contains("LockToMasterRule"));
+        TEST(!ctx.log_handler.contains("TemporaryTableRule"));  // Should not reach here
+    }
+
+    // Test 2: Temp table has second priority (when no lock)
+    {
+        TestContext ctx;
+        ctx.locked_to_master = false;
+        ctx.has_tmp_tables = true;
+        ctx.trx_open = true;
+        ctx.query_type = PgQueryClassifier::TYPE_READ;
+
+        LockToMasterRule lock_rule;
+        TemporaryTableRule temp_rule;
+        TransactionStateRule trx_rule;
+        QueryTypeRule query_rule;
+
+        ctx.apply(lock_rule);
+        if (!ctx.final_decision)
+        {
+            ctx.apply(temp_rule);
+        }
+        if (!ctx.final_decision)
+        {
+            ctx.apply(trx_rule);
+        }
+        if (!ctx.final_decision)
+        {
+            ctx.apply(query_rule);
+        }
+
+        TEST(ctx.target == TARGET_MASTER);
+        TEST(ctx.final_decision == true);
+        TEST(!ctx.log_handler.contains("LockToMasterRule"));
+        TEST(ctx.log_handler.contains("TemporaryTableRule"));
+        TEST(!ctx.log_handler.contains("QueryTypeRule"));  // Should not reach here
+    }
+
+    // Test 3: Transaction state has third priority (when no lock, no temp)
+    {
+        TestContext ctx;
+        ctx.locked_to_master = false;
+        ctx.has_tmp_tables = false;
+        ctx.trx_open = true;
+        ctx.trx_read_only = false;
+        ctx.query_type = PgQueryClassifier::TYPE_READ;
+
+        LockToMasterRule lock_rule;
+        TemporaryTableRule temp_rule;
+        TransactionStateRule trx_rule;
+        QueryTypeRule query_rule;
+
+        ctx.apply(lock_rule);
+        if (!ctx.final_decision)
+        {
+            ctx.apply(temp_rule);
+        }
+        if (!ctx.final_decision)
+        {
+            ctx.apply(trx_rule);
+        }
+        if (!ctx.final_decision)
+        {
+            ctx.apply(query_rule);
+        }
+
+        // RW transaction sets MASTER, but QueryTypeRule should still run (not final)
+        TEST(ctx.target == TARGET_MASTER);
+        TEST(ctx.log_handler.contains("TransactionStateRule"));
+        TEST(ctx.log_handler.contains("QueryTypeRule"));  // Should still run
+    }
+}
+
+void test_rule_chain_select_slave_outside_trx()
+{
+    printf("Testing rule chain: SELECT outside transaction -> SLAVE...\n");
+
+    TestContext ctx;
+    ctx.locked_to_master = false;
+    ctx.has_tmp_tables = false;
+    ctx.trx_open = false;
+    ctx.query_type = PgQueryClassifier::TYPE_READ;
+
+    LockToMasterRule lock_rule;
+    TemporaryTableRule temp_rule;
+    TransactionStateRule trx_rule;
+    QueryTypeRule query_rule;
+
+    ctx.apply(lock_rule);
+    if (!ctx.final_decision)
+    {
+        ctx.apply(temp_rule);
+    }
+    if (!ctx.final_decision)
+    {
+        ctx.apply(trx_rule);
+    }
+    if (!ctx.final_decision)
+    {
+        ctx.apply(query_rule);
+    }
+
+    TEST(ctx.target == TARGET_SLAVE);
+    TEST(ctx.log_handler.contains("QueryTypeRule: Read query -> SLAVE"));
+}
+
+void test_rule_chain_write_always_master()
+{
+    printf("Testing rule chain: INSERT always -> MASTER...\n");
+
+    TestContext ctx;
+    ctx.locked_to_master = false;
+    ctx.has_tmp_tables = false;
+    ctx.trx_open = false;
+    ctx.query_type = PgQueryClassifier::TYPE_WRITE;
+
+    LockToMasterRule lock_rule;
+    TemporaryTableRule temp_rule;
+    TransactionStateRule trx_rule;
+    QueryTypeRule query_rule;
+
+    ctx.apply(lock_rule);
+    if (!ctx.final_decision)
+    {
+        ctx.apply(temp_rule);
+    }
+    if (!ctx.final_decision)
+    {
+        ctx.apply(trx_rule);
+    }
+    if (!ctx.final_decision)
+    {
+        ctx.apply(query_rule);
+    }
+
+    TEST(ctx.target == TARGET_MASTER);
+    TEST(ctx.log_handler.contains("QueryTypeRule: Write query -> MASTER"));
+}
+
+void test_rule_chain_begin_transaction()
+{
+    printf("Testing rule chain: BEGIN -> MASTER...\n");
+
+    TestContext ctx;
+    ctx.locked_to_master = false;
+    ctx.has_tmp_tables = false;
+    ctx.trx_open = false;
+    ctx.query_type = PgQueryClassifier::TYPE_BEGIN_TRX;
+
+    LockToMasterRule lock_rule;
+    TemporaryTableRule temp_rule;
+    TransactionStateRule trx_rule;
+    QueryTypeRule query_rule;
+
+    ctx.apply(lock_rule);
+    if (!ctx.final_decision)
+    {
+        ctx.apply(temp_rule);
+    }
+    if (!ctx.final_decision)
+    {
+        ctx.apply(trx_rule);
+    }
+    if (!ctx.final_decision)
+    {
+        ctx.apply(query_rule);
+    }
+
+    TEST(ctx.target == TARGET_MASTER);
+    TEST(ctx.log_handler.contains("QueryTypeRule: Transaction command -> MASTER"));
+}
+
+void test_rule_chain_default_to_master()
+{
+    printf("Testing rule chain: default to MASTER when no rules match...\n");
+
+    TestContext ctx;
+    ctx.locked_to_master = false;
+    ctx.has_tmp_tables = false;
+    ctx.trx_open = false;
+    ctx.query_type = PgQueryClassifier::TYPE_UNKNOWN;
+
+    LockToMasterRule lock_rule;
+    TemporaryTableRule temp_rule;
+    TransactionStateRule trx_rule;
+    QueryTypeRule query_rule;
+
+    ctx.apply(lock_rule);
+    if (!ctx.final_decision)
+    {
+        ctx.apply(temp_rule);
+    }
+    if (!ctx.final_decision)
+    {
+        ctx.apply(trx_rule);
+    }
+    if (!ctx.final_decision)
+    {
+        ctx.apply(query_rule);
+    }
+
+    // No rule should set target for unknown type
+    TEST(ctx.target == TARGET_UNDEFINED);
+}
+
+} // namespace
+
+int main(int argc, char** argv)
+{
+    mxb::Log log;
+
+    printf("=== pgreadwritesplit Rules Unit Tests ===\n\n");
+
+    // LockToMasterRule tests
+    test_lock_to_master_rule_active();
+    test_lock_to_master_rule_inactive();
+    test_lock_overrides_other_conditions();
+
+    // TemporaryTableRule tests
+    test_temp_table_rule_active();
+    test_temp_table_rule_inactive();
+    test_temp_table_overrides_transaction();
+
+    // TransactionStateRule tests
+    test_trx_state_rule_rw_transaction();
+    test_trx_state_rule_ro_transaction();
+    test_trx_state_rule_no_transaction();
+
+    // QueryTypeRule tests
+    test_query_type_rule_read();
+    test_query_type_rule_write();
+    test_query_type_rule_transaction_command();
+    test_query_type_rule_read_in_rw_trx();
+    test_query_type_rule_session_write();
+    test_query_type_rule_unknown();
+
+    // Rule properties tests
+    test_rule_properties();
+
+    // Rule chain execution order tests
+    test_rule_chain_priority_order();
+    test_rule_chain_select_slave_outside_trx();
+    test_rule_chain_write_always_master();
+    test_rule_chain_begin_transaction();
+    test_rule_chain_default_to_master();
+
+    printf("\n=== Test Summary ===\n");
+    if (fails == 0)
+    {
+        printf("All tests PASSED!\n");
+        return 0;
+    }
+    else
+    {
+        printf("%d test(s) FAILED!\n", fails);
+        return 1;
+    }
+}

@@ -17,7 +17,7 @@
 #include <maxscale/history.hh>
 #include "pgauthenticatormodule.hh"
 
-class PgProtocolData final : public mxs::ProtocolData
+class PgProtocolData : public mxs::ProtocolData
 {
 public:
     PgProtocolData(size_t limit, bool allow_pruning, bool disable_history);

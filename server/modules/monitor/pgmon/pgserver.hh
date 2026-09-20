@@ -15,6 +15,9 @@
 #include <maxpgsql/pg_connector.hh>
 #include <maxscale/ccdefs.hh>
 #include <maxscale/monitor.hh>
+#include <optional>
+
+using Role = uint64_t;
 
 class PgServer final : public mxs::MonitorServer
 {
@@ -27,8 +30,10 @@ public:
     void          check_permissions(bool new_connection) override;
     void          update_disk_space_status() override;
 
+    std::optional<Role> get_server_role() const;
+
 private:
-    mxp::PgSQL m_conn;
+    mutable mxp::PgSQL m_conn;
 
     bool fetch_variables() override;
 };

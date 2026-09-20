@@ -47,6 +47,15 @@ mxs::config::Configuration& PgMonitor::configuration()
 void PgMonitor::update_server_status(mxs::MonitorServer* monitored_server)
 {
     auto mon_server = static_cast<PgServer*>(monitored_server);
+
+    // Try to get server role, only update if query succeeds
+    auto role = mon_server->get_server_role();
+    if (role)
+    {
+        // Clear previous master/slave status and set new role
+        mon_server->clear_pending_status(SERVER_MASTER | SERVER_SLAVE);
+        mon_server->set_pending_status(*role);
+    }
 }
 
 void PgMonitor::pre_tick()

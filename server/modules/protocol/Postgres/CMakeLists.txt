@@ -24,3 +24,7 @@ include_directories(${LIBGSASL_INCLUDE_DIR} ${LIBIDN_INCLUDE_DIR})
 
 set_target_properties(postgresprotocol PROPERTIES VERSION "1.0.0" LINK_FLAGS -Wl,-z,defs)
 install_module(postgresprotocol core)
+
+if(BUILD_TESTS)
+  add_subdirectory(test)
+endif()
